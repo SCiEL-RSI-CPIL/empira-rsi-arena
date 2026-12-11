@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from arena.registry import get_catalog
+from arena.reference_records import RECORD_FAMILIES, RECORD_LOCATOR, record_anchor
 from arena.references import EXPANSION_REPORTS, summarize, validate_references
 from arena.task_source_reader import TaskSourceReader
 
@@ -261,6 +262,17 @@ def build(source: Path, catalog: dict, *, registry_root=None) -> dict:
                 anchor["reproduction_source"] = reproduction
                 anchor["notes"].append("Upstream repository contains a reference-artifact check receipt; Arena has not rerun it or reproduced the paper's search campaign.")
             anchors.append(anchor)
+
+        if family in RECORD_FAMILIES:
+            row = science[task_id][1] if task_id in science else {}
+            facts, executed = row.get("instance_facts"), (row.get("result") or {}).get("maximise")
+            if facts and type(executed) is bool and (facts.get("objective_sense") == "maximize") != executed:
+                raise ValueError(f"Recorded objective sense differs from the executed model: {task_id}")
+            record, reason = record_anchor(task_id, problem, evidence(problem_path, RECORD_LOCATOR), facts)
+            if record is not None:
+                anchors.append(record)
+            elif reason:
+                evaluation["notes"].append(reason)
 
         receipt = smoke.get(task_id)
         identity = None

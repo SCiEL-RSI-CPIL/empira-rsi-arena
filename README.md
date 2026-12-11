@@ -40,7 +40,19 @@ Our contribution is turning research problems into task packages with a shared e
 | Reused from upstream implementations | 113 | 4.70% |
 | **Total** | **2,403** | **100.00%** |
 
-Evaluator definitions cover **100%** of the catalog. **1,296** adapted definitions are recorded as verified reconstructions. Recorded numeric seed baselines are available for **961 packages (39.99%)**; **100 (4.16%)** include published numeric references.
+Evaluator definitions cover **100%** of the catalog. **1,296** adapted definitions are recorded as verified reconstructions. Recorded numeric seed baselines are available for **2,021 packages (84.10%)**; **1,325 (55.14%)** carry a published or best-known numeric reference, 1,225 of them the record of an instance-level package in its maintained public table; **147 (6.12%)** have no numeric reference yet.
+
+| Task source | Task packages | Seed executed and scored | Published or best-known value |
+| --- | ---: | ---: | ---: |
+| Scientific literature | 189 | 174 | 27 |
+| RSI paper evals and benchmarks | 616 | 516 | 73 |
+| Public leaderboards | 1,301 | 1,060 | 1,225 |
+| Prize problems | 203 | 203 | 0 |
+| Competitions | 1 | 1 | 0 |
+| SCiEL | 93 | 67 | 0 |
+| **Total** | **2,403** | **2,021** | **1,325** |
+
+A task's source is the first group its paper identifiers match: instance-level open problems (public leaderboards), the SCiEL examples, the prize problem bank, the scientific source collections, then the papers of the research corpus; a task outside all of them is a competition. A seed score is one recorded execution of the starting program by the task's own evaluator ([receipts](tasks/validation)); the 241 instance-level packages still without one need a compute job (MIPLIB, Matbench, TDC ADMET and two EPFL circuits). Prize problems and other packages also state proven optima or best-known values in their manifests; those are not yet read as numeric references.
 
 Counts refer to task packages, including distinct parameter settings and protocols. A **problem** groups the packages that are parametric variants of one task: the same objective, candidate contract and evaluator, differing only in instance parameters such as size, dimension, dataset or benchmark instance ([problem groups](tasks/catalog/problem-groups.json)). The 1,301 instance-level open-problem packages are instances of 13 problem types; the other 1,102 packages form 693 problems.
 

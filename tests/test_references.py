@@ -50,11 +50,12 @@ def test_full_coverage_and_honest_evidence_counts(snapshot, catalog):
     assert {row["task_id"] for row in snapshot["tasks"]} == {row["id"] for row in catalog["tasks"]}
     summary = snapshot["summary"]
     assert summary["task_count"] == 2403
-    assert summary["tasks_with_published_reference"] == 100
-    assert summary["tasks_with_recorded_baseline"] == 961
-    assert summary["valid_recorded_baselines"] == 892
+    assert summary["tasks_with_published_reference"] == 1325
+    assert summary["tasks_with_best_known_record"] == 1225
+    assert summary["tasks_with_recorded_baseline"] == 2021
+    assert summary["valid_recorded_baselines"] == 1952
     assert summary["validity_unknown_baselines"] == 69
-    assert summary["tasks_without_numeric_reference"] == 1442
+    assert summary["tasks_without_numeric_reference"] == 147
     assert summary["tasks_with_recorded_reproduction"] == 34
     assert summary["arena_reproduced_references"] == 0
     assert summary["current_sota_status"] == "not_assessed"

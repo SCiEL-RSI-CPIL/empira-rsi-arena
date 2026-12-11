@@ -12,15 +12,19 @@ from collections import Counter
 import json
 import math
 
+from .reference_records import (OBJECTIVE_SENSES, RECORD_FAMILIES, RECORD_LOCATOR,
+                                is_record_anchor)
 from .registry import (RegistryError, _json, _relative, _require, _text, _url,
                        _hash, _SHA256, get_catalog, resolve_registry_root)
 
 
 # Execution reports whose rows bind a seed score to the hashes of the code that produced it.
-# The first was imported with the task library; the second records the packages added later.
+# The first was imported with the task library; the second records the packages added later;
+# the third records the instance-level open-problem packages.
 EXPANSION_REPORTS = {
     "validation/science-expansion-report.json": "science_expansion_validation",
     "validation/suite-additions-report.json": "suite_additions_validation",
+    "validation/open-problems-seed-report.json": "open_problems_validation",
 }
 
 
@@ -31,6 +35,7 @@ def summarize(tasks):
         "task_count": len(tasks),
         "tasks_with_references": sum(bool(task["anchors"]) for task in tasks),
         "tasks_with_published_reference": len(published),
+        "tasks_with_best_known_record": sum(any(is_record_anchor(a) for a in task["anchors"]) for task in tasks),
         "tasks_with_recorded_baseline": len(baselines),
         "tasks_without_numeric_reference": sum(not task["anchors"] for task in tasks),
         "tasks_without_published_reference": len(tasks) - len(published),
@@ -76,6 +81,22 @@ def _evaluation(evaluation, binding):
             _require(type(split["row_count"]) is int and split["row_count"] > 0, "split: positive row count required")
             _evidence(split["source"], binding)
         _require(kind == "test_id_rows" and count == evaluation["splits"]["test_id"]["row_count"], "scored split size mismatch")
+
+
+def _record(anchor, declared):
+    """A best-known record belongs to a reviewed instance family and states how it is maintained."""
+    family = declared.get("family")
+    record = anchor.get("record")
+    _require(family in RECORD_FAMILIES and type(record) is dict and record.get("maintained_as") == RECORD_FAMILIES[family],
+             "record anchor: reviewed instance family and maintenance kind required")
+    _finite(record.get("listed_value"), "record.listed_value")
+    if family == "miplib":
+        _require(abs(anchor["value"]) == abs(record["listed_value"]) and record.get("objective_sense") in OBJECTIVE_SENSES,
+                 "record anchor: minimisation form requires the recorded objective sense")
+    else:
+        _require(anchor["value"] == record["listed_value"], "record anchor: value differs from the listed record")
+    if "proven_bound" in record:
+        _finite(record["proven_bound"], "record.proven_bound")
 
 
 def validate_references(data, catalog):
@@ -132,7 +153,10 @@ def validate_references(data, catalog):
             if kind == "published_reference":
                 _require(anchor["comparison"] == "same_task_protocol_reference" and anchor["score_space"] == "raw_task_metric", "published reference must bind raw task metric")
                 _require(anchor["validity"] is None, "published reference is not a candidate validity result")
-                _require(anchor["source"]["path"] == f"suite/{task_id}/problem.json" and anchor["source"]["locator"] == "#/parameters/published", "published anchor: exact source parameter required")
+                locator = RECORD_LOCATOR if is_record_anchor(anchor) else "#/parameters/published"
+                _require(anchor["source"]["path"] == f"suite/{task_id}/problem.json" and anchor["source"]["locator"] == locator, "published anchor: exact source parameter required")
+                if is_record_anchor(anchor):
+                    _record(anchor, declared)
                 _require(anchor["source"]["sha256"] == declared["contract_source"]["sha256"], "published anchor: problem digest differs from catalog contract")
             else:
                 _require(anchor["comparison"] == "historical_smoke_only", "seed smoke cannot authorize benchmark comparisons")
