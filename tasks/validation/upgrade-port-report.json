@@ -12,7 +12,7 @@
       "not_run": 34
     },
     "files": {
-      "adapted": 357,
+      "adapted": 359,
       "identical copy": 280,
       "written for this port": 9,
       "the target's own file, changed": 2
@@ -7960,7 +7960,7 @@
     },
     {
       "path": "catalog/papers.json",
-      "sha256": "27548b60f9c276bb7243ebb1be94447b120a5fad08d42f79a4728495397d04b5",
+      "sha256": "4458a41ed577eb6deae1417800d3ad87ac275cbebcce3130098f60ab2947e3b5",
       "source_sha256": "dbcdb95a6447649fd8843c381e570778e7ee6444f37711870d110ab2b92c3dc3",
       "origin": "adapted"
     },
@@ -7968,6 +7968,12 @@
       "path": "catalog/polyglot-data-lock.json",
       "sha256": "27dfadf92fbcb0c249655b32cfca87b27a3c7348859c7a8acb8ecee302c1de29",
       "source_sha256": "81a3d7bcd814a50f232eee89dd252665496b65aff8fe7f6b1c7cae9c27c444a0",
+      "origin": "adapted"
+    },
+    {
+      "path": "catalog/problem-groups.json",
+      "sha256": "8dcd3fc6dc3c2b278ea9ac60728c785da70ba131c8970837d5c39c58ea1868df",
+      "source_sha256": "b5fc4ea04e8fa33b46dba0ee0564b8b48088546110d724f1f832f7c9d855d971",
       "origin": "adapted"
     },
     {
@@ -11649,6 +11655,12 @@
       "origin": "adapted"
     },
     {
+      "path": "tests/test_problem_groups.py",
+      "sha256": "6e5fabd82edaee5231f55d593ed212235f29bebb56469031407457766d64ea41",
+      "source_sha256": "a80cae61beeaca1321d01f790535b01d402398c1d3331552e3c6826895973d1d",
+      "origin": "adapted"
+    },
+    {
       "path": "tests/test_sim_control_eureka.py",
       "sha256": "0060376501a06e82874dbcf5780297e8b68ce90961ae147d81d6470e98c6dae3",
       "source_sha256": "0060376501a06e82874dbcf5780297e8b68ce90961ae147d81d6470e98c6dae3",
@@ -11782,7 +11794,7 @@
     },
     {
       "path": "validation/suite-additions-provenance.json",
-      "sha256": "9034c3a179129493ddff052752e4b27e91548e3fac2926c3d0752a7e482439f2",
+      "sha256": "4c8430510bad52b43e3b44dce29cdb27b77b6d3788a3ae9629fa3117e5dad7e1",
       "source_sha256": null,
       "origin": "the target's own file, changed"
     }

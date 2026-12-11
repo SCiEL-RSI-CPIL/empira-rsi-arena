@@ -6,8 +6,9 @@
 
 **An arena for research on recursive self-improvement.**
 
-[![2578 tasks](.github/assets/tasks-badge.svg)](tasks/suite)
-[![1023 evaluator definitions](.github/assets/evaluators-badge.svg)](registry/catalog.json)
+[![2403 tasks](.github/assets/tasks-badge.svg)](tasks/suite)
+[![706 problems](.github/assets/problems-badge.svg)](tasks/catalog/problem-groups.json)
+[![2403 evaluator definitions](.github/assets/evaluators-badge.svg)](registry/catalog.json)
 [![98 research papers](.github/assets/papers-badge.svg)](registry/participant-corpus.json)
 [![Python 3.11+](.github/assets/python-badge.svg)](#quick-start)
 [![Hugging Face mirror](.github/assets/huggingface-badge.svg)](https://huggingface.co/datasets/autoresearchTasksSciel/autoresearch-tasks)
@@ -29,7 +30,7 @@ Researchers can inspect the problems a system works on, follow changes to its co
 
 ## Release snapshot — v0.1.0
 
-As of **27 November 2026**, the collection contains **2,403 task packages** across **489 task families** and **11 research domains**, drawing on a **98-paper research corpus** and supplementary scientific collections.
+As of **27 November 2026**, the collection contains **2,403 task packages** that are instances of **706 distinct problems**, across **489 task families** and **11 research domains**, drawing on a **98-paper research corpus** and supplementary scientific collections.
 
 Our contribution is turning research problems into task packages with a shared evaluation interface. All **2,403 packages have executable evaluator definitions**: **95.30% use evaluators implemented or adapted in the task library**; **4.70% reuse upstream evaluators**.
 
@@ -41,7 +42,25 @@ Our contribution is turning research problems into task packages with a shared e
 
 Evaluator definitions cover **100%** of the catalog. **1,296** adapted definitions are recorded as verified reconstructions. Recorded numeric seed baselines are available for **961 packages (39.99%)**; **100 (4.16%)** include published numeric references.
 
-Tasks that the source library withdrew because no faithful local evaluator can be built are not part of the collection; `tasks/catalog/withdrawn.json` records each with its reason and evidence. Counts refer to task packages, including distinct parameter settings and protocols. The split describes evaluator implementation; validation and runtime requirements are recorded separately for each task.
+Counts refer to task packages, including distinct parameter settings and protocols. A **problem** groups the packages that are parametric variants of one task: the same objective, candidate contract and evaluator, differing only in instance parameters such as size, dimension, dataset or benchmark instance ([problem groups](tasks/catalog/problem-groups.json)). The 1,301 instance-level open-problem packages are instances of 13 problem types; the other 1,102 packages form 693 problems.
+
+| Research domain | Task packages | Problems |
+| --- | ---: | ---: |
+| Mathematics & optimization | 964 | 302 |
+| Operations research | 584 | 69 |
+| Machine learning & language | 278 | 114 |
+| Physics | 265 | 34 |
+| Computer systems & hardware | 109 | 42 |
+| Chemistry & materials | 65 | 31 |
+| Earth & environment | 31 | 31 |
+| Software engineering | 28 | 17 |
+| Robotics & control | 27 | 25 |
+| Biology & health | 25 | 24 |
+| Finance & economics | 23 | 19 |
+| Mixed / unclassified | 4 | 4 |
+| **Total** | **2,403** | **706** |
+
+A few problems have variants classified under two domains, so the domain rows add up to more than the total. The split describes evaluator implementation; validation and runtime requirements are recorded separately for each task.
 
 Release data: [task library](tasks/suite), [task catalog](registry/catalog.json), [research domains](registry/insights.json), [reference evidence](registry/references.json).
 
@@ -69,7 +88,7 @@ Tasks and system versions enter through GitHub PRs. Run access is granted separa
 
 ### Catalog campaigns
 
-On a provisioned Linux worker, campaigns move through four stages: **pin the release → check seeds → prepare private templates → admit bounded batches**. The inventory retains all **2,578 tasks**. Currently **1,311** match the declared CPU dependency profile; only successful seed receipts for the exact task library and evaluator image make a task eligible for preparation. Prepared templates still require their first native run to establish runtime conformance.
+On a provisioned Linux worker, campaigns move through four stages: **pin the release → check seeds → prepare private templates → admit bounded batches**. The inventory retains all **2,403 tasks**. Currently **1,310** match the declared CPU dependency profile; only successful seed receipts for the exact task library and evaluator image make a task eligible for preparation. Prepared templates still require their first native run to establish runtime conformance.
 
 1. **Pin the engine and environment.** Build the private SCiEL image with [`build_sciel_engine.py`](scripts/deployment/build_sciel_engine.py), selecting an immutable source commit and a new Arena version. The current catalog preparer targets `0.2.0+arena.a6c0d215.worker1`. Register and approve its private deployment, and pin the evaluator image by digest. [`build_catalog_cpu_image.py`](scripts/deployment/build_catalog_cpu_image.py) prepares the extended CPU dependencies with a hashed wheel lock.
 2. **Check the seeds.** Run the preflight below. It evaluates candidates without calling a model and retains tasks awaiting environment or evaluator integration in its manifest.
