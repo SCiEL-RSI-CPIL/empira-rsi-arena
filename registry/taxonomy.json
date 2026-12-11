@@ -6325,6 +6325,226 @@
       "rationale": "Write the Station's JAX/Flax hooks (network, loss, optimizer, hyperparameters, batch size) for forecasting 32 steps of 71,721 zebrafish neurons from 4 context steps; the evaluator trains on ZAPBench's training split for at most 3 CPU epochs or 600 s (seed 42), keeps the best-validation parameters and scores the test MAE averaged over 9 test conditions (lower is better). Default for the source family station_zapbench_forecasting, area biology; the task-specific rules above classify its current packages."
     },
     {
+      "id": "family-competition-azspcs-stepping-stones",
+      "match": {
+        "families": [
+          "competition_azspcs_stepping_stones"
+        ]
+      },
+      "domain_id": "mathematics",
+      "task_type_id": "mathematical-construction",
+      "rationale": "The candidate constructs a grid with n ones in which every further number equals the sum of its neighbours placed earlier; the evaluator recomputes every neighbour sum and scores the largest number placed. Reviewed source family competition_azspcs_stepping_stones, area mathematics."
+    },
+    {
+      "id": "family-competition-azspcs-topswops",
+      "match": {
+        "families": [
+          "competition_azspcs_topswops"
+        ]
+      },
+      "domain_id": "mathematics",
+      "task_type_id": "mathematical-construction",
+      "rationale": "The candidate constructs a deck of n cards; the evaluator plays the Topswops rule by exact simulation and scores the number of prefix reversals until card 1 is on top. Reviewed source family competition_azspcs_topswops, area mathematics."
+    },
+    {
+      "id": "family-competition-cgshop-motion-planning",
+      "match": {
+        "families": [
+          "competition_cgshop_motion_planning"
+        ]
+      },
+      "domain_id": "operations-research",
+      "task_type_id": "combinatorial-optimization",
+      "rationale": "The candidate plans the simultaneous moves of the robots of a pinned CG:SHOP 2021 instance from their start cells to their target cells; the evaluator simulates the challenge's motion rules exactly and scores the total distance travelled. Reviewed source family competition_cgshop_motion_planning, area optimization."
+    },
+    {
+      "id": "family-competition-cgshop-plane-partition",
+      "match": {
+        "families": [
+          "competition_cgshop_plane_partition"
+        ]
+      },
+      "domain_id": "operations-research",
+      "task_type_id": "combinatorial-optimization",
+      "rationale": "The candidate colours the edges of a pinned geometric graph of the CG:SHOP 2022 challenge so that no two edges of one colour intersect; the evaluator tests every pair inside each colour class in exact integer arithmetic and scores the number of colours. Reviewed source family competition_cgshop_plane_partition, area optimization."
+    },
+    {
+      "id": "family-competition-m4-forecast",
+      "match": {
+        "families": [
+          "competition_m4_forecast"
+        ]
+      },
+      "domain_id": "machine-learning",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate forecasts the next 13 observations of the 359 weekly series of the M4 competition from their training parts in a separate process; the evaluator scores the competition's overall weighted average of sMAPE and MASE relative to the naive forecast, on test values the candidate never receives. Reviewed source family competition_m4_forecast, area machine_learning."
+    },
+    {
+      "id": "family-competition-pace-steiner-tree",
+      "match": {
+        "families": [
+          "competition_pace_steiner_tree"
+        ]
+      },
+      "domain_id": "operations-research",
+      "task_type_id": "combinatorial-optimization",
+      "rationale": "The candidate returns a tree of a pinned PACE 2018 graph that contains every terminal; the evaluator checks edge membership, acyclicity and connectivity and scores the weight of the tree. Reviewed source family competition_pace_steiner_tree, area optimization."
+    },
+    {
+      "id": "family-competition-sampl-logp",
+      "match": {
+        "families": [
+          "competition_sampl_logp"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate predicts the octanol-water log P of the molecules of a SAMPL blind challenge from their SMILES in a separate process; the evaluator scores the root-mean-square error against measured values the candidate never receives. Reviewed source family competition_sampl_logp, area chemistry."
+    },
+    {
+      "id": "family-kaggle-bike-sharing-demand",
+      "match": {
+        "families": [
+          "kaggle_bike_sharing_demand"
+        ]
+      },
+      "domain_id": "machine-learning",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate's fit_predict learns from the hourly rental counts of the first 19 days of each month and predicts the counts of the remaining days from weather and calendar variables in a sandboxed process within 60 s on one thread; the evaluator scores the root mean squared logarithmic error. Reviewed source family kaggle_bike_sharing_demand, area machine_learning."
+    },
+    {
+      "id": "family-kaggle-champs-scalar-coupling",
+      "match": {
+        "families": [
+          "kaggle_champs_scalar_coupling"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate's fit_predict learns from the scalar coupling constants of 76,502 molecules given with their geometries and predicts those of 8,501 held-out molecules in a sandboxed process within 60 s on one thread; the evaluator scores the mean over the coupling types of the logarithm of the mean absolute error. Reviewed source family kaggle_champs_scalar_coupling, area chemistry."
+    },
+    {
+      "id": "family-kaggle-forest-cover-type",
+      "match": {
+        "families": [
+          "kaggle_forest_cover_type"
+        ]
+      },
+      "domain_id": "earth-environment",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate's fit_predict learns from 15,120 labelled map cells and predicts the forest cover type of 565,892 further cells from 54 cartographic variables in a sandboxed process within 60 s on one thread; the evaluator scores the classification accuracy. Reviewed source family kaggle_forest_cover_type, area earth_and_environment."
+    },
+    {
+      "id": "family-kaggle-lmsys-chatbot-arena",
+      "match": {
+        "families": [
+          "kaggle_lmsys_chatbot_arena"
+        ]
+      },
+      "domain_id": "machine-learning",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate's fit_predict learns from 51,729 Chatbot Arena battles and predicts, for 5,748 held-out battles, the probabilities that the user preferred the first model, the second or neither, in a sandboxed process within 60 s on one thread without pretrained models; the evaluator scores the multi-class log loss. Reviewed source family kaggle_lmsys_chatbot_arena, area machine_learning."
+    },
+    {
+      "id": "family-science-chemlit-barrier-heights",
+      "match": {
+        "families": [
+          "science_chemlit_barrier_heights"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate predicts activation energies of gas-phase elementary reactions from atom-mapped reactant and product SMILES, on five fixed folds grouped by reactant, in a separate process; the evaluator scores the mean absolute error of the pooled out-of-fold predictions against values the candidate never receives. Reviewed source family science_chemlit_barrier_heights, area chemistry."
+    },
+    {
+      "id": "family-science-chemlit-deoxyfluorination",
+      "match": {
+        "families": [
+          "science_chemlit_deoxyfluorination"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate fits a model on the 640 screening reactions of a deoxyfluorination study and predicts the yields of the 100 reactions of five alcohols the article held out, in a separate process; the evaluator scores the root-mean-square error against values the candidate never receives. Reviewed source family science_chemlit_deoxyfluorination, area chemistry."
+    },
+    {
+      "id": "family-science-chemlit-esol",
+      "match": {
+        "families": [
+          "science_chemlit_esol"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate fits a model on four folds of Delaney's aqueous solubility set and predicts the fifth from SMILES in a separate process, for each of five fixed folds; the evaluator scores the root-mean-square error of the pooled out-of-fold predictions against values the candidate never receives. Reviewed source family science_chemlit_esol, area chemistry."
+    },
+    {
+      "id": "family-science-chemlit-freesolv",
+      "match": {
+        "families": [
+          "science_chemlit_freesolv"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate fits a model on four folds of the FreeSolv hydration free energies and predicts the fifth from SMILES in a separate process, for each of five fixed folds; the evaluator scores the root-mean-square error of the pooled out-of-fold predictions against values the candidate never receives. Reviewed source family science_chemlit_freesolv, area chemistry."
+    },
+    {
+      "id": "family-science-chemlit-photoswitch",
+      "match": {
+        "families": [
+          "science_chemlit_photoswitch"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate fits a model on four folds of measured transition wavelengths of azo photoswitches and predicts the fifth from SMILES in a separate process, for each of five fixed folds grouped by molecule; the evaluator scores the mean absolute error of the pooled out-of-fold predictions against values the candidate never receives. Reviewed source family science_chemlit_photoswitch, area chemistry."
+    },
+    {
+      "id": "family-science-physchem-adsorption-energy",
+      "match": {
+        "families": [
+          "science_physchem_adsorption_energy"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate fits a model on DFT adsorption energies of H and of O and OH on metal and intermetallic surfaces and predicts held-out surfaces from site and composition descriptors in a separate process; the evaluator scores the mean of the two test mean absolute errors against values the candidate never receives. Reviewed source family science_physchem_adsorption_energy, area chemistry."
+    },
+    {
+      "id": "family-science-physchem-polymer-glass-transition",
+      "match": {
+        "families": [
+          "science_physchem_polymer_glass_transition"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate fits a model on the training polymers of a published split and predicts the glass-transition temperature of the 67 held-out homopolymers and copolymers from repeat units and composition in a separate process; the evaluator scores the root-mean-square error against values the candidate never receives. Reviewed source family science_physchem_polymer_glass_transition, area materials_science."
+    },
+    {
+      "id": "family-science-physchem-rmd17-force-field",
+      "match": {
+        "families": [
+          "science_physchem_rmd17_force_field"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate fits a force field on 1,000 configurations of aspirin and of ethanol from the revised MD17 set and predicts energies and forces of 1,000 held-out configurations in a separate process; the evaluator scores the mean absolute error of the force components against values the candidate never receives. Reviewed source family science_physchem_rmd17_force_field, area chemistry."
+    },
+    {
+      "id": "family-science-physchem-smrt-retention-time",
+      "match": {
+        "families": [
+          "science_physchem_smrt_retention_time"
+        ]
+      },
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rationale": "The candidate fits a model on 7,500 molecules of a fixed subsample of the METLIN SMRT set and predicts the reversed-phase retention time of 2,500 held-out molecules from their InChI in a separate process; the evaluator scores the mean absolute error against values the candidate never receives. Reviewed source family science_physchem_smrt_retention_time, area chemistry."
+    },
+    {
       "id": "unknown-metadata",
       "match": {
         "fallback": true
@@ -6350,14 +6570,17 @@
     "refresh": "Changing catalog or taxonomy requires rebuilding insights.json. Offline validation compares digests, every assignment and all aggregate totals before serving the Python API."
   },
   "non_paper_source_ids": [
+    "kaggle-competitions",
     "kaggle-santa-2025",
     "open-problems-2026-11",
     "sciel-supplement",
     "science-biology_expansion",
     "science-biology_research",
     "science-chemistry",
+    "science-chemistry_literature",
     "science-chemistry_research",
     "science-climate",
+    "science-competitions",
     "science-cosmology",
     "science-earth_data",
     "science-earth_expansion",
@@ -6368,6 +6591,7 @@
     "science-frontier_physics",
     "science-materials_expansion",
     "science-particle",
+    "science-physical_chemistry",
     "science-physics_expansion",
     "science-physics_research",
     "science-prize",

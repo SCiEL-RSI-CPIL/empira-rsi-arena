@@ -6,9 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from arena.reference_records import (RECORD_FAMILIES, RECORD_LABELS, RECORD_LOCATOR, RECORD_SUFFIX, STATE_KINDS, STATE_LOCATOR,
-                                     STATE_SUFFIX, has_state_of_the_art, is_record_anchor, is_state_anchor,
-                                     record_anchor, record_value, score_definition)
+from arena.reference_records import (COMPETITION_FAMILIES, OTHER_PROTOCOL_NOTE, RECORD_FAMILIES, RECORD_LABELS, RECORD_LOCATOR,
+                                     RECORD_SUFFIX, STATE_KINDS, STATE_LOCATOR, STATE_SUFFIX, has_state_of_the_art,
+                                     is_record_anchor, is_state_anchor, other_protocol_value, record_anchor, record_value,
+                                     same_protocol_published_value, score_definition)
 from arena.references import get_references, summarize, validate_references
 from arena.registry import RegistryError, get_catalog
 
@@ -57,10 +58,10 @@ def test_every_stated_record_is_an_anchor_in_the_task_score(snapshot, record_pac
         assert anchor["record"]["maintained_as"] == RECORD_FAMILIES[problem["family"]]
         assert anchor["label"] == RECORD_LABELS[anchor["record"]["maintained_as"]]
         assert anchor["current_sota"] == "not_assessed" and anchor["automatic_comparison"] is False
-    assert stated == 1089
+    assert stated == 1097
     assert snapshot["summary"]["tasks_with_best_known_record"] == sum(bool(rows) for rows in found.values())
     assert set(task_id for task_id, rows in found.items() if rows) <= set(record_packages)
-    assert len(record_packages) == 1301 and found["dga2d-maximum-cut"] == []
+    assert len(record_packages) == 1309 and found["dga2d-maximum-cut"] == []
 
 
 def test_record_evaluators_compare_candidates_with_the_record(record_packages):
@@ -198,7 +199,7 @@ def test_catalog_state_of_the_art_is_a_reference_where_no_other_value_is_publish
         assert anchor["value"] == recorded["value"] and anchor["record"]["state_kind"] == recorded["kind"]
         assert anchor["label"] == STATE_KINDS[recorded["kind"]][0] and anchor["direction"] == problem["direction"]
         assert anchor["primary_sources"] == recorded["sources"] and anchor["primary_sources"]
-    assert stated == 168 == snapshot["summary"]["tasks_with_catalog_state_of_the_art"]
+    assert stated == 170 == snapshot["summary"]["tasks_with_catalog_state_of_the_art"]
 
 
 def test_no_recorded_seed_is_better_than_the_catalog_reference(snapshot):
@@ -215,7 +216,7 @@ def test_no_recorded_seed_is_better_than_the_catalog_reference(snapshot):
             continue
         worse = seed["value"] > state["value"] if row["direction"] == "minimize" else seed["value"] < state["value"]
         assert worse, f"{row['task_id']}: seed {seed['value']} against reference {state['value']}"
-    assert compared == 168
+    assert compared == 170
 
 
 @pytest.mark.parametrize("mutation", ["kind", "value"])
@@ -231,3 +232,120 @@ def test_tampered_state_of_the_art_anchor_is_rejected(snapshot, catalog, mutatio
     with pytest.raises(RegistryError):
         validate_references(changed, catalog)
 
+
+def problem_of(task_id):
+    return json.loads((SUITE / task_id / "problem.json").read_text(encoding="utf-8"))
+
+
+def test_competition_records_are_the_best_published_result_of_the_competition(snapshot, record_packages):
+    """parameters.best_known of a competition package is the best result in the organisers' standings or solutions."""
+    found = anchors(snapshot)
+    packages = {task_id: problem for task_id, problem in record_packages.items() if problem["family"] in COMPETITION_FAMILIES}
+    assert len(packages) == 8 and {RECORD_FAMILIES[family] for family in COMPETITION_FAMILIES} == {"competition"}
+    for task_id, problem in packages.items():
+        (anchor,) = found[task_id]
+        state, best = problem["state_of_the_art"], problem["parameters"]["best_known"]
+        assert anchor["label"] == RECORD_LABELS["competition"] == "Best result in the competition's published standings or solution collection"
+        assert anchor["value"] == best == state["value"] and state["kind"] == "best_known"
+        assert anchor["record"]["maintained_as"] == "competition" and anchor["record"]["as_of"] == state["as_of"]
+        assert anchor["primary_sources"] == state["sources"] and all(source["locator"] for source in state["sources"])
+        assert anchor["record"]["package_note"] == problem["notes"][0]
+        assert anchor["evaluation"] == {"case_count": None, "case_count_kind": "not_recorded"}
+        assert anchor["record"].get("proven_bound") == problem["parameters"].get("lower_bound")
+        assert not any(is_state_anchor(a) for a in next(row for row in snapshot["tasks"] if row["task_id"] == task_id)["anchors"])
+    # Seven of the eight values were replayed with the task's evaluator from the organisers' published solution.
+    receipt = json.loads((SUITE.parent / "validation" / "human-results" / "competitions.json").read_text(encoding="utf-8"))["tasks"]
+    assert set(receipt) == set(packages)
+    replayed = {task_id for task_id, item in receipt.items() if item["reproduction"]["status"] == "reproduced"}
+    assert len(replayed) == 7 and set(packages) - replayed == {"competition-pace-2018-steiner-tree-095"}
+    for task_id in replayed:
+        assert abs(receipt[task_id]["reproduction"]["evaluator_score"] - packages[task_id]["parameters"]["best_known"]) <= 1e-9
+
+
+def test_competition_record_must_agree_with_the_catalog_record():
+    problem = deepcopy(problem_of("competition-azspcs-topswops-97"))
+    assert record_anchor("competition-azspcs-topswops-97", problem, {}, None)[0]["value"] == 15008
+    problem["state_of_the_art"]["value"] += 1
+    with pytest.raises(ValueError, match="Competition record differs"):
+        record_anchor("competition-azspcs-topswops-97", problem, {}, None)
+
+
+def test_published_value_is_a_reference_only_under_the_task_protocol(snapshot):
+    """A published value is an anchor when the record says it was obtained under this task's protocol; else it is a note."""
+    rows = {row["task_id"]: row for row in snapshot["tasks"]}
+    recorded = {task_id: problem for task_id, problem in ((task_id, problem_of(task_id)) for task_id in rows)
+                if (problem.get("state_of_the_art") or {}).get("kind") == "published_value"}
+    anchored = {task_id for task_id in recorded if any(is_state_anchor(a) for a in rows[task_id]["anchors"])}
+    assert len(recorded) == 11
+    assert anchored == {"science-chemlit-freesolv-hydration-free-energy", "science-physchem-polymer-glass-transition"}
+    for task_id, problem in recorded.items():
+        state = problem["state_of_the_art"]
+        assert (task_id in anchored) == same_protocol_published_value(problem) == has_state_of_the_art(problem)
+        if task_id in anchored:
+            (anchor,) = [a for a in rows[task_id]["anchors"] if is_state_anchor(a)]
+            assert anchor["label"] == "Published value under this task's protocol" and anchor["value"] == state["value"]
+            assert anchor["record"] == {"maintained_as": "catalog_record", "listed_value": state["value"],
+                                        "state_kind": "published_value", "as_of": state["as_of"], "protocol_identical": True}
+            assert problem["labels"]["reference"] == "published_value" and problem["protocol"] == "recreated_verified"
+        else:
+            assert other_protocol_value(problem)
+            assert not any(a["kind"] == "published_reference" for a in rows[task_id]["anchors"])
+            assert OTHER_PROTOCOL_NOTE in rows[task_id]["evaluation"]["notes"]
+    # The ESOL value is this library's protocol-identical recomputation of a published equation's estimates. No
+    # publication states it and the task has no recorded reference check (label none), so it is not an anchor.
+    esol = recorded["science-chemlit-esol-aqueous-solubility"]
+    entry = next(entry for entry in esol["state_of_the_art"]["references"] if entry["value"] == esol["state_of_the_art"]["value"])
+    assert entry["protocol_identical"] is True and entry["origin"] == "recomputed_from_source_data"
+    assert esol["labels"]["reference"] == "none" and "protocol_identical" not in esol["state_of_the_art"]
+    # A Kaggle leaderboard was computed on the competition's hidden test set without this task's budget.
+    kaggle = [task_id for task_id in recorded if task_id.startswith("kaggle-")]
+    assert len(kaggle) == 4 and not set(kaggle) & anchored
+    for task_id in kaggle:
+        assert recorded[task_id]["labels"]["reference"] == "leaderboard" and "leaderboard" in recorded[task_id]["state_of_the_art"]
+
+
+def test_protocol_identity_needs_the_flag_and_the_label():
+    def problem(label, flag=None, entries=()):
+        state = {"kind": "published_value", "value": 1.5, "references": list(entries)}
+        if flag is not None:
+            state["protocol_identical"] = flag
+        return {"state_of_the_art": state, "labels": {"reference": label}}
+    same, other = {"value": 1.5, "protocol_identical": True}, {"value": 0.9, "protocol_identical": True}
+    assert same_protocol_published_value(problem("published_value", True))
+    assert same_protocol_published_value(problem("published_value", None, [other, same]))
+    assert not same_protocol_published_value(problem("published_value", False, [same]))      # the record's own flag decides
+    assert not same_protocol_published_value(problem("published_value", None, [other]))       # another value's entry
+    assert not same_protocol_published_value(problem("published_value"))
+    assert not same_protocol_published_value(problem("none", True))                           # no recorded reference check
+    assert not same_protocol_published_value(problem("leaderboard", None, [same]))
+    assert not has_state_of_the_art(problem("none", True)) and other_protocol_value(problem("none", True))
+    optimum = {"state_of_the_art": {"kind": "optimum", "value": 3}, "labels": {"reference": "none"}}
+    assert has_state_of_the_art(optimum) and not other_protocol_value(optimum)
+
+
+@pytest.mark.parametrize("mutation", ["unflagged_published_value", "flag_on_another_kind", "competition_as_table"])
+def test_tampered_protocol_or_competition_anchor_is_rejected(snapshot, catalog, mutation):
+    changed = deepcopy(snapshot)
+    rows = {row["task_id"]: row for row in changed["tasks"]}
+    if mutation == "unflagged_published_value":
+        next(a for a in rows["science-physchem-polymer-glass-transition"]["anchors"] if is_state_anchor(a))["record"].pop("protocol_identical")
+    elif mutation == "flag_on_another_kind":
+        next(a for a in rows["science-acyclic-vertex-coloring"]["anchors"] if is_state_anchor(a))["record"]["protocol_identical"] = True
+    else:
+        next(a for a in rows["competition-m4-weekly"]["anchors"] if is_record_anchor(a))["record"]["maintained_as"] = "maintained_table"
+    changed["summary"] = summarize(changed["tasks"])
+    with pytest.raises(RegistryError):
+        validate_references(changed, catalog)
+
+
+def test_added_packages_carry_a_seed_baseline_bound_to_their_code(snapshot):
+    report = json.loads((SUITE.parent / "validation" / "literature-competition-report.json").read_text(encoding="utf-8"))
+    rows = {row["task_id"]: row for row in snapshot["tasks"]}
+    assert len(report["tasks"]) == 21
+    for index, recorded in enumerate(report["tasks"]):
+        (seed,) = [a for a in rows[recorded["id"]]["anchors"] if a["kind"] == "recorded_seed_baseline"]
+        assert seed["value"] == recorded["score"] == recorded["recorded_in_source"]["score"] and seed["validity"] is True
+        assert seed["source"]["path"] == "validation/literature-competition-report.json" and seed["source"]["locator"] == f"#/tasks/{index}"
+        identity = seed["execution_identity"]
+        assert identity["source_execution"] is True and identity["fixture_only"] is False
+        assert identity["evaluator_sha256"] == recorded["evaluator_sha256"] and identity["candidate_sha256"] == recorded["candidate_sha256"]

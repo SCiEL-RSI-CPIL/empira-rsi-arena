@@ -12,7 +12,7 @@ from collections import Counter
 import json
 import math
 
-from .reference_records import (OBJECTIVE_SENSES, RECORD_FAMILIES, RECORD_LOCATOR, STATE_KINDS,
+from .reference_records import (OBJECTIVE_SENSES, PUBLISHED_VALUE, RECORD_FAMILIES, RECORD_LOCATOR, STATE_KINDS,
                                 STATE_LOCATOR, is_record_anchor, is_state_anchor)
 from .registry import (RegistryError, _json, _relative, _require, _text, _url,
                        _hash, _SHA256, get_catalog, resolve_registry_root)
@@ -20,11 +20,13 @@ from .registry import (RegistryError, _json, _relative, _require, _text, _url,
 
 # Execution reports whose rows bind a seed score to the hashes of the code that produced it.
 # The first was imported with the task library; the second records the packages added later;
-# the third records the instance-level open-problem packages.
+# the third records the instance-level open-problem packages; the fourth the literature and
+# competition packages.
 EXPANSION_REPORTS = {
     "validation/science-expansion-report.json": "science_expansion_validation",
     "validation/suite-additions-report.json": "suite_additions_validation",
     "validation/open-problems-seed-report.json": "open_problems_validation",
+    "validation/literature-competition-report.json": "literature_competition_validation",
 }
 
 
@@ -164,6 +166,9 @@ def validate_references(data, catalog):
                     _require(type(state) is dict and state.get("maintained_as") == "catalog_record"
                              and state.get("state_kind") in STATE_KINDS and state.get("listed_value") == anchor["value"],
                              "state-of-the-art anchor: reviewed kind and the listed value required")
+                    _require((state["state_kind"] == PUBLISHED_VALUE) == (state.get("protocol_identical") is True)
+                             and state.get("protocol_identical") in (None, True),
+                             "state-of-the-art anchor: a published value must be recorded as obtained under the task's protocol")
                 _require(anchor["source"]["sha256"] == declared["contract_source"]["sha256"], "published anchor: problem digest differs from catalog contract")
             else:
                 _require(anchor["comparison"] == "historical_smoke_only", "seed smoke cannot authorize benchmark comparisons")

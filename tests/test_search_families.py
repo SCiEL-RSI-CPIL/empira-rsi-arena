@@ -24,20 +24,20 @@ def inputs():
 def test_source_declared_families_cover_catalog_once(inputs):
     catalog, _ = inputs
     data = get_search_families()
-    assert data["summary"] == {"task_count": 2403, "source_group_count": 132, "corpus_paper_count": 98,
+    assert data["summary"] == {"task_count": 2424, "source_group_count": 136, "corpus_paper_count": 98,
                                 "group_count": 10, "unknown_family_source_count": 0, "unknown_family_task_count": 0,
-                                "cross_family_task_count": 25, "executable_count": 2403, "unsupported_count": 0}
+                                "cross_family_task_count": 25, "executable_count": 2424, "unsupported_count": 0}
     members = [ident for group in data["groups"] for ident in group["task_ids"]]
-    assert len(members) == len(set(members)) == 2403
+    assert len(members) == len(set(members)) == 2424
     assert set(members) == {task["id"] for task in catalog["tasks"]}
     assert sum(group["paper_count"] for group in data["groups"]) == 98
-    assert sum(group["source_group_count"] for group in data["groups"]) == 132
-    assert sum(group["executable"] for group in data["groups"]) == 2403
+    assert sum(group["source_group_count"] for group in data["groups"]) == 136
+    assert sum(group["executable"] for group in data["groups"]) == 2424
     assert sum(group["unsupported"] for group in data["groups"]) == 0
     assert {group["label"]: group["source_group_count"] for group in data["groups"]} == {
         "AlphaEvolve / OpenEvolve": 16, "FunSearch / EoH": 18, "DGM / ADAS": 16,
         "Eureka": 7, "LLM-SR": 4, "Promptbreeder / EvoPrompt": 13, "Other": 24, "SCiEL supplement": 1,
-        "Science supplement": 32, "Community supplement": 1}
+        "Science supplement": 35, "Community supplement": 2}
 
 
 def test_secondary_family_is_preserved_without_double_counting():
@@ -56,7 +56,7 @@ def test_secondary_family_is_preserved_without_double_counting():
 
 
 @pytest.mark.parametrize("ident,source_count,task_count", [
-    ("sciel-supplement", 1, 93), ("science-supplement", 32, 1692), ("community-supplement", 1, 1),
+    ("sciel-supplement", 1, 93), ("science-supplement", 35, 1709), ("community-supplement", 2, 5),
 ])
 def test_supplement_is_not_counted_as_a_method_paper(ident, source_count, task_count):
     data = get_search_families()
@@ -69,6 +69,20 @@ def test_supplement_is_not_counted_as_a_method_paper(ident, source_count, task_c
     assert "corpus curator" in data["methodology"]["classification"]
 
 
+def test_literature_and_competition_collections_are_supplements_under_their_declared_family():
+    """A collection keeps the family label its catalog record declares; none is counted as a method paper."""
+    data = get_search_families()
+    expected = {"science-chemistry_literature": ("Science supplement", 5), "science-physical_chemistry": ("Science supplement", 4),
+                "science-competitions": ("Science supplement", 8), "kaggle-competitions": ("Community supplement", 4)}
+    for ident, (family, count) in expected.items():
+        paper = data["paper_annotations"][ident]
+        assert (paper["source_kind"], paper["declared_family"]) == ("supplement", family)
+        assert paper["search_family_id"] == family.lower().replace(" ", "-")
+        assert len(paper["task_ids"]) == count and paper["task_ids"] == sorted(paper["declared_task_ids"])
+        for task_id in paper["task_ids"]:
+            assert data["task_annotations"][task_id]["primary_paper_id"] == ident
+
+
 def test_unknown_source_label_is_preserved_not_guessed(inputs):
     catalog, sources = deepcopy(inputs)
     paper = next(paper for paper in sources["papers"] if paper["id"] == "alphaevolve")
@@ -78,7 +92,7 @@ def test_unknown_source_label_is_preserved_not_guessed(inputs):
     assert data["summary"]["unknown_family_task_count"] > 0
     assert data["paper_annotations"]["alphaevolve"]["declared_family"] == "New unreviewed lineage"
     assert data["task_annotations"]["alphaevolve-circle-packing-in-unit-square"]["search_family_id"] == "unknown"
-    assert sum(group["task_count"] for group in data["groups"]) == 2403
+    assert sum(group["task_count"] for group in data["groups"]) == 2424
 
 
 @pytest.mark.parametrize("mutate", [

@@ -25,9 +25,14 @@ FAMILIES = (
     ("unknown", "Unmapped source family", "The captured source label has no reviewed display mapping.", "Preserve new or missing source labels explicitly until their grouping is reviewed."),
 )
 FAMILY_IDS = {label: ident for ident, label, _, _ in FAMILIES[:-1]}
+# Supplementary collections by the family label their record in catalog/papers.json declares. The label says
+# how a collection entered the task library, not what kind of source it is: the open competitions
+# (science-competitions) were built with the scientific-collection tooling and are declared under it, the
+# recreated Kaggle competitions (kaggle-competitions) are a community collection.
 SUPPLEMENT_FAMILIES = {
     "sciel-supplement": "SCiEL supplement",
     "kaggle-santa-2025": "Community supplement",
+    "kaggle-competitions": "Community supplement",
     **{ident: "Science supplement" for ident in (
         "science-tcs", "science-cosmology", "science-particle", "science-quantum",
         "science-climate", "science-chemistry", "science-biology_expansion",
@@ -39,6 +44,7 @@ SUPPLEMENT_FAMILIES = {
         "science-prize_a", "science-prize_b", "science-prize_c", "science-prize_d", "science-prize_e",
         "science-prize_f", "science-prize_g", "science-prize_h", "science-prize_i",
         "open-problems-2026-11",
+        "science-chemistry_literature", "science-physical_chemistry", "science-competitions",
     )},
 }
 SUPPLEMENT_GROUPS = {FAMILY_IDS[label] for label in SUPPLEMENT_FAMILIES.values()}
