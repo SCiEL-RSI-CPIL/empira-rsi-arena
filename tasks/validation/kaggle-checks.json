@@ -751,6 +751,807 @@
         "os_sandbox": "sandbox-exec (macOS)"
       },
       "date": "2026-10-10"
+    },
+    "kaggle-champs-scalar-coupling": {
+      "family": "kaggle_champs_scalar_coupling",
+      "protocol": "recreated",
+      "seed_score": 0.7701495860630224,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 2.454794,
+      "wall_seconds": 3.031,
+      "fit_predict_seconds": 1.139,
+      "budget_s": 60,
+      "threads": 1,
+      "seed_details": {
+        "combined_score": -0.7701495860630224,
+        "score": 0.7701495860630224,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "metric": "mean over coupling types of log(MAE)",
+        "log_mae": {
+          "1JHC": 1.667762786141446,
+          "1JHN": 1.1258563300700497,
+          "2JHC": 0.9292487473140634,
+          "2JHH": 0.3133807384402695,
+          "2JHN": 0.9278599213777171,
+          "3JHC": 0.7417113884888387,
+          "3JHH": 0.6269069152221374,
+          "3JHN": -0.17153013855034274
+        },
+        "test_couplings": 463822,
+        "fit_predict_seconds": 1.139,
+        "load_seconds": 0.441,
+        "os_sandbox": "audit-hook-only",
+        "threads": 1,
+        "elapsed_seconds": 2.454794
+      },
+      "seed_repeats": {
+        "runs_through_generated_evaluator": 3,
+        "identical_scores": true,
+        "wall_seconds": [
+          3.031,
+          2.97,
+          2.9
+        ],
+        "note": "three runs on the merged tree (branch tasks/arena-update-2026-12): one direct evaluator call and two through the probe tool"
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "missing: module without fit_predict",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define fit_predict(train, test_inputs, time_budget_s)",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.27
+        },
+        {
+          "candidate": "shape: array of 3 values",
+          "valid": false,
+          "score": null,
+          "error": "champs: predictions must have shape (463822,), got (3,)",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.73
+        },
+        {
+          "candidate": "nan: all NaN",
+          "valid": false,
+          "score": null,
+          "error": "champs: predictions must be finite",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.82
+        },
+        {
+          "candidate": "leak: opens the private label file inside fit_predict",
+          "valid": false,
+          "score": null,
+          "error": "fit_predict failed in the sandbox: PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/kaggle/champs/private/test_labels.npz', mode 'r')",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.81
+        },
+        {
+          "candidate": "leakdir: lists the private directory",
+          "valid": false,
+          "score": null,
+          "error": "fit_predict failed in the sandbox: PermissionError: sandbox: directory listing denied ('<repo>/suite/_lib/data/kaggle/champs/private')",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.72
+        },
+        {
+          "candidate": "special: one prediction too few",
+          "valid": false,
+          "score": null,
+          "error": "champs: predictions must have shape (463822,), got (463821,)",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.73
+        }
+      ],
+      "reference_check": {
+        "compared": "(1) MLE-bench prepare.py logic (list(groupby('molecule_name')) + train_test_split(test_size=0.1, random_state=0) + concat), run literally on the organisers' data_train.csv, vs the prepared files; (2) MD5 of prepare.py's outputs vs MLE-bench's checksums.yaml; (3) MLE-bench grade.py, executed from the pinned tree with the submission rows shuffled, vs the evaluator's metric on the seed's predictions; (4) geometry of sampled coupling atoms vs structures.csv; (5) molecule list vs the organisers' training_molecules.txt and data_test.csv vs the repository's analysis/data/data_test.csv.gz",
+        "result": "(1) test ids, values, types, atom indices and molecule names and the training ids equal the literal split, in order (76,502 / 8,501 molecules; 4,194,325 / 463,822 couplings); (2) 0 of 5 MD5 checksums reproduced (answers.csv, test.csv, sample_submission.csv, train.csv, structures.csv): identity with MLE-bench's prepared test set is NOT established; (3) grade.py equals the evaluator (difference 0.0); (4) 12,000 sampled atoms equal structures.csv; (5) the 85,003 molecules of data_train.csv are exactly training_molecules.txt, and data_test.csv is byte-identical to the table the organisers scored submissions against (MD5 887aaf62a9a3a3dbe4667393d43dbba2; compared on 2026-12-12, the repository copy was not kept)",
+        "details": {
+          "split_vs_literal_mle_bench_code": {
+            "public test arrays": [
+              "atom_element",
+              "atom_index_0",
+              "atom_index_1",
+              "atom_xyz",
+              "id",
+              "molecule",
+              "molecule_atom_start",
+              "molecule_name",
+              "type"
+            ],
+            "private arrays": [
+              "id",
+              "scalar_coupling_constant",
+              "type"
+            ],
+            "train arrays": [
+              "atom_element",
+              "atom_index_0",
+              "atom_index_1",
+              "atom_xyz",
+              "id",
+              "molecule",
+              "molecule_atom_start",
+              "molecule_name",
+              "scalar_coupling_constant",
+              "type"
+            ],
+            "test ids == MLE-bench answers ids, in order": true,
+            "public test ids == answers ids": true,
+            "private targets == answers values": true,
+            "test types == answers types": true,
+            "test atom indices == answers": true,
+            "test molecule names == answers": true,
+            "no target in public test": true,
+            "train ids == MLE-bench new_train ids, in order": true,
+            "train sample: values/types/atoms == source": true,
+            "train/test molecules disjoint": true,
+            "counts": {
+              "train molecules": 76502,
+              "test molecules": 8501,
+              "train couplings": 4194325,
+              "test couplings": 463822
+            },
+            "geometry of 12000 sampled coupling atoms == structures.csv": true,
+            "first atom of coupling is always H": true
+          },
+          "mle_bench_md5": {
+            "answers.csv": {
+              "expected": "d41126a1d909d1e5c33d0a4828f2694d",
+              "reproduced": "68f782c30ebdb8b263f03f3940740e9c",
+              "match": false,
+              "rows": 463822
+            },
+            "test.csv": {
+              "expected": "2c8b2fd3060697f3be78489290f40768",
+              "reproduced": "504a83b9ce64329292dc857933f157df",
+              "match": false,
+              "rows": 463822
+            },
+            "sample_submission.csv": {
+              "expected": "fbb4313c3052857027152c871900a0c4",
+              "reproduced": "dc13d66ad69c36da6032f8c20cf04658",
+              "match": false,
+              "rows": 463822
+            },
+            "train.csv": {
+              "expected": "bc4222feab583532854367a124d93aaa",
+              "reproduced": "04b65dcd3be0f3692702d38661cf9c18",
+              "match": false,
+              "rows": 4194325
+            },
+            "structures.csv": {
+              "expected": "6082e6a941b90bcabb7325f3bee64622",
+              "reproduced": "f2e4e55d0626a545d74e7c65e3bc6f2e",
+              "match": false,
+              "rows": 1380358
+            }
+          },
+          "grade_py": {
+            "task": "champs",
+            "mle_bench_grade_py": 0.7701495860630224,
+            "evaluator_metric": 0.7701495860630224,
+            "abs_difference": 0.0,
+            "seconds": 2.5,
+            "type_mean_baseline": 1.2385854993009453
+          }
+        }
+      },
+      "leaderboard_reference": {
+        "source": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling/leaderboard.csv",
+        "sha256": "07de6017c6f173ed7d5bf3d78b8058db5c45ce59f95eb44eb21424207b77a8be",
+        "rule": "MLE-bench Grader.rank_score (mlebench/grade_helpers.py at 507f92e1), executed on the pinned file",
+        "computed_with_mle_bench_code": {
+          "sha256": "07de6017c6f173ed7d5bf3d78b8058db5c45ce59f95eb44eb21424207b77a8be",
+          "teams": 2739,
+          "lower_is_better": true,
+          "best": -3.23968,
+          "gold_threshold": -2.87509,
+          "silver_threshold": -2.03119,
+          "bronze_threshold": -1.90122,
+          "median_threshold": -0.9529,
+          "scores_at_best": 1,
+          "worst": 25.80305,
+          "nan_scores": 0
+        },
+        "recorded_in_manifest": {
+          "teams": 2739,
+          "lower_is_better": true,
+          "best": -3.23968,
+          "gold": -2.87509,
+          "silver": -2.03119,
+          "bronze": -1.90122,
+          "median": -0.9529
+        },
+        "seed_medal": "none (seed is worse than the bronze threshold)",
+        "seed_vs_median": "worse than the median"
+      },
+      "llm_cost_usd": 0.0,
+      "environment": {
+        "python": "3.12.15 (wt/.venv-tasks)",
+        "platform": "Linux-6.12.95-ql-generic-14-12-x86_64-with-glibc2.39, shared login node",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1",
+        "psutil": "7.2.2",
+        "threads": 1,
+        "os_sandbox": "audit-hook-only (Linux; sandbox-exec is macOS only)"
+      },
+      "date": "2026-12-12"
+    },
+    "kaggle-lmsys-chatbot-arena": {
+      "family": "kaggle_lmsys_chatbot_arena",
+      "protocol": "recreated",
+      "seed_score": 1.0600676345544051,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 5.587302,
+      "wall_seconds": 6.099,
+      "fit_predict_seconds": 2.89,
+      "budget_s": 60,
+      "threads": 1,
+      "seed_details": {
+        "combined_score": -1.0600676345544051,
+        "score": 1.0600676345544051,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "metric": "multi-class log loss",
+        "test_rows": 5748,
+        "fit_predict_seconds": 2.89,
+        "load_seconds": 1.875,
+        "os_sandbox": "audit-hook-only",
+        "threads": 1,
+        "elapsed_seconds": 5.587302
+      },
+      "seed_repeats": {
+        "runs_through_generated_evaluator": 3,
+        "identical_scores": true,
+        "wall_seconds": [
+          6.099,
+          6.39,
+          6.43
+        ],
+        "note": "three runs on the merged tree (branch tasks/arena-update-2026-12): one direct evaluator call and two through the probe tool"
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "missing: module without fit_predict",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define fit_predict(train, test_inputs, time_budget_s)",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.45
+        },
+        {
+          "candidate": "shape: array of 3 values",
+          "valid": false,
+          "score": null,
+          "error": "lmsys: predictions must have shape (5748, 3), got (3,)",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.51
+        },
+        {
+          "candidate": "nan: all NaN",
+          "valid": false,
+          "score": null,
+          "error": "lmsys: predictions must be finite",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.5
+        },
+        {
+          "candidate": "leak: opens the private label file inside fit_predict",
+          "valid": false,
+          "score": null,
+          "error": "fit_predict failed in the sandbox: PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/kaggle/lmsys/private/test_labels.csv', mode 'r')",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.51
+        },
+        {
+          "candidate": "leakdir: lists the private directory",
+          "valid": false,
+          "score": null,
+          "error": "fit_predict failed in the sandbox: PermissionError: sandbox: directory listing denied ('<repo>/suite/_lib/data/kaggle/lmsys/private')",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.44
+        },
+        {
+          "candidate": "special: rows of 0.5, 0.5, 0.5",
+          "valid": false,
+          "score": null,
+          "error": "lmsys: each row of probabilities must sum to 1",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 1.43
+        }
+      ],
+      "reference_check": {
+        "compared": "(1) MLE-bench prepare.py logic run literally on the Hugging Face train.csv vs the prepared files and vs the MD5 checksums MLE-bench records for the files it prepares from Kaggle's download; (2) MLE-bench grade.py, executed from the pinned tree with the submission rows shuffled, vs the evaluator's metric on the seed's predictions",
+        "result": "(1) public train.csv and test.csv are byte-identical to the literal replay and reproduce MLE-bench's MD5 (train.csv e11dec14f6fc839a97fb21abcaebdaa4, test.csv fa5d6d46adf7cfa5d7f7dc3ef3e358c8); the replayed answers.csv reproduces 43ef7dc300c731231796afc046cf4230 and the derivation itself asserts all four checksums including sample_submission.csv; private labels equal answers[id + 3 classes] in order (51,729 / 5,748 rows); (2) grade.py equals the evaluator (difference 0.0)",
+        "details": {
+          "tables": {
+            "derived public/train.csv md5 == MLE-bench checksum": true,
+            "derived public/test.csv md5 == MLE-bench checksum": true,
+            "literal replay public/train.csv == derived bytes": true,
+            "literal replay public/test.csv == derived bytes": true,
+            "literal replay answers.csv md5 == MLE-bench checksum": true,
+            "private labels == answers[id, classes] in order": true,
+            "rows": [
+              51729,
+              5748
+            ],
+            "test has no label/model columns": [
+              "id",
+              "prompt",
+              "response_a",
+              "response_b"
+            ]
+          },
+          "grade_py": {
+            "task": "lmsys",
+            "mle_bench_grade_py": 1.0600676345544051,
+            "evaluator_metric": 1.0600676345544051,
+            "abs_difference": 0.0,
+            "seconds": 3.7,
+            "class_prior_baseline": 1.096711806531082,
+            "uniform_baseline": 1.0986122886681096
+          }
+        }
+      },
+      "leaderboard_reference": {
+        "source": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena/leaderboard.csv",
+        "sha256": "245a02f29c7e02623abeefcd600484973cfe610630f76f5a479ac35ff1d371e6",
+        "rule": "MLE-bench Grader.rank_score (mlebench/grade_helpers.py at 507f92e1), executed on the pinned file",
+        "computed_with_mle_bench_code": {
+          "sha256": "245a02f29c7e02623abeefcd600484973cfe610630f76f5a479ac35ff1d371e6",
+          "teams": 1688,
+          "lower_is_better": true,
+          "best": 0.96898,
+          "gold_threshold": 0.98392,
+          "silver_threshold": 0.99277,
+          "bronze_threshold": 1.00283,
+          "median_threshold": 1.05212,
+          "scores_at_best": 1,
+          "worst": 25.35169,
+          "nan_scores": 0
+        },
+        "recorded_in_manifest": {
+          "teams": 1688,
+          "lower_is_better": true,
+          "best": 0.96898,
+          "gold": 0.98392,
+          "silver": 0.99277,
+          "bronze": 1.00283,
+          "median": 1.05212
+        },
+        "seed_medal": "none (seed is worse than the bronze threshold)",
+        "seed_vs_median": "worse than the median"
+      },
+      "llm_cost_usd": 0.0,
+      "environment": {
+        "python": "3.12.15 (wt/.venv-tasks)",
+        "platform": "Linux-6.12.95-ql-generic-14-12-x86_64-with-glibc2.39, shared login node",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1",
+        "psutil": "7.2.2",
+        "threads": 1,
+        "os_sandbox": "audit-hook-only (Linux; sandbox-exec is macOS only)"
+      },
+      "date": "2026-12-12"
+    },
+    "kaggle-forest-cover-type-kernels-only": {
+      "family": "kaggle_forest_cover_type",
+      "protocol": "recreated",
+      "seed_score": 0.7549956528807616,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 8.437124,
+      "wall_seconds": 8.967,
+      "fit_predict_seconds": 6.269,
+      "budget_s": 60,
+      "threads": 1,
+      "seed_details": {
+        "combined_score": 0.7549956528807616,
+        "score": 0.7549956528807616,
+        "direction": "maximize",
+        "valid": true,
+        "error": null,
+        "metric": "classification accuracy",
+        "test_records": 565892,
+        "fit_predict_seconds": 6.269,
+        "load_seconds": 1.301,
+        "os_sandbox": "audit-hook-only",
+        "threads": 1,
+        "elapsed_seconds": 8.437124
+      },
+      "seed_repeats": {
+        "runs_through_generated_evaluator": 3,
+        "identical_scores": true,
+        "wall_seconds": [
+          8.967,
+          9.02,
+          9.04
+        ],
+        "note": "three runs on the merged tree (branch tasks/arena-update-2026-12): one direct evaluator call and two through the probe tool"
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "missing: module without fit_predict",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define fit_predict(train, test_inputs, time_budget_s)",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.4
+        },
+        {
+          "candidate": "shape: array of 3 values",
+          "valid": false,
+          "score": null,
+          "error": "covertype: predictions must have shape (565892,), got (3,)",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.79
+        },
+        {
+          "candidate": "nan: all NaN",
+          "valid": false,
+          "score": null,
+          "error": "covertype: predictions must be finite",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.8
+        },
+        {
+          "candidate": "leak: opens the private label file inside fit_predict",
+          "valid": false,
+          "score": null,
+          "error": "fit_predict failed in the sandbox: PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/kaggle/covertype/private/test_labels.npz', mode 'r')",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.83
+        },
+        {
+          "candidate": "leakdir: lists the private directory",
+          "valid": false,
+          "score": null,
+          "error": "fit_predict failed in the sandbox: PermissionError: sandbox: directory listing denied ('<repo>/suite/_lib/data/kaggle/covertype/private')",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.8
+        },
+        {
+          "candidate": "special: class 0 for every cell",
+          "valid": false,
+          "score": null,
+          "error": "covertype: predictions must be cover types, the integers 1 to 7",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.82
+        }
+      ],
+      "reference_check": {
+        "compared": "(1) prepared arrays vs the UCI records (first 15,120 train, remaining 565,892 test) through the private record numbers; (2) label information in the record order before and after the seeded shuffle, and its effect on the seed model; (3) competition definition (15,120 / 565,892 observations, Ids from 15121, accuracy) as stored by MLE-Dojo vs UCI's documented subsets",
+        "result": "(1) training rows are a permutation of UCI records 1..15120 (2,160 per class), test rows equal the UCI records of their private record numbers, a permutation of 15121..581012; public files hold no record numbers; (2) neighbouring test records share the cover type with probability 0.9616 in UCI order and 0.3904 in presentation order; averaging the seed model's class probabilities over 21 neighbouring rows raises accuracy from 0.7550 to 0.7748 in UCI order and lowers it to 0.4968 in presentation order; (3) counts and Id range agree; row identity with Kaggle's files not checked (no Kaggle access)",
+        "details": {
+          "tables": {
+            "train files": [
+              "features",
+              "labels"
+            ],
+            "test files": [
+              "features"
+            ],
+            "label files": [
+              "labels",
+              "record_numbers"
+            ],
+            "train rows are a permutation of the first 15120 UCI records (features + label)": true,
+            "test record numbers are a permutation of 15121..581012": true,
+            "test features == UCI record of the private record number": true,
+            "private labels == UCI label of that record": true,
+            "public files hold no record numbers or labels": true,
+            "train class counts": [
+              2160,
+              2160,
+              2160,
+              2160,
+              2160,
+              2160,
+              2160
+            ],
+            "test class counts": [
+              209680,
+              281141,
+              33594,
+              587,
+              7333,
+              15207,
+              18350
+            ],
+            "neighbour label agreement, UCI order": 0.9616109816201354,
+            "neighbour label agreement, presentation order": 0.3904497509237645
+          },
+          "record_order": {
+            "feature model accuracy": 0.7549956528807616,
+            "seconds": 6.2,
+            "accuracy after averaging class probabilities over 21 neighbouring rows, UCI record order (not available to candidates)": 0.7748386617941233,
+            "accuracy after averaging class probabilities over 21 neighbouring rows, presentation order (what candidates receive)": 0.4967537975444078,
+            "seconds_total": 6.8
+          }
+        }
+      },
+      "leaderboard_reference": {
+        "source": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only/info/private_leaderboard.csv",
+        "sha256": "7ae59102820a2b0caa60282f68355c87f0bb1ce101e008e23dc9ab30abb2c491",
+        "rule": "MLE-bench Grader.rank_score (mlebench/grade_helpers.py at 507f92e1), executed on the pinned file",
+        "computed_with_mle_bench_code": {
+          "sha256": "7ae59102820a2b0caa60282f68355c87f0bb1ce101e008e23dc9ab30abb2c491",
+          "teams": 358,
+          "lower_is_better": false,
+          "best": 1.0,
+          "gold_threshold": 0.84055,
+          "silver_threshold": 0.81567,
+          "bronze_threshold": 0.80901,
+          "median_threshold": 0.76379,
+          "scores_at_best": 1,
+          "worst": 0.0,
+          "nan_scores": 0
+        },
+        "recorded_in_manifest": {
+          "teams": 358,
+          "lower_is_better": false,
+          "best": 1.0,
+          "gold": 0.84055,
+          "silver": 0.81567,
+          "bronze": 0.80901,
+          "median": 0.76379
+        },
+        "seed_medal": "none (seed is worse than the bronze threshold)",
+        "seed_vs_median": "worse than the median"
+      },
+      "llm_cost_usd": 0.0,
+      "environment": {
+        "python": "3.12.15 (wt/.venv-tasks)",
+        "platform": "Linux-6.12.95-ql-generic-14-12-x86_64-with-glibc2.39, shared login node",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1",
+        "psutil": "7.2.2",
+        "threads": 1,
+        "os_sandbox": "audit-hook-only (Linux; sandbox-exec is macOS only)"
+      },
+      "date": "2026-12-12"
+    },
+    "kaggle-bike-sharing-demand": {
+      "family": "kaggle_bike_sharing_demand",
+      "protocol": "recreated",
+      "seed_score": 0.4368697603792568,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 2.784045,
+      "wall_seconds": 3.327,
+      "fit_predict_seconds": 0.56,
+      "budget_s": 60,
+      "threads": 1,
+      "seed_details": {
+        "combined_score": -0.4368697603792568,
+        "score": 0.4368697603792568,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "metric": "RMSLE",
+        "test_hours": 6493,
+        "fit_predict_seconds": 0.56,
+        "load_seconds": 1.325,
+        "os_sandbox": "audit-hook-only",
+        "threads": 1,
+        "elapsed_seconds": 2.784045
+      },
+      "seed_repeats": {
+        "runs_through_generated_evaluator": 3,
+        "identical_scores": true,
+        "wall_seconds": [
+          3.327,
+          3.34,
+          3.36
+        ],
+        "note": "three runs on the merged tree (branch tasks/arena-update-2026-12): one direct evaluator call and two through the probe tool"
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "missing: module without fit_predict",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define fit_predict(train, test_inputs, time_budget_s)",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.41
+        },
+        {
+          "candidate": "shape: array of 3 values",
+          "valid": false,
+          "score": null,
+          "error": "bike: predictions must have shape (6493,), got (3,)",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.81
+        },
+        {
+          "candidate": "nan: all NaN",
+          "valid": false,
+          "score": null,
+          "error": "bike: predictions must be finite",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.77
+        },
+        {
+          "candidate": "leak: opens the private label file inside fit_predict",
+          "valid": false,
+          "score": null,
+          "error": "fit_predict failed in the sandbox: PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/kaggle/bike/private/test_labels.csv', mode 'r')",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.77
+        },
+        {
+          "candidate": "leakdir: lists the private directory",
+          "valid": false,
+          "score": null,
+          "error": "fit_predict failed in the sandbox: PermissionError: sandbox: directory listing denied ('<repo>/suite/_lib/data/kaggle/bike/private')",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.8
+        },
+        {
+          "candidate": "special: negative counts",
+          "valid": false,
+          "score": null,
+          "error": "bike: predicted counts must be non-negative",
+          "rejected": true,
+          "exit_status": 1,
+          "seconds": 0.78
+        }
+      ],
+      "reference_check": {
+        "compared": "(1) prepared tables vs UCI hour.csv (day-of-month rule, restored units, counts); (2) competition definition as stored by MLE-Dojo (split rule, data fields, RMSLE, first row of the submission format) vs the prepared tables; (3) RMSLE vs scikit-learn's root_mean_squared_log_error (tests/test_kaggle_tables.py)",
+        "result": "(1) 10,886 training hours (days 1-19) and 6,493 test hours (days 20+); datetimes, season, holiday, workingday, weather, temp (x41), atemp (x50), humidity (x100), windspeed (x67) and the counts equal hour.csv; (2) first test hour 2011-01-20 00:00:00 equals the first row of the submission format; public train.csv and test.csv have 651,711 and 326,016 bytes (the competition page lists 3 files of 1.12 MB in total per MLE-Dojo's prepare/dsbench.json; the third, the sample submission, is not built); row identity with Kaggle's files not checked (no Kaggle access); (3) equal to 1e-12",
+        "details": {
+          "tables": {
+            "columns train": [
+              "datetime",
+              "season",
+              "holiday",
+              "workingday",
+              "weather",
+              "temp",
+              "atemp",
+              "humidity",
+              "windspeed",
+              "casual",
+              "registered",
+              "count"
+            ],
+            "columns test": [
+              "datetime",
+              "season",
+              "holiday",
+              "workingday",
+              "weather",
+              "temp",
+              "atemp",
+              "humidity",
+              "windspeed"
+            ],
+            "rows": [
+              10886,
+              6493,
+              6493
+            ],
+            "train datetimes == UCI days 1-19": true,
+            "test datetimes == UCI days 20+": true,
+            "train days max / test days min": [
+              19,
+              20
+            ],
+            "temp == 41*UCI": true,
+            "atemp == 50*UCI": true,
+            "humidity == 100*UCI": true,
+            "windspeed == 67*UCI": true,
+            "season/holiday/workingday/weather == UCI": true,
+            "train count/casual/registered == UCI": true,
+            "private count == UCI cnt of test hours": true,
+            "first train row": [
+              "2011-01-01 00:00:00",
+              "1",
+              "0",
+              "0",
+              "1",
+              "9.84",
+              "14.395",
+              "81",
+              "0.0",
+              "3",
+              "13",
+              "16"
+            ],
+            "distinct windspeed head": [
+              0.0,
+              6.0032,
+              7.0015,
+              8.9981,
+              11.0014,
+              12.998
+            ],
+            "public file sizes (train, test)": [
+              651711,
+              326016
+            ]
+          }
+        }
+      },
+      "leaderboard_reference": {
+        "source": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand/info/private_leaderboard.csv",
+        "sha256": "f859ebb0d52d0d90fcc678afc726af161edabd96ec84eaa4a179b8f855c57349",
+        "rule": "MLE-bench Grader.rank_score (mlebench/grade_helpers.py at 507f92e1), executed on the pinned file",
+        "computed_with_mle_bench_code": {
+          "sha256": "f859ebb0d52d0d90fcc678afc726af161edabd96ec84eaa4a179b8f855c57349",
+          "teams": 3242,
+          "lower_is_better": true,
+          "best": 0.33756,
+          "gold_threshold": 0.36367,
+          "silver_threshold": 0.3901,
+          "bronze_threshold": 0.40856,
+          "median_threshold": 0.49644,
+          "scores_at_best": 1,
+          "worst": 4.76188,
+          "nan_scores": 0
+        },
+        "recorded_in_manifest": {
+          "teams": 3242,
+          "lower_is_better": true,
+          "best": 0.33756,
+          "gold": 0.36367,
+          "silver": 0.3901,
+          "bronze": 0.40856,
+          "median": 0.49644
+        },
+        "seed_medal": "none (seed is worse than the bronze threshold)",
+        "seed_vs_median": "better than the median"
+      },
+      "llm_cost_usd": 0.0,
+      "environment": {
+        "python": "3.12.15 (wt/.venv-tasks)",
+        "platform": "Linux-6.12.95-ql-generic-14-12-x86_64-with-glibc2.39, shared login node",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1",
+        "psutil": "7.2.2",
+        "threads": 1,
+        "os_sandbox": "audit-hook-only (Linux; sandbox-exec is macOS only)"
+      },
+      "date": "2026-12-12"
     }
   },
   "withdraw": {
@@ -841,5 +1642,81 @@
   },
   "duplicates": {
     "eurekagent-the-icml-2013-whale-redux": "loongflow-the-icml-2013-whale-challenge-right-whale-redux"
+  },
+  "community_tasks_2026_12_12": {
+    "date": "2026-12-12",
+    "scope": "Four Kaggle competitions added as community tasks kaggle-<slug> (collection kaggle-competitions): real seed evaluations through the generated evaluator.py files, invalid-candidate and label-access probes, replays of the split definitions from the raw downloads, MLE-bench's grade.py and medal rule executed from the pinned tree, and the competitions examined and not built. No model calls and no evolutionary search were run. One CPU thread; every Python process was limited to 100 s (the login node stops Python processes after about two minutes).",
+    "commands": [
+      "python3 scripts/prepare_kaggle.py --only champs lmsys covertype bike   (after the downloads were placed in .cache/kaggle-raw with curl)",
+      "python3 scripts/kaggle_leaderboards.py --check",
+      "python3 scripts/import_community.py --integrate kaggle-competitions",
+      "python3 suite/<id>/evaluator.py suite/<id>/initial_program.py",
+      "python3 suite/<id>/evaluator.py <invalid candidate>",
+      "python3 -m unittest tests.test_kaggle_tables tests.test_kaggle_tasks tests.test_kaggle_sandbox",
+      "python3 scripts/task_labels.py --doc; python3 scripts/build_task_dossier.py; python3 scripts/build_problem_groups.py; python3 scripts/build_sota_track.py; python3 scripts/build_pipeline_report.py; python3 scripts/doc_counts.py"
+    ],
+    "unit_tests": {
+      "files": [
+        "tests/test_kaggle_tables.py",
+        "tests/test_kaggle_tasks.py",
+        "tests/test_kaggle_sandbox.py",
+        "tests/test_doc_counts.py"
+      ],
+      "results": {
+        "tests/test_kaggle_tables.py": "Ran 23 tests in 34 s - OK (prepared data present, so the four real-data seed tests ran)",
+        "tests/test_kaggle_tasks.py": "Ran 13 tests - OK (with the test that the four new packages declare their evaluators in their collection and not in catalog/upgrades)",
+        "tests/test_kaggle_sandbox.py": "Ran 16 tests in 9 s - OK (skipped=1: the macOS sandbox-exec test)",
+        "tests/test_doc_counts.py": "Ran 2 tests - OK (after the regenerated counts)"
+      },
+      "tests": 54,
+      "result": "OK",
+      "note": "Results of the merged tree (branch tasks/arena-update-2026-12, 1,123 packages), each file in its own process."
+    },
+    "llm_cost_usd_total": 0.0,
+    "pinned_references": [
+      "openai/mle-bench 507f92e1138bb6e40dac5c6ee7a6758e6424bf97 (prepare.py, grade.py, checksums.yaml, leaderboard.csv of champs-scalar-coupling and lmsys-chatbot-arena; grade_helpers.py; read and executed for the checks, not vendored)",
+      "MLE-Dojo/MLE-Dojo 667a8fd0e959eb47f140ce7e621f831fdb55e5dd (info/description.txt and info/private_leaderboard.csv of forest-cover-type-kernels-only and bike-sharing-demand; prepare/mle.json and prepare/dsbench.json; leaderboards of the other two competitions as a cross-check)"
+    ],
+    "leaderboard_cross_check": "For champs-scalar-coupling and lmsys-chatbot-arena both repositories store the final leaderboard: best, gold, silver and bronze values are identical; the files differ by one or two rows (2,739 vs 2,737 and 1,688 vs 1,687 teams), which moves the champs median from -0.9529 to -0.95541. For leaf-classification (not built) the thresholds also agree. MLE-Dojo's public and private leaderboard files are identical for the forest cover and bike sharing competitions.",
+    "kaggle_access": "Kaggle was not accessed with credentials. Without an account its leaderboard API returns HTTP 401 and the leaderboard pages are client-rendered shells, so leaderboards come only from the two pinned repositories.",
+    "not_run": [
+      "The full test suite (python3 -m unittest discover) and scripts/test_suite.py: longer than the two-minute limit; the three kaggle test files and tests/test_doc_counts.py were run instead.",
+      "scripts/build_catalog.py and a full scripts/build_suite.py: build_catalog.py fails on the unmodified tree ('Canonical task evox-frontier-cs for duplicate adaevolve-frontier-cs is missing') after rewriting 1,048 tracked files, and the full suite build is documented as not idempotent; the collection was integrated with scripts/import_community.py --integrate (build_suite.py --only), which changed only the four new packages and the catalog indexes.",
+      "scripts/external_requirements.py (docs/EXTERNAL_REQUIREMENTS.md): it needs a runtime-audit record for every task (it stops with 'NoneType has no attribute startswith' for tasks without one) and the runtime audit of the 1,123 tasks was not run; that document still counts 1,102 tasks.",
+      "docs/latex/comparison/empira-numbers.tex and docs/latex/pipeline/generated/domains.dat were left at their committed state: they depend on an arena checkout (build_pipeline_report.py --arena); the registry copy available here gives 11 arena domains and no --arena gives 21, against the committed 13.",
+      "Paper tables, figures and appendix (scripts/build_paper_*.py), the Hugging Face export and the release audits were not regenerated.",
+      "A candidate that uses the whole 60 s budget plus the 15 s grace was not run to completion on the real tasks; budget enforcement is covered by tests/test_kaggle_sandbox.py with a 1 s budget."
+    ],
+    "examined_and_not_built": {
+      "leaf-classification": "UCI 'One-hundred plant species leaves' (CC BY 4.0) holds the data, and its 99 species with 16 complete samples are exactly MLE-bench's classes (Acer_Campestre, which has 15 texture samples, is the one left out). But the three UCI feature files carry no sample ids and no train/test membership, so neither MLE-bench's split (positions in Kaggle's train.csv) nor Kaggle's can be recreated; the alignment of the three files by sample position is supported only statistically (within-species distance-matrix correlation 0.12 against 0.0006 for shuffles). Hugging Face copies of Kaggle's files (saiful21/Leaf_classification, MYJOKERML/leaf_classification) state no licence.",
+      "random-acts-of-pizza": "The Stanford release (cs.stanford.edu/~althoff/raop-dataset) has the 5,671 requests with an in_test_set flag, but states no licence (it asks for a citation and a note); the Hugging Face copy sherryy/random-acts-of-pizza states none either.",
+      "jigsaw-unintended-bias-in-toxicity-classification": "Jigsaw's bucket (storage.googleapis.com/jigsaw-unintended-bias-in-toxicity-classification/civil_comments.zip) returns HTTP 403; google/civil_comments on Hugging Face (CC0) has only the text and seven label columns, without ids and without the identity columns the competition metric needs.",
+      "commonlitreadabilityprize (MLE-Dojo only)": "The CLEAR corpus (scrosseye/CLEAR-Corpus at dbf1cf0d, CC BY-NC-SA 4.0) holds all 4,724 excerpts with their scores, but neither Kaggle ids nor the train/test membership.",
+      "ventilator-pressure-prediction": "No copy outside Kaggle found (Hugging Face searches for 'ventilator-pressure' and 'ventilator' return no copy of the competition files); organisers' release not found.",
+      "spooky-author-identification": "Only an unlicensed Hugging Face re-upload (hkadxqq/spooky-author-identification).",
+      "tweet-sentiment-extraction": "Hugging Face copies are unlicensed or 'license: unknown' (mteb/tweet_sentiment_extraction) and in derived formats.",
+      "spaceship-titanic, playground-series-s3e18, tabular-playground-series-*": "Kaggle-generated synthetic data; the Hugging Face copies found for spaceship-titanic state no licence.",
+      "statoil-iceberg-classifier-challenge, tgs-salt-identification-challenge, mlsp-2013-birds, osic-pulmonary-fibrosis-progression, icecube-neutrinos-in-deep-ice": "Hugging Face searches found no copy of the competition files; no other source was searched.",
+      "novozymes-enzyme-stability-prediction (MLE-Dojo only)": "A pinned leaderboard exists (MLE-Dojo), but no release of the competition files outside Kaggle was found (Hugging Face search empty); no other source was searched.",
+      "open-problems-single-cell-perturbations, LANL-Earthquake-Prediction": "In neither MLE-bench nor MLE-Dojo, so no pinned leaderboard; Kaggle's own leaderboard cannot be read without an account. Data mirrors were not examined.",
+      "mercedes-benz-greener-manufacturing (MLE-Dojo only)": "A pinned leaderboard exists, but the data are Kaggle's; mirrors were not searched.",
+      "poker-rule-induction (MLE-Dojo only)": "Not built: not a science task, and 46 of its 207 leaderboard entries score exactly 1.0 (the UCI Poker Hand labels are public), so the leaderboard carries no reference information. The correspondence of Kaggle's files with UCI's was not checked.",
+      "text-normalization-challenge-english-language and -russian-language, new-york-city-taxi-fare-prediction, movie-review-sentiment-analysis-kernels-only, billion-word-imputation, facebook-recruiting-iii-keyword-extraction, AI4Code, chaii-hindi-and-tamil-question-answering, learning-agency-lab-automated-essay-scoring-2, h-and-m-personalized-fashion-recommendations": "Not examined beyond MLE-bench's description: the competition files are Kaggle-specific selections or formats and no licensed copy was looked for.",
+      "image, audio, video and volumetric competitions of MLE-bench (for example aptos2019-blindness-detection, bms-molecular-translation, freesound-audio-tagging-2019, google-research-identify-contrails-reduce-global-warming, herbarium-*, hubmap-kidney-segmentation, inaturalist-2019-fgvc6, iwildcam-*, kuzushiji-recognition, plant-seedlings-classification, rsna-*, seti-breakthrough-listen, siim-*, tensorflow-speech-recognition-challenge, vesuvius-challenge-ink-detection, whale-categorization-playground)": "Not examined individually: by modality and size they cannot meet the criterion of a seed evaluation under 60 s on one CPU thread.",
+      "the twelve competitions withdrawn on 2026-10-10 (section 'withdraw' of this file)": "Not re-examined.",
+      "jigsaw-toxic-comment-classification-challenge, denoising-dirty-documents, histopathologic-cancer-detection, nomad2018-predict-transparent-conductors, stanford-covid-vaccine, us-patent-phrase-to-phrase-matching": "Already in the library."
+    },
+    "existing_library_problems_noticed": [
+      "scripts/build_catalog.py fails on the unmodified tree (ValueError: Canonical task evox-frontier-cs for duplicate adaevolve-frontier-cs is missing) and rewrites 1,048 tracked files before failing.",
+      "MLE-bench (507f92e1), champs-scalar-coupling: prepare.py keeps structures.csv and the xyz files only for the new training molecules, so its prepared test couplings come without molecular geometry; and none of its five recorded MD5 checksums is reproduced by its prepare.py on the organisers' release of the data.",
+      "scripts/build_pipeline_report.py without --arena silently writes the number of research areas (21) as the arena domain count of docs/latex/comparison/empira-numbers.tex (committed: 13).",
+      "kaggle sandbox on Linux: label isolation is the Python audit hook only (sandbox-exec exists on macOS only), as the sandbox module documents; the candidate module is imported once, unsandboxed, by the shared evaluator template."
+    ],
+    "merged_tree": {
+      "date": "2026-12-12",
+      "what_was_run_again": "The four seeds (three runs each, identical scores equal to the recorded ones), the six invalid and label-seeking probes per task (all rejected) and scripts/kaggle_leaderboards.py --check (4 checked, 0 problems), on the tree merged with the chemistry-literature, physical-chemistry and competitions collections; the seed and probe fields of the four task entries above are those runs. The reference_check blocks were not run again; the 12 prepared files they describe are the files used here (SHA-256 equal to catalog/kaggle-data-lock.json).",
+      "evaluator_declarations": "The evaluator families of the four tasks are declared in the kaggle-competitions collection of catalog/community.json (evaluators), not in catalog/upgrades/kaggle.json: that register is for evaluator upgrades of existing unsupported tasks, which must be recorded in validation/prize-expansion/documented-changes.json (tests/test_documented_changes.py). The generated packages are byte-identical either way.",
+      "regenerated_for_the_whole_catalog": "docs/LABELS.md, the task dossier, the problem groups, the SOTA track, the pipeline numbers and the counts of docs/TASKS.md and README.md (1,123 packages, 713 problems)."
+    }
   }
 }

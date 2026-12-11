@@ -7930,7 +7930,7 @@
     },
     {
       "path": "catalog/kaggle-data-lock.json",
-      "sha256": "8f64aaae7fe67e82d5d02175bdc947053d02d3db0658ce30cf4be1b2e70ebeb6",
+      "sha256": "4a13edad6ebf477336d9e54ea57114a9b09577bff7b3898c5c3252109bbacbd2",
       "source_sha256": "383cf8c773e85ecb1c0f53fc79dfa0f3e577240487b06d4b63c7655794a8f886",
       "origin": "adapted"
     },
@@ -7960,7 +7960,7 @@
     },
     {
       "path": "catalog/papers.json",
-      "sha256": "4458a41ed577eb6deae1417800d3ad87ac275cbebcce3130098f60ab2947e3b5",
+      "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
       "source_sha256": "dbcdb95a6447649fd8843c381e570778e7ee6444f37711870d110ab2b92c3dc3",
       "origin": "adapted"
     },
@@ -7972,19 +7972,19 @@
     },
     {
       "path": "catalog/problem-groups.json",
-      "sha256": "8dcd3fc6dc3c2b278ea9ac60728c785da70ba131c8970837d5c39c58ea1868df",
+      "sha256": "aefeec7f4917957f4d89b5d0541fef5d62ee3834e960f0de2f6d8e33bf32dac9",
       "source_sha256": "b5fc4ea04e8fa33b46dba0ee0564b8b48088546110d724f1f832f7c9d855d971",
       "origin": "adapted"
     },
     {
       "path": "catalog/tasks.csv",
-      "sha256": "a40571fba542f72617d801985e05d1da4ac73b758a4329f6d4b9e9981bc20f6e",
+      "sha256": "3a8db8af1a0c87b448163c78765e64ec55ccf0515a7c657ca49bac9934d069cd",
       "source_sha256": "c217576b51306ca2c8313d7c7a00a978474c67e10085589efef796f588d87db6",
       "origin": "adapted"
     },
     {
       "path": "catalog/tasks.json",
-      "sha256": "f41105b29ee1fd7fab10d4fc3a85f5078cbe3dcbc0e5fc2cf289ec515ce67d66",
+      "sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
       "source_sha256": "448c918105cdf434369ef9eb08218d209c8f5325f6b85e7a184dce9852f75b68",
       "origin": "adapted"
     },
@@ -8074,7 +8074,7 @@
     },
     {
       "path": "scripts/prepare_kaggle.py",
-      "sha256": "d4fe1ca1355040cc5a7a4bcc39d3471976fc2cb636f3100865b1d2234b3e6b8d",
+      "sha256": "c6f6ae7604cc4c90ddf6a9bf288e77625e3c9e2619447ffc3beb078b758ef538",
       "source_sha256": "8b8c04913fff0166d5c7e06d347d1e7c1e8b209b7a74d7c32d83ab511854cf5a",
       "origin": "adapted"
     },
@@ -8284,7 +8284,7 @@
     },
     {
       "path": "suite/_lib/autoresearch_suite/kaggle_data.py",
-      "sha256": "ade707adfc546daa1a8e3b2181ab28f7c5b8c7c5b7dbd05b1d065c7fc72027d3",
+      "sha256": "69a590ffc45ab7dea1497bc70ac58a38efddc7d99942f1696acabe311dd726f8",
       "source_sha256": "ba645f1616472dec868e6b40e41ed8672bbf4372c7eefaea6e13e572f0c84cd2",
       "origin": "adapted"
     },
@@ -8302,13 +8302,13 @@
     },
     {
       "path": "suite/_lib/autoresearch_suite/kaggle_sandbox.py",
-      "sha256": "b8fd762821fadcbe5088c0f0417312ed0548ec50219d3c4802cc98308611c961",
+      "sha256": "17e419d386f5b85262f3d1ddc2b1505d967378b24ef29abacef06a4dba148e53",
       "source_sha256": "cdb666b2f8e0424d03f7adff0c358db25a5c24b03d55c9e4be8ff1e362742e51",
       "origin": "adapted"
     },
     {
       "path": "suite/_lib/autoresearch_suite/kaggle_tasks.py",
-      "sha256": "a18f03d43bd0a2b6ddb9c71f804de28d7ce755bf433745df3be12ce644d9a635",
+      "sha256": "93b3f4c3753d7230234ba5ed7c768e8c0bd680568714b4d3488037c4aba6d0ec",
       "source_sha256": "f510a96285b0f546133f4daf8a5a46d1683a09808e3b2bfa4cfdd1b19db2043f",
       "origin": "adapted"
     },
@@ -10162,7 +10162,7 @@
     },
     {
       "path": "suite/index.json",
-      "sha256": "29544d17292efd2ae903c6d063527564808ade5da2c3040c6ae76a075418ce3a",
+      "sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458",
       "source_sha256": "8995a1f90274a948139d7bf18ce568925395512d7eecc05ec7fb03b9c50a9d48",
       "origin": "adapted"
     },
@@ -11506,7 +11506,7 @@
     },
     {
       "path": "tests/test_candidate_isolation.py",
-      "sha256": "cbda8e3e7436e4f2217a87e95955d1715bc7ed451aa602b43c88e49f286ef933",
+      "sha256": "34830efe65f214517261436eb560567e9c16fb47805bc293899314f6a371fec3",
       "source_sha256": null,
       "origin": "the target's own file, changed"
     },
@@ -11542,7 +11542,7 @@
     },
     {
       "path": "tests/test_kaggle_tasks.py",
-      "sha256": "8e6c83d721175ed184d2097152356819c4a9ab813b9a2de884a42dfc18dd3869",
+      "sha256": "d53520625af0a1ec621bdfe01b3f4239a33e67d3fb0f51c266eb7c2b3a7e42a3",
       "source_sha256": "5f755125c945254ea2f7aeefc3e4e292ae82704a4fce35b26eec9176386c406b",
       "origin": "adapted"
     },
@@ -11746,7 +11746,7 @@
     },
     {
       "path": "validation/kaggle-checks.json",
-      "sha256": "df6ac63497fd194bd86beea5569b87879d98954fd51828d861821ea348880a52",
+      "sha256": "45b44ce75f06273694370c34adc729f81f4ff33cd795379eb227f692f68e8b05",
       "source_sha256": "df6ac63497fd194bd86beea5569b87879d98954fd51828d861821ea348880a52",
       "origin": "identical copy"
     },
@@ -11794,7 +11794,7 @@
     },
     {
       "path": "validation/suite-additions-provenance.json",
-      "sha256": "13b95c45e3623cd427500afab399182fa02e619ee5ffa4451619b91e5395a4f1",
+      "sha256": "026e3b3f4f2ca4168e7c9f98a10b0b75bbf545a0a25cb49896c0e7a1659b48aa",
       "source_sha256": null,
       "origin": "the target's own file, changed"
     }

@@ -1,0 +1,460 @@
+{
+  "schema": "artask.human-results/1",
+  "package": "competitions",
+  "date": "2026-12-12",
+  "environment": {
+    "python": "3.12.15",
+    "packages": {
+      "numpy": "2.5.5",
+      "rdkit": "2026.09.2"
+    },
+    "platform": "Linux-6.12.95-ql-generic-14-12-x86_64-with-glibc2.39",
+    "unrar": true
+  },
+  "record_tables": {
+    "azspcs_topswops_report": {
+      "url": "https://azspcs.com/Contest/Cards/FinalReport",
+      "sha256": "c589bdeb30d14b0caf55281798b435e5bab93a03fcbe95573ab47c0907fb5a67",
+      "bytes": 61351,
+      "retrieved": "2026-12-12",
+      "licence": "not stated (public final report of Al Zimmermann's Programming Contests); kept in the task cache only, not redistributed",
+      "cache_path": "human-results/competitions/azspcs-cards-final-report.html of the task cache",
+      "committed_path": null,
+      "live_page": true
+    },
+    "azspcs_stepping_stones_report": {
+      "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+      "sha256": "464780e52279fe1e55edd6aeb8255f6327bb562c2fa4d8ea6fb7063a1ce2feba",
+      "bytes": 166692,
+      "retrieved": "2026-12-12",
+      "licence": "not stated (public final report of Al Zimmermann's Programming Contests); kept in the task cache only, not redistributed",
+      "cache_path": "human-results/competitions/azspcs-steppingstones-final-report.html of the task cache",
+      "committed_path": null,
+      "live_page": true
+    },
+    "cgshop2022_solutions": {
+      "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_plane_subgraph_partition/instances/rvisp3499/solutions?limit=100&sort=value",
+      "sha256": "2738f8f0aed09d3c3c41aa4c3f6c2c98279c8c63781bd1c7ca910b3ac4d68f8c",
+      "bytes": 468,
+      "retrieved": "2026-12-12",
+      "licence": "not stated (CG:SHOP Instances Collection, TU Braunschweig); kept in the task cache only, not redistributed",
+      "cache_path": "human-results/competitions/cgshop2022-rvisp3499-solutions.json of the task cache",
+      "committed_path": null,
+      "live_page": true
+    },
+    "cgshop2021_solutions": {
+      "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_makespan_mapf/instances/small_free_001_10x10_40_40/solutions?limit=100&sort=makespan",
+      "sha256": "91ba621b759fb079fa49bfa4872a8ab7c4188cc46a58fb160eb14de6024d2fd5",
+      "bytes": 3495,
+      "retrieved": "2026-12-12",
+      "licence": "not stated (CG:SHOP Instances Collection, TU Braunschweig); kept in the task cache only, not redistributed",
+      "cache_path": "human-results/competitions/cgshop2021-small_free_001_10x10_40_40-solutions.json of the task cache",
+      "committed_path": null,
+      "live_page": true
+    },
+    "pace2018_track3_bounds": {
+      "url": "https://raw.githubusercontent.com/PACE-challenge/SteinerTree-PACE-2018-instances/4df73cea9c311faea7d03e6d6bffa8733c34a1aa/track3.csv",
+      "sha256": "39f91cc4f7fc8fc3e807a0a483983187a420384ed6031827c28ff4df97c07632",
+      "bytes": 6316,
+      "retrieved": "2026-12-12",
+      "licence": "CC0 1.0 (README and LICENSE of the instance repository); kept in the task cache only",
+      "cache_path": "human-results/competitions/pace2018-track3.csv of the task cache",
+      "committed_path": null
+    },
+    "steinlib_puc": {
+      "url": "https://steinlib.zib.de/showset.php?PUC",
+      "sha256": "25487d0ce9c7321a0775947cf8677fcd65646bc0a799945f9b2a8568e7348843",
+      "bytes": 12988,
+      "retrieved": "2026-12-12",
+      "licence": "not stated (SteinLib, Zuse Institute Berlin); kept in the task cache only, not redistributed",
+      "cache_path": "human-results/competitions/steinlib-puc.html of the task cache",
+      "committed_path": null,
+      "live_page": true
+    },
+    "sampl6_statistics": {
+      "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL6/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/analysis_with_reassigned_categories/analysis_outputs/StatisticsTables/statistics.csv",
+      "sha256": "3fd7fe7c9b74e39913e3ebec740bcd7aa463042170eff49747eb2f1fce6c981f",
+      "bytes": 41513,
+      "retrieved": "2026-12-12",
+      "licence": "MIT (LICENSE of the challenge repository, Mobley Lab at UC Irvine); kept in the task cache only",
+      "cache_path": "human-results/competitions/sampl6-statistics.csv of the task cache",
+      "committed_path": null
+    },
+    "sampl7_statistics": {
+      "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL7/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/analysis_outputs_ranked_submissions/StatisticsTables/statistics.csv",
+      "sha256": "68065a40fbebb7d5b2b09e7f2f1113af33cb990c64445b84f66cd3a5ee372302",
+      "bytes": 7996,
+      "retrieved": "2026-12-12",
+      "licence": "MIT (LICENSE of the challenge repository, Mobley Lab at UC Irvine); kept in the task cache only",
+      "cache_path": "human-results/competitions/sampl7-statistics.csv of the task cache",
+      "committed_path": null
+    },
+    "m4_evaluation_workbook": {
+      "url": "https://raw.githubusercontent.com/Mcompetitions/M4-methods/6c1067e5a57161249b17289a565178dc7a3fb3ca/Evaluation%20and%20Ranks.xlsx",
+      "sha256": "9da8ca21011d747daa1de43d4157ed19ad85a089de9ba3a7da39ead78a49d51e",
+      "bytes": 132659,
+      "retrieved": "2026-12-12",
+      "licence": "not stated (the M4-methods repository has no licence file); kept in the task cache only, not redistributed",
+      "cache_path": "human-results/competitions/m4-evaluation-and-ranks.xlsx of the task cache",
+      "committed_path": null
+    },
+    "m4_naive2_forecasts": {
+      "url": "https://raw.githubusercontent.com/Mcompetitions/M4-methods/6c1067e5a57161249b17289a565178dc7a3fb3ca/Point%20Forecasts/submission-Naive2.rar",
+      "sha256": "beb03737f329449cee17627cf31eed9637416a35b656568702c6fdb6ab607895",
+      "bytes": 3374505,
+      "retrieved": "2026-12-12",
+      "licence": "not stated (the M4-methods repository has no licence file); kept in the task cache only, not redistributed",
+      "cache_path": "human-results/competitions/m4-submission-Naive2.rar of the task cache",
+      "committed_path": null
+    }
+  },
+  "tasks": {
+    "competition-azspcs-topswops-97": {
+      "recorded": {
+        "kind": "best_known",
+        "value": 15008,
+        "source": "catalog/science/competitions.json state_of_the_art"
+      },
+      "attribution": "human",
+      "attribution_evidence": [
+        {
+          "url": "https://azspcs.com/Contest/Cards/FinalReport",
+          "locator": "problem 97: contest best 15008; later improvements []"
+        }
+      ],
+      "human_best": {
+        "value": 15008,
+        "year": 2011,
+        "by": "Jarek Wroblewski",
+        "sources": [
+          {
+            "url": "https://azspcs.com/Contest/Cards/FinalReport",
+            "locator": "table 'best solutions received for each problem', problem 97"
+          }
+        ]
+      },
+      "construction": {
+        "url": "https://azspcs.com/Contest/Cards/FinalReport",
+        "sha256": "c589bdeb30d14b0caf55281798b435e5bab93a03fcbe95573ab47c0907fb5a67",
+        "bytes": 61351,
+        "retrieved": "2026-12-12",
+        "licence": "not stated (public final report of Al Zimmermann's Programming Contests); kept in the task cache only, not redistributed",
+        "cache_path": "human-results/competitions/azspcs-cards-final-report.html of the task cache",
+        "committed_path": null,
+        "live_page": true,
+        "note": "solution of problem 97 parsed from the report (the report prints 38 solutions in all)"
+      },
+      "reproduction": {
+        "status": "reproduced",
+        "evaluator_score": 15008,
+        "published_value": 15008,
+        "tolerance": "exact integer equality with the published value, and valid=True from the evaluator",
+        "seconds": 0.00511,
+        "details": "Candidate human-results/competitions/candidates/competition-azspcs-topswops-97.py of the task cache returns the published result from https://azspcs.com/Contest/Cards/FinalReport (table 'best solutions received for each problem'); scored by suite/competition-azspcs-topswops-97/evaluator.py, valid=True."
+      },
+      "notes": "The record holder is a contest entrant (a person running his own program); the report names holders in the table of holders for contest results and next to each improvement received after the contest."
+    },
+    "competition-azspcs-stepping-stones-31": {
+      "recorded": {
+        "kind": "best_known",
+        "value": 277,
+        "source": "catalog/science/competitions.json state_of_the_art"
+      },
+      "attribution": "human",
+      "attribution_evidence": [
+        {
+          "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+          "locator": "problem 31: contest best 276; later improvements [277]"
+        }
+      ],
+      "human_best": {
+        "value": 277,
+        "year": 2022,
+        "by": "David Spencer",
+        "sources": [
+          {
+            "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+            "locator": "table 'best improvements received after the contest ended', problem 31"
+          }
+        ]
+      },
+      "construction": {
+        "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+        "sha256": "464780e52279fe1e55edd6aeb8255f6327bb562c2fa4d8ea6fb7063a1ce2feba",
+        "bytes": 166692,
+        "retrieved": "2026-12-12",
+        "licence": "not stated (public final report of Al Zimmermann's Programming Contests); kept in the task cache only, not redistributed",
+        "cache_path": "human-results/competitions/azspcs-steppingstones-final-report.html of the task cache",
+        "committed_path": null,
+        "live_page": true,
+        "note": "solution of problem 31 parsed from the report (the report prints 83 solutions in all)"
+      },
+      "reproduction": {
+        "status": "reproduced",
+        "evaluator_score": 277,
+        "published_value": 277,
+        "tolerance": "exact integer equality with the published value, and valid=True from the evaluator",
+        "seconds": 0.002767,
+        "details": "Candidate human-results/competitions/candidates/competition-azspcs-stepping-stones-31.py of the task cache returns the published result from https://azspcs.com/Contest/SteppingStones/FinalReport (table 'best improvements received after the contest ended'); scored by suite/competition-azspcs-stepping-stones-31/evaluator.py, valid=True."
+      },
+      "notes": "The record holder is a contest entrant (a person running his own program); the report names holders in the table of holders for contest results and next to each improvement received after the contest."
+    },
+    "competition-cgshop-2022-plane-partition-rvisp3499": {
+      "recorded": {
+        "kind": "best_known",
+        "value": 32,
+        "source": "catalog/science/competitions.json state_of_the_art"
+      },
+      "attribution": "human",
+      "attribution_evidence": [
+        {
+          "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_plane_subgraph_partition/instances/rvisp3499/solutions?limit=100&sort=value",
+          "locator": "2 solutions, objectives [32, 178]; origin of the best: CG:SHOP 2022 Competition"
+        }
+      ],
+      "human_best": {
+        "value": 32,
+        "year": 2022,
+        "by": "team Shadoks (reached the best value on all 225 instances, by the ranking and the scoring rule); submitter of the stored solution not named",
+        "sources": [
+          {
+            "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2022/#ranking",
+            "locator": "Ranking: Shadoks 225.0; Rules: one point per instance for the best submitted value"
+          }
+        ]
+      },
+      "construction": {
+        "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/static/min_plane_subgraph_partition/solutions/rvisp3499/65f59aee2c9443072b5b08b3c616ac40.json.xz",
+        "sha256": "37aa280ecf0da8b0f35a3bbfe06a5d6da6e1fbc3f83eab1dc1071a5d5cd841ce",
+        "bytes": 3008,
+        "retrieved": "2026-12-12",
+        "licence": "not stated (CG:SHOP Instances Collection, TU Braunschweig); kept in the task cache only, not redistributed",
+        "cache_path": "human-results/competitions/cgshop2022-rvisp3499-65f59aee2c9443072b5b08b3c616ac40.json.xz of the task cache",
+        "committed_path": null
+      },
+      "reproduction": {
+        "status": "reproduced",
+        "evaluator_score": 32,
+        "published_value": 32,
+        "tolerance": "exact integer equality with the published value, and valid=True from the evaluator",
+        "seconds": 0.439028,
+        "details": "Candidate human-results/competitions/candidates/competition-cgshop-2022-plane-partition-rvisp3499.py of the task cache returns the published result from https://cgshop.ibr.cs.tu-bs.de/bip-api/static/min_plane_subgraph_partition/solutions/rvisp3499/65f59aee2c9443072b5b08b3c616ac40.json.xz; scored by suite/competition-cgshop-2022-plane-partition-rvisp3499/evaluator.py, valid=True."
+      },
+      "notes": "The solution's stated objective and the evaluator's count of colours agree. Optimality of the value was not examined."
+    },
+    "competition-cgshop-2021-motion-planning-small-free-001": {
+      "recorded": {
+        "kind": "best_known",
+        "value": 268,
+        "source": "catalog/science/competitions.json state_of_the_art"
+      },
+      "attribution": "human",
+      "attribution_evidence": [
+        {
+          "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_makespan_mapf/instances/small_free_001_10x10_40_40/solutions?limit=100&sort=makespan",
+          "locator": "13 solutions, (makespan, energy) pairs [(13, 372), (13, 380), (14, 328), (14, 336), (14, 338), (16, 326), (16, 332), (17, 358), (29, 280), (29, 286), (41, 288), (61, 268), (284, 284)]"
+        }
+      ],
+      "human_best": {
+        "value": 268,
+        "year": 2021,
+        "by": null,
+        "sources": [
+          {
+            "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_makespan_mapf/instances/small_free_001_10x10_40_40/solutions?limit=100&sort=makespan",
+            "locator": "solution 81ff7883ac2a40831ed67f25f0c65618: makespan 61, energy 268; origin CG:SHOP 2021"
+          }
+        ]
+      },
+      "construction": {
+        "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/static/min_makespan_mapf/solutions/small_free_001_10x10_40_40/81ff7883ac2a40831ed67f25f0c65618.json.xz",
+        "sha256": "6eb367d3942a53e9b62e1a3b6b3fc9cff96e2703d09300be3d0eb52e51892ff6",
+        "bytes": 820,
+        "retrieved": "2026-12-12",
+        "licence": "not stated (CG:SHOP Instances Collection, TU Braunschweig); kept in the task cache only, not redistributed",
+        "cache_path": "human-results/competitions/cgshop2021-small_free_001_10x10_40_40-81ff7883ac2a40831ed67f25f0c65618.json.xz of the task cache",
+        "committed_path": null
+      },
+      "reproduction": {
+        "status": "reproduced",
+        "evaluator_score": 268,
+        "published_value": 268,
+        "tolerance": "exact integer equality with the published value, and valid=True from the evaluator",
+        "seconds": 0.003135,
+        "details": "Candidate human-results/competitions/candidates/competition-cgshop-2021-motion-planning-small-free-001.py of the task cache returns the published result from https://cgshop.ibr.cs.tu-bs.de/bip-api/static/min_makespan_mapf/solutions/small_free_001_10x10_40_40/81ff7883ac2a40831ed67f25f0c65618.json.xz; scored by suite/competition-cgshop-2021-motion-planning-small-free-001/evaluator.py, valid=True."
+      },
+      "notes": "The collection stores the solutions of the 2021 challenge without naming the teams. The stored energy and the evaluator's total distance agree, and the plan's makespan is the stored one."
+    },
+    "competition-pace-2018-steiner-tree-095": {
+      "recorded": {
+        "kind": "best_known",
+        "value": 292,
+        "source": "catalog/science/competitions.json state_of_the_art"
+      },
+      "attribution": "human",
+      "attribution_evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/PACE-challenge/SteinerTree-PACE-2018-instances/4df73cea9c311faea7d03e6d6bffa8733c34a1aa/track3.csv",
+          "locator": "row instance095.gr: lower 287, upper 292"
+        },
+        {
+          "url": "https://steinlib.zib.de/showset.php?PUC",
+          "locator": "row hc9u: ['512', '2304', '256', 'NP?', '292']; italics (optimum unknown): True"
+        }
+      ],
+      "human_best": {
+        "value": 292,
+        "year": 2018,
+        "by": null,
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/PACE-challenge/SteinerTree-PACE-2018-instances/4df73cea9c311faea7d03e6d6bffa8733c34a1aa/track3.csv",
+            "locator": "row instance095.gr, column upper"
+          }
+        ]
+      },
+      "construction": null,
+      "reproduction": {
+        "status": "construction_unavailable",
+        "evaluator_score": null,
+        "published_value": 292,
+        "tolerance": "exact integer equality with the published value, and valid=True from the evaluator",
+        "seconds": null,
+        "details": "The organisers publish bounds but no tree for the heuristic-track instances, and SteinLib publishes no solution files; nothing can be replayed. The recorded value equals the table's upper bound and SteinLib's value for hc9u: True."
+      },
+      "notes": "Neither source names the finder of the weight-292 tree. The evaluator is verified on the statement's example and on brute-force optima instead (tests/test_science_competitions.py)."
+    },
+    "competition-sampl6-logp": {
+      "recorded": {
+        "kind": "best_known",
+        "value": 0.3844476557348217,
+        "source": "catalog/science/competitions.json state_of_the_art"
+      },
+      "attribution": "human",
+      "attribution_evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL6/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/analysis_with_reassigned_categories/analysis_outputs/StatisticsTables/statistics.csv",
+          "locator": "91 submissions; lowest RMSE 0.3844476557348217 (cosmotherm_FINE19, hmz0n)"
+        }
+      ],
+      "human_best": {
+        "value": 0.3844476557348217,
+        "year": 2019,
+        "by": "submission 'cosmotherm_FINE19' (hmz0n; category Physical (QM))",
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL6/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/analysis_with_reassigned_categories/analysis_outputs/StatisticsTables/statistics.csv",
+            "locator": "row with the lowest RMSE"
+          }
+        ]
+      },
+      "construction": {
+        "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL6/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/analysis_with_reassigned_categories/analysis_outputs/logP_submission_collection.csv",
+        "sha256": "37d79588c0a706d7d3678c8728d3f620e325b9bc424b7e6bd9a4d45bae7706d7",
+        "bytes": 117516,
+        "retrieved": "2026-12-12",
+        "licence": "MIT (LICENSE of the challenge repository, Mobley Lab at UC Irvine); kept in the task cache only",
+        "cache_path": "human-results/competitions/sampl6-submission-collection.csv of the task cache",
+        "committed_path": null,
+        "note": "predictions of the best submission for the 11 molecules, taken from the organisers' collection of submitted predictions"
+      },
+      "reproduction": {
+        "status": "reproduced",
+        "evaluator_score": 0.38444765573482165,
+        "published_value": 0.3844476557348217,
+        "tolerance": "absolute difference at most 1e-09 from the value in the organisers' table, and valid=True from the evaluator",
+        "seconds": 0.11152,
+        "details": "Candidate human-results/competitions/candidates/competition-sampl6-logp.py of the task cache returns the published result from https://raw.githubusercontent.com/samplchallenges/SAMPL6/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/analysis_with_reassigned_categories/analysis_outputs/logP_submission_collection.csv; scored by suite/competition-sampl6-logp/evaluator.py, valid=True."
+      },
+      "notes": "Blind predictions submitted before the measurements were released. In-process recomputation of the RMSE of 91 of the 91 submissions in the table from the collection: largest absolute difference 4.44e-16."
+    },
+    "competition-sampl7-logp": {
+      "recorded": {
+        "kind": "best_known",
+        "value": 0.4925536426716291,
+        "source": "catalog/science/competitions.json state_of_the_art"
+      },
+      "attribution": "human",
+      "attribution_evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL7/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/analysis_outputs_ranked_submissions/StatisticsTables/statistics.csv",
+          "locator": "17 submissions; lowest RMSE 0.4925536426716291 (Chemprop, LogP_chemprop_submission)"
+        }
+      ],
+      "human_best": {
+        "value": 0.4925536426716291,
+        "year": 2021,
+        "by": "submission 'Chemprop' (LogP_chemprop_submission; category Empirical)",
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL7/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/analysis_outputs_ranked_submissions/StatisticsTables/statistics.csv",
+            "locator": "row with the lowest RMSE"
+          }
+        ]
+      },
+      "construction": {
+        "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL7/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/analysis_outputs_ranked_submissions/logP_submission_collection.csv",
+        "sha256": "c077a082b9213ed04e4d9a8010de09486337277fd6173b1706f8df60ea90edcc",
+        "bytes": 34229,
+        "retrieved": "2026-12-12",
+        "licence": "MIT (LICENSE of the challenge repository, Mobley Lab at UC Irvine); kept in the task cache only",
+        "cache_path": "human-results/competitions/sampl7-submission-collection.csv of the task cache",
+        "committed_path": null,
+        "note": "predictions of the best submission for the 22 molecules, taken from the organisers' collection of submitted predictions"
+      },
+      "reproduction": {
+        "status": "reproduced",
+        "evaluator_score": 0.4925536426716291,
+        "published_value": 0.4925536426716291,
+        "tolerance": "absolute difference at most 1e-09 from the value in the organisers' table, and valid=True from the evaluator",
+        "seconds": 0.113755,
+        "details": "Candidate human-results/competitions/candidates/competition-sampl7-logp.py of the task cache returns the published result from https://raw.githubusercontent.com/samplchallenges/SAMPL7/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/analysis_outputs_ranked_submissions/logP_submission_collection.csv; scored by suite/competition-sampl7-logp/evaluator.py, valid=True."
+      },
+      "notes": "Blind predictions submitted before the measurements were released. In-process recomputation of the RMSE of 16 of the 17 submissions in the table from the collection: largest absolute difference 4.44e-16."
+    },
+    "competition-m4-weekly": {
+      "recorded": {
+        "kind": "best_known",
+        "value": 0.7385331263562365,
+        "source": "catalog/science/competitions.json state_of_the_art"
+      },
+      "attribution": "human",
+      "attribution_evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/Mcompetitions/M4-methods/6c1067e5a57161249b17289a565178dc7a3fb3ca/Evaluation%20and%20Ranks.xlsx",
+          "locator": "sheet 'Point Forecasts-Frequency', Weekly columns: 59 methods; best OWA 0.738606 by 235 (sMAPE 6.582, MASE 2.107); Naive2 (9.161, 2.777)"
+        }
+      ],
+      "human_best": {
+        "value": 0.7385331263562365,
+        "year": 2018,
+        "by": "M4 submission 235 (S. Darin and E. Stellwagen, Business Forecast Systems)",
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Mcompetitions/M4-methods/6c1067e5a57161249b17289a565178dc7a3fb3ca/Evaluation%20and%20Ranks.xlsx",
+            "locator": "row 235, Weekly: sMAPE 6.582, MASE 2.107, OWA 0.738606 (computed in the workbook from the rounded values)"
+          }
+        ]
+      },
+      "construction": {
+        "url": "https://raw.githubusercontent.com/Mcompetitions/M4-methods/6c1067e5a57161249b17289a565178dc7a3fb3ca/Point%20Forecasts/submission-235.rar",
+        "sha256": "0a73dabe5f3c8e9b115c3682934be36fea6adb3e1f31afd8e8c38a9a26e5a1ff",
+        "bytes": 4290322,
+        "retrieved": "2026-12-12",
+        "licence": "not stated (the M4-methods repository has no licence file); kept in the task cache only, not redistributed",
+        "cache_path": "human-results/competitions/m4-submission-235.rar of the task cache",
+        "committed_path": null,
+        "note": "rows W1..W359, columns F1..F13 of the CSV inside the archive, printed by unrar and parsed as text"
+      },
+      "reproduction": {
+        "status": "reproduced",
+        "evaluator_score": 0.7385331263562365,
+        "published_value": 0.7385331263562365,
+        "tolerance": "absolute difference at most 1e-09 from the value in the organisers' table, and valid=True from the evaluator",
+        "seconds": 0.341001,
+        "details": "Candidate human-results/competitions/candidates/competition-m4-weekly.py of the task cache returns the published result from https://raw.githubusercontent.com/Mcompetitions/M4-methods/6c1067e5a57161249b17289a565178dc7a3fb3ca/Point%20Forecasts/submission-235.rar; scored by suite/competition-m4-weekly/evaluator.py, valid=True. In-process: sMAPE 6.581597 and MASE 2.107001 for submission 235 (workbook 6.582, 2.107); 9.161287 and 2.777295 for the organisers' Naive2 forecasts (workbook 9.161, 2.777); all four agree to the workbook's three decimals: True. Largest difference between the evaluator's naive forecast and the organisers' Naive2 forecasts: 0."
+      },
+      "notes": "The workbook prints three decimals, so the recorded value is the evaluator's OWA of the published forecasts; it is reproduced when the evaluator returns it again and the four error measures round to the workbook's values."
+    }
+  }
+}

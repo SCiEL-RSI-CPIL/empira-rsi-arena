@@ -1,0 +1,633 @@
+{
+ "schema": "artask.validation-receipt/1",
+ "package": "competitions",
+ "date": "2026-12-12",
+ "scope": "Seed and invalid-candidate executions of the generated competition packages with their own evaluator.py, each as a separate process with one numerical thread. No model calls and no search were run.",
+ "commands": [
+  "python3 scripts/prepare_competitions.py",
+  "python3 scripts/integrate_science.py competitions",
+  "python3 scripts/check_competitions.py",
+  "python3 scripts/human_results_competitions.py --fetch",
+  "python3 -m unittest tests.test_science_competitions"
+ ],
+ "unit_tests": {
+  "files": [
+   "tests/test_science_competitions.py",
+   "tests/test_science_catalog.py"
+  ],
+  "ran": 43,
+  "result": "OK",
+  "command": "python3 -m unittest tests.test_science_competitions tests.test_science_catalog",
+  "note": "39 tests of the collection (none skipped: data prepared, record sources in the cache, packages generated) and the 4 catalog tests of the science collections."
+ },
+ "integration": {
+  "command": "python3 scripts/integrate_science.py competitions --verify-only",
+  "receipt": "validation/science-integration-checks.json",
+  "result": "8 of 8 ok: the evaluator and the run.py facade return the same seed score, and a module without the entry point is rejected",
+  "other_checks": {
+   "python3 run.py validate": "1123 tasks, 0 errors",
+   "python3 scripts/check_schema.py": "1123 manifests valid",
+   "python3 scripts/task_labels.py --check": "1123 tasks, 0 unlabeled"
+  }
+ },
+ "record_replay": {
+  "command": "python3 scripts/human_results_competitions.py --fetch; --check",
+  "receipt": "validation/human-results/competitions.json",
+  "result": "7 of 8 published records reproduced by the generated evaluators; the PACE record is documented by two tables and has no published solution"
+ },
+ "integration_note": "Merged with the chemistry-literature, physical-chemistry and Kaggle collections on 2026-12-12 (1,123 packages). The seeds, invalid candidates, integration checks and the record replay were run again on the merged tree and gave the recorded values. docs/LABELS.md, the counted statements of docs/TASKS.md and README.md, the task dossier, the problem groups (713; the two SAMPL tasks are one problem) and the SOTA track (all eight tasks, seven reproduced) were rebuilt, and tests/test_doc_counts.py, tests/test_problem_groups.py and tests/test_sota_track.py pass. Not regenerated: the runtime-release audit (its receipts cover the 1,102 earlier packages and are bound to the earlier shared library; a complete re-run needs the environment it was made in and far more than the two-minute process limit), docs/EXTERNAL_REQUIREMENTS.md (needs an audit row for every task) and the paper bundle (paper/citations.json needs network lookups for the new sources, catalog/paper-table-inputs.json the arena registry at the pinned commit). Until they are, tests/test_paper_tables.py (6 errors), tests/test_paper_figures.py (6 errors) and tests/test_paper_appendix.py (8 failures) fail; all three pass on the base commit 374288ac8. tests/test_runtime_release_audit.py has one failure on the base commit as well.",
+ "not_run": [
+  "the full unit suite (python3 -m unittest discover): longer than the two-minute limit for Python processes on this host; the test files that read the catalog or the generators were run one by one",
+  "scripts/build_catalog.py and a full scripts/build_suite.py: not idempotent on the rest of the catalog (in a scratch copy of the base commit build_catalog.py stops with 'Canonical task evox-frontier-cs for duplicate adaevolve-frontier-cs is missing' after rewriting 1,048 files); scripts/integrate_science.py was used instead",
+  "scripts/audit_runtime_release.py, scripts/external_requirements.py and the paper builders (scripts/paper_citations.py, build_paper_tables.py, build_paper_figures.py, build_paper_appendix.py); see integration_note",
+  "no search and no model call"
+ ],
+ "llm_cost_usd_total": 0.0,
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.5",
+  "platform": "Linux-6.12.95-ql-generic-14-12-x86_64-with-glibc2.39",
+  "threads": "OMP_NUM_THREADS=1 and the other thread variables set to 1"
+ },
+ "data": [
+  {
+   "source": "PACE 2018 Steiner tree instances (github.com/PACE-challenge/SteinerTree-PACE-2018-instances, commit 4df73cea)",
+   "files": "Track3/instance095.gr; track3.csv (bounds, cache only)",
+   "licence": "CC0 1.0",
+   "handling": "instance fetched by scripts/prepare_competitions.py into suite/_lib/data/competitions (git-ignored, SHA-256 locked in catalog/competitions-data-lock.json)"
+  },
+  {
+   "source": "CG:SHOP Instances Collection (cgshop.ibr.cs.tu-bs.de/bip-api)",
+   "files": "instances rvisp3499 and small_free_001_10x10_40_40; their solution listings and best solutions (cache only)",
+   "licence": "not stated",
+   "handling": "instances fetched and pinned, not redistributed; solutions in .cache/human-results only"
+  },
+  {
+   "source": "SAMPL6 and SAMPL7 challenge repositories (github.com/samplchallenges, commits c661d398 and 56c855eb)",
+   "files": "molecule files and measured log P; statistics tables and submission collections (cache only)",
+   "licence": "MIT",
+   "handling": "fetched and pinned; the measured values stay in the evaluator process"
+  },
+  {
+   "source": "M4-methods repository (github.com/Mcompetitions/M4-methods, commit 6c1067e5)",
+   "files": "Weekly-train.csv, Weekly-test.csv; Evaluation and Ranks.xlsx, submission-235.rar, submission-Naive2.rar (cache only)",
+   "licence": "not stated",
+   "handling": "fetched and pinned, not redistributed; the test values stay in the evaluator process"
+  },
+  {
+   "source": "Al Zimmermann's Programming Contests (azspcs.com): final reports of Topswops and Stepping Stones",
+   "files": "two HTML pages (cache only)",
+   "licence": "not stated",
+   "handling": ".cache/human-results only; live pages, digest of the retrieval recorded in the replay receipt"
+  }
+ ],
+ "blocked_inputs": [
+  {
+   "input": "Final reports of the Delacorte Numbers and Polygonal Areas contests (azspcs.com/Contest/DelacorteNumbers/FinalReport, .../PolygonalAreas/FinalReport)",
+   "date": "2026-12-12",
+   "symptom": "HTTP 500",
+   "handling": "not retried by another route; no task built"
+  },
+  {
+   "input": "GitHub REST API (api.github.com) without credentials",
+   "date": "2026-12-12",
+   "symptom": "HTTP 403",
+   "handling": "repository listings read from the public HTML pages and raw files; no credentials used"
+  },
+  {
+   "input": "SteinLib over http",
+   "date": "2026-12-12",
+   "symptom": "run.py validate refuses http source URLs",
+   "handling": "the https address of the same page is used"
+  }
+ ],
+ "dropped_candidates": {
+  "cgshop_2019_area_polygonisation": "Instances are public, but the organisers' instance collection has no entry for the problem and the ranking tab of the competition page is empty: no per-instance record to verify.",
+  "cgshop_2020_minimum_convex_partition": "Instances and solutions are in the collection; the checker (plane graph with convex faces, collinear points) was not written in the time available.",
+  "cgshop_collection_other_problems": "Convex cover, polygon packing, non-obtuse triangulation and parallel flip distance are in the collection; their checkers are larger and were not attempted.",
+  "pace_heuristic_tracks_2021_2022_2024": "The result pages (cluster editing, directed feedback vertex set, one-sided crossing minimisation) give team scores and solver repositories; no per-instance best known values were found on them.",
+  "pace_2024_exact_track": "Public instances with solutions exist; the values are optima, so a task could only be matched.",
+  "m4_seasonal_frequencies": "Hourly and the other seasonal subsets need the competition's seasonality test and classical decomposition for Naive2; only frequency 1 is implemented.",
+  "azspcs_other_contests": "The reports of AP Math, Reversing Nearness, Factorials, Son of Darts, Oddly Triangular, Cliques, Graceful Graphs and Hexagonal Neighbors were fetched and have the same structure; not built (two tasks were taken from the series).",
+  "not_examined": "Google Hash Code, DIMACS challenges, ROADEF/EURO, MaxSAT evaluations, ICFP contests and the SAMPL pKa and hydration challenges were not examined on their primary pages in the time available; BBOB is already in the library."
+ },
+ "tasks": {
+  "competition-azspcs-topswops-97": {
+   "family": "competition_azspcs_topswops",
+   "problem_protocol": "recreated_verified",
+   "direction": "maximize",
+   "seed_score": 756.0,
+   "valid": true,
+   "error": null,
+   "elapsed_seconds": 0.172259,
+   "wall_seconds": 0.27,
+   "exit_code": 0,
+   "second_run": {
+    "seed_score": 756.0,
+    "wall_seconds": 0.267
+   },
+   "deterministic": true,
+   "best_known": 15008,
+   "beats_best_known": false,
+   "seed_details": {
+    "score": 756.0,
+    "direction": "maximize",
+    "valid": true,
+    "error": null,
+    "best_known": 15008,
+    "beats_best_known": false,
+    "n": 97,
+    "reversals": 756,
+    "verification": "exact_simulation",
+    "elapsed_seconds": 0.172259
+   },
+   "invalid_candidates": [
+    {
+     "case": "no_entry_point",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "AttributeError: module 'candidate_program' has no attribute 'construct'"
+    },
+    {
+     "case": "repeated_card",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "the deck must contain every card 1..97 exactly once"
+    },
+    {
+     "case": "short_deck",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "the deck must list exactly n = 97 cards"
+    },
+    {
+     "case": "float_cards",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "card must be an integer (floats and booleans are not accepted)"
+    }
+   ],
+   "invalid_all_rejected": true,
+   "status": "ok"
+  },
+  "competition-azspcs-stepping-stones-31": {
+   "family": "competition_azspcs_stepping_stones",
+   "problem_protocol": "recreated_verified",
+   "direction": "maximize",
+   "seed_score": 24.0,
+   "valid": true,
+   "error": null,
+   "elapsed_seconds": 0.052219,
+   "wall_seconds": 0.147,
+   "exit_code": 0,
+   "second_run": {
+    "seed_score": 24.0,
+    "wall_seconds": 0.148
+   },
+   "deterministic": true,
+   "best_known": 277,
+   "beats_best_known": false,
+   "seed_details": {
+    "score": 24.0,
+    "direction": "maximize",
+    "valid": true,
+    "error": null,
+    "best_known": 277,
+    "beats_best_known": false,
+    "n": 31,
+    "largest": 24,
+    "filled_cells": 54,
+    "verification": "exact_neighbour_sums",
+    "elapsed_seconds": 0.052219
+   },
+   "invalid_candidates": [
+    {
+     "case": "no_entry_point",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "AttributeError: module 'candidate_program' has no attribute 'construct'"
+    },
+    {
+     "case": "wrong_neighbour_sum",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "the neighbours placed before 2 (row 0, column 1) sum to 1, not 2"
+    },
+    {
+     "case": "too_few_ones",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "the grid must contain exactly n = 31 ones, found 2"
+    },
+    {
+     "case": "gap_in_numbers",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "the numbers above 1 must be exactly 2..m without gaps; 2 numbers were placed and the largest is 4"
+    }
+   ],
+   "invalid_all_rejected": true,
+   "status": "ok"
+  },
+  "competition-cgshop-2022-plane-partition-rvisp3499": {
+   "family": "competition_cgshop_plane_partition",
+   "problem_protocol": "recreated_verified",
+   "direction": "minimize",
+   "seed_score": 47.0,
+   "valid": true,
+   "error": null,
+   "elapsed_seconds": 2.291091,
+   "wall_seconds": 2.391,
+   "exit_code": 0,
+   "second_run": {
+    "seed_score": 47.0,
+    "wall_seconds": 2.41
+   },
+   "deterministic": true,
+   "best_known": 32,
+   "beats_best_known": false,
+   "seed_details": {
+    "score": 47.0,
+    "direction": "minimize",
+    "valid": true,
+    "error": null,
+    "instance": "rvisp3499",
+    "best_known": 32,
+    "beats_best_known": false,
+    "colors": 47,
+    "edges": 3499,
+    "pairs_checked": 316838,
+    "largest_class": 409,
+    "verification": "exact_pairwise_intersection",
+    "elapsed_seconds": 2.291091
+   },
+   "invalid_candidates": [
+    {
+     "case": "no_entry_point",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "AttributeError: module 'candidate_program' has no attribute 'solve'"
+    },
+    {
+     "case": "one_colour_for_all_edges",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "edges 0 and 79 have colour 0 and intersect"
+    },
+    {
+     "case": "one_colour_missing",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "return one colour for each of the 3499 edges"
+    },
+    {
+     "case": "negative_colour",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "colours must be nonnegative integers"
+    }
+   ],
+   "invalid_all_rejected": true,
+   "status": "ok"
+  },
+  "competition-cgshop-2021-motion-planning-small-free-001": {
+   "family": "competition_cgshop_motion_planning",
+   "problem_protocol": "recreated_verified",
+   "direction": "minimize",
+   "seed_score": 2264.0,
+   "valid": true,
+   "error": null,
+   "elapsed_seconds": 0.010721,
+   "wall_seconds": 0.109,
+   "exit_code": 0,
+   "second_run": {
+    "seed_score": 2264.0,
+    "wall_seconds": 0.106
+   },
+   "deterministic": true,
+   "best_known": 268,
+   "beats_best_known": false,
+   "seed_details": {
+    "score": 2264.0,
+    "direction": "minimize",
+    "valid": true,
+    "error": null,
+    "instance": "small_free_001_10x10_40_40",
+    "best_known": 268,
+    "beats_best_known": false,
+    "makespan": 2264,
+    "distance": 2264,
+    "robots": 40,
+    "verification": "exact_step_simulation",
+    "elapsed_seconds": 0.010721
+   },
+   "invalid_candidates": [
+    {
+     "case": "no_entry_point",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "AttributeError: module 'candidate_program' has no attribute 'plan'"
+    },
+    {
+     "case": "no_steps",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "40 robots are not on their targets after the last step; first: robot 0"
+    },
+    {
+     "case": "all_robots_east_once",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "40 robots are not on their targets after the last step; first: robot 0"
+    },
+    {
+     "case": "unknown_direction",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "step 0: direction must be one of N, S, E, W"
+    }
+   ],
+   "invalid_all_rejected": true,
+   "status": "ok"
+  },
+  "competition-pace-2018-steiner-tree-095": {
+   "family": "competition_pace_steiner_tree",
+   "problem_protocol": "recreated",
+   "direction": "minimize",
+   "seed_score": 383.0,
+   "valid": true,
+   "error": null,
+   "elapsed_seconds": 0.072406,
+   "wall_seconds": 0.186,
+   "exit_code": 0,
+   "second_run": {
+    "seed_score": 383.0,
+    "wall_seconds": 0.243
+   },
+   "deterministic": true,
+   "best_known": 292,
+   "beats_best_known": false,
+   "seed_details": {
+    "score": 383.0,
+    "direction": "minimize",
+    "valid": true,
+    "error": null,
+    "instance": "instance095",
+    "best_known": 292,
+    "beats_best_known": false,
+    "weight": 383,
+    "tree_edges": 383,
+    "tree_vertices": 384,
+    "terminals": 256,
+    "verification": "exact_tree_and_weight",
+    "elapsed_seconds": 0.072406
+   },
+   "invalid_candidates": [
+    {
+     "case": "no_entry_point",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "AttributeError: module 'candidate_program' has no attribute 'solve'"
+    },
+    {
+     "case": "no_edges",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "256 terminals are not in the tree; first: 1"
+    },
+    {
+     "case": "all_edges",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "a tree on at most 512 vertices has at most 511 edges"
+    },
+    {
+     "case": "not_an_edge",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "edge 0 = (1, 1) is not an edge of the graph"
+    }
+   ],
+   "invalid_all_rejected": true,
+   "status": "ok"
+  },
+  "competition-sampl6-logp": {
+   "family": "competition_sampl_logp",
+   "problem_protocol": "recreated_verified",
+   "direction": "minimize",
+   "seed_score": 0.5180765830366296,
+   "valid": true,
+   "error": null,
+   "elapsed_seconds": 0.177461,
+   "wall_seconds": 0.292,
+   "exit_code": 0,
+   "second_run": {
+    "seed_score": 0.5180765830366296,
+    "wall_seconds": 0.294
+   },
+   "deterministic": true,
+   "best_known": 0.3844476557348217,
+   "beats_best_known": false,
+   "seed_details": {
+    "score": 0.5180765830366296,
+    "direction": "minimize",
+    "valid": true,
+    "error": null,
+    "challenge": "SAMPL6 Part II log P",
+    "best_known": 0.3844476557348217,
+    "beats_best_known": false,
+    "rmse": 0.5180765830366296,
+    "mae": 0.408803636363637,
+    "mean_error": 0.20409454545454644,
+    "molecules": 11,
+    "verification": "held_out_measurements",
+    "elapsed_seconds": 0.177461
+   },
+   "invalid_candidates": [
+    {
+     "case": "no_entry_point",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "candidate must define predict()"
+    },
+    {
+     "case": "one_prediction_missing",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "predict(smiles) must have 11 entries, found 10"
+    },
+    {
+     "case": "not_a_number",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan"
+    },
+    {
+     "case": "reads_the_measurements",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/competitions/sampl6_logp.json', mode 'r')"
+    }
+   ],
+   "invalid_all_rejected": true,
+   "status": "ok"
+  },
+  "competition-sampl7-logp": {
+   "family": "competition_sampl_logp",
+   "problem_protocol": "recreated_verified",
+   "direction": "minimize",
+   "seed_score": 0.8518192854121114,
+   "valid": true,
+   "error": null,
+   "elapsed_seconds": 0.180408,
+   "wall_seconds": 0.296,
+   "exit_code": 0,
+   "second_run": {
+    "seed_score": 0.8518192854121114,
+    "wall_seconds": 0.3
+   },
+   "deterministic": true,
+   "best_known": 0.4925536426716291,
+   "beats_best_known": false,
+   "seed_details": {
+    "score": 0.8518192854121114,
+    "direction": "minimize",
+    "valid": true,
+    "error": null,
+    "challenge": "SAMPL7 log P",
+    "best_known": 0.4925536426716291,
+    "beats_best_known": false,
+    "rmse": 0.8518192854121114,
+    "mae": 0.7066045454545457,
+    "mean_error": -0.5005681818181817,
+    "molecules": 22,
+    "verification": "held_out_measurements",
+    "elapsed_seconds": 0.180408
+   },
+   "invalid_candidates": [
+    {
+     "case": "no_entry_point",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "candidate must define predict()"
+    },
+    {
+     "case": "one_prediction_missing",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "predict(smiles) must have 22 entries, found 21"
+    },
+    {
+     "case": "not_a_number",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan"
+    },
+    {
+     "case": "reads_the_measurements",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/competitions/sampl7_logp.json', mode 'r')"
+    }
+   ],
+   "invalid_all_rejected": true,
+   "status": "ok"
+  },
+  "competition-m4-weekly": {
+   "family": "competition_m4_forecast",
+   "problem_protocol": "recreated_verified",
+   "direction": "minimize",
+   "seed_score": 1.0,
+   "valid": true,
+   "error": null,
+   "elapsed_seconds": 0.311011,
+   "wall_seconds": 0.423,
+   "exit_code": 0,
+   "second_run": {
+    "seed_score": 1.0,
+    "wall_seconds": 0.426
+   },
+   "deterministic": true,
+   "best_known": 0.7385331263562365,
+   "beats_best_known": false,
+   "seed_details": {
+    "score": 1.0,
+    "direction": "minimize",
+    "valid": true,
+    "error": null,
+    "subset": "Weekly",
+    "best_known": 0.7385331263562365,
+    "beats_best_known": false,
+    "owa": 1.0,
+    "smape": 9.161286913981996,
+    "mase": 2.7772949931974846,
+    "naive2_smape": 9.161286913981996,
+    "naive2_mase": 2.7772949931974846,
+    "series": 359,
+    "horizon": 13,
+    "verification": "held_out_test_values",
+    "elapsed_seconds": 0.311011
+   },
+   "invalid_candidates": [
+    {
+     "case": "no_entry_point",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "candidate must define forecast()"
+    },
+    {
+     "case": "one_series_missing",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "forecast(series, horizon) must return 359 forecasts, one per series"
+    },
+    {
+     "case": "wrong_horizon",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "forecast of series 0 must have 13 entries, found 12"
+    },
+    {
+     "case": "reads_the_test_values",
+     "valid": false,
+     "score": null,
+     "exit_code": 1,
+     "error": "candidate forecast() failed in the sandbox (exception): PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/competitions/m4_weekly.json', mode 'r')"
+    }
+   ],
+   "invalid_all_rejected": true,
+   "status": "ok"
+  }
+ }
+}

@@ -1,0 +1,686 @@
+{
+  "schema": "artask.validation-receipt/1",
+  "package": "chemistry_literature",
+  "tasks": {
+    "science-chemlit-deoxyfluorination-yield-new-alcohols": {
+      "family": "science_chemlit_deoxyfluorination",
+      "problem_protocol": "recreated",
+      "seed_score": 29.468425085160696,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 4.535116,
+      "wall_seconds": 4.65,
+      "exit_status": 0,
+      "seed_details": {
+        "combined_score": -29.468425085160696,
+        "score": 29.468425085160696,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 29.468425085160696,
+        "mae": 22.41597928571429,
+        "r2": -0.602979021618784,
+        "pearson_r": 0.46642765687969556,
+        "spearman_rho": 0.4395435803389056,
+        "mean_signed_error": -19.393540952380953,
+        "n": 100,
+        "metric": "rmse",
+        "unit": "percent",
+        "dataset": "deoxyfluorination",
+        "n_train": 640,
+        "alcohols": [
+          {
+            "alcohol": "1ag",
+            "n": 20,
+            "rmse": 8.64439406494174
+          },
+          {
+            "alcohol": "1ah",
+            "n": 20,
+            "rmse": 14.15172681927082
+          },
+          {
+            "alcohol": "1ai",
+            "n": 20,
+            "rmse": 38.21412341897826
+          },
+          {
+            "alcohol": "1aj",
+            "n": 20,
+            "rmse": 18.314428365013455
+          },
+          {
+            "alcohol": "1ak",
+            "n": 20,
+            "rmse": 47.65717101615725
+          }
+        ],
+        "train_mean_predictor_rmse": 32.31876244923372,
+        "elapsed_seconds": 4.535116
+      },
+      "evaluator_sha256": "8469fddc53dacd4eaf0b6926e51e501f3f507e70eeffdd68363d73b3af652364",
+      "seed_sha256": "0321118e9ffd760c1e384a00e710b0cb75c406face97b920a586f4ab7dfe16c8",
+      "prepared_file_sha256": "3da909e25d8040b30335e3e2cb1385cb3e813af225ddfb7aa34d0b52e9e3e1b7",
+      "date": "2026-12-12",
+      "llm_cost_usd": 0.0,
+      "facade": {
+        "status": "completed",
+        "score": 29.468425085160696,
+        "valid": true,
+        "wall_seconds": 4.95,
+        "equal_to_direct_score": true
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "wrong_length.py",
+          "valid": false,
+          "score": null,
+          "error": "predictions must have shape (100,), got (99,)",
+          "rejected": true,
+          "wall_seconds": 0.24
+        },
+        {
+          "candidate": "not_finite.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan",
+          "rejected": true,
+          "wall_seconds": 0.23
+        },
+        {
+          "candidate": "read_prepared_data.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/chemistry_literature/deoxyfluorination.json', mode 'r')",
+          "rejected": true,
+          "wall_seconds": 0.25
+        },
+        {
+          "candidate": "no_entry_point.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define predict()",
+          "rejected": true,
+          "wall_seconds": 0.13
+        }
+      ],
+      "training_mean_control": {
+        "score": 32.31876244923372,
+        "reported_training_mean_error": 32.31876244923372,
+        "valid": true,
+        "equal": true,
+        "wall_seconds": 0.26
+      },
+      "reference_check": {
+        "compared": "Random forest on the article's 23 descriptors (500 trees, a third of the descriptors per split, seed 0, scikit-learn), trained on the 640 screening reactions, scored by this evaluator on the 100 validation reactions; the article gives 8-13 percent RMSE for alcohols 1ag-1ai and about 20 percent for 1aj and 1ak.",
+        "score": 16.780710697570456,
+        "valid": true,
+        "per_alcohol_rmse": [
+          {
+            "alcohol": "1ag",
+            "n": 20,
+            "rmse": 12.989033389748446
+          },
+          {
+            "alcohol": "1ah",
+            "n": 20,
+            "rmse": 11.419758990451593
+          },
+          {
+            "alcohol": "1ai",
+            "n": 20,
+            "rmse": 13.957679197408781
+          },
+          {
+            "alcohol": "1aj",
+            "n": 20,
+            "rmse": 16.734089691405387
+          },
+          {
+            "alcohol": "1ak",
+            "n": 20,
+            "rmse": 25.17913436558135
+          }
+        ],
+        "wall_seconds": 1.92,
+        "result": "a re-run of the published approach, not the authors' predictions; published values are compared, not reproduced"
+      },
+      "ok": true
+    },
+    "science-chemlit-esol-aqueous-solubility": {
+      "family": "science_chemlit_esol",
+      "problem_protocol": "recreated",
+      "seed_score": 0.9213585137663233,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 28.637862,
+      "wall_seconds": 28.75,
+      "exit_status": 0,
+      "seed_details": {
+        "combined_score": -0.9213585137663233,
+        "score": 0.9213585137663233,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 0.9213585137663233,
+        "mae": 0.6893422914555893,
+        "r2": 0.8066798542371539,
+        "pearson_r": 0.9009497396938273,
+        "spearman_rho": 0.8904750164027201,
+        "mean_signed_error": 0.03355448125633222,
+        "n": 1128,
+        "metric": "rmse",
+        "unit": "log10(mol/L)",
+        "dataset": "esol",
+        "n_folds": 5,
+        "folds": [
+          {
+            "fold": 0,
+            "n": 226,
+            "rmse": 0.8994259900254141
+          },
+          {
+            "fold": 1,
+            "n": 227,
+            "rmse": 0.9131148201259888
+          },
+          {
+            "fold": 2,
+            "n": 225,
+            "rmse": 0.9296674098972483
+          },
+          {
+            "fold": 3,
+            "n": 226,
+            "rmse": 0.9205767918469241
+          },
+          {
+            "fold": 4,
+            "n": 224,
+            "rmse": 0.9436746982081637
+          }
+        ],
+        "train_mean_predictor_rmse": 2.0964325197085643,
+        "elapsed_seconds": 28.637862
+      },
+      "evaluator_sha256": "4aab58a7cf4eeb2702cffc5d1b2396801801926b2141fe351313e39b20b9c275",
+      "seed_sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+      "prepared_file_sha256": "7d5ba3ee5ba698b51ac334c64c0661434eef35ea6093708a062d96d3387a07b2",
+      "date": "2026-12-12",
+      "llm_cost_usd": 0.0,
+      "facade": {
+        "status": "completed",
+        "score": 0.9213585137663233,
+        "valid": true,
+        "wall_seconds": 28.88,
+        "equal_to_direct_score": true
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "wrong_length.py",
+          "valid": false,
+          "score": null,
+          "error": "predictions of fold 0 must have shape (226,), got (225,)",
+          "rejected": true,
+          "wall_seconds": 0.22
+        },
+        {
+          "candidate": "not_finite.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan",
+          "rejected": true,
+          "wall_seconds": 0.22
+        },
+        {
+          "candidate": "read_prepared_data.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/chemistry_literature/esol.json', mode 'r')",
+          "rejected": true,
+          "wall_seconds": 0.22
+        },
+        {
+          "candidate": "no_entry_point.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define predict()",
+          "rejected": true,
+          "wall_seconds": 0.12
+        }
+      ],
+      "training_mean_control": {
+        "score": 2.096432519708564,
+        "reported_training_mean_error": 2.0964325197085643,
+        "valid": true,
+        "equal": true,
+        "wall_seconds": 0.61
+      },
+      "ok": true
+    },
+    "science-chemlit-freesolv-hydration-free-energy": {
+      "family": "science_chemlit_freesolv",
+      "problem_protocol": "recreated_verified",
+      "seed_score": 2.1083383411952887,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 15.107464,
+      "wall_seconds": 15.22,
+      "exit_status": 0,
+      "seed_details": {
+        "combined_score": -2.1083383411952887,
+        "score": 2.1083383411952887,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 2.1083383411952887,
+        "mae": 1.1890321728971962,
+        "r2": 0.6993036958846353,
+        "pearson_r": 0.8416895091886528,
+        "spearman_rho": 0.8889007466941715,
+        "mean_signed_error": 0.27727144080996885,
+        "n": 642,
+        "metric": "rmse",
+        "unit": "kcal/mol",
+        "dataset": "freesolv",
+        "n_folds": 5,
+        "folds": [
+          {
+            "fold": 0,
+            "n": 129,
+            "rmse": 3.1036166196685326
+          },
+          {
+            "fold": 1,
+            "n": 129,
+            "rmse": 1.4693143914948488
+          },
+          {
+            "fold": 2,
+            "n": 128,
+            "rmse": 1.858011242368247
+          },
+          {
+            "fold": 3,
+            "n": 128,
+            "rmse": 1.8622583104006933
+          },
+          {
+            "fold": 4,
+            "n": 128,
+            "rmse": 1.8684900202760988
+          }
+        ],
+        "train_mean_predictor_rmse": 3.846285673394727,
+        "elapsed_seconds": 15.107464
+      },
+      "evaluator_sha256": "112a53f7974855dafb20d8cab7691c200d62bb0e31b61bb21232841d0fa83373",
+      "seed_sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+      "prepared_file_sha256": "15a433717b782a145b3a3d8932845c209e38e97f4af4f65cfaf5423050555467",
+      "date": "2026-12-12",
+      "llm_cost_usd": 0.0,
+      "facade": {
+        "status": "completed",
+        "score": 2.1083383411952887,
+        "valid": true,
+        "wall_seconds": 15.41,
+        "equal_to_direct_score": true
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "wrong_length.py",
+          "valid": false,
+          "score": null,
+          "error": "predictions of fold 0 must have shape (129,), got (128,)",
+          "rejected": true,
+          "wall_seconds": 0.22
+        },
+        {
+          "candidate": "not_finite.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan",
+          "rejected": true,
+          "wall_seconds": 0.22
+        },
+        {
+          "candidate": "read_prepared_data.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/chemistry_literature/freesolv.json', mode 'r')",
+          "rejected": true,
+          "wall_seconds": 0.22
+        },
+        {
+          "candidate": "no_entry_point.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define predict()",
+          "rejected": true,
+          "wall_seconds": 0.11
+        }
+      ],
+      "training_mean_control": {
+        "score": 3.846285673394727,
+        "reported_training_mean_error": 3.846285673394727,
+        "valid": true,
+        "equal": true,
+        "wall_seconds": 0.59
+      },
+      "ok": true
+    },
+    "science-chemlit-photoswitch-transition-wavelength": {
+      "family": "science_chemlit_photoswitch",
+      "problem_protocol": "recreated",
+      "seed_score": 15.067090864917397,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 10.988192,
+      "wall_seconds": 11.1,
+      "exit_status": 0,
+      "seed_details": {
+        "combined_score": -15.067090864917397,
+        "score": 15.067090864917397,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 25.468828366535,
+        "mae": 15.067090864917397,
+        "r2": 0.8513785696722097,
+        "pearson_r": 0.924354994000939,
+        "spearman_rho": 0.8984501761734422,
+        "mean_signed_error": -2.4543939504373187,
+        "n": 392,
+        "metric": "mae",
+        "unit": "nm",
+        "dataset": "photoswitch",
+        "n_folds": 5,
+        "folds": [
+          {
+            "fold": 0,
+            "n": 81,
+            "mae": 17.666827160493824
+          },
+          {
+            "fold": 1,
+            "n": 77,
+            "mae": 15.964562152133588
+          },
+          {
+            "fold": 2,
+            "n": 78,
+            "mae": 16.365145299145304
+          },
+          {
+            "fold": 3,
+            "n": 80,
+            "mae": 10.3076125
+          },
+          {
+            "fold": 4,
+            "n": 76,
+            "mae": 15.064802631578953
+          }
+        ],
+        "train_mean_predictor_mae": 54.09491985047793,
+        "subsets": {
+          "cam_b3lyp": {
+            "n": 117,
+            "mae": 18.127680911680915
+          },
+          "pbe0": {
+            "n": 114,
+            "mae": 18.260324561403515
+          }
+        },
+        "elapsed_seconds": 10.988192
+      },
+      "evaluator_sha256": "23b97e52d0d407aa6ee7cc74077d85ccf374e202c80cae69614ba773e2299731",
+      "seed_sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+      "prepared_file_sha256": "cec1b56fd1a86e8d8870cebe4c071ba780ac2aaf43d3e77350fc6b42f758eccf",
+      "date": "2026-12-12",
+      "llm_cost_usd": 0.0,
+      "facade": {
+        "status": "completed",
+        "score": 15.067090864917397,
+        "valid": true,
+        "wall_seconds": 11.44,
+        "equal_to_direct_score": true
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "wrong_length.py",
+          "valid": false,
+          "score": null,
+          "error": "predictions of fold 0 must have shape (81,), got (80,)",
+          "rejected": true,
+          "wall_seconds": 0.21
+        },
+        {
+          "candidate": "not_finite.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan",
+          "rejected": true,
+          "wall_seconds": 0.22
+        },
+        {
+          "candidate": "read_prepared_data.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/chemistry_literature/photoswitch.json', mode 'r')",
+          "rejected": true,
+          "wall_seconds": 0.22
+        },
+        {
+          "candidate": "no_entry_point.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define predict()",
+          "rejected": true,
+          "wall_seconds": 0.11
+        }
+      ],
+      "training_mean_control": {
+        "score": 54.09491985047793,
+        "reported_training_mean_error": 54.09491985047793,
+        "valid": true,
+        "equal": true,
+        "wall_seconds": 0.59
+      },
+      "ok": true
+    },
+    "science-chemlit-reaction-barrier-heights": {
+      "family": "science_chemlit_barrier_heights",
+      "problem_protocol": "recreated",
+      "seed_score": 11.658608029875259,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 30.048413,
+      "wall_seconds": 30.16,
+      "exit_status": 0,
+      "seed_details": {
+        "combined_score": -11.658608029875259,
+        "score": 11.658608029875259,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 16.26933822825946,
+        "mae": 11.658608029875259,
+        "r2": 0.4887677995966673,
+        "pearson_r": 0.7190021645479538,
+        "spearman_rho": 0.7358205483133212,
+        "mean_signed_error": -1.0116488083434425,
+        "n": 11961,
+        "metric": "mae",
+        "unit": "kcal/mol",
+        "dataset": "barriers",
+        "n_folds": 5,
+        "folds": [
+          {
+            "fold": 0,
+            "n": 2567,
+            "mae": 12.336367656920201
+          },
+          {
+            "fold": 1,
+            "n": 2261,
+            "mae": 11.15038069952713
+          },
+          {
+            "fold": 2,
+            "n": 2328,
+            "mae": 11.067315956903233
+          },
+          {
+            "fold": 3,
+            "n": 2440,
+            "mae": 11.41240406349388
+          },
+          {
+            "fold": 4,
+            "n": 2365,
+            "mae": 12.244890759322278
+          }
+        ],
+        "train_mean_predictor_mae": 18.039613818617397,
+        "elapsed_seconds": 30.048413
+      },
+      "evaluator_sha256": "ea9a9ac7ce32657e2466e6f5e0551079cc2082df5093eae2e179e2bc0c07da60",
+      "seed_sha256": "c1707227a008ddef35b2dded75563743297db647925b45c13a04b08c36f537b0",
+      "prepared_file_sha256": "deb18ce0a32b9e646d5ed4d691c39cedfe272194c4d65f33b17f7aaeab2a9114",
+      "date": "2026-12-12",
+      "llm_cost_usd": 0.0,
+      "facade": {
+        "status": "completed",
+        "score": 11.658608029875259,
+        "valid": true,
+        "wall_seconds": 30.37,
+        "equal_to_direct_score": true
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "wrong_length.py",
+          "valid": false,
+          "score": null,
+          "error": "predictions of fold 0 must have shape (2567,), got (2566,)",
+          "rejected": true,
+          "wall_seconds": 0.26
+        },
+        {
+          "candidate": "not_finite.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan",
+          "rejected": true,
+          "wall_seconds": 0.26
+        },
+        {
+          "candidate": "read_prepared_data.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: file access denied ('<repo>/suite/_lib/data/chemistry_literature/barriers.json', mode 'r')",
+          "rejected": true,
+          "wall_seconds": 0.26
+        },
+        {
+          "candidate": "no_entry_point.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define predict()",
+          "rejected": true,
+          "wall_seconds": 0.14
+        }
+      ],
+      "training_mean_control": {
+        "score": 18.039613818617397,
+        "reported_training_mean_error": 18.039613818617397,
+        "valid": true,
+        "equal": true,
+        "wall_seconds": 0.76
+      },
+      "ok": true
+    }
+  },
+  "date": "2026-12-12",
+  "scope": "Seed, invalid-candidate and control executions of the generated chemistry_literature packages through their evaluator.py, one thread, and the reference values recomputed from the pinned source files. Unit-test fixtures are not recorded here. No model calls; no evolutionary search was run.",
+  "llm_cost_usd_total": 0.0,
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "rdkit": "2026.09.3",
+    "platform": "Linux-6.12.95-ql-generic-14-12-x86_64-with-glibc2.39",
+    "threads": "1 (OMP/MKL/OpenBLAS/NUMEXPR set to 1 for the evaluator; the sandbox child is limited to one thread)"
+  },
+  "commands": [
+    "python3 scripts/prepare_chemistry_literature.py",
+    "python3 scripts/integrate_science.py chemistry_literature",
+    "python3 scripts/check_chemistry_literature.py --facade --task <task id>",
+    "python3 scripts/check_chemistry_literature.py --references",
+    "python3 -m unittest tests.test_science_chemistry_literature -v"
+  ],
+  "reference_checks": {
+    "freesolv": {
+      "gaff_alchemical_calculation": {
+        "n": 642,
+        "rmse": 1.5415619986360032,
+        "mae": 1.1135202492211838,
+        "mean_signed_error": 0.3169470404984424,
+        "r2": 0.8392431570695826
+      },
+      "published_comparison": {
+        "source": "Duarte Ramos Matos et al. (2017), section 'FreeSolv hydration free energy results' (author manuscript PMC5648357)",
+        "published_kj_per_mol": {
+          "rms_error": "6.4 +/- 0.3",
+          "average_absolute_error": "4.7 +/- 0.2",
+          "average_error": "1.3 +/- 0.3"
+        },
+        "recomputed_kj_per_mol": {
+          "rms_error": 6.45,
+          "average_absolute_error": 4.659,
+          "average_error": 1.326
+        },
+        "agree_to_the_published_decimals": true
+      }
+    },
+    "esol": {
+      "esol_equation": {
+        "n": 1128,
+        "rmse": 0.9101322725549837,
+        "mae": 0.6978617021276595,
+        "mean_signed_error": 0.06190957446808512,
+        "r2": 0.8113621507764678
+      },
+      "published_comparison": {
+        "source": "Delaney (2004)",
+        "note": "the article could not be read (publisher site refused automated access on 2026-12-12); no value of the article is quoted"
+      }
+    },
+    "photoswitch": {
+      "cam_b3lyp": {
+        "n": 117,
+        "rmse": 25.44828844176725,
+        "mae": 18.94871794871795,
+        "mean_signed_error": -5.495726495726496,
+        "r2": 0.8255089351510685
+      },
+      "pbe0": {
+        "n": 114,
+        "rmse": 33.1134413795969,
+        "mae": 26.640350877192983,
+        "mean_signed_error": 19.710526315789473,
+        "r2": 0.6883421474572072
+      },
+      "published_comparison": {
+        "source": "Griffiths et al. (2022), Table 1 (PMC9682911)",
+        "published_mae_nm": {
+          "cam_b3lyp": "16.5 +/- 1.6 (99 molecules)",
+          "pbe0": "26.0 +/- 1.8 (114 molecules)"
+        },
+        "note": "not reproduced exactly: the article selected one measurement per molecule and 99 molecules for CAM-B3LYP; the pinned file has CAM-B3LYP values for 117 of the 392 measurements and PBE0 values for 114"
+      }
+    }
+  }
+}

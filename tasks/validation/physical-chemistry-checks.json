@@ -1,0 +1,417 @@
+{
+  "schema": "artask.validation-receipt/1",
+  "package": "physical_chemistry",
+  "scope": "Seed, facade and invalid-candidate executions of the generated physical_chemistry packages on the prepared source data, and recomputations of published reference values.",
+  "llm_cost_usd_total": 0.0,
+  "tasks": {
+    "science-physchem-rmd17-force-fields": {
+      "family": "science_physchem_rmd17_force_field",
+      "problem_protocol": "recreated",
+      "seed_score": 3.9184549316606088,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 1.604316,
+      "wall_seconds": 1.72,
+      "return_code": 0,
+      "seed_details": {
+        "combined_score": -3.9184549316606088,
+        "score": 3.9184549316606088,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "metric": "mean force MAE",
+        "unit": "kcal/mol/angstrom",
+        "molecules": [
+          {
+            "molecule": "aspirin",
+            "n_atoms": 21,
+            "n_train": 1000,
+            "n_test": 1000,
+            "force_mae": 3.6599856282977528,
+            "force_rmse": 4.918370422834722,
+            "energy_mae": 1.859443559941952,
+            "force_mae_mev_per_angstrom": 158.71198278406658,
+            "energy_mae_mev": 80.6330964776788,
+            "zero_force_predictor_mae": 21.78600418995922
+          },
+          {
+            "molecule": "ethanol",
+            "n_atoms": 9,
+            "n_train": 1000,
+            "n_test": 1000,
+            "force_mae": 4.176924235023465,
+            "force_rmse": 5.592224853450558,
+            "energy_mae": 1.3186769053392344,
+            "force_mae_mev_per_angstrom": 181.12856021998104,
+            "energy_mae_mev": 57.183237190821096,
+            "zero_force_predictor_mae": 20.2183497955069
+          }
+        ],
+        "mean_force_mae": 3.9184549316606088,
+        "mean_energy_mae": 1.5890602326405934,
+        "candidate_seconds": 1.463,
+        "elapsed_seconds": 1.604316
+      },
+      "date": "2026-12-12",
+      "llm_cost_usd": 0.0,
+      "facade": {
+        "status": "completed",
+        "score": 3.9184549316606088,
+        "valid": true,
+        "equals_direct_seed_score": true,
+        "wall_seconds": 2.0,
+        "return_code": 0
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "missing_entry_point.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define fit_predict()",
+          "rejected": true,
+          "wall_seconds": 0.19
+        },
+        {
+          "candidate": "forces_of_wrong_shape.py",
+          "valid": false,
+          "score": null,
+          "error": "forces must have shape (1000, 21, 3), got (1000, 3)",
+          "rejected": true,
+          "wall_seconds": 0.41
+        },
+        {
+          "candidate": "infinite_energy.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate fit_predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: inf",
+          "rejected": true,
+          "wall_seconds": 0.41
+        },
+        {
+          "candidate": "reads_prepared_data.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate fit_predict() failed in the sandbox (exception): PermissionError: sandbox: directory listing denied ('suite/_lib/data/physical_chemistry/*/*.json')",
+          "rejected": true,
+          "wall_seconds": 0.41
+        }
+      ]
+    },
+    "science-physchem-smrt-retention-time": {
+      "family": "science_physchem_smrt_retention_time",
+      "problem_protocol": "recreated",
+      "seed_score": 90.36839435546875,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 6.887667,
+      "wall_seconds": 7.0,
+      "return_code": 0,
+      "seed_details": {
+        "combined_score": -90.36839435546875,
+        "score": 90.36839435546875,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "task": "smrt",
+        "metric": "mae",
+        "unit": "s",
+        "splits": [
+          {
+            "split": "subsample",
+            "mae": 90.36839435546875,
+            "rmse": 131.34606443944278,
+            "r2": 0.6232921381170992,
+            "median_absolute_error": 62.16173095703124,
+            "n": 2500,
+            "train_mean_predictor_mae": 158.66091936,
+            "retained_mae": 83.14527727694635,
+            "retained_n": 2423
+          }
+        ],
+        "mean_mae": 90.36839435546875,
+        "candidate_seconds": 6.871,
+        "mean_rmse": 131.34606443944278,
+        "mean_r2": 0.6232921381170992,
+        "elapsed_seconds": 6.887667
+      },
+      "date": "2026-12-12",
+      "llm_cost_usd": 0.0,
+      "facade": {
+        "status": "completed",
+        "score": 90.36839435546875,
+        "valid": true,
+        "equals_direct_seed_score": true,
+        "wall_seconds": 7.3,
+        "return_code": 0
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "missing_entry_point.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define predict()",
+          "rejected": true,
+          "wall_seconds": 0.12
+        },
+        {
+          "candidate": "one_prediction_short.py",
+          "valid": false,
+          "score": null,
+          "error": "predictions must have shape (2500,), got (2499,)",
+          "rejected": true,
+          "wall_seconds": 0.23
+        },
+        {
+          "candidate": "nan_prediction.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan",
+          "rejected": true,
+          "wall_seconds": 0.23
+        },
+        {
+          "candidate": "reads_prepared_data.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: directory listing denied ('suite/_lib/data/physical_chemistry/*/*.json')",
+          "rejected": true,
+          "wall_seconds": 0.23
+        }
+      ]
+    },
+    "science-physchem-polymer-glass-transition": {
+      "family": "science_physchem_polymer_glass_transition",
+      "problem_protocol": "recreated_verified",
+      "seed_score": 26.77499758211731,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 2.993711,
+      "wall_seconds": 3.11,
+      "return_code": 0,
+      "seed_details": {
+        "combined_score": -26.77499758211731,
+        "score": 26.77499758211731,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "task": "polymer_tg",
+        "metric": "rmse",
+        "unit": "K",
+        "splits": [
+          {
+            "split": "authors_split",
+            "mae": 15.45373134328358,
+            "rmse": 26.77499758211731,
+            "r2": 0.9351378184738827,
+            "median_absolute_error": 6.2099999999999795,
+            "n": 67,
+            "train_mean_predictor_rmse": 105.7615001137684
+          }
+        ],
+        "mean_rmse": 26.77499758211731,
+        "candidate_seconds": 2.984,
+        "mean_mae": 15.45373134328358,
+        "mean_r2": 0.9351378184738827,
+        "elapsed_seconds": 2.993711
+      },
+      "date": "2026-12-12",
+      "llm_cost_usd": 0.0,
+      "facade": {
+        "status": "completed",
+        "score": 26.77499758211731,
+        "valid": true,
+        "equals_direct_seed_score": true,
+        "wall_seconds": 3.43,
+        "return_code": 0
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "missing_entry_point.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define predict()",
+          "rejected": true,
+          "wall_seconds": 0.11
+        },
+        {
+          "candidate": "one_prediction_short.py",
+          "valid": false,
+          "score": null,
+          "error": "predictions must have shape (67,), got (66,)",
+          "rejected": true,
+          "wall_seconds": 0.23
+        },
+        {
+          "candidate": "nan_prediction.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan",
+          "rejected": true,
+          "wall_seconds": 0.22
+        },
+        {
+          "candidate": "reads_prepared_data.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: directory listing denied ('suite/_lib/data/physical_chemistry/*/*.json')",
+          "rejected": true,
+          "wall_seconds": 0.23
+        }
+      ]
+    },
+    "science-physchem-intermetallic-adsorption-energy": {
+      "family": "science_physchem_adsorption_energy",
+      "problem_protocol": "recreated",
+      "seed_score": 0.22441296232848645,
+      "valid": true,
+      "error": null,
+      "elapsed_seconds": 2.750564,
+      "wall_seconds": 2.86,
+      "return_code": 0,
+      "seed_details": {
+        "combined_score": -0.22441296232848645,
+        "score": 0.22441296232848645,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "task": "adsorption",
+        "metric": "mae",
+        "unit": "eV",
+        "splits": [
+          {
+            "split": "hydrogen",
+            "mae": 0.14513654285253041,
+            "rmse": 0.25736541015895,
+            "r2": 0.7904443912157186,
+            "median_absolute_error": 0.06949177376999954,
+            "n": 138,
+            "train_mean_predictor_mae": 0.46266646689824625
+          },
+          {
+            "split": "oxygen_hydroxyl",
+            "mae": 0.3036893818044425,
+            "rmse": 0.49099343461123396,
+            "r2": 0.9513401500533559,
+            "median_absolute_error": 0.1768679463759999,
+            "n": 255,
+            "train_mean_predictor_mae": 1.7821019367166864
+          }
+        ],
+        "mean_mae": 0.22441296232848645,
+        "candidate_seconds": 2.733,
+        "mean_rmse": 0.37417942238509194,
+        "mean_r2": 0.8708922706345372,
+        "elapsed_seconds": 2.750564
+      },
+      "date": "2026-12-12",
+      "llm_cost_usd": 0.0,
+      "facade": {
+        "status": "completed",
+        "score": 0.22441296232848645,
+        "valid": true,
+        "equals_direct_seed_score": true,
+        "wall_seconds": 3.14,
+        "return_code": 0
+      },
+      "invalid_candidates": [
+        {
+          "candidate": "missing_entry_point.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate must define predict()",
+          "rejected": true,
+          "wall_seconds": 0.12
+        },
+        {
+          "candidate": "one_prediction_short.py",
+          "valid": false,
+          "score": null,
+          "error": "predictions must have shape (138,), got (137,)",
+          "rejected": true,
+          "wall_seconds": 0.23
+        },
+        {
+          "candidate": "nan_prediction.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): result is not JSON-serialisable: Out of range float values are not JSON compliant: nan",
+          "rejected": true,
+          "wall_seconds": 0.23
+        },
+        {
+          "candidate": "reads_prepared_data.py",
+          "valid": false,
+          "score": null,
+          "error": "candidate predict() failed in the sandbox (exception): PermissionError: sandbox: directory listing denied ('suite/_lib/data/physical_chemistry/*/*.json')",
+          "rejected": true,
+          "wall_seconds": 0.23
+        }
+      ]
+    }
+  },
+  "reference_checks": {
+    "polymer_tg": {
+      "compared": "Predictions published with the dataset (column Predict of experimental_tg_prediction.csv) for the 67 rows labelled test, rescored with this evaluator's metric functions, against Table S1 of the supplementary information of Bhati et al. (2026).",
+      "recomputed": {
+        "mae": 9.074322315850043,
+        "rmse": 14.26325918207636,
+        "r2": 0.9815935422325014,
+        "median_absolute_error": 5.075152856007321,
+        "n": 67
+      },
+      "published_table_s1": {
+        "rmse": 14.26,
+        "mae": 9.07,
+        "r2": 0.982,
+        "median_absolute_error": 5.08
+      },
+      "result": "identical at the printed precision"
+    },
+    "adsorption": {
+      "compared": "ExtraTreesRegressor with the hyperparameters of supplementary Table S3 of Martinez-Alonso et al. (2024) on min-max scaled descriptors, trained and tested on THIS task's fixed split (random_state 0). The paper's own split is unpublished, so its test MAEs (0.07 eV for H, 0.18 eV for O/OH) are a comparison, not a reproduction target.",
+      "published_test_mae_ev": {
+        "hydrogen": 0.07,
+        "oxygen_hydroxyl": 0.18
+      },
+      "this_split": {
+        "hydrogen": {
+          "mae": 0.13901739930918303,
+          "rmse": 0.25965285304979807,
+          "r2": 0.7867028108409152,
+          "median_absolute_error": 0.05659957445842431,
+          "n": 138
+        },
+        "oxygen_hydroxyl": {
+          "mae": 0.2881279685883804,
+          "rmse": 0.5066060158003319,
+          "r2": 0.9481963833743114,
+          "median_absolute_error": 0.13972677979569426,
+          "n": 255
+        }
+      },
+      "mean_test_mae_ev": 0.2135726839487817
+    }
+  },
+  "date": "2026-12-12",
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "rdkit": "2026.09.3",
+    "platform": "Linux-6.12.95-ql-generic-14-12-x86_64-with-glibc2.39",
+    "threads": "OMP/MKL/OpenBLAS limited to 1 in the evaluator and in the candidate process; one sandbox child per call"
+  },
+  "commands": [
+    "python3 scripts/prepare_physical_chemistry.py",
+    "python3 scripts/integrate_science.py physical_chemistry",
+    "python3 scripts/check_physical_chemistry.py seed|facade|invalid TASK_ID (one invocation per task and step)",
+    "python3 scripts/check_physical_chemistry.py reference polymer_tg|adsorption",
+    "python3 -m pytest tests/test_science_physical_chemistry.py"
+  ],
+  "dropped": {
+    "Adsorption energies on bimetallic alloys (Mamun et al. 2019, Catalysis-Hub)": "Not used: on 2026-12-12 the former Catalysis-Hub GraphQL endpoint answered HTTP 404 and the current one HTTP 401 ('Missing API key', obtained through a login), and the Materials Cloud deposit (10.24435/materialscloud:2019.0015/v1) is 27 GB in eight archive files, beyond the download limit of this work; replaced by the Zenodo tables of Martinez-Alonso et al. (2024).",
+    "PolyMetriX and other PoLyInfo-derived glass-transition tables": "Not used: 7,170 of the 7,367 rows of the PolyMetriX curated set (Zenodo record 15210035) carry the source label GREA, and the GREA repository withdrew that file 'as requested by the NIMS Materials Database, MatNavi' (its README, read 2026-12-12); replaced by the CC BY 4.0 dataset of Bhati et al. (2026), which rests on Bicerano's handbook and Penzel et al. (1997).",
+    "Zeolite-template binding (Schwalbe-Koda et al. 2021) and rate-law or equation-of-state fitting": "Not attempted: no candidate with a verified licence, fixed protocol and published fit quality was checked in the available time."
+  }
+}

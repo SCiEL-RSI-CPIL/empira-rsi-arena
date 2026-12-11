@@ -1,0 +1,1235 @@
+{
+  "created_at": "2026-12-11T23:56:50+00:00",
+  "mode": "literature_competition_validation",
+  "scope": "Seed-program executions of the 21 packages of the collections science-chemistry_literature, science-physical_chemistry, science-competitions and kaggle-competitions, taken from autoresearch-tasks commit 96db69e7d4985ee7a1bc7f5378cc2becc64c5300. Each seed was run in this library's layout with tasks/run.py evaluate: one fresh interpreter per task, one thread, at most 100 seconds on a shared login node. The prepared data were derived by this library's tasks/scripts/prepare_*.py from the pinned raw downloads, without network, and every derived file was checked against its data lock. No model was called. recorded_in_source is the seed score the source library recorded for the same seed program with its own evaluator; evaluator_adaptation states what this library's evaluator.py changes relative to the source's and is checked against both files when the report is written.",
+  "source": {
+    "repository": "https://github.com/IMRUNya/autoresearch-tasks",
+    "commit": "96db69e7d4985ee7a1bc7f5378cc2becc64c5300"
+  },
+  "interpreters": {
+    "arena": {
+      "used_for": "the Python environment of the Arena checkout, which runs its scripts and tasks/run.py; pandas is not installed in it",
+      "python": "3.12.15",
+      "platform": "Linux x86_64",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "rdkit": "2026.9.2",
+      "pandas": null,
+      "psutil": "7.2.2"
+    },
+    "task_authors": {
+      "used_for": "the environment the tasks were written with; used here because the evaluators of the Kaggle tasks import pandas (kaggle_tasks.py, requirement py:pandas), which the Arena environment does not install",
+      "python": "3.12.15",
+      "platform": "Linux x86_64",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "rdkit": "2026.9.3",
+      "pandas": "3.1.2",
+      "psutil": "7.2.2"
+    }
+  },
+  "summary": {
+    "ok": 21,
+    "not_run": 0,
+    "identical_to_recorded": 21,
+    "equal_to_1e-9": 0,
+    "differs_from_recorded": 0
+  },
+  "tasks": [
+    {
+      "id": "competition-azspcs-stepping-stones-31",
+      "protocol": "recreated_verified",
+      "family": "competition_azspcs_stepping_stones",
+      "status": "ok",
+      "score": 24.0,
+      "valid": true,
+      "seconds": 0.8,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/competition_azspcs.py": "d3ff8896f1730024c474ebfc2574267d80fa43b9e2c652e5814da9d1e06eb075",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/competition-azspcs-stepping-stones-31/evaluator.py": "947281bdb2cbae5ac4765b5dcca9462bdc12a97deeb18f075e883d122b8c3407",
+        "suite/competition-azspcs-stepping-stones-31/initial_program.py": "9a80d683dcb29301e0fd0224039ed2f9e3383de0ef734ec64c78a4b95523140b"
+      },
+      "candidate_sha256": "9a80d683dcb29301e0fd0224039ed2f9e3383de0ef734ec64c78a4b95523140b",
+      "evaluator_sha256": "947281bdb2cbae5ac4765b5dcca9462bdc12a97deeb18f075e883d122b8c3407",
+      "prepared_data_sha256": {},
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": 24.0,
+        "score": 24.0,
+        "direction": "maximize",
+        "valid": true,
+        "error": null,
+        "best_known": 277,
+        "beats_best_known": false,
+        "n": 31,
+        "largest": 24,
+        "filled_cells": 54,
+        "verification": "exact_neighbour_sums",
+        "elapsed_seconds": 0.051578
+      },
+      "recorded_in_source": {
+        "score": 24.0,
+        "receipt": "validation/competitions-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "947281bdb2cbae5ac4765b5dcca9462bdc12a97deeb18f075e883d122b8c3407",
+        "change": "none: a construction task, whose candidate function is called in the evaluator's process by design (runtime.run), as in the other construction tasks of this library; the file is identical to the source's"
+      },
+      "finished_at": "2026-12-11T23:37:37.296054+00:00"
+    },
+    {
+      "id": "competition-azspcs-topswops-97",
+      "protocol": "recreated_verified",
+      "family": "competition_azspcs_topswops",
+      "status": "ok",
+      "score": 756.0,
+      "valid": true,
+      "seconds": 0.9,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/competition_azspcs.py": "d3ff8896f1730024c474ebfc2574267d80fa43b9e2c652e5814da9d1e06eb075",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/competition-azspcs-topswops-97/evaluator.py": "8286b3c9485dab04aeae1e4a2bc72e7d0059a06246312aa61ea3a3799b38119a",
+        "suite/competition-azspcs-topswops-97/initial_program.py": "00d5e993b8d52849ebb79cc1868a7820fb7ed9058c4a4303a30b90039ff1a4af"
+      },
+      "candidate_sha256": "00d5e993b8d52849ebb79cc1868a7820fb7ed9058c4a4303a30b90039ff1a4af",
+      "evaluator_sha256": "8286b3c9485dab04aeae1e4a2bc72e7d0059a06246312aa61ea3a3799b38119a",
+      "prepared_data_sha256": {},
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": 756.0,
+        "score": 756.0,
+        "direction": "maximize",
+        "valid": true,
+        "error": null,
+        "best_known": 15008,
+        "beats_best_known": false,
+        "n": 97,
+        "reversals": 756,
+        "verification": "exact_simulation",
+        "elapsed_seconds": 0.171516
+      },
+      "recorded_in_source": {
+        "score": 756.0,
+        "receipt": "validation/competitions-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "8286b3c9485dab04aeae1e4a2bc72e7d0059a06246312aa61ea3a3799b38119a",
+        "change": "none: a construction task, whose candidate function is called in the evaluator's process by design (runtime.run), as in the other construction tasks of this library; the file is identical to the source's"
+      },
+      "finished_at": "2026-12-11T23:37:37.398235+00:00"
+    },
+    {
+      "id": "competition-cgshop-2021-motion-planning-small-free-001",
+      "protocol": "recreated_verified",
+      "family": "competition_cgshop_motion_planning",
+      "status": "ok",
+      "score": 2264.0,
+      "valid": true,
+      "seconds": 0.8,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/competition_azspcs.py": "d3ff8896f1730024c474ebfc2574267d80fa43b9e2c652e5814da9d1e06eb075",
+        "suite/_lib/autoresearch_suite/competition_cgshop.py": "e818204e73ee77c3f29ada25abd9e0bc27f6730936f2ca698146686916bd811f",
+        "suite/_lib/autoresearch_suite/competition_data.py": "4d656731251522ffe29f1dd0590786188a40fe980ac73155dc18cc50f81602cd",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/competition-cgshop-2021-motion-planning-small-free-001/evaluator.py": "20c2e69381db9359f6e78e5a20db160a9c3399cfedcdc24f7ff7a2f78f78ba8d",
+        "suite/competition-cgshop-2021-motion-planning-small-free-001/initial_program.py": "b590f1e3f154ba956bc05e312726193b504f9e00ec1616a82a16ae458d66da9b"
+      },
+      "candidate_sha256": "b590f1e3f154ba956bc05e312726193b504f9e00ec1616a82a16ae458d66da9b",
+      "evaluator_sha256": "20c2e69381db9359f6e78e5a20db160a9c3399cfedcdc24f7ff7a2f78f78ba8d",
+      "prepared_data_sha256": {
+        "data/competitions/cgshop2021_small_free_001_10x10_40_40.json": "55c5b23f208319de06082e52c56c1b83b586aec6fab68501ec254ee65c2498fc"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -2264.0,
+        "score": 2264.0,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "instance": "small_free_001_10x10_40_40",
+        "best_known": 268,
+        "beats_best_known": false,
+        "makespan": 2264,
+        "distance": 2264,
+        "robots": 40,
+        "verification": "exact_step_simulation",
+        "elapsed_seconds": 0.011622
+      },
+      "recorded_in_source": {
+        "score": 2264.0,
+        "receipt": "validation/competitions-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "20c2e69381db9359f6e78e5a20db160a9c3399cfedcdc24f7ff7a2f78f78ba8d",
+        "change": "none: a construction task, whose candidate function is called in the evaluator's process by design (runtime.run), as in the other construction tasks of this library; the file is identical to the source's"
+      },
+      "finished_at": "2026-12-11T23:37:37.247702+00:00"
+    },
+    {
+      "id": "competition-cgshop-2022-plane-partition-rvisp3499",
+      "protocol": "recreated_verified",
+      "family": "competition_cgshop_plane_partition",
+      "status": "ok",
+      "score": 47.0,
+      "valid": true,
+      "seconds": 3.1,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/competition_azspcs.py": "d3ff8896f1730024c474ebfc2574267d80fa43b9e2c652e5814da9d1e06eb075",
+        "suite/_lib/autoresearch_suite/competition_cgshop.py": "e818204e73ee77c3f29ada25abd9e0bc27f6730936f2ca698146686916bd811f",
+        "suite/_lib/autoresearch_suite/competition_data.py": "4d656731251522ffe29f1dd0590786188a40fe980ac73155dc18cc50f81602cd",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/competition-cgshop-2022-plane-partition-rvisp3499/evaluator.py": "a8906e52e42c85893a60cec06a8ce4a2300cdb8d5460957cb41075bc8af6ae4a",
+        "suite/competition-cgshop-2022-plane-partition-rvisp3499/initial_program.py": "d042c0609332aa1a142054f923af76ac23e813c396b51c8c457e08396692aac9"
+      },
+      "candidate_sha256": "d042c0609332aa1a142054f923af76ac23e813c396b51c8c457e08396692aac9",
+      "evaluator_sha256": "a8906e52e42c85893a60cec06a8ce4a2300cdb8d5460957cb41075bc8af6ae4a",
+      "prepared_data_sha256": {
+        "data/competitions/cgshop2022_rvisp3499.json": "da4e36dc4de7b37900208af7aa26807445ab36db7e040cd786da85eadbd849c0"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -47.0,
+        "score": 47.0,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "instance": "rvisp3499",
+        "best_known": 32,
+        "beats_best_known": false,
+        "colors": 47,
+        "edges": 3499,
+        "pairs_checked": 316838,
+        "largest_class": 409,
+        "verification": "exact_pairwise_intersection",
+        "elapsed_seconds": 2.342553
+      },
+      "recorded_in_source": {
+        "score": 47.0,
+        "receipt": "validation/competitions-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "a8906e52e42c85893a60cec06a8ce4a2300cdb8d5460957cb41075bc8af6ae4a",
+        "change": "none: a construction task, whose candidate function is called in the evaluator's process by design (runtime.run), as in the other construction tasks of this library; the file is identical to the source's"
+      },
+      "finished_at": "2026-12-11T23:37:40.354241+00:00"
+    },
+    {
+      "id": "competition-m4-weekly",
+      "protocol": "recreated_verified",
+      "family": "competition_m4_forecast",
+      "status": "ok",
+      "score": 1.0,
+      "valid": true,
+      "seconds": 1.1,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/competition_data.py": "4d656731251522ffe29f1dd0590786188a40fe980ac73155dc18cc50f81602cd",
+        "suite/_lib/autoresearch_suite/competition_predict.py": "22dcde42d8684208b57fd53359f25cf146b2b4ee033047a67b76baea6396de83",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/competition-m4-weekly/evaluator.py": "db0c2cb5c88b14f86e116e5487fdf09f5e33a365abaf235df8731f6753eeb0d8",
+        "suite/competition-m4-weekly/initial_program.py": "8fbdedf35683418d5fbc7833e58ea4be66fbc56fce69e354ac880ea191a907ed"
+      },
+      "candidate_sha256": "8fbdedf35683418d5fbc7833e58ea4be66fbc56fce69e354ac880ea191a907ed",
+      "evaluator_sha256": "db0c2cb5c88b14f86e116e5487fdf09f5e33a365abaf235df8731f6753eeb0d8",
+      "prepared_data_sha256": {
+        "data/competitions/m4_weekly.json": "baff8b948cd7f2baa1558d6af6f45607ced7a51317b610a61512dd294c6e7dc8"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -1.0,
+        "score": 1.0,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "subset": "Weekly",
+        "best_known": 0.7385331263562365,
+        "beats_best_known": false,
+        "owa": 1.0,
+        "smape": 9.161286913981996,
+        "mase": 2.7772949931974846,
+        "naive2_smape": 9.161286913981996,
+        "naive2_mase": 2.7772949931974846,
+        "series": 359,
+        "horizon": 13,
+        "verification": "held_out_test_values",
+        "elapsed_seconds": 0.333425
+      },
+      "recorded_in_source": {
+        "score": 1.0,
+        "receipt": "validation/competitions-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "a8db1fe6d86a25397df34c5c01013d241a9f850fe525965fb3ac2abd46edc593",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged."
+      },
+      "finished_at": "2026-12-11T23:37:38.386261+00:00"
+    },
+    {
+      "id": "competition-pace-2018-steiner-tree-095",
+      "protocol": "recreated",
+      "family": "competition_pace_steiner_tree",
+      "status": "ok",
+      "score": 383.0,
+      "valid": true,
+      "seconds": 0.8,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/competition_azspcs.py": "d3ff8896f1730024c474ebfc2574267d80fa43b9e2c652e5814da9d1e06eb075",
+        "suite/_lib/autoresearch_suite/competition_data.py": "4d656731251522ffe29f1dd0590786188a40fe980ac73155dc18cc50f81602cd",
+        "suite/_lib/autoresearch_suite/competition_pace.py": "813e2d110f2ea5f8fb1183f75410c93822557c22ca8a3fb506871d0e54b59794",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/competition-pace-2018-steiner-tree-095/evaluator.py": "945a46fd27bcc50dc621dee8e07429dc6b32e67427fa0b7fd3b28a2aae80625e",
+        "suite/competition-pace-2018-steiner-tree-095/initial_program.py": "9e1c5a63882d9d7a202a2b8b587ff21a1319b664c2358ecabad87fa791047316"
+      },
+      "candidate_sha256": "9e1c5a63882d9d7a202a2b8b587ff21a1319b664c2358ecabad87fa791047316",
+      "evaluator_sha256": "945a46fd27bcc50dc621dee8e07429dc6b32e67427fa0b7fd3b28a2aae80625e",
+      "prepared_data_sha256": {
+        "data/competitions/pace2018_track3_instance095.gr": "71498db7f1145d1bcc21a09ddb8e2a2628282b196651aa15ee372d7e91599c94"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -383.0,
+        "score": 383.0,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "instance": "instance095",
+        "best_known": 292,
+        "beats_best_known": false,
+        "weight": 383,
+        "tree_edges": 383,
+        "tree_vertices": 384,
+        "terminals": 256,
+        "verification": "exact_tree_and_weight",
+        "elapsed_seconds": 0.07046
+      },
+      "recorded_in_source": {
+        "score": 383.0,
+        "receipt": "validation/competitions-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "945a46fd27bcc50dc621dee8e07429dc6b32e67427fa0b7fd3b28a2aae80625e",
+        "change": "none: a construction task, whose candidate function is called in the evaluator's process by design (runtime.run), as in the other construction tasks of this library; the file is identical to the source's"
+      },
+      "finished_at": "2026-12-11T23:37:38.251046+00:00"
+    },
+    {
+      "id": "competition-sampl6-logp",
+      "protocol": "recreated_verified",
+      "family": "competition_sampl_logp",
+      "status": "ok",
+      "score": 0.5180765830366296,
+      "valid": true,
+      "seconds": 0.9,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/competition_data.py": "4d656731251522ffe29f1dd0590786188a40fe980ac73155dc18cc50f81602cd",
+        "suite/_lib/autoresearch_suite/competition_predict.py": "22dcde42d8684208b57fd53359f25cf146b2b4ee033047a67b76baea6396de83",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/competition-sampl6-logp/evaluator.py": "a081b823732ec333588d7a858a38139f1413463a0ca6c019e06008e691e095b2",
+        "suite/competition-sampl6-logp/initial_program.py": "857420d8b15743a9fc4086ffe5efd484bf0162e536a936849bb6abbf029339a6"
+      },
+      "candidate_sha256": "857420d8b15743a9fc4086ffe5efd484bf0162e536a936849bb6abbf029339a6",
+      "evaluator_sha256": "a081b823732ec333588d7a858a38139f1413463a0ca6c019e06008e691e095b2",
+      "prepared_data_sha256": {
+        "data/competitions/sampl6_logp.json": "60b41a38f7a02d5a83b61e5bd1479f34f6f1d1c026bbeaebb66ab3748ce28d90"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -0.5180765830366296,
+        "score": 0.5180765830366296,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "challenge": "SAMPL6 Part II log P",
+        "best_known": 0.3844476557348217,
+        "beats_best_known": false,
+        "rmse": 0.5180765830366296,
+        "mae": 0.408803636363637,
+        "mean_error": 0.20409454545454644,
+        "molecules": 11,
+        "verification": "held_out_measurements",
+        "elapsed_seconds": 0.172901
+      },
+      "recorded_in_source": {
+        "score": 0.5180765830366296,
+        "receipt": "validation/competitions-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "d80b5edf81a61c10b25013292be6e412e41707ec0062faa8a4165ad469d92bc6",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged."
+      },
+      "finished_at": "2026-12-11T23:37:39.193577+00:00"
+    },
+    {
+      "id": "competition-sampl7-logp",
+      "protocol": "recreated_verified",
+      "family": "competition_sampl_logp",
+      "status": "ok",
+      "score": 0.8518192854121114,
+      "valid": true,
+      "seconds": 0.9,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/competition_data.py": "4d656731251522ffe29f1dd0590786188a40fe980ac73155dc18cc50f81602cd",
+        "suite/_lib/autoresearch_suite/competition_predict.py": "22dcde42d8684208b57fd53359f25cf146b2b4ee033047a67b76baea6396de83",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/competition-sampl7-logp/evaluator.py": "0a6650c0314ec39ecb3197a3dc24ff498541021f36fdfb621900cd61e053a3fa",
+        "suite/competition-sampl7-logp/initial_program.py": "857420d8b15743a9fc4086ffe5efd484bf0162e536a936849bb6abbf029339a6"
+      },
+      "candidate_sha256": "857420d8b15743a9fc4086ffe5efd484bf0162e536a936849bb6abbf029339a6",
+      "evaluator_sha256": "0a6650c0314ec39ecb3197a3dc24ff498541021f36fdfb621900cd61e053a3fa",
+      "prepared_data_sha256": {
+        "data/competitions/sampl7_logp.json": "3c75b21ec914ea3e0a1e8ff97f96584313dc54eaff29f0cf2fb3f940d6e6a4a8"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -0.8518192854121114,
+        "score": 0.8518192854121114,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "challenge": "SAMPL7 log P",
+        "best_known": 0.4925536426716291,
+        "beats_best_known": false,
+        "rmse": 0.8518192854121114,
+        "mae": 0.7066045454545457,
+        "mean_error": -0.5005681818181817,
+        "molecules": 22,
+        "verification": "held_out_measurements",
+        "elapsed_seconds": 0.178222
+      },
+      "recorded_in_source": {
+        "score": 0.8518192854121114,
+        "receipt": "validation/competitions-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "68fda73713c8387e9d892596e147fb8108a74076041a27a9a0460123196e1589",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged."
+      },
+      "finished_at": "2026-12-11T23:37:39.329944+00:00"
+    },
+    {
+      "id": "kaggle-bike-sharing-demand",
+      "protocol": "recreated",
+      "family": "kaggle_bike_sharing_demand",
+      "status": "ok",
+      "score": 0.4368697603792568,
+      "valid": true,
+      "seconds": 4.1,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/kaggle_data.py": "69a590ffc45ab7dea1497bc70ac58a38efddc7d99942f1696acabe311dd726f8",
+        "suite/_lib/autoresearch_suite/kaggle_sandbox.py": "17e419d386f5b85262f3d1ddc2b1505d967378b24ef29abacef06a4dba148e53",
+        "suite/_lib/autoresearch_suite/kaggle_tasks.py": "93b3f4c3753d7230234ba5ed7c768e8c0bd680568714b4d3488037c4aba6d0ec",
+        "suite/_lib/autoresearch_suite/kaggle_worker.py": "4ba028532b8cc03cb651428e4fa0ad29e7c56338dd5c77d4a1e87795af4df241",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/kaggle-bike-sharing-demand/evaluator.py": "a9bcff821a48d58374a5f0ae806cf9426a8b5e0da13a0ebaf5cd36fab9301b88",
+        "suite/kaggle-bike-sharing-demand/initial_program.py": "eadeade0fe2ba89a528cd19f6c131d252cab99b78e11b4a743bb045bbc7d1c42"
+      },
+      "candidate_sha256": "eadeade0fe2ba89a528cd19f6c131d252cab99b78e11b4a743bb045bbc7d1c42",
+      "evaluator_sha256": "a9bcff821a48d58374a5f0ae806cf9426a8b5e0da13a0ebaf5cd36fab9301b88",
+      "prepared_data_sha256": {
+        "data/kaggle/bike/public/train.csv": "6120ad04ff813506f7531d5a26e28fd82f6117c1460e81f973cdafe284c8632c",
+        "data/kaggle/bike/public/test.csv": "547a1f18f4a11637acb8a38f41e05331ef3d23e5d801607752bbee341156b00e",
+        "data/kaggle/bike/private/test_labels.csv": "371481ae3a07b567cfcb1b5f2399f999add8fb23f5ef957d7b886e729071d803"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -0.4368697603792568,
+        "score": 0.4368697603792568,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "metric": "RMSLE",
+        "test_hours": 6493,
+        "fit_predict_seconds": 1.638,
+        "load_seconds": 0.437,
+        "os_sandbox": "linux-namespaces",
+        "threads": 1,
+        "elapsed_seconds": 2.133451
+      },
+      "recorded_in_source": {
+        "score": 0.4368697603792568,
+        "receipt": "validation/kaggle-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "task_authors",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "04460ba79276d6cd1dc5b04ff635dca9a878519ad48a5ceb8d319a92ce15f257",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (the time budget starts before the candidate's source is executed)."
+      },
+      "finished_at": "2026-12-11T23:37:43.294516+00:00"
+    },
+    {
+      "id": "kaggle-champs-scalar-coupling",
+      "protocol": "recreated",
+      "family": "kaggle_champs_scalar_coupling",
+      "status": "ok",
+      "score": 0.7701495860630224,
+      "valid": true,
+      "seconds": 5.8,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/kaggle_data.py": "69a590ffc45ab7dea1497bc70ac58a38efddc7d99942f1696acabe311dd726f8",
+        "suite/_lib/autoresearch_suite/kaggle_sandbox.py": "17e419d386f5b85262f3d1ddc2b1505d967378b24ef29abacef06a4dba148e53",
+        "suite/_lib/autoresearch_suite/kaggle_tasks.py": "93b3f4c3753d7230234ba5ed7c768e8c0bd680568714b4d3488037c4aba6d0ec",
+        "suite/_lib/autoresearch_suite/kaggle_worker.py": "4ba028532b8cc03cb651428e4fa0ad29e7c56338dd5c77d4a1e87795af4df241",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/kaggle-champs-scalar-coupling/evaluator.py": "0c54f0ebef7d8b9981219596643cdb9eb48bb278717c770f157049f5beea9603",
+        "suite/kaggle-champs-scalar-coupling/initial_program.py": "a80c96e2f0f9f5fae88bf8ef81f28a97906822b26b747d469e4b53fd4195b672"
+      },
+      "candidate_sha256": "a80c96e2f0f9f5fae88bf8ef81f28a97906822b26b747d469e4b53fd4195b672",
+      "evaluator_sha256": "0c54f0ebef7d8b9981219596643cdb9eb48bb278717c770f157049f5beea9603",
+      "prepared_data_sha256": {
+        "data/kaggle/champs/public/train.npz": "0c78626ad94aa1c048944f5b1ec929fd1f581f2e1875a05cc0c5f62d2507bd59",
+        "data/kaggle/champs/public/test.npz": "aa6ea8a53b9563f3b542774a125332a02c72c18350b7dae8fc1b4b88ba4194cf",
+        "data/kaggle/champs/private/test_labels.npz": "6527059e05357bb16dce1207fd5c84f6bfba135a9f1047bfaf49ed303789be5f"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -0.7701495860630224,
+        "score": 0.7701495860630224,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "metric": "mean over coupling types of log(MAE)",
+        "test_couplings": 463822,
+        "fit_predict_seconds": 1.143,
+        "load_seconds": 0.505,
+        "os_sandbox": "linux-namespaces",
+        "threads": 1,
+        "elapsed_seconds": 3.767411
+      },
+      "recorded_in_source": {
+        "score": 0.7701495860630224,
+        "receipt": "validation/kaggle-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "task_authors",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "5c2318e84596ab08828e1b66c285f14736a59b1fb7f9b100fe137d2df91dbdfe",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (the time budget starts before the candidate's source is executed)."
+      },
+      "finished_at": "2026-12-11T23:37:45.140460+00:00"
+    },
+    {
+      "id": "kaggle-forest-cover-type-kernels-only",
+      "protocol": "recreated",
+      "family": "kaggle_forest_cover_type",
+      "status": "ok",
+      "score": 0.7549956528807616,
+      "valid": true,
+      "seconds": 9.5,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/kaggle_data.py": "69a590ffc45ab7dea1497bc70ac58a38efddc7d99942f1696acabe311dd726f8",
+        "suite/_lib/autoresearch_suite/kaggle_sandbox.py": "17e419d386f5b85262f3d1ddc2b1505d967378b24ef29abacef06a4dba148e53",
+        "suite/_lib/autoresearch_suite/kaggle_tasks.py": "93b3f4c3753d7230234ba5ed7c768e8c0bd680568714b4d3488037c4aba6d0ec",
+        "suite/_lib/autoresearch_suite/kaggle_worker.py": "4ba028532b8cc03cb651428e4fa0ad29e7c56338dd5c77d4a1e87795af4df241",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/kaggle-forest-cover-type-kernels-only/evaluator.py": "e565311a2ce4db2bd43410a1d772f65b31810fbb679736a5b14810e3b88ab238",
+        "suite/kaggle-forest-cover-type-kernels-only/initial_program.py": "99a6775f51b1280e39f72be5d8ef606c523f488a1d9c35e89a087e059950e3a8"
+      },
+      "candidate_sha256": "99a6775f51b1280e39f72be5d8ef606c523f488a1d9c35e89a087e059950e3a8",
+      "evaluator_sha256": "e565311a2ce4db2bd43410a1d772f65b31810fbb679736a5b14810e3b88ab238",
+      "prepared_data_sha256": {
+        "data/kaggle/covertype/public/train.npz": "e17be65f0b7bc19f10a78f01b8887a62eb8084295337fddf1e1e949a83765497",
+        "data/kaggle/covertype/public/test.npz": "46e6ddb432733cee48ce82debad132f3ceb16f977b6c0bf630a739a32e912852",
+        "data/kaggle/covertype/private/test_labels.npz": "4c9a29bdf1782204619af23130c79f6571413b5537cc8ccae0ba67e70e2b8bcf"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": 0.7549956528807616,
+        "score": 0.7549956528807616,
+        "direction": "maximize",
+        "valid": true,
+        "error": null,
+        "metric": "classification accuracy",
+        "test_records": 565892,
+        "fit_predict_seconds": 7.139,
+        "load_seconds": 0.459,
+        "os_sandbox": "linux-namespaces",
+        "threads": 1,
+        "elapsed_seconds": 7.65577
+      },
+      "recorded_in_source": {
+        "score": 0.7549956528807616,
+        "receipt": "validation/kaggle-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "task_authors",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "bdc7252b9dd806c9312921f44c3a62fc4a233db9050d56bef544999b8e7c91d1",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (the time budget starts before the candidate's source is executed)."
+      },
+      "finished_at": "2026-12-11T23:37:49.919141+00:00"
+    },
+    {
+      "id": "kaggle-lmsys-chatbot-arena",
+      "protocol": "recreated",
+      "family": "kaggle_lmsys_chatbot_arena",
+      "status": "ok",
+      "score": 1.0600676345544051,
+      "valid": true,
+      "seconds": 9.0,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/kaggle_data.py": "69a590ffc45ab7dea1497bc70ac58a38efddc7d99942f1696acabe311dd726f8",
+        "suite/_lib/autoresearch_suite/kaggle_sandbox.py": "17e419d386f5b85262f3d1ddc2b1505d967378b24ef29abacef06a4dba148e53",
+        "suite/_lib/autoresearch_suite/kaggle_tasks.py": "93b3f4c3753d7230234ba5ed7c768e8c0bd680568714b4d3488037c4aba6d0ec",
+        "suite/_lib/autoresearch_suite/kaggle_worker.py": "4ba028532b8cc03cb651428e4fa0ad29e7c56338dd5c77d4a1e87795af4df241",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/kaggle-lmsys-chatbot-arena/evaluator.py": "e46f9b776b4322bf316f6a9cbf9ce84f4240d7eb59fe645f990cbc7a4ec1085e",
+        "suite/kaggle-lmsys-chatbot-arena/initial_program.py": "4a541cb90693060a1654b8393d6237f93de23abb45b706ee6818cd98f606806a"
+      },
+      "candidate_sha256": "4a541cb90693060a1654b8393d6237f93de23abb45b706ee6818cd98f606806a",
+      "evaluator_sha256": "e46f9b776b4322bf316f6a9cbf9ce84f4240d7eb59fe645f990cbc7a4ec1085e",
+      "prepared_data_sha256": {
+        "data/kaggle/lmsys/public/train.csv": "ace3cec2506145986dbeecccd871b321249f0dce1a7f6e317815f8129e954582",
+        "data/kaggle/lmsys/public/test.csv": "2ba78f2e0a2c8a9100144d5d7c1f91a4edb855866aac617b7528c3f8918a29a4",
+        "data/kaggle/lmsys/private/test_labels.csv": "79532f82bef823f1ea94fdc15604fe3699e49e70e8ffd8075f940b3f5f433f19"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -1.0600676345544051,
+        "score": 1.0600676345544051,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "metric": "multi-class log loss",
+        "test_rows": 5748,
+        "fit_predict_seconds": 3.794,
+        "load_seconds": 1.071,
+        "os_sandbox": "linux-namespaces",
+        "threads": 1,
+        "elapsed_seconds": 6.928689
+      },
+      "recorded_in_source": {
+        "score": 1.0600676345544051,
+        "receipt": "validation/kaggle-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "task_authors",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "055cce36f191acef9a865b3f2b50675de17800781057ada648c070376a9a80ac",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (the time budget starts before the candidate's source is executed)."
+      },
+      "finished_at": "2026-12-11T23:37:52.307053+00:00"
+    },
+    {
+      "id": "science-chemlit-deoxyfluorination-yield-new-alcohols",
+      "protocol": "recreated",
+      "family": "science_chemlit_deoxyfluorination",
+      "status": "ok",
+      "score": 29.468425085160696,
+      "valid": true,
+      "seconds": 6.1,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/chemlit_common.py": "390bcbf8d9da36493250242097a6532177698db8dfcef82b51792c5915321a77",
+        "suite/_lib/autoresearch_suite/chemlit_reactions.py": "d724026a70b1b013b8f3cdba4ade799a5c891da66e77eaca9fc5793cad9eb31b",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/science-chemlit-deoxyfluorination-yield-new-alcohols/evaluator.py": "c4bf97a2eedcea20887ee67abdd08a7b257d7eda4ee57b527d28ea51c9885a1d",
+        "suite/science-chemlit-deoxyfluorination-yield-new-alcohols/initial_program.py": "0321118e9ffd760c1e384a00e710b0cb75c406face97b920a586f4ab7dfe16c8"
+      },
+      "candidate_sha256": "0321118e9ffd760c1e384a00e710b0cb75c406face97b920a586f4ab7dfe16c8",
+      "evaluator_sha256": "c4bf97a2eedcea20887ee67abdd08a7b257d7eda4ee57b527d28ea51c9885a1d",
+      "prepared_data_sha256": {
+        "data/chemistry_literature/deoxyfluorination.json": "3da909e25d8040b30335e3e2cb1385cb3e813af225ddfb7aa34d0b52e9e3e1b7"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -29.468425085160696,
+        "score": 29.468425085160696,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 29.468425085160696,
+        "mae": 22.41597928571429,
+        "r2": -0.602979021618784,
+        "pearson_r": 0.46642765687969556,
+        "spearman_rho": 0.4395435803389056,
+        "mean_signed_error": -19.393540952380953,
+        "n": 100,
+        "metric": "rmse",
+        "unit": "percent",
+        "dataset": "deoxyfluorination",
+        "n_train": 640,
+        "train_mean_predictor_rmse": 32.31876244923372,
+        "elapsed_seconds": 5.346721
+      },
+      "recorded_in_source": {
+        "score": 29.468425085160696,
+        "receipt": "validation/chemistry-literature-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "8469fddc53dacd4eaf0b6926e51e501f3f507e70eeffdd68363d73b3af652364",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (pandas is importable only where the environment provides it)."
+      },
+      "finished_at": "2026-12-11T23:37:51.249327+00:00"
+    },
+    {
+      "id": "science-chemlit-esol-aqueous-solubility",
+      "protocol": "recreated",
+      "family": "science_chemlit_esol",
+      "status": "ok",
+      "score": 0.9213585137663233,
+      "valid": true,
+      "seconds": 31.9,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/chemlit_common.py": "390bcbf8d9da36493250242097a6532177698db8dfcef82b51792c5915321a77",
+        "suite/_lib/autoresearch_suite/chemlit_property.py": "282000b76f0dddb441b16802b70010f2b5d26c3274b7df3fc78ae000c7a2bc34",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/science-chemlit-esol-aqueous-solubility/evaluator.py": "a18877c7effdd6646ce171b7d30200fa2acf25ba468c28d80f6287dc03364fda",
+        "suite/science-chemlit-esol-aqueous-solubility/initial_program.py": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457"
+      },
+      "candidate_sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+      "evaluator_sha256": "a18877c7effdd6646ce171b7d30200fa2acf25ba468c28d80f6287dc03364fda",
+      "prepared_data_sha256": {
+        "data/chemistry_literature/esol.json": "7d5ba3ee5ba698b51ac334c64c0661434eef35ea6093708a062d96d3387a07b2"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -0.9213585137663233,
+        "score": 0.9213585137663233,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 0.9213585137663233,
+        "mae": 0.6893422914555893,
+        "r2": 0.8066798542371539,
+        "pearson_r": 0.9009497396938273,
+        "spearman_rho": 0.8904750164027201,
+        "mean_signed_error": 0.03355448125633222,
+        "n": 1128,
+        "metric": "rmse",
+        "unit": "log10(mol/L)",
+        "dataset": "esol",
+        "n_folds": 5,
+        "train_mean_predictor_rmse": 2.0964325197085643,
+        "elapsed_seconds": 31.162933
+      },
+      "recorded_in_source": {
+        "score": 0.9213585137663233,
+        "receipt": "validation/chemistry-literature-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "4aab58a7cf4eeb2702cffc5d1b2396801801926b2141fe351313e39b20b9c275",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (pandas is importable only where the environment provides it)."
+      },
+      "finished_at": "2026-12-11T23:38:21.885106+00:00"
+    },
+    {
+      "id": "science-chemlit-freesolv-hydration-free-energy",
+      "protocol": "recreated_verified",
+      "family": "science_chemlit_freesolv",
+      "status": "ok",
+      "score": 2.1083383411952887,
+      "valid": true,
+      "seconds": 17.4,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/chemlit_common.py": "390bcbf8d9da36493250242097a6532177698db8dfcef82b51792c5915321a77",
+        "suite/_lib/autoresearch_suite/chemlit_property.py": "282000b76f0dddb441b16802b70010f2b5d26c3274b7df3fc78ae000c7a2bc34",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/science-chemlit-freesolv-hydration-free-energy/evaluator.py": "d7426a70e65a36a31665cba0bb21c66b21cb3413f441f79eda448cd61c4b8575",
+        "suite/science-chemlit-freesolv-hydration-free-energy/initial_program.py": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457"
+      },
+      "candidate_sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+      "evaluator_sha256": "d7426a70e65a36a31665cba0bb21c66b21cb3413f441f79eda448cd61c4b8575",
+      "prepared_data_sha256": {
+        "data/chemistry_literature/freesolv.json": "15a433717b782a145b3a3d8932845c209e38e97f4af4f65cfaf5423050555467"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -2.1083383411952887,
+        "score": 2.1083383411952887,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 2.1083383411952887,
+        "mae": 1.1890321728971962,
+        "r2": 0.6993036958846353,
+        "pearson_r": 0.8416895091886528,
+        "spearman_rho": 0.8889007466941715,
+        "mean_signed_error": 0.27727144080996885,
+        "n": 642,
+        "metric": "rmse",
+        "unit": "kcal/mol",
+        "dataset": "freesolv",
+        "n_folds": 5,
+        "train_mean_predictor_rmse": 3.846285673394727,
+        "elapsed_seconds": 16.635679
+      },
+      "recorded_in_source": {
+        "score": 2.1083383411952887,
+        "receipt": "validation/chemistry-literature-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "112a53f7974855dafb20d8cab7691c200d62bb0e31b61bb21232841d0fa83373",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (pandas is importable only where the environment provides it)."
+      },
+      "finished_at": "2026-12-11T23:38:08.682203+00:00"
+    },
+    {
+      "id": "science-chemlit-photoswitch-transition-wavelength",
+      "protocol": "recreated",
+      "family": "science_chemlit_photoswitch",
+      "status": "ok",
+      "score": 15.067090864917397,
+      "valid": true,
+      "seconds": 13.1,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/chemlit_common.py": "390bcbf8d9da36493250242097a6532177698db8dfcef82b51792c5915321a77",
+        "suite/_lib/autoresearch_suite/chemlit_property.py": "282000b76f0dddb441b16802b70010f2b5d26c3274b7df3fc78ae000c7a2bc34",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/science-chemlit-photoswitch-transition-wavelength/evaluator.py": "8ea912e079efd3e06b382048f2b306158f938726c765a71a02597f86a7a8fa26",
+        "suite/science-chemlit-photoswitch-transition-wavelength/initial_program.py": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457"
+      },
+      "candidate_sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+      "evaluator_sha256": "8ea912e079efd3e06b382048f2b306158f938726c765a71a02597f86a7a8fa26",
+      "prepared_data_sha256": {
+        "data/chemistry_literature/photoswitch.json": "cec1b56fd1a86e8d8870cebe4c071ba780ac2aaf43d3e77350fc6b42f758eccf"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -15.067090864917397,
+        "score": 15.067090864917397,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 25.468828366535,
+        "mae": 15.067090864917397,
+        "r2": 0.8513785696722097,
+        "pearson_r": 0.924354994000939,
+        "spearman_rho": 0.8984501761734422,
+        "mean_signed_error": -2.4543939504373187,
+        "n": 392,
+        "metric": "mae",
+        "unit": "nm",
+        "dataset": "photoswitch",
+        "n_folds": 5,
+        "train_mean_predictor_mae": 54.09491985047793,
+        "elapsed_seconds": 12.370153
+      },
+      "recorded_in_source": {
+        "score": 15.067090864917397,
+        "receipt": "validation/chemistry-literature-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "23b97e52d0d407aa6ee7cc74077d85ccf374e202c80cae69614ba773e2299731",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (pandas is importable only where the environment provides it)."
+      },
+      "finished_at": "2026-12-11T23:38:05.434140+00:00"
+    },
+    {
+      "id": "science-chemlit-reaction-barrier-heights",
+      "protocol": "recreated",
+      "family": "science_chemlit_barrier_heights",
+      "status": "ok",
+      "score": 11.658608029875259,
+      "valid": true,
+      "seconds": 43.2,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/chemlit_common.py": "390bcbf8d9da36493250242097a6532177698db8dfcef82b51792c5915321a77",
+        "suite/_lib/autoresearch_suite/chemlit_reactions.py": "d724026a70b1b013b8f3cdba4ade799a5c891da66e77eaca9fc5793cad9eb31b",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/science-chemlit-reaction-barrier-heights/evaluator.py": "451e03b3809963ead1436a965bbe596c89ac7bc81ecad18f01bc2e851cee7cb8",
+        "suite/science-chemlit-reaction-barrier-heights/initial_program.py": "c1707227a008ddef35b2dded75563743297db647925b45c13a04b08c36f537b0"
+      },
+      "candidate_sha256": "c1707227a008ddef35b2dded75563743297db647925b45c13a04b08c36f537b0",
+      "evaluator_sha256": "451e03b3809963ead1436a965bbe596c89ac7bc81ecad18f01bc2e851cee7cb8",
+      "prepared_data_sha256": {
+        "data/chemistry_literature/barriers.json": "deb18ce0a32b9e646d5ed4d691c39cedfe272194c4d65f33b17f7aaeab2a9114"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -11.658608029875259,
+        "score": 11.658608029875259,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "rmse": 16.26933822825946,
+        "mae": 11.658608029875259,
+        "r2": 0.4887677995966673,
+        "pearson_r": 0.7190021645479538,
+        "spearman_rho": 0.7358205483133212,
+        "mean_signed_error": -1.0116488083434425,
+        "n": 11961,
+        "metric": "mae",
+        "unit": "kcal/mol",
+        "dataset": "barriers",
+        "n_folds": 5,
+        "train_mean_predictor_mae": 18.039613818617397,
+        "elapsed_seconds": 40.029093
+      },
+      "recorded_in_source": {
+        "score": 11.658608029875259,
+        "receipt": "validation/chemistry-literature-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "ea9a9ac7ce32657e2466e6f5e0551079cc2082df5093eae2e179e2bc0c07da60",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (pandas is importable only where the environment provides it)."
+      },
+      "finished_at": "2026-12-11T23:38:46.259471+00:00"
+    },
+    {
+      "id": "science-physchem-intermetallic-adsorption-energy",
+      "protocol": "recreated",
+      "family": "science_physchem_adsorption_energy",
+      "status": "ok",
+      "score": 0.22441296232848645,
+      "valid": true,
+      "seconds": 4.0,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/physchem_common.py": "84383bfd7c5f69daa192c9cdcfbf5f47d5ecf7790039e58fb4bb1c3a349c18ec",
+        "suite/_lib/autoresearch_suite/physchem_property.py": "44e4d822026817bc13a97a8788c94e3f65c5bfa9caf00c7ef2e8a029de751c3c",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/science-physchem-intermetallic-adsorption-energy/evaluator.py": "f43f15c8b2e125638c481c1472ffb44937cb1033f2474d449abaa1c30c0f0796",
+        "suite/science-physchem-intermetallic-adsorption-energy/initial_program.py": "6a0d672b21e61655c289c090783919baced36346eaff69c9489d2f9f1f75dbe5"
+      },
+      "candidate_sha256": "6a0d672b21e61655c289c090783919baced36346eaff69c9489d2f9f1f75dbe5",
+      "evaluator_sha256": "f43f15c8b2e125638c481c1472ffb44937cb1033f2474d449abaa1c30c0f0796",
+      "prepared_data_sha256": {
+        "data/physical_chemistry/adsorption/hydrogen.json": "e5da57e843d3b79e0e44e643f9a9bc6678eeaceb9b5c22f1095074da5ca4d1c5",
+        "data/physical_chemistry/adsorption/oxygen_hydroxyl.json": "8f015c3a7229cc04b0f988fb078c11367434d5cde725f9679eeb46f7d23d62ba"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -0.22441296232848645,
+        "score": 0.22441296232848645,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "task": "adsorption",
+        "metric": "mae",
+        "unit": "eV",
+        "mean_mae": 0.22441296232848645,
+        "candidate_seconds": 3.188,
+        "mean_rmse": 0.37417942238509194,
+        "mean_r2": 0.8708922706345372,
+        "elapsed_seconds": 3.236186
+      },
+      "recorded_in_source": {
+        "score": 0.22441296232848645,
+        "receipt": "validation/physical-chemistry-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "a3759897e8107608a74892b79bb1d13e909e54954de568d17964e70b42900b95",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (pandas is importable only where the environment provides it)."
+      },
+      "finished_at": "2026-12-11T23:38:12.695593+00:00"
+    },
+    {
+      "id": "science-physchem-polymer-glass-transition",
+      "protocol": "recreated_verified",
+      "family": "science_physchem_polymer_glass_transition",
+      "status": "ok",
+      "score": 26.77499758211731,
+      "valid": true,
+      "seconds": 4.2,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/physchem_common.py": "84383bfd7c5f69daa192c9cdcfbf5f47d5ecf7790039e58fb4bb1c3a349c18ec",
+        "suite/_lib/autoresearch_suite/physchem_property.py": "44e4d822026817bc13a97a8788c94e3f65c5bfa9caf00c7ef2e8a029de751c3c",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/science-physchem-polymer-glass-transition/evaluator.py": "8548a8875c73d870a108db53b5106fe946dd624d6ce63805369c66bc0c27d0a8",
+        "suite/science-physchem-polymer-glass-transition/initial_program.py": "8b06e5c750a9f1ef43aa0e0b8212e2fa74aab1da671a1402026afca1500d15c0"
+      },
+      "candidate_sha256": "8b06e5c750a9f1ef43aa0e0b8212e2fa74aab1da671a1402026afca1500d15c0",
+      "evaluator_sha256": "8548a8875c73d870a108db53b5106fe946dd624d6ce63805369c66bc0c27d0a8",
+      "prepared_data_sha256": {
+        "data/physical_chemistry/polymer_tg/experimental_tg.json": "1a1563da003dfde97f704f08fdd785e9e96458e77d6c0817bc9fa666a99d11d7"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -26.77499758211731,
+        "score": 26.77499758211731,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "task": "polymer_tg",
+        "metric": "rmse",
+        "unit": "K",
+        "mean_rmse": 26.77499758211731,
+        "candidate_seconds": 3.406,
+        "mean_mae": 15.45373134328358,
+        "mean_r2": 0.9351378184738827,
+        "elapsed_seconds": 3.445424
+      },
+      "recorded_in_source": {
+        "score": 26.77499758211731,
+        "receipt": "validation/physical-chemistry-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "d9bf310518a4b6355d62b83d11e8ff52b0a295aae9e1efc1452701a28a98deff",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (pandas is importable only where the environment provides it)."
+      },
+      "finished_at": "2026-12-11T23:38:16.900089+00:00"
+    },
+    {
+      "id": "science-physchem-rmd17-force-fields",
+      "protocol": "recreated",
+      "family": "science_physchem_rmd17_force_field",
+      "status": "ok",
+      "score": 3.9184549316606088,
+      "valid": true,
+      "seconds": 2.5,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/physchem_common.py": "84383bfd7c5f69daa192c9cdcfbf5f47d5ecf7790039e58fb4bb1c3a349c18ec",
+        "suite/_lib/autoresearch_suite/physchem_forcefields.py": "988970f4bb3c336d20cc368198e70f324abf7c7908ef951d78bd57e07d6d228b",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/science-physchem-rmd17-force-fields/evaluator.py": "f85f5202b5d607fab2b530c221709963abc1d9191da446805f23133c8c34b1ae",
+        "suite/science-physchem-rmd17-force-fields/initial_program.py": "fa03291d8de0bb2283f887d190b6837c61c41e384451c6b024ffa5819bce9534"
+      },
+      "candidate_sha256": "fa03291d8de0bb2283f887d190b6837c61c41e384451c6b024ffa5819bce9534",
+      "evaluator_sha256": "f85f5202b5d607fab2b530c221709963abc1d9191da446805f23133c8c34b1ae",
+      "prepared_data_sha256": {
+        "data/physical_chemistry/rmd17/aspirin.json": "b24bbdb37e325244b4e3a38a04dbb5a5a4b3a690a228e0aee7c5d4632a490fc7",
+        "data/physical_chemistry/rmd17/ethanol.json": "f116ab9a614053429af0df5c6c019177ea2439070b1e03603ff171cbed48125d"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -3.9184549316606088,
+        "score": 3.9184549316606088,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "metric": "mean force MAE",
+        "unit": "kcal/mol/angstrom",
+        "mean_force_mae": 3.9184549316606088,
+        "mean_energy_mae": 1.5890602326405934,
+        "candidate_seconds": 1.586,
+        "elapsed_seconds": 1.732269
+      },
+      "recorded_in_source": {
+        "score": 3.9184549316606088,
+        "receipt": "validation/physical-chemistry-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "80d4dc27a41038a3113b340956186b2ab39e9c0fa67f57704f18cfaf903e361e",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (pandas is importable only where the environment provides it)."
+      },
+      "finished_at": "2026-12-11T23:38:19.463530+00:00"
+    },
+    {
+      "id": "science-physchem-smrt-retention-time",
+      "protocol": "recreated",
+      "family": "science_physchem_smrt_retention_time",
+      "status": "ok",
+      "score": 90.36839435546875,
+      "valid": true,
+      "seconds": 8.6,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/physchem_common.py": "84383bfd7c5f69daa192c9cdcfbf5f47d5ecf7790039e58fb4bb1c3a349c18ec",
+        "suite/_lib/autoresearch_suite/physchem_property.py": "44e4d822026817bc13a97a8788c94e3f65c5bfa9caf00c7ef2e8a029de751c3c",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/science-physchem-smrt-retention-time/evaluator.py": "5043145f28d6547d3dfd6596b1ca7f63faa96a1f1b77761a2547a844e442b9e3",
+        "suite/science-physchem-smrt-retention-time/initial_program.py": "cee62ee7876ff703332dd83aee1a70e320f4d3e8a54898b7703cd276af79def9"
+      },
+      "candidate_sha256": "cee62ee7876ff703332dd83aee1a70e320f4d3e8a54898b7703cd276af79def9",
+      "evaluator_sha256": "5043145f28d6547d3dfd6596b1ca7f63faa96a1f1b77761a2547a844e442b9e3",
+      "prepared_data_sha256": {
+        "data/physical_chemistry/smrt/retention_time_subsample.json": "337f2bd8e3a4bd8ac7067483b9ac1ba6c543ecd137f1f886f4c06717beab74d9"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": -90.36839435546875,
+        "score": 90.36839435546875,
+        "direction": "minimize",
+        "valid": true,
+        "error": null,
+        "task": "smrt",
+        "metric": "mae",
+        "unit": "s",
+        "mean_mae": 90.36839435546875,
+        "candidate_seconds": 7.447,
+        "mean_rmse": 131.34606443944278,
+        "mean_r2": 0.6232921381170992,
+        "elapsed_seconds": 7.51097
+      },
+      "recorded_in_source": {
+        "score": 90.36839435546875,
+        "receipt": "validation/physical-chemistry-checks.json"
+      },
+      "agreement": "identical_to_recorded",
+      "interpreter": "arena",
+      "evaluator_adaptation": {
+        "source_evaluator_sha256": "4ce8619439787b278d65694605be55e4948e7ea990f5653134b3bfad0191cf35",
+        "change": "sandboxed.run(program_path, task, timeout=TIMEOUT) in place of runtime.run(...), and the import of sandboxed: the candidate file is handed to the scoring function unexecuted and runs only in the sandboxed child process. The scoring function, its parameters and the timeout are unchanged. The docstring carries the package contract, in which one sentence was restated for this library (pandas is importable only where the environment provides it)."
+      },
+      "finished_at": "2026-12-11T23:38:27.879423+00:00"
+    }
+  ]
+}
