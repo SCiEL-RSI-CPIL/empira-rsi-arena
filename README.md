@@ -6,9 +6,9 @@
 
 **An arena for research on recursive self-improvement.**
 
-[![2403 tasks](.github/assets/tasks-badge.svg)](tasks/suite)
-[![706 problems](.github/assets/problems-badge.svg)](tasks/catalog/problem-groups.json)
-[![2403 evaluator definitions](.github/assets/evaluators-badge.svg)](registry/catalog.json)
+[![2424 tasks](.github/assets/tasks-badge.svg)](tasks/suite)
+[![726 problems](.github/assets/problems-badge.svg)](tasks/catalog/problem-groups.json)
+[![2424 evaluator definitions](.github/assets/evaluators-badge.svg)](registry/catalog.json)
 [![98 research papers](.github/assets/papers-badge.svg)](registry/participant-corpus.json)
 [![Python 3.11+](.github/assets/python-badge.svg)](#quick-start)
 [![Hugging Face mirror](.github/assets/huggingface-badge.svg)](https://huggingface.co/datasets/autoresearchTasksSciel/autoresearch-tasks)
@@ -30,47 +30,47 @@ Researchers can inspect the problems a system works on, follow changes to its co
 
 ## Release snapshot — v0.1.0
 
-As of **27 November 2026**, the collection contains **2,403 task packages** that are instances of **706 distinct problems**, across **489 task families** and **11 research domains**, drawing on a **98-paper research corpus** and supplementary scientific collections.
+As of **12 December 2026**, the collection contains **2,424 task packages** that are instances of **726 distinct problems**, across **509 task families** and **11 research domains**, drawing on a **98-paper research corpus** and supplementary scientific collections.
 
-Our contribution is turning research problems into task packages with a shared evaluation interface. All **2,403 packages have executable evaluator definitions**: **95.30% use evaluators implemented or adapted in the task library**; **4.70% reuse upstream evaluators**.
+Our contribution is turning research problems into task packages with a shared evaluation interface. All **2,424 packages have executable evaluator definitions**: **95.34% use evaluators implemented or adapted in the task library**; **4.66% reuse upstream evaluators**.
 
 | How evaluation is provided | Task packages | Share of the full catalog |
 | --- | ---: | ---: |
-| Implemented or adapted in the task library | **2,290** | **95.30%** |
-| Reused from upstream implementations | 113 | 4.70% |
-| **Total** | **2,403** | **100.00%** |
+| Implemented or adapted in the task library | **2,311** | **95.34%** |
+| Reused from upstream implementations | 113 | 4.66% |
+| **Total** | **2,424** | **100.00%** |
 
-Evaluator definitions cover **100%** of the catalog. **1,367** adapted definitions are recorded as verified reconstructions. Recorded numeric seed baselines are available for **2,021 packages (84.10%)**; **1,563 (65.04%)** carry a published or best-known numeric reference: 1,295 are the record of an instance-level package (its maintained public table or, for the 71 G-set graphs, the best cut in the literature, replayed from a published solution), 168 the proven optimum or best-known value stated in the task's catalog record, and 100 a value published for the task's exact parameters; **147 (6.12%)** have no numeric reference yet.
+Evaluator definitions cover **100%** of the catalog. **1,376** adapted definitions are recorded as verified reconstructions. Recorded numeric seed baselines are available for **2,042 packages (84.24%)**; **1,573 (64.89%)** carry a published or best-known numeric reference: 1,295 are the record of an instance-level package (its maintained public table or, for the 71 G-set graphs, the best cut in the literature, replayed from a published solution), 8 the best result in a competition's published standings or solution collection, 170 the proven optimum, best-known value or published value stated in the task's catalog record (2 of them published values obtained under the task's own protocol), and 100 a value published for the task's exact parameters; **147 (6.06%)** have no numeric reference yet.
 
 | Task source | Task packages | Seed executed and scored | Published or best-known value |
 | --- | ---: | ---: | ---: |
-| Scientific literature | 189 | 174 | 52 |
+| Scientific literature | 198 | 183 | 54 |
 | RSI paper evals and benchmarks | 616 | 516 | 73 |
 | Public leaderboards | 1,301 | 1,060 | 1,295 |
 | Prize problems | 203 | 203 | 143 |
-| Competitions | 1 | 1 | 0 |
+| Competitions | 13 | 13 | 8 |
 | SCiEL | 93 | 67 | 0 |
-| **Total** | **2,403** | **2,021** | **1,563** |
+| **Total** | **2,424** | **2,042** | **1,573** |
 
-A task's source is the first group its paper identifiers match: instance-level open problems (public leaderboards), the SCiEL examples, the prize problem bank, the scientific source collections, then the papers of the research corpus; a task outside all of them is a competition. A seed score is one recorded execution of the starting program by the task's own evaluator ([receipts](tasks/validation)); the 241 instance-level packages still without one need a compute job (MIPLIB, Matbench, TDC ADMET and two EPFL circuits).
+A task's source is the first group its paper identifiers match: instance-level open problems (public leaderboards), the SCiEL examples, the prize problem bank, the collection of open competitions and challenge series (competitions), the other scientific source collections, then the papers of the research corpus; a task outside all of them, such as the Kaggle tasks, is a competition. A value published under another protocol than the task's (another split or budget, or a leaderboard computed on a competition's hidden test set) stays in the package text and is not counted as a reference. A seed score is one recorded execution of the starting program by the task's own evaluator ([receipts](tasks/validation)); the 241 instance-level packages still without one need a compute job (MIPLIB, Matbench, TDC ADMET and two EPFL circuits).
 
-Counts refer to task packages, including distinct parameter settings and protocols. A **problem** groups the packages that are parametric variants of one task: the same objective, candidate contract and evaluator, differing only in instance parameters such as size, dimension, dataset or benchmark instance ([problem groups](tasks/catalog/problem-groups.json)). The 1,301 instance-level open-problem packages are instances of 13 problem types; the other 1,102 packages form 693 problems.
+Counts refer to task packages, including distinct parameter settings and protocols. A **problem** groups the packages that are parametric variants of one task: the same objective, candidate contract and evaluator, differing only in instance parameters such as size, dimension, dataset or benchmark instance ([problem groups](tasks/catalog/problem-groups.json)). The 1,301 instance-level open-problem packages are instances of 13 problem types; the other 1,123 packages form 713 problems.
 
 | Research domain | Task packages | Problems |
 | --- | ---: | ---: |
-| Mathematics & optimization | 964 | 302 |
-| Operations research | 584 | 69 |
-| Machine learning & language | 278 | 114 |
+| Mathematics & optimization | 966 | 304 |
+| Operations research | 587 | 72 |
+| Machine learning & language | 281 | 117 |
 | Physics | 265 | 34 |
 | Computer systems & hardware | 109 | 42 |
-| Chemistry & materials | 65 | 31 |
-| Earth & environment | 31 | 31 |
+| Chemistry & materials | 77 | 42 |
+| Earth & environment | 32 | 32 |
 | Software engineering | 28 | 17 |
 | Robotics & control | 27 | 25 |
 | Biology & health | 25 | 24 |
 | Finance & economics | 23 | 19 |
 | Mixed / unclassified | 4 | 4 |
-| **Total** | **2,403** | **706** |
+| **Total** | **2,424** | **726** |
 
 A few problems have variants classified under two domains, so the domain rows add up to more than the total. The split describes evaluator implementation; validation and runtime requirements are recorded separately for each task.
 
@@ -100,7 +100,7 @@ Tasks and system versions enter through GitHub PRs. Run access is granted separa
 
 ### Catalog campaigns
 
-On a provisioned Linux worker, campaigns move through four stages: **pin the release → check seeds → prepare private templates → admit bounded batches**. The inventory retains all **2,403 tasks**. Currently **1,310** match the declared CPU dependency profile; only successful seed receipts for the exact task library and evaluator image make a task eligible for preparation. Prepared templates still require their first native run to establish runtime conformance.
+On a provisioned Linux worker, campaigns move through four stages: **pin the release → check seeds → prepare private templates → admit bounded batches**. The inventory retains all **2,424 tasks**. Currently **1,312** match the declared CPU dependency profile; only successful seed receipts for the exact task library and evaluator image make a task eligible for preparation. Prepared templates still require their first native run to establish runtime conformance.
 
 1. **Pin the engine and environment.** Build the private SCiEL image with [`build_sciel_engine.py`](scripts/deployment/build_sciel_engine.py), selecting an immutable source commit and a new Arena version. The current catalog preparer targets `0.2.0+arena.a6c0d215.worker1`. Register and approve its private deployment, and pin the evaluator image by digest. [`build_catalog_cpu_image.py`](scripts/deployment/build_catalog_cpu_image.py) prepares the extended CPU dependencies with a hashed wheel lock.
 2. **Check the seeds.** Run the preflight below. It evaluates candidates without calling a model and retains tasks awaiting environment or evaluator integration in its manifest.
