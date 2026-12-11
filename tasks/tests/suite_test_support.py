@@ -127,6 +127,16 @@ def module_from(source):
     return types.SimpleNamespace(__file__=handle.name, **{k: v for k, v in namespace.items() if not k.startswith("__")})
 
 
+def source_candidate(source, name="candidate_program"):
+    """A candidate as the sandboxed evaluators hand it over: a file whose statements have not been executed."""
+    from autoresearch_suite import sandboxed
+    handle = tempfile.NamedTemporaryFile("w", suffix=".py", delete=False)
+    handle.write(source)
+    handle.close()
+    atexit.register(lambda: Path(handle.name).unlink(missing_ok=True))
+    return sandboxed.source_program(handle.name, name=name)
+
+
 def source_file(test, relative):
     """A file the source repository's test reads; the test is skipped when this library does not carry it."""
     path = ROOT / relative

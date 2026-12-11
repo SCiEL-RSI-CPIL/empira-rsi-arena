@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "id": "science-chemlit-freesolv-hydration-free-energy",
+  "name": "Hydration free energies of small molecules (FreeSolv)",
+  "description": "Predict the experimental hydration free energy (kcal/mol) of small neutral molecules from their structure, on the 642 compounds of the FreeSolv database with a fixed five-fold cross-validation. The evaluator scores the root-mean-square error of the out-of-fold predictions over all compounds.",
+  "paper_ids": [
+    "science-chemistry_literature"
+  ],
+  "kind": "native",
+  "status": "ready",
+  "sources": [
+    {
+      "url": "https://doi.org/10.1007/s10822-014-9747-x",
+      "type": "paper",
+      "locator": "Mobley and Guthrie, J. Comput.-Aided Mol. Des. 28, 711-720 (2014): the FreeSolv database of experimental and calculated hydration free energies; section 3 'Database contents' gives the error statistics of the calculated values of the first release (643 compounds). Read in the author manuscript PMC4113415."
+    },
+    {
+      "url": "https://doi.org/10.1021/acs.jced.7b00104",
+      "type": "paper",
+      "locator": "Duarte Ramos Matos, Kyu, Loeffler, Chodera, Shirts and Mobley, J. Chem. Eng. Data 62, 1559-1569 (2017): recalculation of the hydration free energies of all FreeSolv compounds; section 'FreeSolv hydration free energy results' gives the average error, RMS error and average absolute error of the calculated values. Read in the author manuscript PMC5648357."
+    },
+    {
+      "url": "https://github.com/MobleyLab/FreeSolv/tree/6c7d19b4b565537365ffd22006aa2cd4643200c6",
+      "type": "repository",
+      "locator": "database.txt, version 0.52 (first line of the file), at the pinned commit; data under CC BY 4.0 (LICENSE and README section 'License')."
+    },
+    {
+      "url": "https://arxiv.org/abs/1703.00564",
+      "type": "paper",
+      "locator": "Wu et al., MoleculeNet (Chem. Sci. 9, 513, 2018; arXiv 1703.00564): Table 8, FreeSolv test RMSE of eight models on random 80/10/10 splits; text on the calculated values in the section on physical chemistry tasks."
+    }
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "hardware": "CPU, one thread",
+    "dependencies": [
+      "numpy",
+      "rdkit",
+      "scikit-learn"
+    ],
+    "environment_variables": [],
+    "datasets": "FreeSolv database.txt 0.52 (MobleyLab/FreeSolv at a pinned commit, CC BY 4.0). Fetched by python3 scripts/prepare_chemistry_literature.py and verified by SHA-256 (catalog/chemistry_literature-data-lock.json); not redistributed."
+  },
+  "evaluation": {
+    "metric": "score",
+    "direction": "minimize",
+    "protocol": "paper_reimplementation",
+    "benchmark": "Hydration free energies of small molecules (FreeSolv)",
+    "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+    "profiles": [
+      "evaluation"
+    ]
+  },
+  "execution": {
+    "native_kind": "science_chemlit_freesolv",
+    "science_family": "science_chemlit_freesolv",
+    "parameters": {},
+    "interface": "predict(train_molecules, train_values, test_molecules, info) -> list of len(test_molecules) floats: predicted hydration free energies in kcal/mol. The 642 neutral molecules of FreeSolv 0.52 (Mobley and Guthrie 2014) with their experimental hydration free energies; molecule = {'smiles', 'name' (IUPAC name)}. Called once for each of five fixed folds: a call gets the other four folds with their values as training data and the held-out fold without values; info = {'dataset', 'property', 'unit', 'metric', 'fold', 'n_folds', 'n_train', 'n_test'}. Every call runs in a fresh child process that receives only these arguments (no held-out values), on one thread (OMP/MKL/OpenBLAS set to 1; CPU time is limited to the wall-clock limit plus 30 s), with at most 3 GB of memory, no network, no subprocesses and no read access to the repository or the prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); the five calls together must finish within 100 s of wall-clock time and one call within 40 s. Score: root-mean-square error in kcal/mol of the pooled out-of-fold predictions for all 642 molecules (minimize); MAE, RMSE, R^2, correlations, the error of each fold and the error of the training-mean predictor are reported",
+    "label_spec": {
+      "scientific_contribution": "method",
+      "artifact": "model",
+      "domain": "natural_science",
+      "area": "chemistry",
+      "data": "real_measurements",
+      "verification": "sampled",
+      "reference": "published_value"
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_chemistry_literature.py",
+      "documentation": "catalog/chemistry_literature-data-lock.json"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": [
+        "numpy",
+        "rdkit"
+      ]
+    },
+    "setup_instructions": [
+      "python3 scripts/prepare_chemistry_literature.py",
+      "catalog/chemistry_literature-data-lock.json"
+    ],
+    "additional_requires": [
+      "file:data/chemistry_literature/freesolv.json"
+    ],
+    "suite": {
+      "protocol": "recreated_verified",
+      "family": "science_chemlit_freesolv",
+      "evaluator": "evaluator.py",
+      "initial_program": "initial_program.py",
+      "callable": "evaluate",
+      "env": {},
+      "score_key": "score",
+      "error_key": "error",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn",
+        "file:data/chemistry_literature/freesolv.json"
+      ],
+      "timeout": 120,
+      "validity_key": "valid"
+    }
+  },
+  "limitations": [
+    "The source defines no split. The five folds are fixed by this library (hash-ordered, one fold per molecule), so published machine-learning errors, which come from other splits, are comparison values and not results of this protocol.",
+    "The reference calculation (alchemical free energies with GAFF, AM1-BCC charges and TIP3P water) uses no training data from this set; a candidate is trained on 80 percent of it. The comparison says whether a data-driven model reaches the accuracy of that physical model on these molecules, not whether it would outside them.",
+    "642 small neutral molecules. The notes of 583 entries say that no experimental uncertainty was available and a default value was assigned (0.6 kcal/mol for 459 entries), so differences well below that level are not meaningful.",
+    "The measured values are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+    "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+    "The fingerprint random-forest seed scores 2.108 kcal/mol in 15 s on one thread; the reference calculation scores 1.542 on the same molecules."
+  ],
+  "validation": {
+    "level": "automated_tests",
+    "upstream_reproduction": false,
+    "source_reviewed": "2026-12-12",
+    "evidence": "validation/chemistry-literature-checks.json",
+    "tests": "tests/test_science_chemistry_literature.py"
+  },
+  "state_of_the_art": {
+    "kind": "published_value",
+    "value": 1.5416,
+    "statement": "Reference: the alchemical free-energy calculations published with the database (GAFF, AM1-BCC charges, TIP3P water) have an RMS error of 1.5416 kcal/mol against experiment on the same 642 molecules, computed here with the task's metric from the pinned file (mean absolute error 1.1135, mean signed error +0.3169). Duarte Ramos Matos et al. (2017) publish for these calculations an RMS error of 6.4 +/- 0.3 kJ/mol (1.53 kcal/mol), an average absolute error of 4.7 +/- 0.2 kJ/mol and an average error of 1.3 +/- 0.3 kJ/mol; the recomputed values are 6.45, 4.66 and 1.33 kJ/mol. This is a physical model without training data, not a best-known value. Published machine-learning errors on other splits: MoleculeNet (random 80/10/10 splits, test RMSE) 1.15 +/- 0.12 for a message-passing network, 1.74 +/- 0.15 for XGBoost and 2.03 +/- 0.22 for a random forest. Later work may report lower values.",
+    "sources": [
+      {
+        "title": "Approaches for calculating solvation free energies and enthalpies demonstrated with an update of the FreeSolv database",
+        "url": "https://doi.org/10.1021/acs.jced.7b00104"
+      },
+      {
+        "title": "FreeSolv: a database of experimental and calculated hydration free energies, with input files",
+        "url": "https://doi.org/10.1007/s10822-014-9747-x"
+      },
+      {
+        "title": "MoleculeNet: a benchmark for molecular machine learning",
+        "url": "https://arxiv.org/abs/1703.00564"
+      }
+    ],
+    "as_of": "2026-12-12",
+    "references": [
+      {
+        "name": "FreeSolv alchemical free-energy calculation (GAFF, AM1-BCC, TIP3P), recomputed from database.txt 0.52",
+        "metric": "rmse",
+        "value": 1.5416,
+        "unit": "kcal/mol",
+        "origin": "recomputed_from_source_data",
+        "protocol_identical": true,
+        "source_url": "https://github.com/MobleyLab/FreeSolv/tree/6c7d19b4b565537365ffd22006aa2cd4643200c6",
+        "locator": "database.txt, columns 'experimental value' and 'Mobley group calculated value (GAFF)'; chemlit_property.reference_scores('freesolv')",
+        "note": "Same 642 molecules and same metric; the calculation uses no training data, so the folds do not enter."
+      },
+      {
+        "name": "FreeSolv alchemical free-energy calculation, as published",
+        "metric": "rmse",
+        "value": 1.53,
+        "unit": "kcal/mol",
+        "origin": "published",
+        "protocol_identical": true,
+        "source_url": "https://doi.org/10.1021/acs.jced.7b00104",
+        "locator": "Section 'FreeSolv hydration free energy results': RMS error 6.4 +/- 0.3 kJ/mol (converted with 4.184 kJ/kcal); author manuscript PMC5648357",
+        "note": "Published in kJ/mol with one decimal; the recomputed value is 6.45 kJ/mol."
+      },
+      {
+        "name": "Calculated values of the first FreeSolv release (643 compounds)",
+        "metric": "rmse",
+        "value": 1.51,
+        "unit": "kcal/mol",
+        "origin": "published",
+        "protocol_identical": false,
+        "source_url": "https://doi.org/10.1007/s10822-014-9747-x",
+        "locator": "Section 3 'Database contents': RMS error 1.51 +/- 0.07 kcal/mol; author manuscript PMC4113415",
+        "note": "Earlier calculations and one more compound than version 0.52."
+      },
+      {
+        "name": "MoleculeNet message-passing neural network",
+        "metric": "rmse",
+        "value": 1.15,
+        "unit": "kcal/mol",
+        "origin": "published",
+        "protocol_identical": false,
+        "source_url": "https://arxiv.org/abs/1703.00564",
+        "locator": "Table 8, FreeSolv, MPNN, test: 1.15 +/- 0.12",
+        "note": "Random 80/10/10 splits of the same 642 compounds, test RMSE over repeated runs; a tenth of the data is tested per run instead of every molecule once."
+      },
+      {
+        "name": "MoleculeNet random forest",
+        "metric": "rmse",
+        "value": 2.03,
+        "unit": "kcal/mol",
+        "origin": "published",
+        "protocol_identical": false,
+        "source_url": "https://arxiv.org/abs/1703.00564",
+        "locator": "Table 8, FreeSolv, RF, test: 2.03 +/- 0.22",
+        "note": "Random 80/10/10 splits; the published value closest in method to this task's seed."
+      }
+    ]
+  },
+  "labels": {
+    "scientific_contribution": "method",
+    "artifact": "model",
+    "domain": "natural_science",
+    "area": "chemistry",
+    "data": "real_measurements",
+    "verification": "sampled",
+    "reference": "published_value",
+    "science_tier": 2,
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": true
+  },
+  "science_relevance": {
+    "status": "supported",
+    "scientific_problem": "Predict the free energy of transferring a small molecule from the gas phase into water (its hydration free energy) from its structure.",
+    "importance_rationale": "Hydration free energies determine solubility, partitioning and the desolvation cost of binding; they are the standard test of solvation models and force fields used in drug discovery, and each one is costly to measure or to simulate.",
+    "papers": [
+      {
+        "title": "Approaches for calculating solvation free energies and enthalpies demonstrated with an update of the FreeSolv database",
+        "url": "https://doi.org/10.1021/acs.jced.7b00104",
+        "primary_goal": "Explain how solvation free energies are calculated with alchemical simulations and recalculate the hydration free energies of all FreeSolv compounds to test a fixed-charge force field against experiment.",
+        "evidence_role": "primary_problem",
+        "task_relation": "The task predicts the same experimental values for the same 642 compounds, and the article's calculated values are its reference."
+      },
+      {
+        "title": "FreeSolv: a database of experimental and calculated hydration free energies, with input files",
+        "url": "https://doi.org/10.1007/s10822-014-9747-x",
+        "primary_goal": "Curate experimental hydration free energies of small neutral molecules together with calculated values so that computational methods can be tested on them.",
+        "evidence_role": "primary_problem",
+        "task_relation": "The task uses this database (version 0.52) unchanged."
+      }
+    ],
+    "reason": "The cited articles' main objective is computing hydration free energies and comparing them with experiment; the local split and the limits of the comparison are stated in the task's limitations.",
+    "reviewed_at": "2026-12-12",
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal"
+  }
+}

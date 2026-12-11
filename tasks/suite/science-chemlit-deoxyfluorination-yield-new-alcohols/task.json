@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "id": "science-chemlit-deoxyfluorination-yield-new-alcohols",
+  "name": "Deoxyfluorination yields for alcohols outside the screen",
+  "description": "Predict the yields of the deoxyfluorination of alcohols with sulfonyl fluorides for five alcohols that are not in the training data, from the 640 screening reactions of Nielsen et al. (32 alcohols, 4 bases, 5 sulfonyl fluorides). The evaluator scores the root-mean-square error of the predicted yields (percent) over the 100 reactions of the held-out alcohols.",
+  "paper_ids": [
+    "science-chemistry_literature"
+  ],
+  "kind": "native",
+  "status": "ready",
+  "sources": [
+    {
+      "url": "https://doi.org/10.1021/jacs.8b01523",
+      "type": "paper",
+      "locator": "Nielsen, Ahneman, Riera and Doyle, 'Deoxyfluorination with Sulfonyl Fluorides: Navigating Reaction Space with Machine Learning', J. Am. Chem. Soc. 140, 5004-5008 (2018): pages 5006-5007 and Figure 3 (640 screening reactions, random forest on computed and categorical descriptors, test RMSE on 192 held-out screening reactions, validation with substrates 1ag-1ak that do not appear in the training set). Read in the authors' copy at doyle.chem.ucla.edu."
+    },
+    {
+      "url": "https://github.com/beef-broccoli/ochem-data/tree/e739f4d4d2002218fd225de5e8b2e6c235cabd6b/deoxyF",
+      "type": "repository",
+      "locator": "rxns/dft_from_paper/train.csv (640 reactions), rxns/dft_from_paper/test.csv (100 reactions of alcohols 1ag-1ak) and rxns/smiles.csv at the pinned commit; compilation of the article's data under CC BY 4.0."
+    }
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "hardware": "CPU, one thread",
+    "dependencies": [
+      "numpy",
+      "rdkit",
+      "scikit-learn"
+    ],
+    "environment_variables": [],
+    "datasets": "Deoxyfluorination tables of beef-broccoli/ochem-data at a pinned commit (CC BY 4.0; data of Nielsen et al. 2018). Fetched by python3 scripts/prepare_chemistry_literature.py and verified by SHA-256 (catalog/chemistry_literature-data-lock.json); not redistributed."
+  },
+  "evaluation": {
+    "metric": "score",
+    "direction": "minimize",
+    "protocol": "paper_reimplementation",
+    "benchmark": "Deoxyfluorination yields for alcohols outside the screen",
+    "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+    "profiles": [
+      "evaluation"
+    ]
+  },
+  "execution": {
+    "native_kind": "science_chemlit_deoxyfluorination",
+    "science_family": "science_chemlit_deoxyfluorination",
+    "parameters": {},
+    "interface": "predict(train_reactions, train_yields, test_reactions, info) -> list of len(test_reactions) floats: predicted yields in percent. Deoxyfluorination of alcohols with sulfonyl fluorides and a base (Nielsen et al. 2018); reaction = {'alcohol', 'base', 'sulfonyl_fluoride' (the article's labels), 'alcohol_smiles', 'base_smiles', 'sulfonyl_fluoride_smiles', 'descriptors': {name: value} with the article's 23 computed and categorical descriptors}. One call: the 640 screening reactions (32 alcohols x 4 bases x 5 sulfonyl fluorides) with their yields are the training set and the 100 reactions of five alcohols that do not occur in training are the test set; info = {'dataset', 'property', 'unit', 'metric', 'n_train', 'n_test', 'descriptor_names'}. Every call runs in a fresh child process that receives only these arguments (no held-out values), on one thread (OMP/MKL/OpenBLAS set to 1; CPU time is limited to the wall-clock limit plus 30 s), with at most 3 GB of memory, no network, no subprocesses and no read access to the repository or the prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); wall-clock limit 90 s. Score: root-mean-square error in percent yield over the 100 test reactions (minimize); MAE, R^2, correlations, the RMSE of each test alcohol and the error of the training-mean predictor are reported",
+    "label_spec": {
+      "scientific_contribution": "method",
+      "artifact": "model",
+      "domain": "natural_science",
+      "area": "chemistry",
+      "data": "real_measurements",
+      "verification": "sampled",
+      "reference": "none"
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_chemistry_literature.py",
+      "documentation": "catalog/chemistry_literature-data-lock.json"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": [
+        "numpy",
+        "rdkit"
+      ]
+    },
+    "setup_instructions": [
+      "python3 scripts/prepare_chemistry_literature.py",
+      "catalog/chemistry_literature-data-lock.json"
+    ],
+    "additional_requires": [
+      "file:data/chemistry_literature/deoxyfluorination.json"
+    ],
+    "suite": {
+      "protocol": "recreated",
+      "family": "science_chemlit_deoxyfluorination",
+      "evaluator": "evaluator.py",
+      "initial_program": "initial_program.py",
+      "callable": "evaluate",
+      "env": {},
+      "score_key": "score",
+      "error_key": "error",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn",
+        "file:data/chemistry_literature/deoxyfluorination.json"
+      ],
+      "timeout": 120,
+      "validity_key": "valid"
+    }
+  },
+  "limitations": [
+    "The test set is 100 reactions of five alcohols; one alcohol with unusual behaviour moves the score by several percent yield, and five alcohols do not characterise generalisation to alcohols in general.",
+    "The article gives the error of each validation alcohol only as a range (8-13 percent for three, about 20 percent for two) and publishes no predictions and no pooled value, so nothing of the article is reproduced exactly. The recorded re-run of its approach (a random forest on its 23 descriptors, scikit-learn instead of R) is this library's computation, not the authors' result.",
+    "The data are taken from a compilation repository, not from the journal's supporting information, whose licence is not stated; the compilation's tables were checked against each other (descriptor rows, SMILES rows and yields agree for all 740 reactions) but not against the journal files.",
+    "The yields are public; a candidate that embeds them, or settings tuned on these five alcohols, overfits. Treat scores as development scores.",
+    "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+    "The fingerprint random-forest seed scores 29.47 percent yield in 5 s on one thread (predicting the training mean scores 32.32); the re-run of the article's approach scores 16.78."
+  ],
+  "validation": {
+    "level": "automated_tests",
+    "upstream_reproduction": false,
+    "source_reviewed": "2026-12-12",
+    "evidence": "validation/chemistry-literature-checks.json",
+    "tests": "tests/test_science_chemistry_literature.py"
+  },
+  "state_of_the_art": {
+    "kind": "none",
+    "value": null,
+    "statement": "No pooled value has been published for the 100 validation reactions. Nielsen et al. (2018) report for their random forest an RMSE of 8-13 percent yield for the validation alcohols 1ag-1ai and about 20 percent for 1aj and 1ak (trained on the screening data), and 7.4 percent on 192 screening reactions held out at random. A re-run of that approach in this library (random forest with 500 trees on the article's 23 descriptors, trained on the 640 screening reactions, scikit-learn) scores 16.78 percent on the 100 validation reactions, with 13.0, 11.4, 14.0, 16.7 and 25.2 percent for 1ag-1ak. Later work may report lower values.",
+    "sources": [
+      {
+        "title": "Deoxyfluorination with Sulfonyl Fluorides: Navigating Reaction Space with Machine Learning",
+        "url": "https://doi.org/10.1021/jacs.8b01523"
+      }
+    ],
+    "as_of": "2026-12-12",
+    "references": [
+      {
+        "name": "Random forest on the article's descriptors, per validation alcohol (Nielsen et al. 2018)",
+        "metric": "rmse",
+        "value": null,
+        "value_range": [
+          8,
+          20
+        ],
+        "unit": "percent yield",
+        "origin": "published",
+        "protocol_identical": true,
+        "source_url": "https://doi.org/10.1021/jacs.8b01523",
+        "locator": "Page 5006: 'our model successfully predicted the yields of 2ag-2ai with reasonable accuracy (8-13% RMSE). Substantially higher variation (~20% RMSE) was observed in the case of 2aj and 2ak'; Figure 3",
+        "note": "Same training and test reactions; published per alcohol as ranges, no pooled value. The evaluator reports the candidate's RMSE for each alcohol."
+      },
+      {
+        "name": "Random forest on the article's 23 descriptors, re-run in this library",
+        "metric": "rmse",
+        "value": 16.78,
+        "unit": "percent yield",
+        "origin": "recomputed_with_published_method",
+        "protocol_identical": true,
+        "source_url": "https://github.com/beef-broccoli/ochem-data/tree/e739f4d4d2002218fd225de5e8b2e6c235cabd6b/deoxyF",
+        "locator": "validation/chemistry-literature-candidates/deoxyfluorination_article_descriptors_forest.py run through the task's evaluator; validation/chemistry-literature-checks.json",
+        "note": "scikit-learn random forest (500 trees, a third of the descriptors per split, seed 0) instead of the authors' R model; not the authors' predictions."
+      },
+      {
+        "name": "Random forest on 192 screening reactions held out at random (Nielsen et al. 2018)",
+        "metric": "rmse",
+        "value": 7.4,
+        "unit": "percent yield",
+        "origin": "published",
+        "protocol_identical": false,
+        "source_url": "https://doi.org/10.1021/jacs.8b01523",
+        "locator": "Page 5006: 'the trained model predicted the yields of the test set reactions with a root-mean-square error (RMSE) of only 7.4% yield (Figure 3A)'",
+        "note": "Random 70/30 split of the 640 screening reactions, in which every test alcohol also occurs in training; an easier question than this task's."
+      }
+    ]
+  },
+  "labels": {
+    "scientific_contribution": "method",
+    "artifact": "model",
+    "domain": "natural_science",
+    "area": "chemistry",
+    "data": "real_measurements",
+    "verification": "sampled",
+    "reference": "none",
+    "science_tier": 2,
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": true
+  },
+  "science_relevance": {
+    "status": "supported",
+    "scientific_problem": "Predict the yield of a deoxyfluorination for an alcohol that has not been tested, for each combination of sulfonyl fluoride reagent and base.",
+    "importance_rationale": "Converting alcohols into alkyl fluorides is a common step in the synthesis of pharmaceuticals and agrochemicals, and the best reagent and base depend strongly on the alcohol; a model that predicts yields for a new substrate saves the screening experiments.",
+    "papers": [
+      {
+        "title": "Deoxyfluorination with Sulfonyl Fluorides: Navigating Reaction Space with Machine Learning",
+        "url": "https://doi.org/10.1021/jacs.8b01523",
+        "primary_goal": "Show that sulfonyl fluorides fluorinate diverse alcohols and that a random forest trained on 640 screening reactions predicts high-yielding conditions for new substrates.",
+        "evidence_role": "primary_problem",
+        "task_relation": "The task uses the article's screening reactions as training data and its five validation alcohols as the test set."
+      }
+    ],
+    "reason": "The cited article's objective includes exactly the prediction the task scores; the size of the test set and the form of the published values are stated in the task's limitations.",
+    "reviewed_at": "2026-12-12",
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal"
+  }
+}

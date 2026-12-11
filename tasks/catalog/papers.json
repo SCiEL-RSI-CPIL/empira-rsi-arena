@@ -7742,5 +7742,137 @@
       "thomson-n98",
       "thomson-n99"
     ]
+  },
+  {
+    "id": "science-chemistry_literature",
+    "name": "Chemistry from the primary literature: molecular property and reactivity prediction supplement",
+    "title": "Chemistry from the primary literature: molecular property and reactivity prediction: source-based research tasks",
+    "year": 2026,
+    "authors": "Sources attributed individually in each task",
+    "family": "Science supplement",
+    "categories": [
+      "Chemistry from the primary literature: molecular property and reactivity prediction"
+    ],
+    "paper_url": "https://doi.org/10.1007/s10822-014-9747-x",
+    "corpus_url": null,
+    "supplemental": true,
+    "access_status": "Source review 2026-12-12; independent local implementations; access limitations recorded per task",
+    "repositories": [],
+    "limitations": [
+      "Source collection, not a new paper in the original corpus; local protocols are distinguished from published experiments."
+    ],
+    "task_ids": [
+      "science-chemlit-freesolv-hydration-free-energy",
+      "science-chemlit-esol-aqueous-solubility",
+      "science-chemlit-photoswitch-transition-wavelength",
+      "science-chemlit-reaction-barrier-heights",
+      "science-chemlit-deoxyfluorination-yield-new-alcohols"
+    ]
+  },
+  {
+    "id": "science-physical_chemistry",
+    "name": "Physical chemistry and catalysis from the primary literature supplement",
+    "title": "Physical chemistry and catalysis from the primary literature: source-based research tasks",
+    "year": 2026,
+    "authors": "Sources attributed individually in each task",
+    "family": "Science supplement",
+    "categories": [
+      "Physical chemistry and catalysis from the primary literature"
+    ],
+    "paper_url": "https://doi.org/10.1088/2632-2153/abba6f",
+    "corpus_url": null,
+    "supplemental": true,
+    "access_status": "Source review 2026-12-12; independent local implementations; access limitations recorded per task",
+    "repositories": [],
+    "limitations": [
+      "Source collection, not a new paper in the original corpus; local protocols are distinguished from published experiments."
+    ],
+    "task_ids": [
+      "science-physchem-rmd17-force-fields",
+      "science-physchem-smrt-retention-time",
+      "science-physchem-polymer-glass-transition",
+      "science-physchem-intermetallic-adsorption-energy"
+    ]
+  },
+  {
+    "id": "science-competitions",
+    "name": "Open competitions and challenge series supplement",
+    "title": "Open competitions and challenge series: source-based research tasks",
+    "year": 2026,
+    "authors": "Sources attributed individually in each task",
+    "family": "Science supplement",
+    "categories": [
+      "Open competitions and challenge series"
+    ],
+    "paper_url": "https://azspcs.com/Contest/Cards",
+    "corpus_url": null,
+    "supplemental": true,
+    "access_status": "Source review 2026-12-12; independent local implementations; access limitations recorded per task",
+    "repositories": [],
+    "limitations": [
+      "Source collection, not a new paper in the original corpus; local protocols are distinguished from published experiments."
+    ],
+    "task_ids": [
+      "competition-azspcs-topswops-97",
+      "competition-azspcs-stepping-stones-31",
+      "competition-cgshop-2022-plane-partition-rvisp3499",
+      "competition-cgshop-2021-motion-planning-small-free-001",
+      "competition-pace-2018-steiner-tree-095",
+      "competition-sampl6-logp",
+      "competition-sampl7-logp",
+      "competition-m4-weekly"
+    ]
+  },
+  {
+    "id": "kaggle-competitions",
+    "name": "Kaggle competitions (public-data recreations)",
+    "title": "Kaggle competitions recreated from public, licensed releases of their data, with pinned leaderboards",
+    "year": 2026,
+    "authors": "Sources attributed individually in each task",
+    "family": "Community supplement",
+    "categories": [
+      "Kaggle competitions",
+      "Machine learning",
+      "Chemistry",
+      "Earth and environment"
+    ],
+    "paper_url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97",
+    "source_type": "benchmark",
+    "corpus_url": null,
+    "supplemental": true,
+    "access_status": "Competition definitions, splits and leaderboards read from MLE-bench and MLE-Dojo (pinned below); data from the organisers' or the source datasets' public releases; Kaggle itself was not accessed (no account)",
+    "repositories": [
+      {
+        "url": "https://github.com/openai/mle-bench",
+        "commit": "507f92e1138bb6e40dac5c6ee7a6758e6424bf97",
+        "license": "MIT",
+        "evidence_url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py",
+        "readme_path": null,
+        "setup_commands": [],
+        "run_commands": [],
+        "notes": "Read, not vendored: prepare.py (split), grade.py (metric), checksums.yaml and leaderboard.csv of champs-scalar-coupling and lmsys-chatbot-arena, and the medal rule."
+      },
+      {
+        "url": "https://github.com/MLE-Dojo/MLE-Dojo",
+        "commit": "667a8fd0e959eb47f140ce7e621f831fdb55e5dd",
+        "license": "MIT",
+        "evidence_url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions",
+        "readme_path": null,
+        "setup_commands": [],
+        "run_commands": [],
+        "notes": "Read, not vendored: competition descriptions and final leaderboards of forest-cover-type-kernels-only and bike-sharing-demand; leaderboards of the other two competitions as a cross-check."
+      }
+    ],
+    "limitations": [
+      "Community supplement outside the original 98-entry corpus; the sources are Kaggle competitions, not papers.",
+      "Only competitions whose data have a public release with a stated licence outside Kaggle are included; nothing is downloaded from Kaggle and nothing is redistributed.",
+      "Leaderboard values are Kaggle's final standings as stored by MLE-bench and MLE-Dojo; they were produced on Kaggle's own test rows and without this suite's compute limits, and are recorded in the task manifests only (not in prompts, contracts or evaluator output)."
+    ],
+    "task_ids": [
+      "kaggle-champs-scalar-coupling",
+      "kaggle-lmsys-chatbot-arena",
+      "kaggle-forest-cover-type-kernels-only",
+      "kaggle-bike-sharing-demand"
+    ]
   }
 ]

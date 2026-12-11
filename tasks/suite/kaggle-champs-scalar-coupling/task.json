@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "id": "kaggle-champs-scalar-coupling",
+  "name": "Predicting Molecular Properties (CHAMPS scalar coupling)",
+  "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from the NMR scalar coupling constants of 76,502 small organic molecules (atom pairs with their coupling type and the molecule's 3-D geometry) and predicts the coupling constant of every listed atom pair in 8,501 other molecules, within a 60 s wall-clock budget on one CPU thread; scored by the mean over the eight coupling types of the logarithm of the mean absolute error (lower is better).",
+  "paper_ids": [
+    "kaggle-competitions"
+  ],
+  "kind": "native",
+  "status": "ready",
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/c/champs-scalar-coupling",
+      "type": "benchmark",
+      "locator": "competition definition (Predicting Molecular Properties, hosted by CHAMPS)"
+    },
+    {
+      "url": "https://osf.io/kcaht/",
+      "type": "archive",
+      "locator": "organisers' release: kaggle_dataset.tar.gz (version 1) with data_train.csv and structures.csv"
+    },
+    {
+      "url": "https://github.com/larsbratholm/champs_kaggle/tree/fda4f213d02fd5e0138a86c52b4140c9f94fec6e",
+      "type": "repository",
+      "locator": "organisers' repository: dataset_generation/data/LICENCE (CC BY-NC-SA 4.0), list of training molecules, analysis of the submissions"
+    },
+    {
+      "url": "https://doi.org/10.1371/journal.pone.0253612",
+      "type": "paper",
+      "locator": "Bratholm et al. 2021, A community-powered search of machine learning strategy space to find NMR property prediction models (data availability: osf.io/kcaht and the repository)"
+    },
+    {
+      "url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling",
+      "type": "repository",
+      "locator": "prepare.py (90/10 split of the training molecules, random_state 0), grade.py (mean over types of log MAE), leaderboard.csv"
+    }
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "hardware": "CPU, one thread, 3.5 GB of memory",
+    "dependencies": [
+      "numpy",
+      "pandas",
+      "scikit-learn",
+      "psutil"
+    ],
+    "environment_variables": [],
+    "datasets": "champs: the organisers' release of the competition data (OSF kcaht, CC BY-NC-SA 4.0), fetched and hash-locked by scripts/prepare_kaggle.py (436 MB download); not redistributed."
+  },
+  "evaluation": {
+    "metric": "score",
+    "direction": "minimize",
+    "protocol": "paper_reimplementation",
+    "benchmark": "Kaggle: Predicting Molecular Properties",
+    "paper_metric": "mean over coupling types of log(mean absolute error)",
+    "paper_direction": "minimize",
+    "profiles": [
+      "evaluation"
+    ]
+  },
+  "execution": {
+    "native_kind": "kaggle_champs_scalar_coupling",
+    "parameters": {
+      "budget_s": 60,
+      "memory_mb": 3500,
+      "threads": 1
+    },
+    "interface": "fit_predict(train, test_inputs, time_budget_s) -> predictions for the test inputs; the full contract is in README.md",
+    "label_spec": {
+      "reference": "leaderboard",
+      "area": "chemistry"
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_kaggle.py --only champs",
+      "documentation": "catalog/kaggle-data-lock.json"
+    },
+    "suite": {
+      "protocol": "recreated",
+      "family": "kaggle_champs_scalar_coupling",
+      "evaluator": "evaluator.py",
+      "initial_program": "initial_program.py",
+      "callable": "evaluate",
+      "env": {},
+      "score_key": "score",
+      "error_key": "error",
+      "requires": [
+        "py:numpy",
+        "py:sklearn",
+        "py:pandas",
+        "py:psutil",
+        "file:data/kaggle/champs/public/train.npz",
+        "file:data/kaggle/champs/public/test.npz",
+        "file:data/kaggle/champs/private/test_labels.npz"
+      ],
+      "timeout": 240,
+      "validity_key": "valid"
+    }
+  },
+  "limitations": [
+    "The data licence is CC BY-NC-SA 4.0 (non-commercial, share-alike); this repository redistributes none of it.",
+    "The test set is MLE-bench's: 10% of the competition's training molecules. Kaggle's leaderboard was computed on the competition's own hidden test molecules, so leaderboard values and medal thresholds are reference points for this split, not scores on the same molecules.",
+    "MLE-bench's recorded MD5 checksums of its prepared files are not reproduced from the organisers' release, so identity of this test set with the one MLE-bench grades on is not established (see the notes).",
+    "Leaderboard entries were trained on GPUs for hours to days; the 60 s single-thread budget makes the thresholds reference points rather than attainable targets."
+  ],
+  "validation": {
+    "level": "automated_tests",
+    "upstream_reproduction": false,
+    "source_reviewed": "2026-12-12",
+    "evidence": "validation/kaggle-checks.json",
+    "tests": "tests/test_kaggle_tables.py"
+  },
+  "state_of_the_art": {
+    "kind": "published_value",
+    "value": -3.23968,
+    "statement": "Kaggle's final leaderboard of the competition, as stored by MLE-bench at 507f92e1 (2,739 teams, lower is better): best score -3.23968, gold threshold -2.87509, silver -2.03119, bronze -1.90122, median -0.9529 (MLE-bench's medal rule). The leaderboard was computed on the competition's hidden test molecules; this task scores 8,501 held-out training molecules (MLE-bench's convention), under a 60 s single-thread budget that leaderboard entries did not have.",
+    "as_of": "2026-12-12",
+    "sources": [
+      {
+        "title": "Final leaderboard of the competition (MLE-bench copy, pinned)",
+        "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling/leaderboard.csv"
+      },
+      {
+        "title": "MLE-bench medal rule (grade_helpers.py)",
+        "url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py"
+      }
+    ],
+    "leaderboard": {
+      "lock_source": "champs-leaderboard",
+      "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling/leaderboard.csv",
+      "sha256": "07de6017c6f173ed7d5bf3d78b8058db5c45ce59f95eb44eb21424207b77a8be",
+      "teams": 2739,
+      "lower_is_better": true,
+      "best": -3.23968,
+      "gold": -2.87509,
+      "silver": -2.03119,
+      "bronze": -1.90122,
+      "median": -0.9529,
+      "rule": "MLE-bench medal rule (mlebench/grade_helpers.py, Grader.rank_score, at 507f92e1) on the leaderboard sorted best first: gold = score at position 10 + int(0.002 n) for n >= 250 teams; silver = position max(1, int(0.05 n)) and bronze = position max(1, int(0.1 n)) for n >= 1000 teams, positions 50 and 100 for 250 <= n < 1000; median = median of all scores",
+      "comparability": "The leaderboard was computed on the competition's hidden test molecules; this task scores 8,501 held-out training molecules (MLE-bench's convention), under a 60 s single-thread budget that leaderboard entries did not have."
+    }
+  },
+  "labels": {
+    "scientific_contribution": "engineering",
+    "science_tier": 3,
+    "artifact": "model",
+    "domain": "natural_science",
+    "area": "chemistry",
+    "data": "public_benchmark",
+    "verification": "simulation",
+    "reference": "leaderboard",
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": false
+  },
+  "science_relevance": {
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal",
+    "status": "unreviewed",
+    "papers": [],
+    "reason": "No qualifying paper whose main objective is this underlying scientific or real-world problem has been established in the evidence registry. A task's use in an agent/framework evaluation is insufficient. This label describes the available evidence, not proof that the task has no scientific value."
+  }
+}

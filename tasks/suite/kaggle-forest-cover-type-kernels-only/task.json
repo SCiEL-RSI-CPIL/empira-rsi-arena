@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "id": "kaggle-forest-cover-type-kernels-only",
+  "name": "Forest Cover Type (Kernels Only)",
+  "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from 15,120 forest cells of the Roosevelt National Forest (elevation, aspect, slope, distances to water, roads and fire points, hillshade, wilderness area and soil type, with the cover type) and predicts the cover type (1 to 7) of 565,892 other cells, within a 60 s wall-clock budget on one CPU thread; scored by classification accuracy (higher is better).",
+  "paper_ids": [
+    "kaggle-competitions"
+  ],
+  "kind": "native",
+  "status": "ready",
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/competitions/forest-cover-type-kernels-only",
+      "type": "benchmark",
+      "locator": "competition definition (Forest Cover Type (Kernels Only), the kernels-only re-run of the forest cover type competition)"
+    },
+    {
+      "url": "https://archive.ics.uci.edu/dataset/31/covertype",
+      "type": "archive",
+      "locator": "UCI Covertype (Blackard; CC BY 4.0): covtype.data.gz and covtype.info with the training, validation and test subsets"
+    },
+    {
+      "url": "https://doi.org/10.1016/S0168-1699(99)00046-0",
+      "type": "paper",
+      "locator": "Blackard and Dean, Computers and Electronics in Agriculture 24(3), 131-151: Comparative accuracies of artificial neural networks and discriminant analysis in predicting forest cover types from cartographic variables (cited in covtype.info)"
+    },
+    {
+      "url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only",
+      "type": "repository",
+      "locator": "info/description.txt (15,120 training and 565,892 test observations, accuracy, submission Ids from 15121), info/private_leaderboard.csv"
+    }
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "hardware": "CPU, one thread, 3.5 GB of memory",
+    "dependencies": [
+      "numpy",
+      "pandas",
+      "scikit-learn",
+      "psutil"
+    ],
+    "environment_variables": [],
+    "datasets": "covertype: UCI Covertype (CC BY 4.0), fetched and hash-locked by scripts/prepare_kaggle.py (11 MB download); not redistributed."
+  },
+  "evaluation": {
+    "metric": "score",
+    "direction": "maximize",
+    "protocol": "paper_reimplementation",
+    "benchmark": "Kaggle: Forest Cover Type (Kernels Only)",
+    "paper_metric": "multi-class classification accuracy",
+    "paper_direction": "maximize",
+    "profiles": [
+      "evaluation"
+    ]
+  },
+  "execution": {
+    "native_kind": "kaggle_forest_cover_type",
+    "parameters": {
+      "budget_s": 60,
+      "memory_mb": 3500,
+      "threads": 1
+    },
+    "interface": "fit_predict(train, test_inputs, time_budget_s) -> predictions for the test inputs; the full contract is in README.md",
+    "label_spec": {
+      "reference": "leaderboard",
+      "area": "earth_and_environment"
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_kaggle.py --only covertype",
+      "documentation": "catalog/kaggle-data-lock.json"
+    },
+    "suite": {
+      "protocol": "recreated",
+      "family": "kaggle_forest_cover_type",
+      "evaluator": "evaluator.py",
+      "initial_program": "initial_program.py",
+      "callable": "evaluate",
+      "env": {},
+      "score_key": "score",
+      "error_key": "error",
+      "requires": [
+        "py:numpy",
+        "py:sklearn",
+        "py:pandas",
+        "py:psutil",
+        "file:data/kaggle/covertype/public/train.npz",
+        "file:data/kaggle/covertype/public/test.npz",
+        "file:data/kaggle/covertype/private/test_labels.npz"
+      ],
+      "timeout": 240,
+      "validity_key": "valid"
+    }
+  },
+  "limitations": [
+    "Recreated from the UCI source of the competition data, not from Kaggle's files: the split is the competition's (UCI's training and validation subsets train, its test subset tests), but identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+    "Cells are presented in a seeded random order without record numbers, because the record order of the source carries the labels; the competition gave an Id column.",
+    "The labels of the competition test set are public (UCI), and the first leaderboard entry scores exactly 1.0; leaderboard values near the top may reflect use of the public labels and are reference points only. The score here covers all 565,892 test cells; which part of them Kaggle's final leaderboard used is not known here.",
+    "The pinned leaderboard is the one MLE-Dojo stores (its public and private files are identical for this competition)."
+  ],
+  "validation": {
+    "level": "automated_tests",
+    "upstream_reproduction": false,
+    "source_reviewed": "2026-12-12",
+    "evidence": "validation/kaggle-checks.json",
+    "tests": "tests/test_kaggle_tables.py"
+  },
+  "state_of_the_art": {
+    "kind": "published_value",
+    "value": 1.0,
+    "statement": "Kaggle's final leaderboard of the competition, as stored by MLE-Dojo at 667a8fd0 (358 teams, higher is better): best score 1.0, gold threshold 0.84055, silver 0.81567, bronze 0.80901, median 0.76379 (MLE-bench's medal rule). The test labels of this competition are public (UCI Covertype) and the first entry scores exactly 1.0, so the top of the leaderboard is not evidence of a model; the score here covers all 565,892 competition test cells, in the same split.",
+    "as_of": "2026-12-12",
+    "sources": [
+      {
+        "title": "Final leaderboard of the competition (MLE-Dojo copy, pinned)",
+        "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only/info/private_leaderboard.csv"
+      },
+      {
+        "title": "MLE-bench medal rule (grade_helpers.py)",
+        "url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py"
+      }
+    ],
+    "leaderboard": {
+      "lock_source": "covertype-leaderboard",
+      "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only/info/private_leaderboard.csv",
+      "sha256": "7ae59102820a2b0caa60282f68355c87f0bb1ce101e008e23dc9ab30abb2c491",
+      "teams": 358,
+      "lower_is_better": false,
+      "best": 1.0,
+      "gold": 0.84055,
+      "silver": 0.81567,
+      "bronze": 0.80901,
+      "median": 0.76379,
+      "rule": "MLE-bench medal rule (mlebench/grade_helpers.py, Grader.rank_score, at 507f92e1) on the leaderboard sorted best first: gold = score at position 10 + int(0.002 n) for n >= 250 teams; silver = position max(1, int(0.05 n)) and bronze = position max(1, int(0.1 n)) for n >= 1000 teams, positions 50 and 100 for 250 <= n < 1000; median = median of all scores",
+      "comparability": "The test labels of this competition are public (UCI Covertype) and the first entry scores exactly 1.0, so the top of the leaderboard is not evidence of a model; the score here covers all 565,892 competition test cells, in the same split."
+    }
+  },
+  "labels": {
+    "scientific_contribution": "engineering",
+    "science_tier": 3,
+    "artifact": "model",
+    "domain": "natural_science",
+    "area": "earth_and_environment",
+    "data": "real_measurements",
+    "verification": "simulation",
+    "reference": "leaderboard",
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": false
+  },
+  "science_relevance": {
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal",
+    "status": "unreviewed",
+    "papers": [],
+    "reason": "No qualifying paper whose main objective is this underlying scientific or real-world problem has been established in the evidence registry. A task's use in an agent/framework evaluation is insufficient. This label describes the available evidence, not proof that the task has no scientific value."
+  }
+}

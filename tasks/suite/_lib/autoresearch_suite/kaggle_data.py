@@ -11,7 +11,9 @@ from __future__ import annotations
 
 from arena_task_paths import cache_path, data_root
 
-TASKS = ("jigsaw", "noisyoffice", "pcam", "nomad", "openvaccine", "patent")
+TASKS = ("jigsaw", "noisyoffice", "pcam", "nomad", "openvaccine", "patent",
+         # community tasks kaggle-<slug> (catalog/community.json), derived by kaggle_derive_tables.py
+         "champs", "lmsys", "covertype", "bike")
 
 
 def data_dir():

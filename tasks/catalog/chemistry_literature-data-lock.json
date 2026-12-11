@@ -1,0 +1,125 @@
+{
+  "schema": "artask.data-lock/1",
+  "package": "chemistry_literature",
+  "reviewed_on": "2026-12-12",
+  "raw_cache": "chemistry-literature-raw of the task cache (ARENA_TASK_CACHE_DIR, default ~/.cache/empira/tasks), or the directory named by --raw-cache / ARTASK_CHEMLIT_RAW",
+  "data_directory": "data/chemistry_literature of the task cache (ARENA_TASK_CACHE_DIR, default ~/.cache/empira/tasks)",
+  "note": "Raw files are fetched from the pinned URLs with the User-Agent pinned-data-fetch/1 and verified by size and SHA-256; derived files are byte-stable functions of them (suite/_lib/autoresearch_suite/chemlit_sources.py). GitHub files are pinned by commit hash and the Zenodo file by its versioned record (10.5281/zenodo.3715478, version 1.0.1; Zenodo's own MD5 is recorded as well). Every source states a licence; the licence text or statement was read at the pinned revision on 2026-12-12. Not used, because no licence is stated where the data are published: qm7.mat (quantum-machine.org, qmml.org), the data-split files of hesther/reactiondatabase, and the supplementary data files of Zahrt et al. (2019).",
+  "sources": [
+    {
+      "id": "freesolv-database",
+      "publisher": "Mobley Lab (UC Irvine), MobleyLab/FreeSolv",
+      "description": "FreeSolv database.txt, version 0.52 (first line of the file): compound id, SMILES, IUPAC name, experimental hydration free energy and uncertainty (kcal/mol), calculated value (GAFF, AM1-BCC charges, TIP3P water) and uncertainty, references, notes; 642 compounds",
+      "url": "https://raw.githubusercontent.com/MobleyLab/FreeSolv/6c7d19b4b565537365ffd22006aa2cd4643200c6/database.txt",
+      "repository_commit": "6c7d19b4b565537365ffd22006aa2cd4643200c6",
+      "license": "CC BY 4.0 for the data (LICENSE of the repository; README section 'License' at the pinned commit: 'To the extent possible/allowable by law, the data here is covered by the enclosed LICENSE file, specifying CC-BY 4.0'; the authors add that data derived from other sources may carry original restrictions). Attribution: Mobley and Guthrie (2014), Duarte Ramos Matos et al. (2017). Fetched at preparation time; not redistributed by this repository.",
+      "sha256": "2d13f095713bc39b85f85dd7b4e5483fbb12fc694bf253bb1d92a4c4d484f260",
+      "size": 144897
+    },
+    {
+      "id": "esol-delaney-processed",
+      "publisher": "DeepChem (deepchem/deepchem), from the supporting information of Delaney (2004)",
+      "description": "delaney-processed.csv: 1128 compounds with compound name, the ESOL equation's estimate, six descriptors, measured log10 solubility (mol/L) and SMILES",
+      "url": "https://raw.githubusercontent.com/deepchem/deepchem/455d07f3e17e880a4d980b5b0365e4a02b417e14/datasets/delaney-processed.csv",
+      "repository_commit": "455d07f3e17e880a4d980b5b0365e4a02b417e14",
+      "license": "MIT License (Copyright 2017 PandeLab), the LICENSE of the repository that publishes the file. The measurements and ESOL estimates originate from the supporting information of Delaney, J. Chem. Inf. Comput. Sci. 44, 1000 (2004), for which the publisher states no data licence. Fetched at preparation time; not redistributed by this repository.",
+      "sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+      "size": 96699
+    },
+    {
+      "id": "photoswitch-dataset",
+      "publisher": "Griffiths et al. (2022), Ryan-Rhys/The-Photoswitch-Dataset",
+      "description": "photoswitches.csv: 405 photoswitch molecules with SMILES, experimental transition wavelengths of the E and Z isomers, further photophysical properties and TD-DFT wavelengths for a subset",
+      "url": "https://raw.githubusercontent.com/Ryan-Rhys/The-Photoswitch-Dataset/e30d68287d7803bc0199604e2693ef50b5ee6b3b/dataset/photoswitches.csv",
+      "repository_commit": "e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+      "license": "MIT License (Copyright (c) 2020 Ryan-Rhys Griffiths), the LICENSE of the repository; the article (Chem. Sci. 13, 13541, 2022) is CC BY 3.0. Fetched at preparation time; not redistributed by this repository.",
+      "sha256": "4d18321fea3618acd4d7910f5e2a6e4da20640dfcfc43e939e60a96baf78ed09",
+      "size": 44051
+    },
+    {
+      "id": "grambow-wb97xd3",
+      "publisher": "Grambow, Pattanaik and Green (2020), Zenodo record 3715478 (version 1.0.1)",
+      "description": "wb97xd3.csv: 11961 elementary reactions with atom-mapped reactant and product SMILES, activation energy and reaction enthalpy at wB97X-D3/def2-TZVP (kcal/mol)",
+      "url": "https://zenodo.org/api/records/3715478/files/wb97xd3.csv/content",
+      "doi": "10.5281/zenodo.3715478",
+      "md5": "37a67af1780fc3c1d46b4d743ebbca9b",
+      "license": "CC BY 4.0 (licence of the Zenodo record). Attribution: Grambow, Pattanaik and Green, Sci. Data 7, 137 (2020). Fetched at preparation time; not redistributed by this repository.",
+      "sha256": "43d8b2952988a323e62c07bc0c554ec694e329f17d35901e58aecdd659005dd4",
+      "size": 2667411
+    },
+    {
+      "id": "deoxyfluorination-train",
+      "publisher": "beef-broccoli/ochem-data (compilation of published reaction data), from Nielsen et al. (2018)",
+      "description": "deoxyF/rxns/dft_from_paper/train.csv: the 640 screening reactions (32 alcohols x 4 bases x 5 sulfonyl fluorides) with the article's 23 descriptors and the yield",
+      "url": "https://raw.githubusercontent.com/beef-broccoli/ochem-data/e739f4d4d2002218fd225de5e8b2e6c235cabd6b/deoxyF/rxns/dft_from_paper/train.csv",
+      "repository_commit": "e739f4d4d2002218fd225de5e8b2e6c235cabd6b",
+      "license": "CC BY 4.0 (LICENSE.md of the repository that publishes the files). The yields and descriptors originate from the supporting information of Nielsen, Ahneman, Riera and Doyle, J. Am. Chem. Soc. 140, 5004 (2018). Fetched at preparation time; not redistributed by this repository.",
+      "sha256": "f12d2cfd3245cbc733058b4fc00150145be6a22bab05351c3d2db3e20ca226be",
+      "size": 62979
+    },
+    {
+      "id": "deoxyfluorination-test",
+      "publisher": "beef-broccoli/ochem-data (compilation of published reaction data), from Nielsen et al. (2018)",
+      "description": "deoxyF/rxns/dft_from_paper/test.csv: the 100 reactions of the five validation alcohols 1ag-1ak with the same columns",
+      "url": "https://raw.githubusercontent.com/beef-broccoli/ochem-data/e739f4d4d2002218fd225de5e8b2e6c235cabd6b/deoxyF/rxns/dft_from_paper/test.csv",
+      "repository_commit": "e739f4d4d2002218fd225de5e8b2e6c235cabd6b",
+      "license": "CC BY 4.0 (LICENSE.md of the repository that publishes the files). The yields and descriptors originate from the supporting information of Nielsen, Ahneman, Riera and Doyle, J. Am. Chem. Soc. 140, 5004 (2018). Fetched at preparation time; not redistributed by this repository.",
+      "sha256": "011e7ddc841145044ae16e239cc65303e34473246b2671777a1ab383c8fde17e",
+      "size": 10461
+    },
+    {
+      "id": "deoxyfluorination-smiles",
+      "publisher": "beef-broccoli/ochem-data (compilation of published reaction data), from Nielsen et al. (2018)",
+      "description": "deoxyF/rxns/smiles.csv: SMILES of base, sulfonyl fluoride and alcohol with the yield for all 740 reactions, in the row order of train.csv followed by test.csv",
+      "url": "https://raw.githubusercontent.com/beef-broccoli/ochem-data/e739f4d4d2002218fd225de5e8b2e6c235cabd6b/deoxyF/rxns/smiles.csv",
+      "repository_commit": "e739f4d4d2002218fd225de5e8b2e6c235cabd6b",
+      "license": "CC BY 4.0 (LICENSE.md of the repository that publishes the files). The yields originate from the supporting information of Nielsen, Ahneman, Riera and Doyle, J. Am. Chem. Soc. 140, 5004 (2018). Fetched at preparation time; not redistributed by this repository.",
+      "sha256": "96c4007501888659f1a55c2900a0287d0371e7ce5bf578a8c46d15643db671dc",
+      "size": 77531
+    }
+  ],
+  "derived": [
+    {
+      "path": "freesolv.json",
+      "sources": [
+        "freesolv-database"
+      ],
+      "sha256": "15a433717b782a145b3a3d8932845c209e38e97f4af4f65cfaf5423050555467",
+      "size": 62826
+    },
+    {
+      "path": "esol.json",
+      "sources": [
+        "esol-delaney-processed"
+      ],
+      "sha256": "7d5ba3ee5ba698b51ac334c64c0661434eef35ea6093708a062d96d3387a07b2",
+      "size": 108553
+    },
+    {
+      "path": "photoswitch.json",
+      "sources": [
+        "photoswitch-dataset"
+      ],
+      "sha256": "cec1b56fd1a86e8d8870cebe4c071ba780ac2aaf43d3e77350fc6b42f758eccf",
+      "size": 43329
+    },
+    {
+      "path": "barriers.json",
+      "sources": [
+        "grambow-wb97xd3"
+      ],
+      "sha256": "deb18ce0a32b9e646d5ed4d691c39cedfe272194c4d65f33b17f7aaeab2a9114",
+      "size": 2947980
+    },
+    {
+      "path": "deoxyfluorination.json",
+      "sources": [
+        "deoxyfluorination-train",
+        "deoxyfluorination-test",
+        "deoxyfluorination-smiles"
+      ],
+      "sha256": "3da909e25d8040b30335e3e2cb1385cb3e813af225ddfb7aa34d0b52e9e3e1b7",
+      "size": 722742
+    }
+  ]
+}

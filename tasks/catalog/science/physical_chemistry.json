@@ -1,0 +1,477 @@
+[
+ {
+  "id": "science-physchem-rmd17-force-fields",
+  "name": "Molecular force fields for aspirin and ethanol from 1,000 configurations (revised MD17)",
+  "description": "Learn the potential-energy surface of aspirin and of ethanol from 1,000 molecular-dynamics configurations with density-functional energies and forces each, and predict energies and forces for 1,000 held-out configurations of the authors' first split of the revised MD17 dataset. The evaluator scores the mean absolute error of the predicted force components, averaged over the two molecules.",
+  "family": "science_physchem_rmd17_force_field",
+  "status": "ready",
+  "parameters": {},
+  "sources": [
+   {
+    "url": "https://doi.org/10.1088/2632-2153/abba6f",
+    "type": "paper",
+    "locator": "Christensen and von Lilienfeld, Mach. Learn.: Sci. Technol. 1, 045018 (2020): revised MD17 dataset (section 4.3.1), learning curves of energy and force errors up to 1,000 training configurations (section 3.2, Fig. 2, Table S1)."
+   },
+   {
+    "url": "https://arxiv.org/abs/2007.09593",
+    "type": "paper",
+    "locator": "Open version of the same article, read for section 4.3.1 and Table S1 (rows Aspirin and Ethanol, column 1000)."
+   },
+   {
+    "url": "https://doi.org/10.6084/m9.figshare.12672038.v4",
+    "type": "archive",
+    "locator": "Revised MD17 dataset (rMD17), version 4: rmd17_aspirin.npz, rmd17_ethanol.npz, index_train_01.csv, index_test_01.csv (CC0 1.0)."
+   },
+   {
+    "url": "https://arxiv.org/abs/2206.07697",
+    "type": "paper",
+    "locator": "Batatia et al., MACE (NeurIPS 2022): Table 1, rows Aspirin and Ethanol, force MAEs of MACE, Allegro, BOTNet, NequIP, GemNet, ACE, FCHL, GAP and ANI with 1,000 training configurations; appendix A.5.1 (950 training and 50 validation configurations)."
+   },
+   {
+    "url": "https://arxiv.org/abs/2101.03164",
+    "type": "paper",
+    "locator": "Batzner et al., NequIP (Nat. Commun. 13, 2453 (2022)): Methods, 'revised MD-17' (950 training and 50 validation configurations sampled from the full dataset, test on all remaining configurations)."
+   }
+  ],
+  "limitations": [
+   "Two molecules and one of the five published splits; the dataset paper reports five-fold values, so a single split carries the sampling noise of 1,000 test configurations.",
+   "The configurations come from one molecular-dynamics trajectory at 500 K per molecule (correlated samples near equilibrium); accuracy here says nothing about bond breaking, other molecules, or the stability of simulations run with the fitted force field.",
+   "Energies are returned and reported but not scored; only force components enter the score.",
+   "Published values are compared, not reproduced: no published model is re-run here, and the neural-network values use 950 of the 1,000 training configurations for fitting and 50 for validation.",
+   "The split indices are used as zero-based row numbers; the deposit does not state the convention, and the choice is supported only by the range of the indices.",
+   "The wall-clock budget (100 s on one thread for both molecules) excludes the long trainings behind the best published models.",
+   "The held-out values are public in the source deposit; candidates or settings tuned on them overfit, so treat scores as development scores.",
+   "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "model",
+   "domain": "natural_science",
+   "area": "chemistry",
+   "data": "public_benchmark",
+   "verification": "sampled",
+   "reference": "none"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy"
+   ],
+   "datasets": "Revised MD17 (Christensen and von Lilienfeld 2020): aspirin and ethanol archives and the index files of split 1, figshare record version 4, CC0 1.0. Fetched by python3 scripts/prepare_physical_chemistry.py from pinned sources and verified by SHA-256 (catalog/physical_chemistry-data-lock.json); not redistributed."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_physical_chemistry.py",
+   "evidence": "validation/physical-chemistry-checks.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "numpy"
+   ]
+  },
+  "setup": {
+   "command": "python3 scripts/prepare_physical_chemistry.py",
+   "documentation": "catalog/physical_chemistry-data-lock.json"
+  },
+  "requires": [
+   "file:data/physical_chemistry/rmd17/aspirin.json",
+   "file:data/physical_chemistry/rmd17/ethanol.json"
+  ],
+  "state_of_the_art": {
+   "kind": "published_value",
+   "value": 0.1003,
+   "unit": "kcal/mol/Angstrom (mean force MAE over aspirin and ethanol)",
+   "protocol_identical": false,
+   "statement": "Published force MAEs for aspirin and ethanol with 1,000 training configurations. Value recorded: MACE, 6.6 and 2.1 meV/Angstrom (Batatia et al. 2022, Table 1), which is 0.1522 and 0.0484 kcal/mol/Angstrom with 1 kcal/mol = 43.3641 meV, mean 0.1003; it is the lowest value read, not a verified best, and it is not protocol-identical (950 training and 50 validation configurations; the split and test subset are not stated in the table). The same table lists Allegro 7.3 and 2.1, NequIP 8.2 and 2.8, BOTNet 8.5 and 3.2, GemNet 9.5 and 3.6, ACE 17.9 and 7.3, FCHL 20.9 and 6.2, ANI 40.6 and 13.4 and GAP 44.9 and 18.1 meV/Angstrom. Closest protocol: the FCHL19 kernel model of the dataset paper, trained on energies and forces of 1,000 configurations of the authors' splits, 0.481 and 0.144 kcal/mol/Angstrom (mean 0.3125; Christensen and von Lilienfeld 2020, Table S1, five folds, whereas this task scores split 1); trained on energies only it gives 3.042 and 1.049 (mean 2.046).",
+   "references": [
+    {
+     "label": "MACE (Batatia et al. 2022)",
+     "value": 0.1003,
+     "per_molecule": {
+      "aspirin": "6.6 meV/Angstrom",
+      "ethanol": "2.1 meV/Angstrom"
+     },
+     "protocol_identical": false,
+     "locator": "arXiv:2206.07697, Table 1, rows Aspirin and Ethanol, column MACE (N_train = 1000)"
+    },
+    {
+     "label": "FCHL19, energies and forces (Christensen and von Lilienfeld 2020)",
+     "value": 0.3125,
+     "per_molecule": {
+      "aspirin": "0.481 kcal/mol/Angstrom",
+      "ethanol": "0.144 kcal/mol/Angstrom"
+     },
+     "protocol_identical": false,
+     "locator": "arXiv:2007.09593, Table S1, rows Aspirin and Ethanol, 'E+F', Force, column 1000 (five folds of the authors' splits; this task uses split 1)"
+    },
+    {
+     "label": "FCHL19, energies only (Christensen and von Lilienfeld 2020)",
+     "value": 2.0455,
+     "per_molecule": {
+      "aspirin": "3.042 kcal/mol/Angstrom",
+      "ethanol": "1.049 kcal/mol/Angstrom"
+     },
+     "protocol_identical": false,
+     "locator": "arXiv:2007.09593, Table S1, rows Aspirin and Ethanol, 'E only', Force, column 1000"
+    }
+   ],
+   "sources": [
+    {
+     "title": "MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields",
+     "url": "https://arxiv.org/abs/2206.07697",
+     "locator": "Table 1; appendix A.5.1"
+    },
+    {
+     "title": "On the role of gradients for machine learning of molecular energies and forces",
+     "url": "https://arxiv.org/abs/2007.09593",
+     "locator": "Table S1; section 4.3.1"
+    },
+    {
+     "title": "E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials",
+     "url": "https://arxiv.org/abs/2101.03164",
+     "locator": "Methods, 'revised MD-17'"
+    }
+   ],
+   "as_of": "2026-12-12"
+  }
+ },
+ {
+  "id": "science-physchem-smrt-retention-time",
+  "name": "Reversed-phase retention times of small molecules (METLIN SMRT subsample)",
+  "description": "Predict the liquid-chromatography retention time of small molecules on a reversed-phase column from their structure, on a fixed 10,000-molecule subsample of the METLIN SMRT dataset (7,500 training and 2,500 test molecules). The evaluator scores the mean absolute error in seconds on the test molecules.",
+  "family": "science_physchem_smrt_retention_time",
+  "status": "ready",
+  "parameters": {
+   "task": "smrt"
+  },
+  "sources": [
+   {
+    "url": "https://doi.org/10.1038/s41467-019-13680-7",
+    "type": "paper",
+    "locator": "Domingo-Almenara et al., Nat. Commun. 10, 5811 (2019): the SMRT dataset of 80,038 molecules, deep-learning model on a random 75/25 split (Results, 'Application of deep learning for RT prediction', Fig. 1), non-retained molecules, random-forest comparison (Supplementary Fig. 2)."
+   },
+   {
+    "url": "https://doi.org/10.6084/m9.figshare.8038913.v1",
+    "type": "archive",
+    "locator": "The METLIN small molecule dataset for machine learning-based retention time prediction, version 1: SMRT_dataset.csv (PubChem identifier, retention time in seconds, InChI); Apache 2.0, acknowledgment of the source required."
+   }
+  ],
+  "limitations": [
+   "A 10,000-molecule subsample chosen by a hash of the PubChem identifier, so that one evaluation fits the time limit; the paper trains on 60,028 molecules, and its errors are therefore not reproduced or directly comparable.",
+   "The source publishes no split; the paper's validation molecules were drawn at random and are unknown.",
+   "One chromatographic method (one column, gradient and instrument); retention times do not transfer to other methods without a projection.",
+   "About 3 per cent of the molecules are not retained and elute within the first minutes; they dominate the mean error, as the paper notes. The mean absolute error over all test molecules is scored; the retained-only error is reported.",
+   "Thirteen of the 10,000 InChI strings are not parsed by the RDKit version used here; candidates must handle such inputs.",
+   "The held-out values are public in the source deposit; candidates or settings tuned on them overfit, so treat scores as development scores.",
+   "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "model",
+   "domain": "natural_science",
+   "area": "chemistry",
+   "data": "real_measurements",
+   "verification": "sampled",
+   "reference": "none"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy",
+    "rdkit",
+    "scikit-learn"
+   ],
+   "datasets": "METLIN SMRT dataset (Domingo-Almenara et al. 2019), SMRT_dataset.csv of figshare record version 1, Apache 2.0 with required acknowledgment. Fetched by python3 scripts/prepare_physical_chemistry.py from pinned sources and verified by SHA-256 (catalog/physical_chemistry-data-lock.json); not redistributed."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_physical_chemistry.py",
+   "evidence": "validation/physical-chemistry-checks.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "rdkit",
+    "scikit-learn",
+    "numpy"
+   ]
+  },
+  "setup": {
+   "command": "python3 scripts/prepare_physical_chemistry.py",
+   "documentation": "catalog/physical_chemistry-data-lock.json"
+  },
+  "requires": [
+   "file:data/physical_chemistry/smrt/retention_time_subsample.json"
+  ],
+  "state_of_the_art": {
+   "kind": "published_value",
+   "value": 57.0,
+   "unit": "s (mean absolute error)",
+   "protocol_identical": false,
+   "statement": "Value recorded: 57 s, the mean absolute error of the paper's deep-learning model on its validation set (median absolute error 35 s; mean and median relative errors 47.8 and 4.6 per cent; without the non-retained molecules 6.8 and 4.5 per cent), Domingo-Almenara et al. 2019, Results, 'Application of deep learning for RT prediction'. A random forest on fingerprints gave mean and median errors of 66 and 42 s (same section, Supplementary Fig. 2). Not protocol-identical: these models were trained on 75 per cent of all 80,038 molecules (eight times the training set of this task) and validated on a random 25 per cent that was not published. The values show what the full dataset supports; a score near them on this subsample would be a strong result. Later work on the full dataset may report lower errors.",
+   "references": [
+    {
+     "label": "Deep-learning model on ECFP, full dataset",
+     "value": 57.0,
+     "median_absolute_error": 35.0,
+     "protocol_identical": false,
+     "locator": "Nat. Commun. 10, 5811, Results, 'Application of deep learning for RT prediction' (text at Fig. 1c)"
+    },
+    {
+     "label": "Random forest on fingerprints, full dataset",
+     "value": 66.0,
+     "median_absolute_error": 42.0,
+     "protocol_identical": false,
+     "locator": "same section (Supplementary Fig. 2)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "The METLIN small molecule dataset for machine learning-based retention time prediction",
+     "url": "https://doi.org/10.1038/s41467-019-13680-7",
+     "locator": "Results, 'Application of deep learning for RT prediction'; read in the open-access full text PMC6925099"
+    }
+   ],
+   "as_of": "2026-12-12"
+  }
+ },
+ {
+  "id": "science-physchem-polymer-glass-transition",
+  "name": "Glass-transition temperatures of homopolymers and binary copolymers",
+  "description": "Predict the experimental glass-transition temperature of homopolymers and random binary copolymers from the structure of their repeat units and the composition, on the authors' out-of-sample split of the dataset of Bhati et al. (599 training and 67 test polymers; no combination of repeat units in the test set occurs in training). The evaluator scores the root mean square error in kelvin on the test polymers.",
+  "family": "science_physchem_polymer_glass_transition",
+  "status": "ready",
+  "parameters": {
+   "task": "polymer_tg"
+  },
+  "sources": [
+   {
+    "url": "https://doi.org/10.3390/polym18141727",
+    "type": "paper",
+    "locator": "Bhati, Afzal, Chew, Browning and Halls, Polymers 18, 1727 (2026): experimental datasets (section 2.1: 301 homopolymers from Bicerano, 14 homopolymers and 351 random binary copolymers from Penzel et al.), out-of-sample 90/10 split (section 2.2), test errors (section 3.1; supplementary Table S1)."
+   },
+   {
+    "url": "https://doi.org/10.5281/zenodo.19242815",
+    "type": "archive",
+    "locator": "Zenodo record 19242815: experimental_tg_prediction.csv (666 rows with Tg in K, the authors' predictions and the column Train_Test_Label); CC BY 4.0."
+   },
+   {
+    "url": "https://doi.org/10.1016/S0032-3861(96)00521-6",
+    "type": "paper",
+    "locator": "Penzel, Rieger and Schneider, Polymer 38, 325 (1997): source of the copolymer measurements, as cited by Bhati et al. (reference 2); not read here."
+   }
+  ],
+  "limitations": [
+   "Small test set (67 polymers: 32 homopolymers with a single repeat unit and 35 rows of copolymer systems), so the score has a large sampling uncertainty.",
+   "The copolymers are acrylates, methacrylates, styrene, acrylonitrile and vinyl chloride from one study; the homopolymers are chemically diverse, and half of the test rows contain a repeat unit that never occurs in training.",
+   "The composition is given in per cent as in the source file, which does not state whether it is by weight or by mole.",
+   "Glass-transition temperatures depend on molar mass, tacticity and measurement method, none of which is an input.",
+   "The published reference model is an ensemble of graph networks selected with a commercial tool; its predictions are published and rescored here, its training is not reproduced.",
+   "The held-out values are public in the source deposit; candidates or settings tuned on them overfit, so treat scores as development scores.",
+   "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "model",
+   "domain": "natural_science",
+   "area": "materials_science",
+   "data": "real_measurements",
+   "verification": "sampled",
+   "reference": "published_value"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy",
+    "rdkit",
+    "scikit-learn"
+   ],
+   "datasets": "Experimental glass-transition temperatures with train/test labels (Bhati et al. 2026), Zenodo record 19242815, CC BY 4.0. Fetched by python3 scripts/prepare_physical_chemistry.py from pinned sources and verified by SHA-256 (catalog/physical_chemistry-data-lock.json); not redistributed."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_physical_chemistry.py",
+   "evidence": "validation/physical-chemistry-checks.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "rdkit",
+    "scikit-learn",
+    "numpy"
+   ]
+  },
+  "setup": {
+   "command": "python3 scripts/prepare_physical_chemistry.py",
+   "documentation": "catalog/physical_chemistry-data-lock.json"
+  },
+  "requires": [
+   "file:data/physical_chemistry/polymer_tg/experimental_tg.json"
+  ],
+  "state_of_the_art": {
+   "kind": "published_value",
+   "value": 14.26,
+   "unit": "K (test RMSE)",
+   "protocol_identical": true,
+   "statement": "Value recorded: test RMSE 14.26 K of the authors' ensemble model on the same 67 test polymers (Bhati et al. 2026, supplementary Table S1, column Ensemble: test R^2 0.982, RMSE 14.26, MAE 9.07, median absolute error 5.08; section 3.1: 'The best-performing model achieved a test RMSE of 14.26 K'). Recomputed here from the predictions published with the dataset, with this task's metric: RMSE 14.263 K, MAE 9.074 K, R^2 0.9816, median absolute error 5.075 K. Protocol-identical in data, split and metric; the published model was selected with five-fold cross-validation on the training set. The paper also reports test RMSEs of 28.63 K for a homopolymer-only model and 5.11 K for a copolymer-only model on splits that were not published.",
+   "references": [
+    {
+     "label": "Ensemble of three graph models (Bhati et al. 2026)",
+     "value": 14.26,
+     "mae": 9.07,
+     "r2": 0.982,
+     "protocol_identical": true,
+     "locator": "Polymers 18, 1727, supplementary Table S1, column 'Ensemble'; section 3.1"
+    },
+    {
+     "label": "The same predictions rescored with this task's metric",
+     "value": 14.263,
+     "mae": 9.074,
+     "r2": 0.9816,
+     "protocol_identical": true,
+     "locator": "validation/physical-chemistry-checks.json, reference_checks.polymer_tg"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Glass Transition Prediction of Binary Copolymers Across Large Chemical Spaces Using Machine Learning and Physics-Based Modeling",
+     "url": "https://doi.org/10.3390/polym18141727",
+     "locator": "section 3.1; supplementary Table S1 (https://www.mdpi.com/article/10.3390/polym18141727/s1)"
+    },
+    {
+     "title": "Dataset of the same article (Zenodo)",
+     "url": "https://doi.org/10.5281/zenodo.19242815",
+     "locator": "experimental_tg_prediction.csv, columns Actual, Predict, Train_Test_Label"
+    }
+   ],
+   "as_of": "2026-12-12"
+  }
+ },
+ {
+  "id": "science-physchem-intermetallic-adsorption-energy",
+  "name": "Adsorption energies of H, O and OH on metal and intermetallic surfaces",
+  "description": "Predict density-functional adsorption energies of hydrogen and of oxygen and hydroxyl on strained and unstrained surfaces of pure metals and binary intermetallic compounds from tabulated site and composition descriptors (data of Martinez-Alonso et al.). Each of the two tables has a fixed 85/15 split with all pure metals in training. The evaluator scores the mean of the two test mean absolute errors in electronvolts.",
+  "family": "science_physchem_adsorption_energy",
+  "status": "ready",
+  "parameters": {
+   "task": "adsorption"
+  },
+  "sources": [
+   {
+    "url": "https://doi.org/10.1039/D4CY00491D",
+    "type": "paper",
+    "locator": "Martinez-Alonso, Vassilev-Galindo, Comer, Abild-Pedersen, Winther and LLorca, Catal. Sci. Technol. 14, 3784 (2024): databases of H and of O/OH adsorption energies, descriptors, random-forest models with an 85/15 split (Methods, 'Machine Learning'), test errors (Fig. 5 and text)."
+   },
+   {
+    "url": "https://doi.org/10.5281/zenodo.11486422",
+    "type": "archive",
+    "locator": "Zenodo record 11486422: Dataset_Eads_H.json (921 rows), Dataset_Eads_O-OH.json (1,699 rows), the accepted manuscript and supporting.pdf (Tables S2 and S3); CC BY 4.0."
+   }
+  ],
+  "limitations": [
+   "The paper's split indices are unpublished; this task uses its own fixed 85/15 split with pure metals in training, so published errors are a comparison, not a reproduction target.",
+   "Test rows share their material, and often their site at another strain, with training rows; the score measures interpolation within the computed compounds, not the discovery of new ones.",
+   "Density-functional energies (the paper assumes an error of about 0.1 eV) on ideal slabs; no coverage, solvent or potential effects.",
+   "The hydrogen table has 921 rows, while the paper's text gives 942 entries and its Table S2 sums to 924.",
+   "Descriptor values are taken as released; their construction (for example the site descriptor psi) is described in the paper and not recomputed here.",
+   "The held-out values are public in the source deposit; candidates or settings tuned on them overfit, so treat scores as development scores.",
+   "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "model",
+   "domain": "natural_science",
+   "area": "chemistry",
+   "data": "public_benchmark",
+   "verification": "sampled",
+   "reference": "none"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy",
+    "scikit-learn"
+   ],
+   "datasets": "DFT adsorption energies of H and O/OH with descriptors (Martinez-Alonso et al. 2024), Zenodo record 11486422, CC BY 4.0. Fetched by python3 scripts/prepare_physical_chemistry.py from pinned sources and verified by SHA-256 (catalog/physical_chemistry-data-lock.json); not redistributed."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_physical_chemistry.py",
+   "evidence": "validation/physical-chemistry-checks.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "scikit-learn",
+    "numpy"
+   ]
+  },
+  "setup": {
+   "command": "python3 scripts/prepare_physical_chemistry.py",
+   "documentation": "catalog/physical_chemistry-data-lock.json"
+  },
+  "requires": [
+   "file:data/physical_chemistry/adsorption/hydrogen.json",
+   "file:data/physical_chemistry/adsorption/oxygen_hydroxyl.json"
+  ],
+  "state_of_the_art": {
+   "kind": "published_value",
+   "value": 0.125,
+   "unit": "eV (mean of the test MAEs of the H and the O/OH table)",
+   "protocol_identical": false,
+   "statement": "Value recorded: 0.125 eV, the mean of the paper's test MAEs of 0.07 eV for hydrogen and 0.18 eV for oxygen and hydroxyl (Martinez-Alonso et al. 2024, accepted manuscript, text at Fig. 5 and Fig. 5 panels: R^2 0.95 and 0.98, RMSE 0.11 and 0.27 eV), obtained with tuned ExtraTrees regressors on a random 85/15 split with all pure metals in training. Not protocol-identical: the paper's test rows are unpublished and this task draws its own 15 per cent. The paper adds that a Gaussian process gave MAEs about 0.2 eV higher. Recomputed here: ExtraTrees regressors with the paper's hyperparameters (supplementary Table S3), trained and tested on this task's split, give 0.139 eV for hydrogen and 0.288 eV for oxygen and hydroxyl (mean 0.214 eV), so this split is harder than the published one and the published value is an optimistic comparison. Later work may report lower errors.",
+   "references": [
+    {
+     "label": "ExtraTrees, hydrogen table",
+     "value": 0.07,
+     "protocol_identical": false,
+     "locator": "accepted manuscript in Zenodo record 11486422, page 16 (text) and page 17 (Fig. 5a)"
+    },
+    {
+     "label": "ExtraTrees, oxygen/hydroxyl table",
+     "value": 0.18,
+     "protocol_identical": false,
+     "locator": "same pages (Fig. 5b)"
+    },
+    {
+     "label": "Mean of the two published test MAEs",
+     "value": 0.125,
+     "protocol_identical": false,
+     "locator": "arithmetic mean of the two rows above"
+    },
+    {
+     "label": "ExtraTrees with the paper's hyperparameters on this task's split (mean of both tables)",
+     "value": 0.2136,
+     "protocol_identical": true,
+     "locator": "validation/physical-chemistry-checks.json, reference_checks.adsorption"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Application of machine learning to discover new intermetallic catalysts for the hydrogen evolution and the oxygen reduction reactions",
+     "url": "https://doi.org/10.1039/D4CY00491D",
+     "locator": "Fig. 5 and the paragraph before it; Methods, 'Machine Learning'"
+    },
+    {
+     "title": "Accepted manuscript and datasets of the same article (Zenodo)",
+     "url": "https://doi.org/10.5281/zenodo.11486422",
+     "locator": "AcceptedManuscript_CatalSciTechnol2024.pdf, pages 16, 17 and 28; supporting.pdf, Table S3"
+    }
+   ],
+   "as_of": "2026-12-12"
+  }
+ }
+]

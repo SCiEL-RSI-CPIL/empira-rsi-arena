@@ -7,6 +7,11 @@ recomputes the competition metric exactly as MLE-bench's grade.py does (openai/m
 The time budget ``P['budget_s']`` is the same for every candidate and is enforced by killing the child.
 ``module`` only has to carry the candidate's path (``sandboxed.source_program``): the file is executed in
 the child, never in the evaluator's process.
+
+The second group (``champs`` to ``bike``) are the community tasks ``kaggle-<slug>``: Kaggle competitions
+recreated from the organisers' or the source dataset's public release. They run the child with
+``P['threads']`` = 1 and return no leaderboard value: reference scores are recorded in the task manifests
+(catalog/community.json), never in what the evaluator reports to a search.
 """
 from __future__ import annotations
 
@@ -17,12 +22,14 @@ import pandas as pd
 
 from . import kaggle_data as data
 from . import sandboxed
-from .kaggle_sandbox import run_fit_predict
+from .kaggle_sandbox import THREADS, run_fit_predict
 from .runtime import CandidateError, require
 
 JIGSAW_CLASSES = ["toxic", "severe_toxic", "obscene", "threat", "insult", "identity_hate"]
 OPENVACCINE_SCORED = ["reactivity", "deg_Mg_pH10", "deg_Mg_50C"]
 NOMAD_TARGETS = ["formation_energy_ev_natom", "bandgap_energy_ev"]
+CHAMPS_TYPES = ["1JHC", "1JHN", "2JHC", "2JHH", "2JHN", "3JHC", "3JHH", "3JHN"]
+LMSYS_CLASSES = ["winner_model_a", "winner_model_b", "winner_tie"]
 
 
 def _run(module, task, job, P, output="array"):
@@ -30,7 +37,7 @@ def _run(module, task, job, P, output="array"):
     require(path is not None, "candidate module has no source file")
     require(sandboxed.defines(module, "fit_predict"), "candidate must define fit_predict(train, test_inputs, time_budget_s)")
     return run_fit_predict(path, job, budget_s=float(P["budget_s"]), memory_mb=int(P.get("memory_mb", 3500)), output=output,
-                           **data.isolation(task))
+                           threads=int(P.get("threads", THREADS)), **data.isolation(task))
 
 
 def _matrix(arrays, rows, cols, name):
@@ -162,3 +169,80 @@ def patent(module, P):
     value = float(pearsonr(answers["score"].to_numpy(dtype=float), pred)[0])
     require(math.isfinite(value), "Pearson correlation is undefined for these predictions")
     return value, {"metric": "Pearson r", "test_pairs": int(len(answers)), **run}
+
+
+# === Community tasks kaggle-<slug> =========================================================================
+
+def _log_loss(truth, pred):
+    """scikit-learn's multi-class log loss on one-hot answers, as the MLE-bench graders call it."""
+    from sklearn.metrics import log_loss
+    return float(log_loss(truth, pred))  # positional: scikit-learn 1.9 renamed y_pred to y_proba
+
+
+# --- Predicting Molecular Properties (CHAMPS scalar coupling) ---------------------------------------------
+
+def champs(module, P):
+    """Mean over the coupling types of log(mean absolute error) (MLE-bench grade.py)."""
+    from sklearn.metrics import mean_absolute_error
+    data.require_files("champs", public=("train.npz", "test.npz"), private=("test_labels.npz",))
+    with np.load(data.private_dir("champs") / "test_labels.npz", allow_pickle=False) as stored:
+        truth, types = stored["scalar_coupling_constant"].astype(np.float64), stored["type"].astype(int)
+    job = {"train": _spec("champs", "train.npz", "npz"), "test": _spec("champs", "test.npz", "npz")}
+    arrays, run = _run(module, "champs", job, P)
+    pred = _matrix(arrays, len(truth), 1, "champs")
+    log_mae = {}
+    for code in np.unique(types):  # grade.py groups the answers by type
+        rows = types == code
+        mae = float(mean_absolute_error(truth[rows], pred[rows]))
+        require(mae > 0.0, f"champs: the mean absolute error of type {CHAMPS_TYPES[code]} is zero, its logarithm is undefined")
+        log_mae[CHAMPS_TYPES[code]] = math.log(mae)
+    value = float(np.mean(list(log_mae.values())))
+    return value, {"metric": "mean over coupling types of log(MAE)", "log_mae": log_mae, "test_couplings": int(len(truth)), **run}
+
+
+# --- LMSYS Chatbot Arena human preference predictions ------------------------------------------------------
+
+def lmsys(module, P):
+    """Multi-class log loss over model A wins / model B wins / tie (MLE-bench grade.py)."""
+    (labels_path,) = data.require_files("lmsys", public=("train.csv", "test.csv"), private=("test_labels.csv",))[2:]
+    answers = pd.read_csv(labels_path)
+    truth = answers[LMSYS_CLASSES].to_numpy()
+    text = {column: "str" for column in ("model_a", "model_b", "prompt", "response_a", "response_b")}
+    job = {"train": _spec("lmsys", "train.csv", dtype=text),
+           "test": _spec("lmsys", "test.csv", dtype={c: "str" for c in ("prompt", "response_a", "response_b")})}
+    arrays, run = _run(module, "lmsys", job, P)
+    pred = _matrix(arrays, len(answers), len(LMSYS_CLASSES), "lmsys")
+    require(pred.min() >= 0.0 and pred.max() <= 1.0, "lmsys: probabilities must lie in [0, 1]")
+    require(bool((np.round(pred.sum(axis=1), 6) == 1.0).all()), "lmsys: each row of probabilities must sum to 1")  # grade.py's check
+    value = _log_loss(truth, pred)
+    return value, {"metric": "multi-class log loss", "test_rows": int(len(answers)), **run}
+
+
+# --- Forest cover type (UCI Covertype) ---------------------------------------------------------------------
+
+def covertype(module, P):
+    """Multi-class classification accuracy on the competition test records."""
+    data.require_files("covertype", public=("train.npz", "test.npz"), private=("test_labels.npz",))
+    with np.load(data.private_dir("covertype") / "test_labels.npz", allow_pickle=False) as stored:
+        truth = stored["labels"].astype(int)
+    job = {"train": _spec("covertype", "train.npz", "npz"), "test": _spec("covertype", "test.npz", "npz")}
+    arrays, run = _run(module, "covertype", job, P)
+    pred = _matrix(arrays, len(truth), 1, "covertype")
+    require(bool((pred == np.round(pred)).all()) and pred.min() >= 1 and pred.max() <= 7,
+            "covertype: predictions must be cover types, the integers 1 to 7")
+    value = float(np.mean(pred.astype(int) == truth))
+    return value, {"metric": "classification accuracy", "test_records": int(len(truth)), **run}
+
+
+# --- Bike sharing demand (UCI Bike Sharing) ----------------------------------------------------------------
+
+def bike(module, P):
+    """Root mean squared logarithmic error of the predicted hourly rental counts."""
+    (labels_path,) = data.require_files("bike", public=("train.csv", "test.csv"), private=("test_labels.csv",))[2:]
+    truth = pd.read_csv(labels_path)["count"].to_numpy(dtype=np.float64)
+    job = {"train": _spec("bike", "train.csv", dtype={"datetime": "str"}), "test": _spec("bike", "test.csv", dtype={"datetime": "str"})}
+    arrays, run = _run(module, "bike", job, P)
+    pred = _matrix(arrays, len(truth), 1, "bike")
+    require(pred.min() >= 0.0, "bike: predicted counts must be non-negative")
+    value = float(np.sqrt(np.mean((np.log1p(pred) - np.log1p(truth)) ** 2)))
+    return value, {"metric": "RMSLE", "test_hours": int(len(truth)), **run}

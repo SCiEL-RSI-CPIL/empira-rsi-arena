@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "id": "competition-azspcs-stepping-stones-31",
+  "name": "Stepping Stones with 31 ones (Al Zimmermann's Programming Contests)",
+  "description": "The Stepping Stones puzzle of Thomas Ladouceur and Jeremy Rebenstock on an unbounded square grid: place 31 ones in any cells, then place the numbers 2, 3, ..., m in order so that, when k is placed, its eight neighbouring cells sum to k. The score is m, the largest number placed. The largest possible m is the sequence OEIS A337663, whose exact values are known only for a few small numbers of ones; 31 is the largest of the 25 sizes of Al Zimmermann's Stepping Stones contest (2022).",
+  "paper_ids": [
+    "science-competitions"
+  ],
+  "kind": "native",
+  "status": "ready",
+  "sources": [
+    {
+      "url": "https://azspcs.com/Contest/SteppingStones",
+      "type": "benchmark",
+      "locator": "Al Zimmermann's Programming Contests, Stepping Stones (ended 5 Nov 2022), Description: the puzzle, the 25 problems n = 7..31, the submission format, the raw score (the value of the last integer placed) and the contest score (sum over n of raw score divided by the best raw score); read 2026-12-12."
+    },
+    {
+      "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+      "type": "benchmark",
+      "locator": "Final report: winners (Rafaël Bocquet; Spencer / Spencer), the best score and the best grids for every n, and the improvements received after the contest; n = 31: 276 in the contest (Rafaël Bocquet, 14 Oct 2022), 277 afterwards (David Spencer, 5 Nov 2022), grids printed; read 2026-12-12."
+    },
+    {
+      "url": "https://oeis.org/A337663",
+      "type": "benchmark",
+      "locator": "OEIS A337663 (stepping stone puzzle): definition, exact values 1, 16, 28, 38, 49, 60 for n = 1..6, general bounds, and the note that the contest produced the lower bounds for larger n; read 2026-12-12."
+    }
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "hardware": "CPU",
+    "dependencies": [
+      "numpy"
+    ],
+    "environment_variables": [],
+    "datasets": "None; the instance is defined by the parameters and no file is read at evaluation time."
+  },
+  "evaluation": {
+    "metric": "score",
+    "direction": "maximize",
+    "protocol": "paper_reimplementation",
+    "benchmark": "Stepping Stones with 31 ones (Al Zimmermann's Programming Contests)",
+    "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+    "profiles": [
+      "evaluation"
+    ]
+  },
+  "execution": {
+    "native_kind": "competition_azspcs_stepping_stones",
+    "science_family": "competition_azspcs_stepping_stones",
+    "parameters": {
+      "n": 31,
+      "best_known": 277
+    },
+    "interface": "construct(n) -> grid: a list of rows, each a list of nonnegative integers; 0 is an empty cell and rows may have different lengths (missing cells are empty); at most 250000 cells. The evaluator passes this task's n. The grid must hold exactly n ones and the numbers 2, 3, ..., m once each, and for every k from 2 to m the eight neighbours of the cell holding k that hold a smaller number must sum to k (the numbers are placed in order, so these are the cells filled when k is placed). Score: m, the largest number, maximized.",
+    "label_spec": {
+      "scientific_contribution": "open_problem",
+      "artifact": "construction",
+      "domain": "mathematics",
+      "area": "mathematics",
+      "data": "none",
+      "verification": "exact",
+      "reference": "leaderboard"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": [
+        "numpy"
+      ]
+    },
+    "additional_requires": [],
+    "suite": {
+      "protocol": "recreated_verified",
+      "family": "competition_azspcs_stepping_stones",
+      "evaluator": "evaluator.py",
+      "initial_program": "initial_program.py",
+      "callable": "evaluate",
+      "env": {},
+      "score_key": "score",
+      "error_key": "error",
+      "requires": [
+        "py:numpy"
+      ],
+      "timeout": 60,
+      "validity_key": "valid"
+    }
+  },
+  "limitations": [
+    "One problem (n = 31) is scored by its raw score; the contest ranked entrants by the sum over n = 7..31 of raw score divided by the best raw score.",
+    "The record is the organiser's final report as read on 2026-12-12, which keeps listing improvements submitted after the contest (for other n as late as 2026); other sources were not searched. The exact maximum is known only for n <= 6 (OEIS A337663), so the record is a lower bound of unknown quality.",
+    "The grid is limited to 250,000 cells in total, far more than any known solution uses.",
+    "The seed (random layouts of the ones with a fixed random seed, each grown greedily) scores 24.",
+    "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+    "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+  ],
+  "validation": {
+    "level": "automated_tests",
+    "upstream_reproduction": false,
+    "source_reviewed": "2026-12-12",
+    "evidence": "validation/competitions-checks.json",
+    "tests": "tests/test_science_competitions.py",
+    "human_results": "validation/human-results/competitions.json"
+  },
+  "state_of_the_art": {
+    "kind": "best_known",
+    "value": 277,
+    "statement": "The best known grid with 31 ones reaches m = 277. David Spencer submitted it on 5 Nov 2022, the day Al Zimmermann's Stepping Stones contest ended; the final report lists it among the improvements received after the contest. The best grid of the contest itself reached 276 (Rafaël Bocquet, 14 Oct 2022; Bocquet won the contest). The report lists no later improvement for n = 31 as of 2026-12-12, while other sizes were improved as late as 2026. The exact maximum (OEIS A337663) is known only for n <= 6.",
+    "sources": [
+      {
+        "title": "Al Zimmermann's Programming Contests: Stepping Stones, Final Report",
+        "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+        "authors": "Al Zimmermann (organiser)",
+        "year": 2022,
+        "locator": "table of best solutions, row 'n = 31' (score 276); table of improvements received after the contest, row 'n = 31' (David Spencer, 277, 5 Nov 2022, grid printed)"
+      },
+      {
+        "title": "OEIS A337663: Solution to stepping stone puzzle if we start with n 1's",
+        "url": "https://oeis.org/A337663",
+        "authors": "OEIS Foundation",
+        "year": 2026,
+        "locator": "data (n = 1..6) and comments on the contest's lower bounds"
+      }
+    ],
+    "comparability": "Same object and objective as the contest's raw score for n = 31: the largest number of a valid grid, with every neighbour sum recomputed. The 277 grid and the 276 grid printed in the final report score 277 and 276 (valid) with this evaluator.",
+    "improvement_rule": "Integer score: a valid grid with m = 277 matches the record, m >= 278 improves it. No tolerance.",
+    "as_of": "2026-12-12",
+    "attribution": "human"
+  },
+  "labels": {
+    "scientific_contribution": "open_problem",
+    "artifact": "construction",
+    "domain": "mathematics",
+    "area": "mathematics",
+    "data": "none",
+    "verification": "exact",
+    "reference": "leaderboard",
+    "science_tier": 1,
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": false
+  },
+  "science_relevance": {
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal",
+    "status": "unreviewed",
+    "papers": [],
+    "reason": "No qualifying paper whose main objective is this underlying scientific or real-world problem has been established in the evidence registry. A task's use in an agent/framework evaluation is insufficient. This label describes the available evidence, not proof that the task has no scientific value."
+  }
+}

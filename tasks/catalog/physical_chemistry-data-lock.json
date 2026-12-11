@@ -1,0 +1,152 @@
+{
+  "schema": "artask.data-lock/1",
+  "package": "physical_chemistry",
+  "reviewed_on": "2026-12-12",
+  "raw_cache": "physical_chemistry-raw of the task cache (ARENA_TASK_CACHE_DIR, default ~/.cache/empira/tasks), or the directory given with --raw-cache",
+  "data_directory": "data/physical_chemistry of the task cache (ARENA_TASK_CACHE_DIR, default ~/.cache/empira/tasks)",
+  "note": "Raw files are fetched from the pinned URLs with the User-Agent pinned-data-fetch/1 and verified by SHA-256; derived files are byte-stable functions of them (suite/_lib/autoresearch_suite/physchem_sources.py). figshare file identifiers belong to version 4 of the rMD17 record and version 1 of the SMRT record; their MD5 values reported by the figshare API on 2026-12-12 are kept next to the SHA-256. The rMD17 archives are read with numpy.load(allow_pickle=False). The complete rMD17 tarball (1.07 GB) and the other eight molecules are not used.",
+  "sources": [
+    {
+      "id": "rmd17-aspirin",
+      "publisher": "Christensen and von Lilienfeld, Revised MD17 dataset (rMD17), figshare, DOI 10.6084/m9.figshare.12672038.v4",
+      "description": "rmd17_aspirin.npz: 100,000 aspirin configurations with PBE/def2-SVP energies (kcal/mol) and forces (kcal/mol/Angstrom)",
+      "url": "https://ndownloader.figshare.com/files/62265757",
+      "doi": "10.6084/m9.figshare.12672038.v4",
+      "license": "CC0 1.0 Universal: rights statement of DOI 10.6084/m9.figshare.12672038 (versions 3 and 4) in the DataCite record (https://api.datacite.org/dois/10.6084/m9.figshare.12672038.v4, rightsIdentifier cc0-1.0). Cite Christensen and von Lilienfeld (2020). Fetched at preparation time; not redistributed by this repository.",
+      "md5": "17fd6fb69066888613f7e16b358a7553",
+      "sha256": "6efe3d2454c1a9215efe2bf271c58084ae556afa188a740ae06955bf43456ee8",
+      "size": 153601803
+    },
+    {
+      "id": "rmd17-ethanol",
+      "publisher": "Christensen and von Lilienfeld, Revised MD17 dataset (rMD17), figshare, DOI 10.6084/m9.figshare.12672038.v4",
+      "description": "rmd17_ethanol.npz: 100,000 ethanol configurations with PBE/def2-SVP energies (kcal/mol) and forces (kcal/mol/Angstrom)",
+      "url": "https://ndownloader.figshare.com/files/62265733",
+      "doi": "10.6084/m9.figshare.12672038.v4",
+      "license": "CC0 1.0 Universal: rights statement of DOI 10.6084/m9.figshare.12672038 (versions 3 and 4) in the DataCite record (https://api.datacite.org/dois/10.6084/m9.figshare.12672038.v4, rightsIdentifier cc0-1.0). Cite Christensen and von Lilienfeld (2020). Fetched at preparation time; not redistributed by this repository.",
+      "md5": "eb837fb8deb27d4e0d52f71a03aff776",
+      "sha256": "0824d78c687b8ede25f7162c54c5c6434cfe37f9f859ee8f223c60379d7d5cf9",
+      "size": 67201791
+    },
+    {
+      "id": "rmd17-index-train-01",
+      "publisher": "Christensen and von Lilienfeld, Revised MD17 dataset (rMD17), figshare, DOI 10.6084/m9.figshare.12672038.v4",
+      "description": "index_train_01.csv: the 1,000 training indices of the authors' first split",
+      "url": "https://ndownloader.figshare.com/files/62265793",
+      "doi": "10.6084/m9.figshare.12672038.v4",
+      "license": "CC0 1.0 Universal: rights statement of DOI 10.6084/m9.figshare.12672038 (versions 3 and 4) in the DataCite record (https://api.datacite.org/dois/10.6084/m9.figshare.12672038.v4, rightsIdentifier cc0-1.0). Cite Christensen and von Lilienfeld (2020). Fetched at preparation time; not redistributed by this repository.",
+      "md5": "22264dcf2e42d6133362411abbbe4ce8",
+      "sha256": "67f2c51e7c00bbc1f9fc5ba90863e5d526e6bca0d885bb68f9a1df4a5b7825cb",
+      "size": 5880
+    },
+    {
+      "id": "rmd17-index-test-01",
+      "publisher": "Christensen and von Lilienfeld, Revised MD17 dataset (rMD17), figshare, DOI 10.6084/m9.figshare.12672038.v4",
+      "description": "index_test_01.csv: the 1,000 test indices of the authors' first split",
+      "url": "https://ndownloader.figshare.com/files/62265781",
+      "doi": "10.6084/m9.figshare.12672038.v4",
+      "license": "CC0 1.0 Universal: rights statement of DOI 10.6084/m9.figshare.12672038 (versions 3 and 4) in the DataCite record (https://api.datacite.org/dois/10.6084/m9.figshare.12672038.v4, rightsIdentifier cc0-1.0). Cite Christensen and von Lilienfeld (2020). Fetched at preparation time; not redistributed by this repository.",
+      "md5": "124c8a0849e84e244d6ce8424e1c05cf",
+      "sha256": "65bfd73039f32a73586b84d799b96cea4fb4809a642611a7e8e8d94b9a5982f8",
+      "size": 5896
+    },
+    {
+      "id": "smrt-dataset",
+      "publisher": "Domingo-Almenara et al. (2019), METLIN SMRT dataset, figshare, DOI 10.6084/m9.figshare.8038913.v1",
+      "description": "SMRT_dataset.csv: PubChem identifier, retention time (s) and InChI of 80,038 small molecules",
+      "url": "https://ndownloader.figshare.com/files/18130628",
+      "doi": "10.6084/m9.figshare.8038913.v1",
+      "license": "Apache 2.0: rights statement of DOI 10.6084/m9.figshare.8038913 in the DataCite record (https://api.datacite.org/dois/10.6084/m9.figshare.8038913). The record adds: 'The SMRT is a freely available resource. Use and redistribution of the data, in whole or in part, requires explicit acknowledgment of the source material and the original publication' (Domingo-Almenara et al., Nat. Commun. 10, 5811 (2019)). Fetched at preparation time; not redistributed by this repository.",
+      "md5": "b2cd767af71788cf7dd468622c034057",
+      "sha256": "900d5eaf98433e34cc56de12d28e8d7e7530d59b60337082a06be5de26a62211",
+      "size": 12607820
+    },
+    {
+      "id": "polymer-tg-predictions",
+      "publisher": "Bhati et al. (2026), Zenodo record 19242815, DOI 10.5281/zenodo.19242815",
+      "description": "experimental_tg_prediction.csv: 666 experimental glass-transition temperatures (K) of homopolymers and binary copolymers with the authors' model predictions and train/test labels",
+      "url": "https://zenodo.org/api/records/19242815/files/experimental_tg_prediction.csv/content",
+      "doi": "10.5281/zenodo.19242815",
+      "license": "Creative Commons Attribution 4.0 International (Zenodo record 19242815, metadata licence cc-by-4.0). Attribution: Bhati, Afzal, Chew, Browning and Halls (2026). Fetched at preparation time; not redistributed by this repository.",
+      "md5": "a934d6df0581772e88e5e0537ff8a899",
+      "sha256": "8aaf0ec2bc57eab1ceba614959240e841398fff8d6cc3a351610c4833bf2fecb",
+      "size": 88741
+    },
+    {
+      "id": "adsorption-hydrogen",
+      "publisher": "Martinez-Alonso et al. (2024), Zenodo record 11486422, DOI 10.5281/zenodo.11486422",
+      "description": "Dataset_Eads_H.json: 921 DFT adsorption energies of H on pure metals and binary intermetallics with nine descriptors, site, material and strain",
+      "url": "https://zenodo.org/api/records/11486422/files/Dataset_Eads_H.json/content",
+      "doi": "10.5281/zenodo.11486422",
+      "license": "Creative Commons Attribution 4.0 International (Zenodo record 11486422, metadata licence cc-by-4.0). Attribution: Martinez-Alonso, Vassilev-Galindo, Comer, Abild-Pedersen, Winther and LLorca (2024). Fetched at preparation time; not redistributed by this repository.",
+      "md5": "e43f178eacd47ea60628d9a5b25849e9",
+      "sha256": "68cbe20cc36385bcb2fee869155adef9407953ac9b1231dc99ce7934e0297eec",
+      "size": 96611
+    },
+    {
+      "id": "adsorption-oxygen-hydroxyl",
+      "publisher": "Martinez-Alonso et al. (2024), Zenodo record 11486422, DOI 10.5281/zenodo.11486422",
+      "description": "Dataset_Eads_O-OH.json: 1,699 DFT adsorption energies of O and OH on pure metals and binary intermetallics with nine descriptors, site, material and strain",
+      "url": "https://zenodo.org/api/records/11486422/files/Dataset_Eads_O-OH.json/content",
+      "doi": "10.5281/zenodo.11486422",
+      "license": "Creative Commons Attribution 4.0 International (Zenodo record 11486422, metadata licence cc-by-4.0). Attribution: Martinez-Alonso, Vassilev-Galindo, Comer, Abild-Pedersen, Winther and LLorca (2024). Fetched at preparation time; not redistributed by this repository.",
+      "md5": "c3d20f8399b9fd634f87316f92d1efdf",
+      "sha256": "accd928691076a6066fc82dbcdf4b229335fd8babc45fac69b9ad56adc5bb199",
+      "size": 179541
+    }
+  ],
+  "derived": [
+    {
+      "path": "rmd17/aspirin.json",
+      "sources": [
+        "rmd17-aspirin",
+        "rmd17-index-train-01",
+        "rmd17-index-test-01"
+      ],
+      "sha256": "b24bbdb37e325244b4e3a38a04dbb5a5a4b3a690a228e0aee7c5d4632a490fc7",
+      "size": 4040553
+    },
+    {
+      "path": "rmd17/ethanol.json",
+      "sources": [
+        "rmd17-ethanol",
+        "rmd17-index-train-01",
+        "rmd17-index-test-01"
+      ],
+      "sha256": "f116ab9a614053429af0df5c6c019177ea2439070b1e03603ff171cbed48125d",
+      "size": 1768136
+    },
+    {
+      "path": "smrt/retention_time_subsample.json",
+      "sources": [
+        "smrt-dataset"
+      ],
+      "sha256": "337f2bd8e3a4bd8ac7067483b9ac1ba6c543ecd137f1f886f4c06717beab74d9",
+      "size": 1624815
+    },
+    {
+      "path": "polymer_tg/experimental_tg.json",
+      "sources": [
+        "polymer-tg-predictions"
+      ],
+      "sha256": "1a1563da003dfde97f704f08fdd785e9e96458e77d6c0817bc9fa666a99d11d7",
+      "size": 93193
+    },
+    {
+      "path": "adsorption/hydrogen.json",
+      "sources": [
+        "adsorption-hydrogen"
+      ],
+      "sha256": "e5da57e843d3b79e0e44e643f9a9bc6678eeaceb9b5c22f1095074da5ca4d1c5",
+      "size": 233642
+    },
+    {
+      "path": "adsorption/oxygen_hydroxyl.json",
+      "sources": [
+        "adsorption-oxygen-hydroxyl"
+      ],
+      "sha256": "8f015c3a7229cc04b0f988fb078c11367434d5cde725f9679eeb46f7d23d62ba",
+      "size": 432403
+    }
+  ]
+}

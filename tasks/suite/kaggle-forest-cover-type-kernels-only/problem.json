@@ -1,0 +1,131 @@
+{
+  "protocol": "recreated",
+  "family": "kaggle_forest_cover_type",
+  "direction": "maximize",
+  "contract": "fit_predict(train, test_inputs, time_budget_s) -> array of shape (n_test,): the forest cover type of each test cell, an integer from 1 to 7 (1 Spruce/Fir, 2 Lodgepole Pine, 3 Ponderosa Pine, 4 Cottonwood/Willow, 5 Aspen, 6 Douglas-fir, 7 Krummholz). train: dict with 'features' (int16 array (15120, 54)) and 'labels' (int8; 2,160 cells of each cover type); test_inputs: dict with 'features' for 565,892 other cells. Rows are in a random order that carries no information, and record numbers are not given. Each row is a 30 m x 30 m cell of the Roosevelt National Forest; feature columns in order: Elevation (m), Aspect (degrees azimuth), Slope (degrees), Horizontal_Distance_To_Hydrology, Vertical_Distance_To_Hydrology, Horizontal_Distance_To_Roadways (m), Hillshade_9am, Hillshade_Noon, Hillshade_3pm (0 to 255), Horizontal_Distance_To_Fire_Points (m), Wilderness_Area1 to 4 (0/1, exactly one set) and Soil_Type1 to 40 (0/1, exactly one set). time_budget_s = 60. fit_predict runs in a sandboxed child process: 1 CPU thread (BLAS and OpenMP pools are set to one thread), no GPU, no network, no child processes, no pretrained weights or external data, reads limited to the Python installation and the task's public inputs, writes limited to a temporary working directory, memory limit 3.5 GB. time_budget_s wall-clock seconds start when the candidate's source starts executing in the child (imports and module-level code count); the process is killed 15 s after the budget (score: invalid). The evaluator holds the test labels and recomputes the metric; nothing the candidate reports is trusted. Score (maximize): classification accuracy, the fraction of test cells with the correct cover type",
+  "parameters": {
+    "budget_s": 60,
+    "memory_mb": 3500,
+    "threads": 1
+  },
+  "requires": [
+    "py:numpy",
+    "py:sklearn",
+    "py:pandas",
+    "py:psutil",
+    "file:data/kaggle/covertype/public/train.npz",
+    "file:data/kaggle/covertype/public/test.npz",
+    "file:data/kaggle/covertype/private/test_labels.npz"
+  ],
+  "timeout": 240,
+  "notes": [
+    "Data: UCI Covertype (dataset 31, CC BY 4.0 per the UCI page; covtype.info: 'Reuse of this database is unlimited with retention of copyright notice for Jock A. Blackard and Colorado State University'), fetched and hash-locked by scripts/prepare_kaggle.py: 581,012 cells with 54 cartographic columns and the cover type. The competition is not in MLE-bench; its definition is taken from the competition description stored by MLE-Dojo (667a8fd0, a restatement of Kaggle's pages): 15,120 training observations with the cover type, 565,892 test observations, submission Ids starting at 15121, accuracy.",
+    "Split: the competition's own, recreated by rule. covtype.info documents the first 11,340 records as the training subset, the next 3,780 as the validation subset and the last 565,892 as the test subset; the first 15,120 records hold exactly 2,160 cells of each of the seven cover types, the counts of the competition's training set, and the competition's test Ids start at 15121. Identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+    "Deviation: cells are written in a seeded random order (numpy RandomState(0) permutations) and without record numbers. In the source order neighbouring test records share the cover type with probability 0.9616 (0.3904 after the shuffle); averaging the seed model's class probabilities over 21 neighbouring records raised its accuracy from 0.7550 to 0.7748 without any further feature, so the record order would reward candidates for something other than the cartographic variables. The competition gave an Id column; whether its test file kept the source order was not checked. The record number of every test cell stays in the private file.",
+    "Metric: classification accuracy over all test cells, as the competition's evaluation page defines it; predictions must be the integers 1 to 7.",
+    "Leaderboard comparison: the pinned leaderboard is Kaggle's final board of Forest Cover Type (Kernels Only) as stored by MLE-Dojo (358 teams; its public and private files are identical). The labels of the test set are public in UCI, and the first entry scores exactly 1.0, so the top of the board is not evidence of a model. The score here covers all 565,892 test cells; which part of them the final board used is not known here. The reference values are recorded in the task manifest (state_of_the_art), not in the prompt, the contract or the evaluator's output.",
+    "Compute: fit_predict runs on CPU with 1 thread (BLAS and OpenMP pools set to one thread through the environment; the candidate's own thread pools are not policed) in a sandboxed child process without network, GPU, pretrained weights or external data, with 3.5 GB of memory, and is killed 15 s after a 60 s wall-clock budget. The budget is wall-clock time, so scores depend on the machine's speed and load.",
+    "Label isolation as in the other kaggle tasks: held-out labels are in data/kaggle/covertype/private and the raw download in kaggle-raw of the task cache; the child receives only public file paths. The evaluator never imports the candidate; its source runs only in the child, which on Linux with unprivileged user namespaces runs in its own user, mount, PID, network and IPC namespaces where data/kaggle and kaggle-raw of the task cache are empty except this task's public directory and every file system but the working directory and /dev/shm is read-only, on macOS under sandbox-exec, and elsewhere only under an audit hook (no reads outside the Python installation, the public directory and its working directory; no network, no child processes) that native code can bypass; the result field os_sandbox names what was in force.",
+    "Seed (extremely randomised trees, 60 trees, on the 54 columns) scores 0.7550 in 9 s of wall time for the whole evaluation on the shared login node where it was measured (2026-12-12).",
+    "UCI Covertype (CC BY 4.0) with the competition's split: UCI's training and validation subsets train, its test subset tests."
+  ],
+  "protocol_description": "Locally implemented or adapted evaluator for the cited task or benchmark. Data sources, generated instances, evaluation budgets and protocol differences are specified in the candidate contract, requirements and notes; scores are not automatically comparable with published results.",
+  "id": "kaggle-forest-cover-type-kernels-only",
+  "name": "Forest Cover Type (Kernels Only)",
+  "paper_ids": [
+    "kaggle-competitions"
+  ],
+  "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from 15,120 forest cells of the Roosevelt National Forest (elevation, aspect, slope, distances to water, roads and fire points, hillshade, wilderness area and soil type, with the cover type) and predicts the cover type (1 to 7) of 565,892 other cells, within a 60 s wall-clock budget on one CPU thread; scored by classification accuracy (higher is better).",
+  "benchmark": "Kaggle: Forest Cover Type (Kernels Only)",
+  "paper_metric": "multi-class classification accuracy",
+  "paper_direction": "maximize",
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/competitions/forest-cover-type-kernels-only",
+      "type": "benchmark",
+      "locator": "competition definition (Forest Cover Type (Kernels Only), the kernels-only re-run of the forest cover type competition)"
+    },
+    {
+      "url": "https://archive.ics.uci.edu/dataset/31/covertype",
+      "type": "archive",
+      "locator": "UCI Covertype (Blackard; CC BY 4.0): covtype.data.gz and covtype.info with the training, validation and test subsets"
+    },
+    {
+      "url": "https://doi.org/10.1016/S0168-1699(99)00046-0",
+      "type": "paper",
+      "locator": "Blackard and Dean, Computers and Electronics in Agriculture 24(3), 131-151: Comparative accuracies of artificial neural networks and discriminant analysis in predicting forest cover types from cartographic variables (cited in covtype.info)"
+    },
+    {
+      "url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only",
+      "type": "repository",
+      "locator": "info/description.txt (15,120 training and 565,892 test observations, accuracy, submission Ids from 15121), info/private_leaderboard.csv"
+    }
+  ],
+  "limitations": [
+    "Recreated from the UCI source of the competition data, not from Kaggle's files: the split is the competition's (UCI's training and validation subsets train, its test subset tests), but identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+    "Cells are presented in a seeded random order without record numbers, because the record order of the source carries the labels; the competition gave an Id column.",
+    "The labels of the competition test set are public (UCI), and the first leaderboard entry scores exactly 1.0; leaderboard values near the top may reflect use of the public labels and are reference points only. The score here covers all 565,892 test cells; which part of them Kaggle's final leaderboard used is not known here.",
+    "The pinned leaderboard is the one MLE-Dojo stores (its public and private files are identical for this competition)."
+  ],
+  "evaluator": "evaluator.py",
+  "initial_program": "initial_program.py",
+  "papers": [
+    {
+      "id": "kaggle-competitions",
+      "title": "Kaggle competitions recreated from public, licensed releases of their data, with pinned leaderboards",
+      "url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97"
+    }
+  ],
+  "state_of_the_art": {
+    "kind": "published_value",
+    "value": 1.0,
+    "statement": "Kaggle's final leaderboard of the competition, as stored by MLE-Dojo at 667a8fd0 (358 teams, higher is better): best score 1.0, gold threshold 0.84055, silver 0.81567, bronze 0.80901, median 0.76379 (MLE-bench's medal rule). The test labels of this competition are public (UCI Covertype) and the first entry scores exactly 1.0, so the top of the leaderboard is not evidence of a model; the score here covers all 565,892 competition test cells, in the same split.",
+    "as_of": "2026-12-12",
+    "sources": [
+      {
+        "title": "Final leaderboard of the competition (MLE-Dojo copy, pinned)",
+        "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only/info/private_leaderboard.csv"
+      },
+      {
+        "title": "MLE-bench medal rule (grade_helpers.py)",
+        "url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py"
+      }
+    ],
+    "leaderboard": {
+      "lock_source": "covertype-leaderboard",
+      "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only/info/private_leaderboard.csv",
+      "sha256": "7ae59102820a2b0caa60282f68355c87f0bb1ce101e008e23dc9ab30abb2c491",
+      "teams": 358,
+      "lower_is_better": false,
+      "best": 1.0,
+      "gold": 0.84055,
+      "silver": 0.81567,
+      "bronze": 0.80901,
+      "median": 0.76379,
+      "rule": "MLE-bench medal rule (mlebench/grade_helpers.py, Grader.rank_score, at 507f92e1) on the leaderboard sorted best first: gold = score at position 10 + int(0.002 n) for n >= 250 teams; silver = position max(1, int(0.05 n)) and bronze = position max(1, int(0.1 n)) for n >= 1000 teams, positions 50 and 100 for 250 <= n < 1000; median = median of all scores",
+      "comparability": "The test labels of this competition are public (UCI Covertype) and the first entry scores exactly 1.0, so the top of the leaderboard is not evidence of a model; the score here covers all 565,892 competition test cells, in the same split."
+    }
+  },
+  "science_relevance": {
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal",
+    "status": "unreviewed",
+    "papers": [],
+    "reason": "No qualifying paper whose main objective is this underlying scientific or real-world problem has been established in the evidence registry. A task's use in an agent/framework evaluation is insufficient. This label describes the available evidence, not proof that the task has no scientific value."
+  },
+  "labels": {
+    "scientific_contribution": "engineering",
+    "science_tier": 3,
+    "artifact": "model",
+    "domain": "natural_science",
+    "area": "earth_and_environment",
+    "data": "real_measurements",
+    "verification": "simulation",
+    "reference": "leaderboard",
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": false
+  }
+}

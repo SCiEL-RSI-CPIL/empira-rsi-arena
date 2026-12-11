@@ -1,13 +1,13 @@
 {
   "papers": 98,
-  "task_packages": 1277,
+  "task_packages": 1298,
   "paper_task_packages": 789,
   "native_reference_packages": 2,
-  "native_paper_packages": 447,
+  "native_paper_packages": 468,
   "kinds": {
     "specification": 445,
     "upstream": 383,
-    "native": 449
+    "native": 470
   },
   "direct_upstream_evaluators": 202,
   "pinned_repositories": 69,
@@ -928,12 +928,40 @@
       "tasks": 15,
       "upstream": 0,
       "gaps": 0
+    },
+    {
+      "id": "science-chemistry_literature",
+      "name": "Chemistry from the primary literature: molecular property and reactivity prediction supplement",
+      "tasks": 5,
+      "upstream": 0,
+      "gaps": 0
+    },
+    {
+      "id": "science-physical_chemistry",
+      "name": "Physical chemistry and catalysis from the primary literature supplement",
+      "tasks": 4,
+      "upstream": 0,
+      "gaps": 0
+    },
+    {
+      "id": "science-competitions",
+      "name": "Open competitions and challenge series supplement",
+      "tasks": 8,
+      "upstream": 0,
+      "gaps": 0
+    },
+    {
+      "id": "kaggle-competitions",
+      "name": "Kaggle competitions (public-data recreations)",
+      "tasks": 4,
+      "upstream": 0,
+      "gaps": 0
     }
   ],
   "merged_duplicates": 253,
   "pinned_archives": 1,
-  "source_collections": 131,
+  "source_collections": 135,
   "supplemental_task_packages": 93,
-  "community_task_packages": 1,
-  "science_task_packages": 392
+  "community_task_packages": 5,
+  "science_task_packages": 409
 }

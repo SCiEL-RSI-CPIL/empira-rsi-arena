@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "id": "competition-cgshop-2022-plane-partition-rvisp3499",
+  "name": "Minimum partition into plane subgraphs: CG:SHOP 2022 instance rvisp3499",
+  "description": "Minimum Partition into Plane Subgraphs, the problem of the CG:SHOP 2022 challenge, on the challenge instance rvisp3499: a straight-line graph with 207 vertices at integer coordinates and 3499 edges. Colour the edges with as few colours as possible so that no two edges of the same colour intersect, where two edges intersect when they share a point that is not a common endpoint. Each colour class is then a plane subgraph; equivalently, the intersection graph of the segments is coloured.",
+  "paper_ids": [
+    "science-competitions"
+  ],
+  "kind": "native",
+  "status": "ready",
+  "sources": [
+    {
+      "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2022/",
+      "type": "benchmark",
+      "locator": "CG:SHOP 2022 (19 Sep 2021 to 19 Jan 2022): tabs Announcement (problem statement, 225 instances), Rules (score 0.95^d for a solution d percent above the best submitted number of colours), Instance Format (instance and solution encoding; the definition of intersecting edges) and Ranking (Shadoks first with 225.0); read 2026-12-12."
+    },
+    {
+      "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_plane_subgraph_partition/instances/rvisp3499/solutions?limit=200&sort=value",
+      "type": "benchmark",
+      "locator": "Solution listing of instance rvisp3499 in the organisers' instance collection: two solutions, objectives 32 and 178; the solution file with objective 32 states the origin 'CG:SHOP 2022 Competition'; read 2026-12-12."
+    },
+    {
+      "url": "https://cgshop.ibr.cs.tu-bs.de/instances/",
+      "type": "benchmark",
+      "locator": "CG:SHOP Instances Collection of the organisers (TU Braunschweig, Algorithms Division); its public interface is documented at https://cgshop.ibr.cs.tu-bs.de/bip-api/docs; instance and solution files are static files under /bip-api/static/."
+    }
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "hardware": "CPU",
+    "dependencies": [
+      "numpy"
+    ],
+    "environment_variables": [],
+    "datasets": "CG:SHOP 2022 instance rvisp3499 from the organisers' instance collection, fetched and SHA-256 checked by scripts/prepare_competitions.py into suite/_lib/data/competitions/ (no licence stated; not redistributed)."
+  },
+  "evaluation": {
+    "metric": "score",
+    "direction": "minimize",
+    "protocol": "paper_reimplementation",
+    "benchmark": "Minimum partition into plane subgraphs: CG:SHOP 2022 instance rvisp3499",
+    "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+    "profiles": [
+      "evaluation"
+    ]
+  },
+  "execution": {
+    "native_kind": "competition_cgshop_plane_partition",
+    "science_family": "competition_cgshop_plane_partition",
+    "parameters": {
+      "instance": "rvisp3499",
+      "data": "cgshop2022_rvisp3499.json",
+      "sha256": "da4e36dc4de7b37900208af7aa26807445ab36db7e040cd786da85eadbd849c0",
+      "points": 207,
+      "edges": 3499,
+      "best_known": 32,
+      "lower_bound": 29
+    },
+    "interface": "solve(points, edges) -> list of m nonnegative integers, the colour of every edge in the order given. points is an int64 NumPy array of shape (n, 2) with the vertex coordinates and edges an int64 array of shape (m, 2) with vertex indices, both passed as copies. Edges are straight segments. Valid when no two edges of the same colour intersect, where two edges intersect if they have a common point that is not a common endpoint (a crossing, an endpoint of one inside the other, or a collinear overlap); every pair inside every colour class is tested with exact integer arithmetic. Score: the number of distinct colours used, minimized. The instance file is read from the prepared data directory and its SHA-256 is checked before every evaluation.",
+    "label_spec": {
+      "scientific_contribution": "method",
+      "artifact": "construction",
+      "domain": "combinatorial_optimisation",
+      "area": "optimization",
+      "data": "public_benchmark",
+      "verification": "exact",
+      "reference": "leaderboard"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": [
+        "numpy"
+      ]
+    },
+    "additional_requires": [
+      "file:data/competitions/cgshop2022_rvisp3499.json"
+    ],
+    "suite": {
+      "protocol": "recreated_verified",
+      "family": "competition_cgshop_plane_partition",
+      "evaluator": "evaluator.py",
+      "initial_program": "initial_program.py",
+      "callable": "evaluate",
+      "env": {},
+      "score_key": "score",
+      "error_key": "error",
+      "requires": [
+        "py:numpy",
+        "file:data/competitions/cgshop2022_rvisp3499.json"
+      ],
+      "timeout": 60,
+      "validity_key": "valid"
+    }
+  },
+  "limitations": [
+    "One of the 225 challenge instances is scored by its number of colours; the challenge ranked teams by the sum over all instances of 0.95^d, with d the percentage above the best submitted number of colours.",
+    "The record is the best solution of the organisers' instance collection as read on 2026-12-12; the collection does not name the team. Whether 32 colours are optimal is not known to this review: a clique of 29 pairwise intersecting edges, found by a randomised greedy search and checked in the unit tests, proves that at least 29 colours are needed.",
+    "The instance file is fetched by scripts/prepare_competitions.py and pinned by SHA-256; the evaluator refuses a file with another digest. The site states no licence, so the file is not redistributed.",
+    "The seed (greedy colouring, edges with the most conflicts first) uses 47 colours.",
+    "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+    "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+  ],
+  "validation": {
+    "level": "automated_tests",
+    "upstream_reproduction": false,
+    "source_reviewed": "2026-12-12",
+    "evidence": "validation/competitions-checks.json",
+    "tests": "tests/test_science_competitions.py",
+    "human_results": "validation/human-results/competitions.json"
+  },
+  "state_of_the_art": {
+    "kind": "best_known",
+    "value": 32,
+    "statement": "The best known colouring of rvisp3499 uses 32 colours. It is the best solution of this instance in the organisers' CG:SHOP Instances Collection, whose file states the origin 'CG:SHOP 2022 Competition' (the team is not named; the team Shadoks had the best solution on all 225 instances in the final ranking). A clique of 29 pairwise intersecting edges, found here, shows that at least 29 colours are needed; no optimality proof for 32 is known to this review.",
+    "sources": [
+      {
+        "title": "CG:SHOP Instances Collection: solutions of instance rvisp3499 (Minimum Plane Subgraph Partition)",
+        "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_plane_subgraph_partition/instances/rvisp3499/solutions?limit=200&sort=value",
+        "authors": "CG:SHOP organisers, TU Braunschweig",
+        "year": 2022,
+        "locator": "first entry of the listing: objective 32, solution 65f59aee2c9443072b5b08b3c616ac40"
+      },
+      {
+        "title": "CG:SHOP 2022: Minimum Partition into Plane Subgraphs (announcement, rules, instance format, ranking)",
+        "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2022/",
+        "authors": "S. Fekete, P. Keldenich, D. Krupke, S. Schirra",
+        "year": 2022,
+        "locator": "tabs Rules, Instance Format and Ranking"
+      }
+    ],
+    "comparability": "Same instance (SHA-256 checked) and the challenge's objective and intersection rule for one instance. The 32-colour solution of the instance collection scores 32 (valid) with this evaluator.",
+    "improvement_rule": "Integer score: a valid colouring with 32 colours matches the record, 31 or fewer improve it. No tolerance.",
+    "as_of": "2026-12-12",
+    "attribution": "human"
+  },
+  "labels": {
+    "scientific_contribution": "method",
+    "artifact": "construction",
+    "domain": "combinatorial_optimisation",
+    "area": "optimization",
+    "data": "public_benchmark",
+    "verification": "exact",
+    "reference": "leaderboard",
+    "science_tier": 2,
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": false
+  },
+  "science_relevance": {
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal",
+    "status": "unreviewed",
+    "papers": [],
+    "reason": "No qualifying paper whose main objective is this underlying scientific or real-world problem has been established in the evidence registry. A task's use in an agent/framework evaluation is insufficient. This label describes the available evidence, not proof that the task has no scientific value."
+  }
+}

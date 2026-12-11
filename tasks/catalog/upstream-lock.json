@@ -2021,5 +2021,25 @@
     "setup_commands": [],
     "run_commands": [],
     "notes": "Public mirror of the competition's metric notebook (santa-2025-metric.py), getting-started notebook (santa-2025-getting-started.py) and sample submission; used only to read the metric and to cross-check the reimplementation."
+  },
+  {
+    "url": "https://github.com/openai/mle-bench",
+    "commit": "507f92e1138bb6e40dac5c6ee7a6758e6424bf97",
+    "license": "MIT",
+    "evidence_url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py",
+    "readme_path": null,
+    "setup_commands": [],
+    "run_commands": [],
+    "notes": "Read, not vendored: prepare.py (split), grade.py (metric), checksums.yaml and leaderboard.csv of champs-scalar-coupling and lmsys-chatbot-arena, and the medal rule."
+  },
+  {
+    "url": "https://github.com/MLE-Dojo/MLE-Dojo",
+    "commit": "667a8fd0e959eb47f140ce7e621f831fdb55e5dd",
+    "license": "MIT",
+    "evidence_url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions",
+    "readme_path": null,
+    "setup_commands": [],
+    "run_commands": [],
+    "notes": "Read, not vendored: competition descriptions and final leaderboards of forest-cover-type-kernels-only and bike-sharing-demand; leaderboards of the other two competitions as a cross-check."
   }
 ]

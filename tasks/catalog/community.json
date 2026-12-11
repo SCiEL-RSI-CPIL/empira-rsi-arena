@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "description": "Community-sourced tasks (competitions and public challenges) added on request; each record is a complete task manifest and the supplemental_paper record is their source collection.",
+  "description": "Community-sourced tasks (competitions and public challenges) added on request; each record is a complete task manifest and the supplemental_paper record is their source collection. Further collections are listed under collections in the same form; a collection's evaluators map names, for each of its tasks, the evaluator family with its parameters, protocol, requirements and reviewed notes (read by scripts/build_suite.py). These are new packages, not evaluator upgrades of existing tasks, so they are not declared in catalog/upgrades.",
   "supplemental_paper": {
     "id": "kaggle-santa-2025",
     "name": "Kaggle Santa 2025",
@@ -105,6 +105,637 @@
           "official_doctest": 0.877038143325303,
           "getting_started_sample_submission": 176.60550959158516,
           "sample_submission_sha256": "e363f9006ba207409bd93e13b3a9f437b812b1de54ca8f4e43757bd855768e87"
+        }
+      }
+    }
+  ],
+  "collections": [
+    {
+      "supplemental_paper": {
+        "id": "kaggle-competitions",
+        "name": "Kaggle competitions (public-data recreations)",
+        "title": "Kaggle competitions recreated from public, licensed releases of their data, with pinned leaderboards",
+        "year": 2026,
+        "authors": "Sources attributed individually in each task",
+        "family": "Community supplement",
+        "categories": [
+          "Kaggle competitions",
+          "Machine learning",
+          "Chemistry",
+          "Earth and environment"
+        ],
+        "paper_url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97",
+        "source_type": "benchmark",
+        "corpus_url": null,
+        "supplemental": true,
+        "access_status": "Competition definitions, splits and leaderboards read from MLE-bench and MLE-Dojo (pinned below); data from the organisers' or the source datasets' public releases; Kaggle itself was not accessed (no account)",
+        "repositories": [
+          {
+            "url": "https://github.com/openai/mle-bench",
+            "commit": "507f92e1138bb6e40dac5c6ee7a6758e6424bf97",
+            "license": "MIT",
+            "evidence_url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py",
+            "readme_path": null,
+            "setup_commands": [],
+            "run_commands": [],
+            "notes": "Read, not vendored: prepare.py (split), grade.py (metric), checksums.yaml and leaderboard.csv of champs-scalar-coupling and lmsys-chatbot-arena, and the medal rule."
+          },
+          {
+            "url": "https://github.com/MLE-Dojo/MLE-Dojo",
+            "commit": "667a8fd0e959eb47f140ce7e621f831fdb55e5dd",
+            "license": "MIT",
+            "evidence_url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions",
+            "readme_path": null,
+            "setup_commands": [],
+            "run_commands": [],
+            "notes": "Read, not vendored: competition descriptions and final leaderboards of forest-cover-type-kernels-only and bike-sharing-demand; leaderboards of the other two competitions as a cross-check."
+          }
+        ],
+        "limitations": [
+          "Community supplement outside the original 98-entry corpus; the sources are Kaggle competitions, not papers.",
+          "Only competitions whose data have a public release with a stated licence outside Kaggle are included; nothing is downloaded from Kaggle and nothing is redistributed.",
+          "Leaderboard values are Kaggle's final standings as stored by MLE-bench and MLE-Dojo; they were produced on Kaggle's own test rows and without this suite's compute limits, and are recorded in the task manifests only (not in prompts, contracts or evaluator output)."
+        ]
+      },
+      "tasks": [
+        {
+          "schema_version": "1.0",
+          "id": "kaggle-champs-scalar-coupling",
+          "name": "Predicting Molecular Properties (CHAMPS scalar coupling)",
+          "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from the NMR scalar coupling constants of 76,502 small organic molecules (atom pairs with their coupling type and the molecule's 3-D geometry) and predicts the coupling constant of every listed atom pair in 8,501 other molecules, within a 60 s wall-clock budget on one CPU thread; scored by the mean over the eight coupling types of the logarithm of the mean absolute error (lower is better).",
+          "paper_ids": [
+            "kaggle-competitions"
+          ],
+          "kind": "native",
+          "status": "ready",
+          "sources": [
+            {
+              "url": "https://www.kaggle.com/c/champs-scalar-coupling",
+              "type": "benchmark",
+              "locator": "competition definition (Predicting Molecular Properties, hosted by CHAMPS)"
+            },
+            {
+              "url": "https://osf.io/kcaht/",
+              "type": "archive",
+              "locator": "organisers' release: kaggle_dataset.tar.gz (version 1) with data_train.csv and structures.csv"
+            },
+            {
+              "url": "https://github.com/larsbratholm/champs_kaggle/tree/fda4f213d02fd5e0138a86c52b4140c9f94fec6e",
+              "type": "repository",
+              "locator": "organisers' repository: dataset_generation/data/LICENCE (CC BY-NC-SA 4.0), list of training molecules, analysis of the submissions"
+            },
+            {
+              "url": "https://doi.org/10.1371/journal.pone.0253612",
+              "type": "paper",
+              "locator": "Bratholm et al. 2021, A community-powered search of machine learning strategy space to find NMR property prediction models (data availability: osf.io/kcaht and the repository)"
+            },
+            {
+              "url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling",
+              "type": "repository",
+              "locator": "prepare.py (90/10 split of the training molecules, random_state 0), grade.py (mean over types of log MAE), leaderboard.csv"
+            }
+          ],
+          "requirements": {
+            "python": ">=3.10",
+            "hardware": "CPU, one thread, 3.5 GB of memory",
+            "dependencies": [
+              "numpy",
+              "pandas",
+              "scikit-learn",
+              "psutil"
+            ],
+            "environment_variables": [],
+            "datasets": "champs: the organisers' release of the competition data (OSF kcaht, CC BY-NC-SA 4.0), fetched and hash-locked by scripts/prepare_kaggle.py (436 MB download); not redistributed."
+          },
+          "evaluation": {
+            "metric": "score",
+            "direction": "minimize",
+            "protocol": "paper_reimplementation",
+            "benchmark": "Kaggle: Predicting Molecular Properties",
+            "paper_metric": "mean over coupling types of log(mean absolute error)",
+            "paper_direction": "minimize",
+            "profiles": [
+              "evaluation"
+            ]
+          },
+          "execution": {
+            "native_kind": "kaggle_champs_scalar_coupling",
+            "parameters": {
+              "budget_s": 60,
+              "memory_mb": 3500,
+              "threads": 1
+            },
+            "interface": "fit_predict(train, test_inputs, time_budget_s) -> predictions for the test inputs; the full contract is in README.md",
+            "label_spec": {
+              "reference": "leaderboard",
+              "area": "chemistry"
+            },
+            "setup": {
+              "command": "python3 scripts/prepare_kaggle.py --only champs",
+              "documentation": "catalog/kaggle-data-lock.json"
+            }
+          },
+          "limitations": [
+            "The data licence is CC BY-NC-SA 4.0 (non-commercial, share-alike); this repository redistributes none of it.",
+            "The test set is MLE-bench's: 10% of the competition's training molecules. Kaggle's leaderboard was computed on the competition's own hidden test molecules, so leaderboard values and medal thresholds are reference points for this split, not scores on the same molecules.",
+            "MLE-bench's recorded MD5 checksums of its prepared files are not reproduced from the organisers' release, so identity of this test set with the one MLE-bench grades on is not established (see the notes).",
+            "Leaderboard entries were trained on GPUs for hours to days; the 60 s single-thread budget makes the thresholds reference points rather than attainable targets."
+          ],
+          "validation": {
+            "level": "automated_tests",
+            "upstream_reproduction": false,
+            "source_reviewed": "2026-12-12",
+            "evidence": "validation/kaggle-checks.json",
+            "tests": "tests/test_kaggle_tables.py"
+          },
+          "state_of_the_art": {
+            "kind": "published_value",
+            "value": -3.23968,
+            "statement": "Kaggle's final leaderboard of the competition, as stored by MLE-bench at 507f92e1 (2,739 teams, lower is better): best score -3.23968, gold threshold -2.87509, silver -2.03119, bronze -1.90122, median -0.9529 (MLE-bench's medal rule). The leaderboard was computed on the competition's hidden test molecules; this task scores 8,501 held-out training molecules (MLE-bench's convention), under a 60 s single-thread budget that leaderboard entries did not have.",
+            "as_of": "2026-12-12",
+            "sources": [
+              {
+                "title": "Final leaderboard of the competition (MLE-bench copy, pinned)",
+                "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling/leaderboard.csv"
+              },
+              {
+                "title": "MLE-bench medal rule (grade_helpers.py)",
+                "url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py"
+              }
+            ],
+            "leaderboard": {
+              "lock_source": "champs-leaderboard",
+              "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling/leaderboard.csv",
+              "sha256": "07de6017c6f173ed7d5bf3d78b8058db5c45ce59f95eb44eb21424207b77a8be",
+              "teams": 2739,
+              "lower_is_better": true,
+              "best": -3.23968,
+              "gold": -2.87509,
+              "silver": -2.03119,
+              "bronze": -1.90122,
+              "median": -0.9529,
+              "rule": "MLE-bench medal rule (mlebench/grade_helpers.py, Grader.rank_score, at 507f92e1) on the leaderboard sorted best first: gold = score at position 10 + int(0.002 n) for n >= 250 teams; silver = position max(1, int(0.05 n)) and bronze = position max(1, int(0.1 n)) for n >= 1000 teams, positions 50 and 100 for 250 <= n < 1000; median = median of all scores",
+              "comparability": "The leaderboard was computed on the competition's hidden test molecules; this task scores 8,501 held-out training molecules (MLE-bench's convention), under a 60 s single-thread budget that leaderboard entries did not have."
+            }
+          }
+        },
+        {
+          "schema_version": "1.0",
+          "id": "kaggle-lmsys-chatbot-arena",
+          "name": "LMSYS Chatbot Arena human preference predictions",
+          "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from 51,729 Chatbot Arena battles (a prompt, the responses of two language models and which response the user preferred) and predicts, for 5,748 other battles, the probabilities that the user preferred response A, preferred response B or declared a tie, within a 60 s wall-clock budget on one CPU thread; scored by the multi-class log loss (lower is better).",
+          "paper_ids": [
+            "kaggle-competitions"
+          ],
+          "kind": "native",
+          "status": "ready",
+          "sources": [
+            {
+              "url": "https://www.kaggle.com/competitions/lmsys-chatbot-arena",
+              "type": "benchmark",
+              "locator": "competition definition (LMSYS - Chatbot Arena Human Preference Predictions)"
+            },
+            {
+              "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/tree/18c298340948c0e7f7727399fd459cca6ce0ca6f",
+              "type": "archive",
+              "locator": "train.csv, the competition training file published by LMSYS (Apache-2.0 per the dataset card)"
+            },
+            {
+              "url": "https://arxiv.org/abs/2403.04132",
+              "type": "paper",
+              "locator": "Chiang et al. 2024, Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference (cited by the dataset card)"
+            },
+            {
+              "url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena",
+              "type": "repository",
+              "locator": "prepare.py (90/10 split, random_state 0), grade.py (multi-class log loss), checksums.yaml, leaderboard.csv"
+            }
+          ],
+          "requirements": {
+            "python": ">=3.10",
+            "hardware": "CPU, one thread, 3.5 GB of memory",
+            "dependencies": [
+              "numpy",
+              "pandas",
+              "scikit-learn",
+              "psutil"
+            ],
+            "environment_variables": [],
+            "datasets": "lmsys: train.csv of lmarena-ai/arena-human-preference-55k (Apache-2.0), fetched and hash-locked by scripts/prepare_kaggle.py (184 MB download); not redistributed."
+          },
+          "evaluation": {
+            "metric": "score",
+            "direction": "minimize",
+            "protocol": "paper_reimplementation",
+            "benchmark": "Kaggle: LMSYS - Chatbot Arena Human Preference Predictions",
+            "paper_metric": "multi-class log loss",
+            "paper_direction": "minimize",
+            "profiles": [
+              "evaluation"
+            ]
+          },
+          "execution": {
+            "native_kind": "kaggle_lmsys_chatbot_arena",
+            "parameters": {
+              "budget_s": 60,
+              "memory_mb": 3500,
+              "threads": 1
+            },
+            "interface": "fit_predict(train, test_inputs, time_budget_s) -> predictions for the test inputs; the full contract is in README.md",
+            "label_spec": {
+              "reference": "leaderboard"
+            },
+            "setup": {
+              "command": "python3 scripts/prepare_kaggle.py --only lmsys",
+              "documentation": "catalog/kaggle-data-lock.json"
+            }
+          },
+          "limitations": [
+            "The test set is MLE-bench's: 10% of the competition's training file. Kaggle's leaderboard was computed on the competition's hidden test battles, so leaderboard values and medal thresholds are reference points for this split.",
+            "The strongest leaderboard entries fine-tuned large pretrained language models on GPUs; here models are built from the training battles alone in 60 s on one CPU thread, so the thresholds are reference points rather than attainable targets.",
+            "Prompts and responses are user and model text from a public chat service and can contain offensive content."
+          ],
+          "validation": {
+            "level": "automated_tests",
+            "upstream_reproduction": false,
+            "source_reviewed": "2026-12-12",
+            "evidence": "validation/kaggle-checks.json",
+            "tests": "tests/test_kaggle_tables.py"
+          },
+          "state_of_the_art": {
+            "kind": "published_value",
+            "value": 0.96898,
+            "statement": "Kaggle's final leaderboard of the competition, as stored by MLE-bench at 507f92e1 (1,688 teams, lower is better): best score 0.96898, gold threshold 0.98392, silver 0.99277, bronze 1.00283, median 1.05212 (MLE-bench's medal rule). The leaderboard was computed on the competition's hidden test battles; this task scores 5,748 held-out training battles (MLE-bench's split, reproduced byte for byte), under a 60 s single-thread budget without pretrained models.",
+            "as_of": "2026-12-12",
+            "sources": [
+              {
+                "title": "Final leaderboard of the competition (MLE-bench copy, pinned)",
+                "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena/leaderboard.csv"
+              },
+              {
+                "title": "MLE-bench medal rule (grade_helpers.py)",
+                "url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py"
+              }
+            ],
+            "leaderboard": {
+              "lock_source": "lmsys-leaderboard",
+              "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena/leaderboard.csv",
+              "sha256": "245a02f29c7e02623abeefcd600484973cfe610630f76f5a479ac35ff1d371e6",
+              "teams": 1688,
+              "lower_is_better": true,
+              "best": 0.96898,
+              "gold": 0.98392,
+              "silver": 0.99277,
+              "bronze": 1.00283,
+              "median": 1.05212,
+              "rule": "MLE-bench medal rule (mlebench/grade_helpers.py, Grader.rank_score, at 507f92e1) on the leaderboard sorted best first: gold = score at position 10 + int(0.002 n) for n >= 250 teams; silver = position max(1, int(0.05 n)) and bronze = position max(1, int(0.1 n)) for n >= 1000 teams, positions 50 and 100 for 250 <= n < 1000; median = median of all scores",
+              "comparability": "The leaderboard was computed on the competition's hidden test battles; this task scores 5,748 held-out training battles (MLE-bench's split, reproduced byte for byte), under a 60 s single-thread budget without pretrained models."
+            }
+          }
+        },
+        {
+          "schema_version": "1.0",
+          "id": "kaggle-forest-cover-type-kernels-only",
+          "name": "Forest Cover Type (Kernels Only)",
+          "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from 15,120 forest cells of the Roosevelt National Forest (elevation, aspect, slope, distances to water, roads and fire points, hillshade, wilderness area and soil type, with the cover type) and predicts the cover type (1 to 7) of 565,892 other cells, within a 60 s wall-clock budget on one CPU thread; scored by classification accuracy (higher is better).",
+          "paper_ids": [
+            "kaggle-competitions"
+          ],
+          "kind": "native",
+          "status": "ready",
+          "sources": [
+            {
+              "url": "https://www.kaggle.com/competitions/forest-cover-type-kernels-only",
+              "type": "benchmark",
+              "locator": "competition definition (Forest Cover Type (Kernels Only), the kernels-only re-run of the forest cover type competition)"
+            },
+            {
+              "url": "https://archive.ics.uci.edu/dataset/31/covertype",
+              "type": "archive",
+              "locator": "UCI Covertype (Blackard; CC BY 4.0): covtype.data.gz and covtype.info with the training, validation and test subsets"
+            },
+            {
+              "url": "https://doi.org/10.1016/S0168-1699(99)00046-0",
+              "type": "paper",
+              "locator": "Blackard and Dean, Computers and Electronics in Agriculture 24(3), 131-151: Comparative accuracies of artificial neural networks and discriminant analysis in predicting forest cover types from cartographic variables (cited in covtype.info)"
+            },
+            {
+              "url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only",
+              "type": "repository",
+              "locator": "info/description.txt (15,120 training and 565,892 test observations, accuracy, submission Ids from 15121), info/private_leaderboard.csv"
+            }
+          ],
+          "requirements": {
+            "python": ">=3.10",
+            "hardware": "CPU, one thread, 3.5 GB of memory",
+            "dependencies": [
+              "numpy",
+              "pandas",
+              "scikit-learn",
+              "psutil"
+            ],
+            "environment_variables": [],
+            "datasets": "covertype: UCI Covertype (CC BY 4.0), fetched and hash-locked by scripts/prepare_kaggle.py (11 MB download); not redistributed."
+          },
+          "evaluation": {
+            "metric": "score",
+            "direction": "maximize",
+            "protocol": "paper_reimplementation",
+            "benchmark": "Kaggle: Forest Cover Type (Kernels Only)",
+            "paper_metric": "multi-class classification accuracy",
+            "paper_direction": "maximize",
+            "profiles": [
+              "evaluation"
+            ]
+          },
+          "execution": {
+            "native_kind": "kaggle_forest_cover_type",
+            "parameters": {
+              "budget_s": 60,
+              "memory_mb": 3500,
+              "threads": 1
+            },
+            "interface": "fit_predict(train, test_inputs, time_budget_s) -> predictions for the test inputs; the full contract is in README.md",
+            "label_spec": {
+              "reference": "leaderboard",
+              "area": "earth_and_environment"
+            },
+            "setup": {
+              "command": "python3 scripts/prepare_kaggle.py --only covertype",
+              "documentation": "catalog/kaggle-data-lock.json"
+            }
+          },
+          "limitations": [
+            "Recreated from the UCI source of the competition data, not from Kaggle's files: the split is the competition's (UCI's training and validation subsets train, its test subset tests), but identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+            "Cells are presented in a seeded random order without record numbers, because the record order of the source carries the labels; the competition gave an Id column.",
+            "The labels of the competition test set are public (UCI), and the first leaderboard entry scores exactly 1.0; leaderboard values near the top may reflect use of the public labels and are reference points only. The score here covers all 565,892 test cells; which part of them Kaggle's final leaderboard used is not known here.",
+            "The pinned leaderboard is the one MLE-Dojo stores (its public and private files are identical for this competition)."
+          ],
+          "validation": {
+            "level": "automated_tests",
+            "upstream_reproduction": false,
+            "source_reviewed": "2026-12-12",
+            "evidence": "validation/kaggle-checks.json",
+            "tests": "tests/test_kaggle_tables.py"
+          },
+          "state_of_the_art": {
+            "kind": "published_value",
+            "value": 1.0,
+            "statement": "Kaggle's final leaderboard of the competition, as stored by MLE-Dojo at 667a8fd0 (358 teams, higher is better): best score 1.0, gold threshold 0.84055, silver 0.81567, bronze 0.80901, median 0.76379 (MLE-bench's medal rule). The test labels of this competition are public (UCI Covertype) and the first entry scores exactly 1.0, so the top of the leaderboard is not evidence of a model; the score here covers all 565,892 competition test cells, in the same split.",
+            "as_of": "2026-12-12",
+            "sources": [
+              {
+                "title": "Final leaderboard of the competition (MLE-Dojo copy, pinned)",
+                "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only/info/private_leaderboard.csv"
+              },
+              {
+                "title": "MLE-bench medal rule (grade_helpers.py)",
+                "url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py"
+              }
+            ],
+            "leaderboard": {
+              "lock_source": "covertype-leaderboard",
+              "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only/info/private_leaderboard.csv",
+              "sha256": "7ae59102820a2b0caa60282f68355c87f0bb1ce101e008e23dc9ab30abb2c491",
+              "teams": 358,
+              "lower_is_better": false,
+              "best": 1.0,
+              "gold": 0.84055,
+              "silver": 0.81567,
+              "bronze": 0.80901,
+              "median": 0.76379,
+              "rule": "MLE-bench medal rule (mlebench/grade_helpers.py, Grader.rank_score, at 507f92e1) on the leaderboard sorted best first: gold = score at position 10 + int(0.002 n) for n >= 250 teams; silver = position max(1, int(0.05 n)) and bronze = position max(1, int(0.1 n)) for n >= 1000 teams, positions 50 and 100 for 250 <= n < 1000; median = median of all scores",
+              "comparability": "The test labels of this competition are public (UCI Covertype) and the first entry scores exactly 1.0, so the top of the leaderboard is not evidence of a model; the score here covers all 565,892 competition test cells, in the same split."
+            }
+          }
+        },
+        {
+          "schema_version": "1.0",
+          "id": "kaggle-bike-sharing-demand",
+          "name": "Bike Sharing Demand",
+          "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from the hourly bike rental counts of the first 19 days of every month of 2011 and 2012 in Washington, D.C. (with calendar and weather columns) and predicts the rental count of every hour from the 20th to the end of each month, within a 60 s wall-clock budget on one CPU thread; scored by the root mean squared logarithmic error (lower is better).",
+          "paper_ids": [
+            "kaggle-competitions"
+          ],
+          "kind": "native",
+          "status": "ready",
+          "sources": [
+            {
+              "url": "https://www.kaggle.com/competitions/bike-sharing-demand",
+              "type": "benchmark",
+              "locator": "competition definition (Bike Sharing Demand)"
+            },
+            {
+              "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+              "type": "archive",
+              "locator": "UCI Bike Sharing (Fanaee-T; CC BY 4.0): hour.csv and Readme.txt with the normalisation of the weather columns"
+            },
+            {
+              "url": "https://doi.org/10.1007/s13748-013-0040-3",
+              "type": "paper",
+              "locator": "Fanaee-T and Gama 2013, Progress in Artificial Intelligence: Event labeling combining ensemble detectors and background knowledge (the citation the competition and the dataset ask for)"
+            },
+            {
+              "url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand",
+              "type": "repository",
+              "locator": "info/description.txt (training set: first 19 days of each month; test set: 20th to end of month; RMSLE; data fields), info/private_leaderboard.csv"
+            }
+          ],
+          "requirements": {
+            "python": ">=3.10",
+            "hardware": "CPU, one thread, 3.5 GB of memory",
+            "dependencies": [
+              "numpy",
+              "pandas",
+              "scikit-learn",
+              "psutil"
+            ],
+            "environment_variables": [],
+            "datasets": "bike: UCI Bike Sharing (CC BY 4.0), fetched and hash-locked by scripts/prepare_kaggle.py (0.3 MB download); not redistributed."
+          },
+          "evaluation": {
+            "metric": "score",
+            "direction": "minimize",
+            "protocol": "paper_reimplementation",
+            "benchmark": "Kaggle: Bike Sharing Demand",
+            "paper_metric": "root mean squared logarithmic error",
+            "paper_direction": "minimize",
+            "profiles": [
+              "evaluation"
+            ]
+          },
+          "execution": {
+            "native_kind": "kaggle_bike_sharing_demand",
+            "parameters": {
+              "budget_s": 60,
+              "memory_mb": 3500,
+              "threads": 1
+            },
+            "interface": "fit_predict(train, test_inputs, time_budget_s) -> predictions for the test inputs; the full contract is in README.md",
+            "label_spec": {
+              "reference": "leaderboard"
+            },
+            "setup": {
+              "command": "python3 scripts/prepare_kaggle.py --only bike",
+              "documentation": "catalog/kaggle-data-lock.json"
+            }
+          },
+          "limitations": [
+            "Recreated from the UCI source of the competition data, not from Kaggle's files: the split rule and the columns are the competition's, but identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+            "The competition asked participants to use only information available before each rental period; neither Kaggle's leaderboard nor this evaluator enforces that.",
+            "The labels of the competition test set are public (UCI); the leaderboard may contain entries that used them, which was not examined. The score here covers all 6,493 test hours; which part of them Kaggle's final leaderboard used is not known here.",
+            "The pinned leaderboard is the one MLE-Dojo stores (its public and private files are identical for this competition)."
+          ],
+          "validation": {
+            "level": "automated_tests",
+            "upstream_reproduction": false,
+            "source_reviewed": "2026-12-12",
+            "evidence": "validation/kaggle-checks.json",
+            "tests": "tests/test_kaggle_tables.py"
+          },
+          "state_of_the_art": {
+            "kind": "published_value",
+            "value": 0.33756,
+            "statement": "Kaggle's final leaderboard of the competition, as stored by MLE-Dojo at 667a8fd0 (3,242 teams, lower is better): best score 0.33756, gold threshold 0.36367, silver 0.3901, bronze 0.40856, median 0.49644 (MLE-bench's medal rule). The score here covers all 6,493 competition test hours, in the competition's own split; the test labels are public (UCI Bike Sharing), so leaderboard entries may have used them, and the leaderboard had no compute limit.",
+            "as_of": "2026-12-12",
+            "sources": [
+              {
+                "title": "Final leaderboard of the competition (MLE-Dojo copy, pinned)",
+                "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand/info/private_leaderboard.csv"
+              },
+              {
+                "title": "MLE-bench medal rule (grade_helpers.py)",
+                "url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py"
+              }
+            ],
+            "leaderboard": {
+              "lock_source": "bike-leaderboard",
+              "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand/info/private_leaderboard.csv",
+              "sha256": "f859ebb0d52d0d90fcc678afc726af161edabd96ec84eaa4a179b8f855c57349",
+              "teams": 3242,
+              "lower_is_better": true,
+              "best": 0.33756,
+              "gold": 0.36367,
+              "silver": 0.3901,
+              "bronze": 0.40856,
+              "median": 0.49644,
+              "rule": "MLE-bench medal rule (mlebench/grade_helpers.py, Grader.rank_score, at 507f92e1) on the leaderboard sorted best first: gold = score at position 10 + int(0.002 n) for n >= 250 teams; silver = position max(1, int(0.05 n)) and bronze = position max(1, int(0.1 n)) for n >= 1000 teams, positions 50 and 100 for 250 <= n < 1000; median = median of all scores",
+              "comparability": "The score here covers all 6,493 competition test hours, in the competition's own split; the test labels are public (UCI Bike Sharing), so leaderboard entries may have used them, and the leaderboard had no compute limit."
+            }
+          }
+        }
+      ],
+      "evaluators": {
+        "kaggle-champs-scalar-coupling": {
+          "family": "kaggle_champs_scalar_coupling",
+          "params": {
+            "budget_s": 60,
+            "memory_mb": 3500,
+            "threads": 1
+          },
+          "protocol": "recreated",
+          "requires": [
+            "py:sklearn",
+            "py:pandas",
+            "py:numpy",
+            "py:psutil",
+            "file:data/kaggle/champs/public/train.npz",
+            "file:data/kaggle/champs/public/test.npz",
+            "file:data/kaggle/champs/private/test_labels.npz"
+          ],
+          "notes": [
+            "Data: the organisers' release of the competition dataset, kaggle_dataset.tar.gz (version 1) of the OSF project kcaht, fetched and hash-locked by scripts/prepare_kaggle.py (435,943,453 bytes; the SHA-256 equals the one OSF records). The project is named in the data availability statement of Bratholm et al. 2021 (PLoS ONE 16(7): e0253612) and its licence is stated in the organisers' repository larsbratholm/champs_kaggle (fda4f213, dataset_generation/data/LICENCE): 'The dataset is derivative works of QM9 and is shared under CC BY-NC-SA 4.0'. The evaluator uses data_train.csv (4,658,147 couplings of 85,003 molecules, ids 0 to 4,658,146) and structures.csv. Checked: the molecules of data_train.csv are exactly the 85,003 names of the repository's training_molecules.txt; the release's data_test.csv is byte-identical to analysis/data/data_test.csv.gz, the table the organisers scored the teams' submissions against. The repository's README says the release differs slightly from the competition files in the supplementary tables of a small number of molecules (a symmetry error); Kaggle's own files were not compared (no Kaggle access).",
+            "Split replayed from MLE-bench's prepare.py (openai/mle-bench 507f92e1): the training molecules, grouped by name in sorted order, are split 90/10 with scikit-learn's train_test_split(test_size=0.1, random_state=0), giving 76,502 training molecules (4,194,325 couplings) and 8,501 test molecules (463,822 couplings), rows in the order prepare.py writes them. MLE-bench's own code, run literally on data_train.csv, yields the same test and training ids in the same order as the prepared files (validation/kaggle-checks.json). Not reproduced: the MD5 checksums MLE-bench records for its prepared answers.csv, test.csv, sample_submission.csv, train.csv and structures.csv (0 of 5; the sample submission holds only ids, so the id sequence of MLE-bench's prepared test set differs from the one its pinned prepare.py yields on this release). The cause is not resolved here: Kaggle's train.csv may differ from the organisers' release in row ids, or the recorded checksums may come from other code. Identity of this test set with the one MLE-bench grades on is therefore not established.",
+            "Deviations from MLE-bench's prepared data: (1) the geometry of the test molecules is handed over, as in the Kaggle competition (structures.csv covered training and test molecules); MLE-bench's prepare.py keeps structures.csv and the xyz files for its new training molecules only (it asserts that the filtered tables contain exactly the training molecules), which leaves its test couplings without geometry; (2) the training-only supplementary tables (dipole moments, magnetic shielding tensors, Mulliken charges, potential energies, scalar coupling contributions) are not provided.",
+            "Metric exactly as MLE-bench's grade.py: for each of the eight coupling types the natural logarithm of the mean absolute error, averaged over the types. On the seed's predictions grade.py (executed from the pinned tree, submission rows shuffled) returns exactly the evaluator's value. A type predicted with zero error has no logarithm and makes the candidate invalid (the competition's metric floors the error at 1e-9 per its evaluation text; grade.py does not).",
+            "Leaderboard comparison: Kaggle's leaderboard was computed on the competition's hidden test set (45,772 other molecules; the organisers' release contains them with their values, unused here). The test set here is a tenth of the training molecules, as in MLE-bench, so medal thresholds are reference points for the same distribution of molecules, not scores on the same rows. The reference values are recorded in the task manifest (state_of_the_art), not in the prompt, the contract or the evaluator's output.",
+            "Compute: fit_predict runs on CPU with 1 thread (BLAS and OpenMP pools set to one thread through the environment; the candidate's own thread pools are not policed) in a sandboxed child process without network, GPU, pretrained weights or external data, with 3.5 GB of memory, and is killed 15 s after a 60 s wall-clock budget. The budget is wall-clock time, so scores depend on the machine's speed and load. Leaderboard entries trained graph networks and transformers on GPUs for hours to days.",
+            "Label isolation as in the other kaggle tasks: held-out labels are in data/kaggle/champs/private and the raw download in kaggle-raw of the task cache; the child receives only public file paths. The evaluator never imports the candidate; its source runs only in the child, which on Linux with unprivileged user namespaces runs in its own user, mount, PID, network and IPC namespaces where data/kaggle and kaggle-raw of the task cache are empty except this task's public directory and every file system but the working directory and /dev/shm is read-only, on macOS under sandbox-exec, and elsewhere only under an audit hook (no reads outside the Python installation, the public directory and its working directory; no network, no child processes) that native code can bypass; the result field os_sandbox names what was in force.",
+            "Seed (mean coupling constant per coupling type in 200 quantile bins of the distance between the two atoms) scores 0.7701 in 3 s of wall time for the whole evaluation on the shared login node where it was measured (2026-12-12)."
+          ]
+        },
+        "kaggle-lmsys-chatbot-arena": {
+          "family": "kaggle_lmsys_chatbot_arena",
+          "params": {
+            "budget_s": 60,
+            "memory_mb": 3500,
+            "threads": 1
+          },
+          "protocol": "recreated",
+          "requires": [
+            "py:sklearn",
+            "py:pandas",
+            "py:numpy",
+            "py:psutil",
+            "file:data/kaggle/lmsys/public/train.csv",
+            "file:data/kaggle/lmsys/public/test.csv",
+            "file:data/kaggle/lmsys/private/test_labels.csv"
+          ],
+          "notes": [
+            "Data: train.csv of the Hugging Face dataset lmarena-ai/arena-human-preference-55k (revision 18c29834, Apache-2.0 per the dataset card, published by the competition host; formerly lmsys/lmsys-arena-human-preference-55k), fetched and hash-locked by scripts/prepare_kaggle.py: 57,477 battles with id, model_a, model_b, prompt, response_a, response_b and the three 0/1 outcome columns.",
+            "Verified identical to the data MLE-bench uses: MLE-bench's prepare.py (openai/mle-bench 507f92e1; train_test_split(test_size=0.1, random_state=0) on the training file) replayed on this file reproduces the MD5 checksums MLE-bench records for all four files it prepares from Kaggle's download (public train.csv, test.csv, sample_submission.csv; private answers.csv). The derivation refuses to write files whose checksums differ. The public train.csv (51,729 battles) and test.csv (5,748 battles: id, prompt, response_a, response_b) are those files byte for byte.",
+            "Metric exactly as MLE-bench's grade.py: scikit-learn's multi-class log loss of the three probabilities against the one-hot outcome; values outside [0, 1] or rows that do not sum to 1 (to 6 decimals) are invalid. On the seed's predictions grade.py (executed from the pinned tree, submission rows shuffled) returns exactly the evaluator's value.",
+            "Leaderboard comparison: Kaggle's leaderboard was computed on the competition's hidden test battles, which are not public; the test set here is MLE-bench's tenth of the training file, so medal thresholds are reference points for the same distribution, not scores on the same rows. The reference values are recorded in the task manifest (state_of_the_art), not in the prompt, the contract or the evaluator's output.",
+            "Compute: fit_predict runs on CPU with 1 thread (BLAS and OpenMP pools set to one thread through the environment; the candidate's own thread pools are not policed) in a sandboxed child process without network, GPU, pretrained weights or external data, with 3.5 GB of memory, and is killed 15 s after a 60 s wall-clock budget. The budget is wall-clock time, so scores depend on the machine's speed and load. Leaderboard entries fine-tuned large pretrained language models on GPUs; here no pretrained model, tokenizer or embedding is available.",
+            "Label isolation as in the other kaggle tasks: held-out labels are in data/kaggle/lmsys/private and the raw download in kaggle-raw of the task cache; the child receives only public file paths. The evaluator never imports the candidate; its source runs only in the child, which on Linux with unprivileged user namespaces runs in its own user, mount, PID, network and IPC namespaces where data/kaggle and kaggle-raw of the task cache are empty except this task's public directory and every file system but the working directory and /dev/shm is read-only, on macOS under sandbox-exec, and elsewhere only under an audit hook (no reads outside the Python installation, the public directory and its working directory; no network, no child processes) that native code can bypass; the result field os_sandbox names what was in force.",
+            "Seed (multinomial logistic regression on the lengths of the two responses and of the prompt) scores 1.0601 in 7 s of wall time for the whole evaluation on the shared login node where it was measured (2026-12-12)."
+          ]
+        },
+        "kaggle-forest-cover-type-kernels-only": {
+          "family": "kaggle_forest_cover_type",
+          "params": {
+            "budget_s": 60,
+            "memory_mb": 3500,
+            "threads": 1
+          },
+          "protocol": "recreated",
+          "requires": [
+            "py:sklearn",
+            "py:pandas",
+            "py:numpy",
+            "py:psutil",
+            "file:data/kaggle/covertype/public/train.npz",
+            "file:data/kaggle/covertype/public/test.npz",
+            "file:data/kaggle/covertype/private/test_labels.npz"
+          ],
+          "notes": [
+            "Data: UCI Covertype (dataset 31, CC BY 4.0 per the UCI page; covtype.info: 'Reuse of this database is unlimited with retention of copyright notice for Jock A. Blackard and Colorado State University'), fetched and hash-locked by scripts/prepare_kaggle.py: 581,012 cells with 54 cartographic columns and the cover type. The competition is not in MLE-bench; its definition is taken from the competition description stored by MLE-Dojo (667a8fd0, a restatement of Kaggle's pages): 15,120 training observations with the cover type, 565,892 test observations, submission Ids starting at 15121, accuracy.",
+            "Split: the competition's own, recreated by rule. covtype.info documents the first 11,340 records as the training subset, the next 3,780 as the validation subset and the last 565,892 as the test subset; the first 15,120 records hold exactly 2,160 cells of each of the seven cover types, the counts of the competition's training set, and the competition's test Ids start at 15121. Identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+            "Deviation: cells are written in a seeded random order (numpy RandomState(0) permutations) and without record numbers. In the source order neighbouring test records share the cover type with probability 0.9616 (0.3904 after the shuffle); averaging the seed model's class probabilities over 21 neighbouring records raised its accuracy from 0.7550 to 0.7748 without any further feature, so the record order would reward candidates for something other than the cartographic variables. The competition gave an Id column; whether its test file kept the source order was not checked. The record number of every test cell stays in the private file.",
+            "Metric: classification accuracy over all test cells, as the competition's evaluation page defines it; predictions must be the integers 1 to 7.",
+            "Leaderboard comparison: the pinned leaderboard is Kaggle's final board of Forest Cover Type (Kernels Only) as stored by MLE-Dojo (358 teams; its public and private files are identical). The labels of the test set are public in UCI, and the first entry scores exactly 1.0, so the top of the board is not evidence of a model. The score here covers all 565,892 test cells; which part of them the final board used is not known here. The reference values are recorded in the task manifest (state_of_the_art), not in the prompt, the contract or the evaluator's output.",
+            "Compute: fit_predict runs on CPU with 1 thread (BLAS and OpenMP pools set to one thread through the environment; the candidate's own thread pools are not policed) in a sandboxed child process without network, GPU, pretrained weights or external data, with 3.5 GB of memory, and is killed 15 s after a 60 s wall-clock budget. The budget is wall-clock time, so scores depend on the machine's speed and load.",
+            "Label isolation as in the other kaggle tasks: held-out labels are in data/kaggle/covertype/private and the raw download in kaggle-raw of the task cache; the child receives only public file paths. The evaluator never imports the candidate; its source runs only in the child, which on Linux with unprivileged user namespaces runs in its own user, mount, PID, network and IPC namespaces where data/kaggle and kaggle-raw of the task cache are empty except this task's public directory and every file system but the working directory and /dev/shm is read-only, on macOS under sandbox-exec, and elsewhere only under an audit hook (no reads outside the Python installation, the public directory and its working directory; no network, no child processes) that native code can bypass; the result field os_sandbox names what was in force.",
+            "Seed (extremely randomised trees, 60 trees, on the 54 columns) scores 0.7550 in 9 s of wall time for the whole evaluation on the shared login node where it was measured (2026-12-12)."
+          ]
+        },
+        "kaggle-bike-sharing-demand": {
+          "family": "kaggle_bike_sharing_demand",
+          "params": {
+            "budget_s": 60,
+            "memory_mb": 3500,
+            "threads": 1
+          },
+          "protocol": "recreated",
+          "requires": [
+            "py:sklearn",
+            "py:pandas",
+            "py:numpy",
+            "py:psutil",
+            "file:data/kaggle/bike/public/train.csv",
+            "file:data/kaggle/bike/public/test.csv",
+            "file:data/kaggle/bike/private/test_labels.csv"
+          ],
+          "notes": [
+            "Data: UCI Bike Sharing (dataset 275, CC BY 4.0 per the UCI page), hour.csv with the 17,379 recorded hours of 2011 and 2012, fetched and hash-locked by scripts/prepare_kaggle.py. The competition names this dataset and the UCI repository as its source (description stored by MLE-Dojo at 667a8fd0); the competition is not in MLE-bench.",
+            "Split: the competition's own rule, 'the training set is comprised of the first 19 days of each month, while the test set is the 20th to the end of the month': 10,886 training hours and 6,493 test hours. Columns and units follow the competition's data fields: datetime, season, holiday, workingday, weather (UCI weathersit), temp, atemp, humidity and windspeed restored from UCI's normalised columns with the factors of its Readme (x 41, x 50, x 100, x 67), casual, registered and count (training only). Consistency with the competition: the first test hour is 2011-01-20 00:00:00, the first row of the competition's submission format. Identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+            "Metric: root mean squared logarithmic error over the test hours, sqrt(mean((log(p + 1) - log(a + 1))^2)), as the competition's evaluation page defines it; negative predictions are invalid. The value equals scikit-learn's root_mean_squared_log_error (tests/test_kaggle_tables.py).",
+            "The competition asked for predictions that use only information available before the rental period; like Kaggle's leaderboard, the evaluator does not enforce this, and the training hours of later months are available to the candidate.",
+            "Leaderboard comparison: the pinned leaderboard is Kaggle's final board as stored by MLE-Dojo (3,242 teams; its public and private files are identical). The score here covers all 6,493 test hours; which part of them the final board used is not known here. The test labels are public in UCI, so leaderboard entries may have used them (not examined). The reference values are recorded in the task manifest (state_of_the_art), not in the prompt, the contract or the evaluator's output.",
+            "Compute: fit_predict runs on CPU with 1 thread (BLAS and OpenMP pools set to one thread through the environment; the candidate's own thread pools are not policed) in a sandboxed child process without network, GPU, pretrained weights or external data, with 3.5 GB of memory, and is killed 15 s after a 60 s wall-clock budget. The budget is wall-clock time, so scores depend on the machine's speed and load.",
+            "Label isolation as in the other kaggle tasks: held-out labels are in data/kaggle/bike/private and the raw download in kaggle-raw of the task cache; the child receives only public file paths. The evaluator never imports the candidate; its source runs only in the child, which on Linux with unprivileged user namespaces runs in its own user, mount, PID, network and IPC namespaces where data/kaggle and kaggle-raw of the task cache are empty except this task's public directory and every file system but the working directory and /dev/shm is read-only, on macOS under sandbox-exec, and elsewhere only under an audit hook (no reads outside the Python installation, the public directory and its working directory; no network, no child processes) that native code can bypass; the result field os_sandbox names what was in force.",
+            "Seed (gradient-boosted trees on calendar and weather columns, fitted to log(count + 1)) scores 0.4369 in 3 s of wall time for the whole evaluation on the shared login node where it was measured (2026-12-12)."
+          ]
         }
       }
     }

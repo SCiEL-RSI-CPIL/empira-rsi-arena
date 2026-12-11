@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "count": 2403,
+  "count": 2424,
   "tasks": [
     {
       "id": "a2dept-capacitated-electric-vehicle-routing-with-time-windows",
@@ -4501,6 +4501,238 @@
           "cpu"
         ],
         "cost": "fast",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "competition-azspcs-stepping-stones-31",
+      "protocol": "recreated_verified",
+      "family": "competition_azspcs_stepping_stones",
+      "direction": "maximize",
+      "requires": [
+        "py:numpy"
+      ],
+      "timeout": 60,
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "open_problem",
+        "artifact": "construction",
+        "domain": "mathematics",
+        "area": "mathematics",
+        "data": "none",
+        "verification": "exact",
+        "reference": "leaderboard",
+        "science_tier": 1,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "competition-azspcs-topswops-97",
+      "protocol": "recreated_verified",
+      "family": "competition_azspcs_topswops",
+      "direction": "maximize",
+      "requires": [
+        "py:numpy"
+      ],
+      "timeout": 60,
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "open_problem",
+        "artifact": "construction",
+        "domain": "mathematics",
+        "area": "mathematics",
+        "data": "none",
+        "verification": "exact",
+        "reference": "leaderboard",
+        "science_tier": 1,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "competition-cgshop-2021-motion-planning-small-free-001",
+      "protocol": "recreated_verified",
+      "family": "competition_cgshop_motion_planning",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "file:data/competitions/cgshop2021_small_free_001_10x10_40_40.json"
+      ],
+      "timeout": 60,
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "construction",
+        "domain": "combinatorial_optimisation",
+        "area": "optimization",
+        "data": "public_benchmark",
+        "verification": "exact",
+        "reference": "leaderboard",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "competition-cgshop-2022-plane-partition-rvisp3499",
+      "protocol": "recreated_verified",
+      "family": "competition_cgshop_plane_partition",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "file:data/competitions/cgshop2022_rvisp3499.json"
+      ],
+      "timeout": 60,
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "construction",
+        "domain": "combinatorial_optimisation",
+        "area": "optimization",
+        "data": "public_benchmark",
+        "verification": "exact",
+        "reference": "leaderboard",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "competition-m4-weekly",
+      "protocol": "recreated_verified",
+      "family": "competition_m4_forecast",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "file:data/competitions/m4_weekly.json"
+      ],
+      "timeout": 60,
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "machine_learning",
+        "area": "machine_learning",
+        "data": "real_measurements",
+        "verification": "sampled",
+        "reference": "leaderboard",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "competition-pace-2018-steiner-tree-095",
+      "protocol": "recreated",
+      "family": "competition_pace_steiner_tree",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "file:data/competitions/pace2018_track3_instance095.gr"
+      ],
+      "timeout": 60,
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "construction",
+        "domain": "combinatorial_optimisation",
+        "area": "optimization",
+        "data": "public_benchmark",
+        "verification": "exact",
+        "reference": "leaderboard",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "competition-sampl6-logp",
+      "protocol": "recreated_verified",
+      "family": "competition_sampl_logp",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "file:data/competitions/sampl6_logp.json"
+      ],
+      "timeout": 60,
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "real_measurements",
+        "verification": "sampled",
+        "reference": "leaderboard",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "competition-sampl7-logp",
+      "protocol": "recreated_verified",
+      "family": "competition_sampl_logp",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "file:data/competitions/sampl7_logp.json"
+      ],
+      "timeout": 60,
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "real_measurements",
+        "verification": "sampled",
+        "reference": "leaderboard",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
         "important_to_science": false
       }
     },
@@ -24525,6 +24757,142 @@
         "file:data/arnew/jssp/ta50.txt"
       ],
       "timeout": 300
+    },
+    {
+      "id": "kaggle-bike-sharing-demand",
+      "protocol": "recreated",
+      "family": "kaggle_bike_sharing_demand",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:sklearn",
+        "py:pandas",
+        "py:psutil",
+        "file:data/kaggle/bike/public/train.csv",
+        "file:data/kaggle/bike/public/test.csv",
+        "file:data/kaggle/bike/private/test_labels.csv"
+      ],
+      "timeout": 240,
+      "paper_ids": [
+        "kaggle-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "engineering",
+        "science_tier": 3,
+        "artifact": "model",
+        "domain": "machine_learning",
+        "area": "machine_learning",
+        "data": "real_measurements",
+        "verification": "simulation",
+        "reference": "leaderboard",
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "kaggle-champs-scalar-coupling",
+      "protocol": "recreated",
+      "family": "kaggle_champs_scalar_coupling",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:sklearn",
+        "py:pandas",
+        "py:psutil",
+        "file:data/kaggle/champs/public/train.npz",
+        "file:data/kaggle/champs/public/test.npz",
+        "file:data/kaggle/champs/private/test_labels.npz"
+      ],
+      "timeout": 240,
+      "paper_ids": [
+        "kaggle-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "engineering",
+        "science_tier": 3,
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "public_benchmark",
+        "verification": "simulation",
+        "reference": "leaderboard",
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "kaggle-forest-cover-type-kernels-only",
+      "protocol": "recreated",
+      "family": "kaggle_forest_cover_type",
+      "direction": "maximize",
+      "requires": [
+        "py:numpy",
+        "py:sklearn",
+        "py:pandas",
+        "py:psutil",
+        "file:data/kaggle/covertype/public/train.npz",
+        "file:data/kaggle/covertype/public/test.npz",
+        "file:data/kaggle/covertype/private/test_labels.npz"
+      ],
+      "timeout": 240,
+      "paper_ids": [
+        "kaggle-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "engineering",
+        "science_tier": 3,
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "earth_and_environment",
+        "data": "real_measurements",
+        "verification": "simulation",
+        "reference": "leaderboard",
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
+    },
+    {
+      "id": "kaggle-lmsys-chatbot-arena",
+      "protocol": "recreated",
+      "family": "kaggle_lmsys_chatbot_arena",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:sklearn",
+        "py:pandas",
+        "py:psutil",
+        "file:data/kaggle/lmsys/public/train.csv",
+        "file:data/kaggle/lmsys/public/test.csv",
+        "file:data/kaggle/lmsys/private/test_labels.csv"
+      ],
+      "timeout": 240,
+      "paper_ids": [
+        "kaggle-competitions"
+      ],
+      "labels": {
+        "scientific_contribution": "engineering",
+        "science_tier": 3,
+        "artifact": "model",
+        "domain": "machine_learning",
+        "area": "machine_learning",
+        "data": "public_benchmark",
+        "verification": "simulation",
+        "reference": "leaderboard",
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": false
+      }
     },
     {
       "id": "kaggle-santa-2025-christmas-tree-packing",
@@ -45269,6 +45637,161 @@
       }
     },
     {
+      "id": "science-chemlit-deoxyfluorination-yield-new-alcohols",
+      "protocol": "recreated",
+      "family": "science_chemlit_deoxyfluorination",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn",
+        "file:data/chemistry_literature/deoxyfluorination.json"
+      ],
+      "timeout": 120,
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "real_measurements",
+        "verification": "sampled",
+        "reference": "none",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": true
+      }
+    },
+    {
+      "id": "science-chemlit-esol-aqueous-solubility",
+      "protocol": "recreated",
+      "family": "science_chemlit_esol",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn",
+        "file:data/chemistry_literature/esol.json"
+      ],
+      "timeout": 120,
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "real_measurements",
+        "verification": "sampled",
+        "reference": "none",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": true
+      }
+    },
+    {
+      "id": "science-chemlit-freesolv-hydration-free-energy",
+      "protocol": "recreated_verified",
+      "family": "science_chemlit_freesolv",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn",
+        "file:data/chemistry_literature/freesolv.json"
+      ],
+      "timeout": 120,
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "real_measurements",
+        "verification": "sampled",
+        "reference": "published_value",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": true
+      }
+    },
+    {
+      "id": "science-chemlit-photoswitch-transition-wavelength",
+      "protocol": "recreated",
+      "family": "science_chemlit_photoswitch",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn",
+        "file:data/chemistry_literature/photoswitch.json"
+      ],
+      "timeout": 120,
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "real_measurements",
+        "verification": "sampled",
+        "reference": "none",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": true
+      }
+    },
+    {
+      "id": "science-chemlit-reaction-barrier-heights",
+      "protocol": "recreated",
+      "family": "science_chemlit_barrier_heights",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn",
+        "file:data/chemistry_literature/barriers.json"
+      ],
+      "timeout": 120,
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "public_benchmark",
+        "verification": "sampled",
+        "reference": "none",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": true
+      }
+    },
+    {
       "id": "science-chordal-clique-partition-instances",
       "protocol": "recreated_verified",
       "family": "science_prize_i_chordal_clique_partition",
@@ -51829,6 +52352,129 @@
           "cpu"
         ],
         "cost": "fast",
+        "important_to_science": true
+      }
+    },
+    {
+      "id": "science-physchem-intermetallic-adsorption-energy",
+      "protocol": "recreated",
+      "family": "science_physchem_adsorption_energy",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:sklearn",
+        "file:data/physical_chemistry/adsorption/hydrogen.json",
+        "file:data/physical_chemistry/adsorption/oxygen_hydroxyl.json"
+      ],
+      "timeout": 120,
+      "paper_ids": [
+        "science-physical_chemistry"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "public_benchmark",
+        "verification": "sampled",
+        "reference": "none",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": true
+      }
+    },
+    {
+      "id": "science-physchem-polymer-glass-transition",
+      "protocol": "recreated_verified",
+      "family": "science_physchem_polymer_glass_transition",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn",
+        "file:data/physical_chemistry/polymer_tg/experimental_tg.json"
+      ],
+      "timeout": 120,
+      "paper_ids": [
+        "science-physical_chemistry"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "materials_science",
+        "data": "real_measurements",
+        "verification": "sampled",
+        "reference": "published_value",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": true
+      }
+    },
+    {
+      "id": "science-physchem-rmd17-force-fields",
+      "protocol": "recreated",
+      "family": "science_physchem_rmd17_force_field",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "file:data/physical_chemistry/rmd17/aspirin.json",
+        "file:data/physical_chemistry/rmd17/ethanol.json"
+      ],
+      "timeout": 120,
+      "paper_ids": [
+        "science-physical_chemistry"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "public_benchmark",
+        "verification": "sampled",
+        "reference": "none",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
+        "important_to_science": true
+      }
+    },
+    {
+      "id": "science-physchem-smrt-retention-time",
+      "protocol": "recreated",
+      "family": "science_physchem_smrt_retention_time",
+      "direction": "minimize",
+      "requires": [
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn",
+        "file:data/physical_chemistry/smrt/retention_time_subsample.json"
+      ],
+      "timeout": 120,
+      "paper_ids": [
+        "science-physical_chemistry"
+      ],
+      "labels": {
+        "scientific_contribution": "method",
+        "artifact": "model",
+        "domain": "natural_science",
+        "area": "chemistry",
+        "data": "real_measurements",
+        "verification": "sampled",
+        "reference": "none",
+        "science_tier": 2,
+        "resources": [
+          "cpu"
+        ],
+        "cost": "not_run",
         "important_to_science": true
       }
     },

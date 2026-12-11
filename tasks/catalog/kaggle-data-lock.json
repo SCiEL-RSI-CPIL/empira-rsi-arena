@@ -4,7 +4,7 @@
   "reviewed_on": "2026-10-10",
   "raw_cache": "kaggle-raw of the task cache (ARENA_TASK_CACHE_DIR, default ~/.cache/empira/tasks)",
   "data_directory": "data/kaggle of the task cache (ARENA_TASK_CACHE_DIR, default ~/.cache/empira/tasks)",
-  "note": "Raw files are streamed from the pinned URLs and verified by size and SHA-256; derived files are byte-stable functions of them (suite/_lib/autoresearch_suite/kaggle_derive*.py). Nothing listed here is redistributed by this repository. Sources with role 'verification' are not downloaded by scripts/prepare_kaggle.py; they were read once to check facts recorded in validation/kaggle-checks.json and state no licence, so they are never redistributed or used by an evaluator.",
+  "note": "Raw files are streamed from the pinned URLs and verified by size and SHA-256; derived files are byte-stable functions of them (suite/_lib/autoresearch_suite/kaggle_derive*.py). Nothing listed here is redistributed by this repository. Sources with role 'verification' are not downloaded by scripts/prepare_kaggle.py; they were read once to check facts recorded in validation/kaggle-checks.json and state no licence, so they are never redistributed or used by an evaluator. Sources with role 'reference' are the pinned copies of Kaggle's final leaderboards from which the reference scores of the kaggle-<slug> community tasks are computed (scripts/kaggle_leaderboards.py fetches and verifies them; prepare_kaggle.py and the evaluators never read them).",
   "sources": [
     {
       "id": "jigsaw-train",
@@ -193,6 +193,55 @@
       "size": 138062
     },
     {
+      "id": "champs-kaggle-dataset",
+      "task": "champs",
+      "filename": "kaggle_dataset.tar.gz",
+      "publisher": "L. A. Bratholm, W. Gerrard, B. Anderson, C. P. Butts, D. R. Glowacki et al. (CHAMPS, University of Bristol), OSF project kcaht 'CHAMPS Kaggle Scalar Coupling Constants' (data repository named in the data-availability statement of PLoS ONE 16(7): e0253612)",
+      "description": "The organisers' release of the competition dataset (version 1 of the file): data_train.csv (4,658,147 scalar couplings of 85,003 molecules), data_test.csv (the hidden test set with its values), structures.csv and the supplementary tables. The evaluator uses data_train.csv and structures.csv",
+      "url": "https://osf.io/download/46dpj/?version=1",
+      "landing_page": "https://osf.io/kcaht/",
+      "osf_md5": "15cff77638d0c1848eafc3075a81da60",
+      "license": "CC BY-NC-SA 4.0 (github.com/larsbratholm/champs_kaggle at fda4f213, dataset_generation/data/LICENCE: 'The dataset is derivative works of QM9 and is shared under CC BY-NC-SA 4.0'; the OSF project record itself carries no licence field)",
+      "sha256": "0b1201faf5035159d78ab8a09c5c0343d10c593840657a577ffceb2c401ac86f",
+      "size": 435943453
+    },
+    {
+      "id": "lmsys-train",
+      "task": "lmsys",
+      "filename": "train.csv",
+      "publisher": "LMSYS Org / LMArena (W.-L. Chiang et al., arXiv:2403.04132), Hugging Face lmarena-ai/arena-human-preference-55k (formerly lmsys/lmsys-arena-human-preference-55k)",
+      "description": "Training file of the Kaggle competition 'LMSYS - Chatbot Arena Human Preference Predictions': 57,477 Chatbot Arena battles with the two responses and the user's preference",
+      "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/resolve/18c298340948c0e7f7727399fd459cca6ce0ca6f/train.csv",
+      "landing_page": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/tree/18c298340948c0e7f7727399fd459cca6ce0ca6f",
+      "license": "Apache-2.0 (dataset card)",
+      "sha256": "0692154aaf20fc6649090c3f49b6b5dd1e693a765ecb5f0856ae0da5946f5be2",
+      "size": 184175071
+    },
+    {
+      "id": "covertype-uci",
+      "task": "covertype",
+      "filename": "covertype.zip",
+      "publisher": "J. A. Blackard, D. J. Dean, C. W. Anderson (Colorado State University; US Forest Service), UCI Machine Learning Repository, dataset 31 (doi:10.24432/C50K5N)",
+      "description": "Covertype: 581,012 30 m x 30 m cells of the Roosevelt National Forest with 54 cartographic columns and the forest cover type; covtype.info documents the training (first 11,340), validation (next 3,780) and test (last 565,892) subsets",
+      "url": "https://archive.ics.uci.edu/static/public/31/covertype.zip",
+      "landing_page": "https://archive.ics.uci.edu/dataset/31/covertype",
+      "license": "CC BY 4.0 (UCI dataset page); covtype.info: 'Reuse of this database is unlimited with retention of copyright notice for Jock A. Blackard and Colorado State University'",
+      "sha256": "89a975c2457cd48e824238ae43c5a3cb762e42c4b4078d9b44a4514055105f6d",
+      "size": 11251206
+    },
+    {
+      "id": "bike-uci",
+      "task": "bike",
+      "filename": "bike+sharing+dataset.zip",
+      "publisher": "H. Fanaee-T, J. Gama (LIAAD, University of Porto), UCI Machine Learning Repository, dataset 275 (doi:10.24432/C5W894); trip records from Capital Bikeshare, Washington D.C.",
+      "description": "Bike Sharing: hour.csv with 17,379 hourly records of 2011-2012 (weather, calendar and rental counts); the evaluator uses hour.csv",
+      "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+      "landing_page": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+      "license": "CC BY 4.0 (UCI dataset page)",
+      "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+      "size": 279992
+    },
+    {
       "id": "nmd18-qmml",
       "task": "nomad",
       "role": "verification",
@@ -221,9 +270,208 @@
         "train.csv": 218636,
         "labeled_test.csv": 54353
       }
+    },
+    {
+      "id": "champs-leaderboard",
+      "task": "champs",
+      "role": "reference",
+      "filename": "leaderboard.csv",
+      "publisher": "Kaggle final leaderboard as stored by MLE-bench (openai/mle-bench, Git LFS)",
+      "description": "Final (private) leaderboard of champs-scalar-coupling: one row per team with its score, best first",
+      "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling/leaderboard.csv",
+      "landing_page": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling",
+      "license": "MIT (repository LICENSE)",
+      "sha256": "07de6017c6f173ed7d5bf3d78b8058db5c45ce59f95eb44eb21424207b77a8be",
+      "size": 151605
+    },
+    {
+      "id": "lmsys-leaderboard",
+      "task": "lmsys",
+      "role": "reference",
+      "filename": "leaderboard.csv",
+      "publisher": "Kaggle final leaderboard as stored by MLE-bench (openai/mle-bench, Git LFS)",
+      "description": "Final (private) leaderboard of lmsys-chatbot-arena: one row per team with its score, best first",
+      "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena/leaderboard.csv",
+      "landing_page": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena",
+      "license": "MIT (repository LICENSE)",
+      "sha256": "245a02f29c7e02623abeefcd600484973cfe610630f76f5a479ac35ff1d371e6",
+      "size": 92945
+    },
+    {
+      "id": "covertype-leaderboard",
+      "task": "covertype",
+      "role": "reference",
+      "filename": "private_leaderboard.csv",
+      "publisher": "Kaggle final leaderboard as stored by MLE-Dojo (MLE-Dojo/MLE-Dojo)",
+      "description": "Final leaderboard of forest-cover-type-kernels-only: rank and score of every team",
+      "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only/info/private_leaderboard.csv",
+      "landing_page": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only",
+      "license": "MIT (repository LICENSE)",
+      "sha256": "7ae59102820a2b0caa60282f68355c87f0bb1ce101e008e23dc9ab30abb2c491",
+      "size": 4145
+    },
+    {
+      "id": "bike-leaderboard",
+      "task": "bike",
+      "role": "reference",
+      "filename": "private_leaderboard.csv",
+      "publisher": "Kaggle final leaderboard as stored by MLE-Dojo (MLE-Dojo/MLE-Dojo)",
+      "description": "Final leaderboard of bike-sharing-demand: rank and score of every team",
+      "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand/info/private_leaderboard.csv",
+      "landing_page": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand",
+      "license": "MIT (repository LICENSE)",
+      "sha256": "f859ebb0d52d0d90fcc678afc726af161edabd96ec84eaa4a179b8f855c57349",
+      "size": 40727
+    },
+    {
+      "id": "champs-leaderboard-mledojo",
+      "task": "champs",
+      "role": "verification",
+      "filename": "private_leaderboard.csv",
+      "publisher": "Kaggle final leaderboard as stored by MLE-Dojo (MLE-Dojo/MLE-Dojo)",
+      "description": "Final leaderboard of champs-scalar-coupling: rank and score of every team; read once to cross-check the MLE-bench copy",
+      "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/champs-scalar-coupling/info/private_leaderboard.csv",
+      "landing_page": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/champs-scalar-coupling",
+      "license": "MIT (repository LICENSE)",
+      "sha256": "7f041bbc36b0ebf4911ae4ff49b6e2aea650bc93df3b73fb48639c1bb7901c66",
+      "size": 35996
+    },
+    {
+      "id": "lmsys-leaderboard-mledojo",
+      "task": "lmsys",
+      "role": "verification",
+      "filename": "private_leaderboard.csv",
+      "publisher": "Kaggle final leaderboard as stored by MLE-Dojo (MLE-Dojo/MLE-Dojo)",
+      "description": "Final leaderboard of lmsys-chatbot-arena: rank and score of every team; read once to cross-check the MLE-bench copy",
+      "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/lmsys-chatbot-arena/info/private_leaderboard.csv",
+      "landing_page": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/lmsys-chatbot-arena",
+      "license": "MIT (repository LICENSE)",
+      "sha256": "f913eeb8a87d4410695d4d48d3daf9d7295fd0dbb346a31667549d6a97f3bb72",
+      "size": 20663
+    },
+    {
+      "id": "champs-organisers-repository",
+      "task": "champs",
+      "role": "verification",
+      "filename": "dataset_generation/data/LICENCE, dataset_generation/training_molecules.txt, analysis/data/data_test.csv.gz",
+      "publisher": "L. A. Bratholm, GitHub larsbratholm/champs_kaggle (repository named in the data-availability statement of PLoS ONE 16(7): e0253612)",
+      "description": "Licence statement of the dataset, the list of the 85,003 training molecules and the test table used to score the teams' submissions; read once for the checks in validation/kaggle-checks.json",
+      "url": "https://github.com/larsbratholm/champs_kaggle/tree/fda4f213d02fd5e0138a86c52b4140c9f94fec6e",
+      "license": "data: CC BY-NC-SA 4.0 (dataset_generation/data/LICENCE); code: MIT-style permission notice (LICENCE)",
+      "sha256": {
+        "dataset_generation/data/LICENCE": "a8f6c528da344a9c3ea246d91454d7b867f157bb50588f9355e5adcdbe0bc77b",
+        "dataset_generation/training_molecules.txt": "197284335b88519fd291f9399fbecf30c78bfb0c39f89004eeb22ee763f37a24",
+        "analysis/data/data_test.csv.gz": "7451bbba70268f6961dd0879056490c65b3ec8a5402094bc811aa42e411dad44"
+      },
+      "size": {
+        "dataset_generation/data/LICENCE": 75,
+        "dataset_generation/training_molecules.txt": 1445051,
+        "analysis/data/data_test.csv.gz": 26210884
+      }
+    },
+    {
+      "id": "mledojo-competition-metadata",
+      "task": "covertype",
+      "role": "verification",
+      "filename": "prepare/mle.json, prepare/dsbench.json, mledojo/competitions/forest-cover-type-kernels-only/info/description.txt, mledojo/competitions/bike-sharing-demand/info/description.txt",
+      "publisher": "MLE-Dojo (MLE-Dojo/MLE-Dojo): metadata and descriptions of Kaggle competitions",
+      "description": "Team counts and data sizes of the competition pages and the competition descriptions (split definitions, metrics, submission formats) of the forest cover type and bike sharing competitions; read once for the checks in validation/kaggle-checks.json",
+      "url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd",
+      "license": "MIT (repository LICENSE)",
+      "sha256": {
+        "prepare/mle.json": "cb949a28dc77401416153c6d7a61b47e773496ad2c25af6532c10923ac1aca80",
+        "prepare/dsbench.json": "85ecf4524d25dedcd6225aaa7b4a6d1014a37a2efb9ea2de0b9bf8b4adf0e843",
+        "mledojo/competitions/forest-cover-type-kernels-only/info/description.txt": "4ec5ab514810769be80be2f6263f853bb7c8a0748a2557fc299c0b5802cd9f7a",
+        "mledojo/competitions/bike-sharing-demand/info/description.txt": "1906dd36586c2c08e6adff6f0b5d6682098cf8b033b16f6bea6a42f1d12078cf"
+      },
+      "size": {
+        "prepare/mle.json": 84295,
+        "prepare/dsbench.json": 49632
+      }
     }
   ],
   "files": [
+    {
+      "path": "bike/private/test_labels.csv",
+      "task": "bike",
+      "derived_from": [
+        "bike-uci"
+      ],
+      "sha256": "371481ae3a07b567cfcb1b5f2399f999add8fb23f5ef957d7b886e729071d803",
+      "size": 152458
+    },
+    {
+      "path": "bike/public/test.csv",
+      "task": "bike",
+      "derived_from": [
+        "bike-uci"
+      ],
+      "sha256": "547a1f18f4a11637acb8a38f41e05331ef3d23e5d801607752bbee341156b00e",
+      "size": 326016
+    },
+    {
+      "path": "bike/public/train.csv",
+      "task": "bike",
+      "derived_from": [
+        "bike-uci"
+      ],
+      "sha256": "6120ad04ff813506f7531d5a26e28fd82f6117c1460e81f973cdafe284c8632c",
+      "size": 651711
+    },
+    {
+      "path": "champs/private/test_labels.npz",
+      "task": "champs",
+      "derived_from": [
+        "champs-kaggle-dataset"
+      ],
+      "sha256": "6527059e05357bb16dce1207fd5c84f6bfba135a9f1047bfaf49ed303789be5f",
+      "size": 7885752
+    },
+    {
+      "path": "champs/public/test.npz",
+      "task": "champs",
+      "derived_from": [
+        "champs-kaggle-dataset"
+      ],
+      "sha256": "aa6ea8a53b9563f3b542774a125332a02c72c18350b7dae8fc1b4b88ba4194cf",
+      "size": 12328819
+    },
+    {
+      "path": "champs/public/train.npz",
+      "task": "champs",
+      "derived_from": [
+        "champs-kaggle-dataset"
+      ],
+      "sha256": "0c78626ad94aa1c048944f5b1ec929fd1f581f2e1875a05cc0c5f62d2507bd59",
+      "size": 144877797
+    },
+    {
+      "path": "covertype/private/test_labels.npz",
+      "task": "covertype",
+      "derived_from": [
+        "covertype-uci"
+      ],
+      "sha256": "4c9a29bdf1782204619af23130c79f6571413b5537cc8ccae0ba67e70e2b8bcf",
+      "size": 2829986
+    },
+    {
+      "path": "covertype/public/test.npz",
+      "task": "covertype",
+      "derived_from": [
+        "covertype-uci"
+      ],
+      "sha256": "46e6ddb432733cee48ce82debad132f3ceb16f977b6c0bf630a739a32e912852",
+      "size": 61116606
+    },
+    {
+      "path": "covertype/public/train.npz",
+      "task": "covertype",
+      "derived_from": [
+        "covertype-uci"
+      ],
+      "sha256": "e17be65f0b7bc19f10a78f01b8887a62eb8084295337fddf1e1e949a83765497",
+      "size": 1648594
+    },
     {
       "path": "jigsaw/private/test_labels.csv",
       "task": "jigsaw",
@@ -256,6 +504,33 @@
       ],
       "sha256": "bd4084611bd27c939ba98e5e63bc3e5a2c1a4e99477dcba46c829e4c986c429d",
       "size": 68802655
+    },
+    {
+      "path": "lmsys/private/test_labels.csv",
+      "task": "lmsys",
+      "derived_from": [
+        "lmsys-train"
+      ],
+      "sha256": "79532f82bef823f1ea94fdc15604fe3699e49e70e8ffd8075f940b3f5f433f19",
+      "size": 96288
+    },
+    {
+      "path": "lmsys/public/test.csv",
+      "task": "lmsys",
+      "derived_from": [
+        "lmsys-train"
+      ],
+      "sha256": "2ba78f2e0a2c8a9100144d5d7c1f91a4edb855866aac617b7528c3f8918a29a4",
+      "size": 18364049
+    },
+    {
+      "path": "lmsys/public/train.csv",
+      "task": "lmsys",
+      "derived_from": [
+        "lmsys-train"
+      ],
+      "sha256": "ace3cec2506145986dbeecccd871b321249f0dce1a7f6e317815f8129e954582",
+      "size": 165599488
     },
     {
       "path": "noisyoffice/private/test_clean.npz",

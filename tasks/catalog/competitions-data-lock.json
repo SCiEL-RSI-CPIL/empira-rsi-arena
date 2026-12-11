@@ -1,0 +1,185 @@
+{
+  "schema": "artask.data-lock/1",
+  "package": "competitions",
+  "prepare": "python3 scripts/prepare_competitions.py",
+  "raw_cache": "competitions-raw of the task cache (ARENA_TASK_CACHE_DIR, default ~/.cache/empira/tasks), or the directory named by ARTASK_COMPETITIONS_RAW",
+  "directory": "data/competitions of the task cache (ARENA_TASK_CACHE_DIR, default ~/.cache/empira/tasks)",
+  "sources": [
+    {
+      "name": "pace2018-track3-instance095",
+      "cache_name": "pace2018/Track3/instance095.gr",
+      "url": "https://raw.githubusercontent.com/PACE-challenge/SteinerTree-PACE-2018-instances/4df73cea9c311faea7d03e6d6bffa8733c34a1aa/Track3/instance095.gr",
+      "landing_page": "https://github.com/PACE-challenge/SteinerTree-PACE-2018-instances",
+      "pinning": "git commit 4df73cea9c311faea7d03e6d6bffa8733c34a1aa",
+      "license": "CC0 1.0 (README and LICENSE of the instance repository)",
+      "retrieved": "2026-12-12",
+      "sha256": "71498db7f1145d1bcc21a09ddb8e2a2628282b196651aa15ee372d7e91599c94",
+      "size_bytes": 28240
+    },
+    {
+      "name": "cgshop2022-rvisp3499",
+      "cache_name": "cgshop/min_plane_subgraph_partition/instances/rvisp3499.json.xz",
+      "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/static/min_plane_subgraph_partition/instances/rvisp3499.json.xz",
+      "landing_page": "https://cgshop.ibr.cs.tu-bs.de/instances/",
+      "pinning": "static file of the CG:SHOP Instances Collection; checked by SHA-256",
+      "license": "not stated (the site's legal page carries a disclaimer and no licence); kept in the cache and the git-ignored data directory, not redistributed",
+      "retrieved": "2026-12-12",
+      "sha256": "5165c2f8da2b07798338fbefd52a759a9246eaf1d9dbe9bcd986e3fc1a3a80d0",
+      "size_bytes": 5400
+    },
+    {
+      "name": "cgshop2021-small_free_001_10x10_40_40",
+      "cache_name": "cgshop/min_makespan_mapf/instances/small_free_001_10x10_40_40.json.xz",
+      "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/static/min_makespan_mapf/instances/small_free_001_10x10_40_40.json.xz",
+      "landing_page": "https://cgshop.ibr.cs.tu-bs.de/instances/",
+      "pinning": "static file of the CG:SHOP Instances Collection; checked by SHA-256",
+      "license": "not stated (the site's legal page carries a disclaimer and no licence); kept in the cache and the git-ignored data directory, not redistributed",
+      "retrieved": "2026-12-12",
+      "sha256": "96a1aea73013549c8a235a4888fad85f7bed3c77fbbf64825d267bc921de2b42",
+      "size_bytes": 356
+    },
+    {
+      "name": "sampl6-logp-molecules",
+      "cache_name": "sampl6/molecule_ID_and_SMILES.csv",
+      "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL6/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/molecule_ID_and_SMILES.csv",
+      "landing_page": "https://github.com/samplchallenges/SAMPL6/tree/master/physical_properties/logP",
+      "pinning": "git commit c661d3985af7fa0ba8c64a1774cfb2363cd31bda",
+      "license": "MIT (LICENSE of samplchallenges/SAMPL6, Copyright (c) 2017 Mobley Lab at UC Irvine)",
+      "retrieved": "2026-12-12",
+      "sha256": "630a3ae092de30e18f4c8151f98180b6f5bd45acd6ace96e039f608b317231a7",
+      "size_bytes": 459
+    },
+    {
+      "name": "sampl6-logp-experiment",
+      "cache_name": "sampl6/logP_experimental_values.csv",
+      "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL6/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/experimental_data/logP_experimental_values.csv",
+      "landing_page": "https://github.com/samplchallenges/SAMPL6/tree/master/physical_properties/logP/experimental_data",
+      "pinning": "git commit c661d3985af7fa0ba8c64a1774cfb2363cd31bda",
+      "license": "MIT (LICENSE of samplchallenges/SAMPL6, Copyright (c) 2017 Mobley Lab at UC Irvine)",
+      "retrieved": "2026-12-12",
+      "sha256": "142b7bc2a3fbf80cec82cd9b563c7053e05d096546347f94cc0ebe16afdd904d",
+      "size_bytes": 981
+    },
+    {
+      "name": "sampl7-logp-molecules",
+      "cache_name": "sampl7/molecule_ID_and_SMILES.csv",
+      "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL7/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/molecule_ID_and_SMILES.csv",
+      "landing_page": "https://github.com/samplchallenges/SAMPL7/tree/master/physical_property/logP",
+      "pinning": "git commit 56c855eb7b95c1aef968285c4f2e9fdc54352182",
+      "license": "MIT (LICENSE of samplchallenges/SAMPL7, Copyright (c) 2019 Mobley Lab at UC Irvine)",
+      "retrieved": "2026-12-12",
+      "sha256": "69b568a074fdd6be32e4bc17760e95bedad24610ae9816743a6ee8e82ef4b840",
+      "size_bytes": 1137
+    },
+    {
+      "name": "sampl7-logp-experiment",
+      "cache_name": "sampl7/logP_experimental_values.csv",
+      "url": "https://raw.githubusercontent.com/samplchallenges/SAMPL7/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/logP_experimental_values.csv",
+      "landing_page": "https://github.com/samplchallenges/SAMPL7/tree/master/physical_property/logP/analysis",
+      "pinning": "git commit 56c855eb7b95c1aef968285c4f2e9fdc54352182",
+      "license": "MIT (LICENSE of samplchallenges/SAMPL7, Copyright (c) 2019 Mobley Lab at UC Irvine)",
+      "retrieved": "2026-12-12",
+      "sha256": "9e9c6523d4fbdba91e64cb933d8faaea09615878d2a73f3c5a13f47924cc4cb4",
+      "size_bytes": 2255
+    },
+    {
+      "name": "m4-weekly-train",
+      "cache_name": "m4/Weekly-train.csv",
+      "url": "https://raw.githubusercontent.com/Mcompetitions/M4-methods/6c1067e5a57161249b17289a565178dc7a3fb3ca/Dataset/Train/Weekly-train.csv",
+      "landing_page": "https://github.com/Mcompetitions/M4-methods/tree/master/Dataset",
+      "pinning": "git commit 6c1067e5a57161249b17289a565178dc7a3fb3ca",
+      "license": "not stated (the M4-methods repository has no licence file); kept in the cache and the git-ignored data directory, not redistributed",
+      "retrieved": "2026-12-12",
+      "sha256": "d478d3f6ed673e6ed3c2cb0fbed5425f72eedd51318ebebeb0b5ecfcefc37714",
+      "size_bytes": 4015067
+    },
+    {
+      "name": "m4-weekly-test",
+      "cache_name": "m4/Weekly-test.csv",
+      "url": "https://raw.githubusercontent.com/Mcompetitions/M4-methods/6c1067e5a57161249b17289a565178dc7a3fb3ca/Dataset/Test/Weekly-test.csv",
+      "landing_page": "https://github.com/Mcompetitions/M4-methods/tree/master/Dataset",
+      "pinning": "git commit 6c1067e5a57161249b17289a565178dc7a3fb3ca",
+      "license": "not stated (the M4-methods repository has no licence file); kept in the cache and the git-ignored data directory, not redistributed",
+      "retrieved": "2026-12-12",
+      "sha256": "3b2bc4be8e636e802260dcd843ca3c5da40536a1fbe1ecb3229a97dae4f44688",
+      "size_bytes": 44247
+    }
+  ],
+  "files": [
+    {
+      "path": "pace2018_track3_instance095.gr",
+      "built_from": [
+        "pace2018-track3-instance095"
+      ],
+      "builder": "copy",
+      "license": "CC0 1.0",
+      "task": "competition-pace-2018-steiner-tree-095",
+      "content": "instance (verbatim)",
+      "sha256": "71498db7f1145d1bcc21a09ddb8e2a2628282b196651aa15ee372d7e91599c94",
+      "size_bytes": 28240
+    },
+    {
+      "path": "cgshop2022_rvisp3499.json",
+      "built_from": [
+        "cgshop2022-rvisp3499"
+      ],
+      "builder": "unxz",
+      "license": "not stated; not redistributed",
+      "task": "competition-cgshop-2022-plane-partition-rvisp3499",
+      "content": "instance (decompressed, otherwise verbatim)",
+      "sha256": "da4e36dc4de7b37900208af7aa26807445ab36db7e040cd786da85eadbd849c0",
+      "size_bytes": 29082
+    },
+    {
+      "path": "cgshop2021_small_free_001_10x10_40_40.json",
+      "built_from": [
+        "cgshop2021-small_free_001_10x10_40_40"
+      ],
+      "builder": "unxz",
+      "license": "not stated; not redistributed",
+      "task": "competition-cgshop-2021-motion-planning-small-free-001",
+      "content": "instance (decompressed, otherwise verbatim)",
+      "sha256": "55c5b23f208319de06082e52c56c1b83b586aec6fab68501ec254ee65c2498fc",
+      "size_bytes": 526
+    },
+    {
+      "path": "sampl6_logp.json",
+      "built_from": [
+        "sampl6-logp-molecules",
+        "sampl6-logp-experiment"
+      ],
+      "builder": "sampl6_logp",
+      "license": "MIT",
+      "task": "competition-sampl6-logp",
+      "content": "challenge SMILES (public input) and measured log P (held out from the candidate)",
+      "sha256": "60b41a38f7a02d5a83b61e5bd1479f34f6f1d1c026bbeaebb66ab3748ce28d90",
+      "size_bytes": 644
+    },
+    {
+      "path": "sampl7_logp.json",
+      "built_from": [
+        "sampl7-logp-molecules",
+        "sampl7-logp-experiment"
+      ],
+      "builder": "sampl7_logp",
+      "license": "MIT",
+      "task": "competition-sampl7-logp",
+      "content": "challenge SMILES (public input) and measured log P (held out from the candidate)",
+      "sha256": "3c75b21ec914ea3e0a1e8ff97f96584313dc54eaff29f0cf2fb3f940d6e6a4a8",
+      "size_bytes": 1275
+    },
+    {
+      "path": "m4_weekly.json",
+      "built_from": [
+        "m4-weekly-train",
+        "m4-weekly-test"
+      ],
+      "builder": "m4_weekly",
+      "license": "not stated; not redistributed",
+      "task": "competition-m4-weekly",
+      "content": "training part (public input) and test part (held out from the candidate) of the 359 weekly series",
+      "sha256": "baff8b948cd7f2baa1558d6af6f45607ced7a51317b610a61512dd294c6e7dc8",
+      "size_bytes": 2912043
+    }
+  ]
+}

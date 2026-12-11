@@ -3,30 +3,30 @@
   "rule": "A problem is a set of tasks of catalog/tasks.json that are parametric variants of one task: the same objective, the same candidate contract and the same evaluator code, differing only in instance parameters. Instance parameters are numbers (size, n, dimension, shape, budget, noise level, seed, coefficient domain) or the choice of a test function, dataset, model/dataset pair, algorithm, environment, sub-task, year or instance file from one benchmark suite or library, provided the candidate's interface does not change with that choice. Tasks are separate problems when the objective, the contract (what the candidate must compute or produce), the meaning of the data or the protocol differ: different benchmarks, operators, contests, laws to discover, target behaviours of a reward, or mathematical problem classes. Mathematical constructions that ask for the same kind of object under the same kind of constraint and objective, and differ only in numbers (sizes, dimensions, numbers of colours, orders of forbidden cliques, lengths of forbidden cycles or progressions), are one problem; another kind of object or constraint, or an added structural condition, makes another problem. Every evaluator family with more than one task has a reviewed decision in the source library's catalog/problem-group-decisions.json: one problem, separate problems or sub-groups (with keys and reasons). Tasks of different families that pose the same problem are merged by an explicit cross-family entry that states the reason. A task that is alone in its family and in no merge is its own problem. Every task is in exactly one problem. A problem's area, domain and scientific contribution are those of most of its members (ties: alphabetical order); when members disagree, the counts and the reason are recorded. A problem is SOTA-type when at least one member's state_of_the_art.kind in catalog/task-dossier.json is best_known, conjectured_optimum or leaderboard; a task missing from the dossier gets the kind that scripts/build_task_dossier.py derives for it. 'varying' lists, for each parameter whose value differs between members, one value per member in member order (null when a member lacks the parameter); reference values (published, reference, lower_bound, data_sha256) are left out. A text replaces the list when the members' parameters are not comparable. The 1,301 instance-level open-problem packages are grouped by verifier family: each family is one problem type whose tasks are benchmark instances.",
   "source": "autoresearch-tasks catalog/problem-groups.json, members under this library's task ids",
   "counts": {
-    "tasks": 2403,
-    "problems": 706,
+    "tasks": 2424,
+    "problems": 726,
     "by_decision": {
       "cross-family merge": 27,
       "instance family": 13,
-      "one problem": 36,
+      "one problem": 37,
       "separate problem": 227,
-      "singleton": 379,
+      "singleton": 398,
       "sub-group": 24
     },
     "by_area": {
       "biology": 22,
-      "chemistry": 14,
+      "chemistry": 24,
       "climate_dynamics": 2,
       "cosmology_and_astrophysics": 8,
-      "earth_and_environment": 29,
+      "earth_and_environment": 30,
       "finance": 19,
       "games": 7,
       "information_retrieval": 1,
       "language_and_agents": 91,
-      "machine_learning": 22,
-      "materials_science": 16,
-      "mathematics": 272,
-      "optimization": 73,
+      "machine_learning": 25,
+      "materials_science": 17,
+      "mathematics": 274,
+      "optimization": 76,
       "particle_physics": 3,
       "physics": 16,
       "quantum_information": 6,
@@ -1463,6 +1463,102 @@
       "reason": "All five tasks share generate(model) with exact coverage and constraint checks and the row-count objective; only the configuration model and the strength (2- or 3-way) differ.",
       "area": "software_engineering",
       "domain": "software_engineering",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "competition-azspcs-stepping-stones-31",
+      "name": "Stepping Stones with 31 ones (Al Zimmermann's Programming Contests)",
+      "members": [
+        "competition-azspcs-stepping-stones-31"
+      ],
+      "families": [
+        "competition_azspcs_stepping_stones"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "mathematics",
+      "domain": "mathematics",
+      "scientific_contribution": "open_problem"
+    },
+    {
+      "id": "competition-azspcs-topswops-97",
+      "name": "Topswops with 97 cards (Al Zimmermann's Programming Contests)",
+      "members": [
+        "competition-azspcs-topswops-97"
+      ],
+      "families": [
+        "competition_azspcs_topswops"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "mathematics",
+      "domain": "mathematics",
+      "scientific_contribution": "open_problem"
+    },
+    {
+      "id": "competition-cgshop-2021-motion-planning-small-free-001",
+      "name": "Coordinated motion planning, total distance: CG:SHOP 2021 instance small_free_001_10x10_40_40",
+      "members": [
+        "competition-cgshop-2021-motion-planning-small-free-001"
+      ],
+      "families": [
+        "competition_cgshop_motion_planning"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "optimization",
+      "domain": "combinatorial_optimisation",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "competition-cgshop-2022-plane-partition-rvisp3499",
+      "name": "Minimum partition into plane subgraphs: CG:SHOP 2022 instance rvisp3499",
+      "members": [
+        "competition-cgshop-2022-plane-partition-rvisp3499"
+      ],
+      "families": [
+        "competition_cgshop_plane_partition"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "optimization",
+      "domain": "combinatorial_optimisation",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "competition-m4-weekly",
+      "name": "M4 forecasting competition: the 359 weekly series",
+      "members": [
+        "competition-m4-weekly"
+      ],
+      "families": [
+        "competition_m4_forecast"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "machine_learning",
+      "domain": "machine_learning",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "competition-pace-2018-steiner-tree-095",
+      "name": "Steiner tree: PACE 2018 heuristic track, instance 095",
+      "members": [
+        "competition-pace-2018-steiner-tree-095"
+      ],
+      "families": [
+        "competition_pace_steiner_tree"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "optimization",
+      "domain": "combinatorial_optimisation",
       "scientific_contribution": "method"
     },
     {
@@ -3447,6 +3543,70 @@
       "area": "games",
       "domain": "games",
       "scientific_contribution": "benchmark"
+    },
+    {
+      "id": "kaggle-bike-sharing-demand",
+      "name": "Bike Sharing Demand",
+      "members": [
+        "kaggle-bike-sharing-demand"
+      ],
+      "families": [
+        "kaggle_bike_sharing_demand"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "machine_learning",
+      "domain": "machine_learning",
+      "scientific_contribution": "engineering"
+    },
+    {
+      "id": "kaggle-champs-scalar-coupling",
+      "name": "Predicting Molecular Properties (CHAMPS scalar coupling)",
+      "members": [
+        "kaggle-champs-scalar-coupling"
+      ],
+      "families": [
+        "kaggle_champs_scalar_coupling"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "engineering"
+    },
+    {
+      "id": "kaggle-forest-cover-type-kernels-only",
+      "name": "Forest Cover Type (Kernels Only)",
+      "members": [
+        "kaggle-forest-cover-type-kernels-only"
+      ],
+      "families": [
+        "kaggle_forest_cover_type"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "earth_and_environment",
+      "domain": "natural_science",
+      "scientific_contribution": "engineering"
+    },
+    {
+      "id": "kaggle-lmsys-chatbot-arena",
+      "name": "LMSYS Chatbot Arena human preference predictions",
+      "members": [
+        "kaggle-lmsys-chatbot-arena"
+      ],
+      "families": [
+        "kaggle_lmsys_chatbot_arena"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "machine_learning",
+      "domain": "machine_learning",
+      "scientific_contribution": "engineering"
     },
     {
       "id": "kaggle-santa-2025-christmas-tree-packing",
@@ -7670,6 +7830,44 @@
       "scientific_contribution": "benchmark"
     },
     {
+      "id": "sampl-octanol-water-logp-blind-prediction",
+      "name": "Blind prediction of octanol-water log P (SAMPL challenges)",
+      "members": [
+        "competition-sampl6-logp",
+        "competition-sampl7-logp"
+      ],
+      "families": [
+        "competition_sampl_logp"
+      ],
+      "varying": {
+        "best_known": [
+          0.3844476557348217,
+          0.4925536426716291
+        ],
+        "challenge": [
+          "SAMPL6 Part II log P",
+          "SAMPL7 log P"
+        ],
+        "data": [
+          "sampl6_logp.json",
+          "sampl7_logp.json"
+        ],
+        "molecules": [
+          11,
+          22
+        ],
+        "sha256": [
+          "60b41a38f7a02d5a83b61e5bd1479f34f6f1d1c026bbeaebb66ab3748ce28d90",
+          "3c75b21ec914ea3e0a1e8ff97f96584313dc54eaff29f0cf2fb3f940d6e6a4a8"
+        ]
+      },
+      "decision": "one problem",
+      "reason": "Both tasks share the predict(smiles) contract, the evaluator code and the score (root-mean-square error against the measured log P of the challenge molecules, which the candidate never receives); they differ only in the challenge edition, that is in the molecule file and its published best submission (11 molecules of SAMPL6 Part II, 22 of SAMPL7).",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
+    },
+    {
       "id": "scalar-root-finding",
       "name": "Scalar root finding with few evaluations",
       "members": [
@@ -9301,6 +9499,86 @@
       ],
       "families": [
         "science_chemistry_suzuki_miyaura_yield"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "science-chemlit-deoxyfluorination-yield-new-alcohols",
+      "name": "Deoxyfluorination yields for alcohols outside the screen",
+      "members": [
+        "science-chemlit-deoxyfluorination-yield-new-alcohols"
+      ],
+      "families": [
+        "science_chemlit_deoxyfluorination"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "science-chemlit-esol-aqueous-solubility",
+      "name": "Aqueous solubility from molecular structure (Delaney's ESOL set)",
+      "members": [
+        "science-chemlit-esol-aqueous-solubility"
+      ],
+      "families": [
+        "science_chemlit_esol"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "science-chemlit-freesolv-hydration-free-energy",
+      "name": "Hydration free energies of small molecules (FreeSolv)",
+      "members": [
+        "science-chemlit-freesolv-hydration-free-energy"
+      ],
+      "families": [
+        "science_chemlit_freesolv"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "science-chemlit-photoswitch-transition-wavelength",
+      "name": "Absorption wavelengths of molecular photoswitches",
+      "members": [
+        "science-chemlit-photoswitch-transition-wavelength"
+      ],
+      "families": [
+        "science_chemlit_photoswitch"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "science-chemlit-reaction-barrier-heights",
+      "name": "Activation energies of gas-phase elementary reactions",
+      "members": [
+        "science-chemlit-reaction-barrier-heights"
+      ],
+      "families": [
+        "science_chemlit_barrier_heights"
       ],
       "varying": {},
       "decision": "singleton",
@@ -12332,6 +12610,70 @@
       "area": "mathematics",
       "domain": "mathematics",
       "scientific_contribution": "rediscovery"
+    },
+    {
+      "id": "science-physchem-intermetallic-adsorption-energy",
+      "name": "Adsorption energies of H, O and OH on metal and intermetallic surfaces",
+      "members": [
+        "science-physchem-intermetallic-adsorption-energy"
+      ],
+      "families": [
+        "science_physchem_adsorption_energy"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "science-physchem-polymer-glass-transition",
+      "name": "Glass-transition temperatures of homopolymers and binary copolymers",
+      "members": [
+        "science-physchem-polymer-glass-transition"
+      ],
+      "families": [
+        "science_physchem_polymer_glass_transition"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "materials_science",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "science-physchem-rmd17-force-fields",
+      "name": "Molecular force fields for aspirin and ethanol from 1,000 configurations (revised MD17)",
+      "members": [
+        "science-physchem-rmd17-force-fields"
+      ],
+      "families": [
+        "science_physchem_rmd17_force_field"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
+    },
+    {
+      "id": "science-physchem-smrt-retention-time",
+      "name": "Reversed-phase retention times of small molecules (METLIN SMRT subsample)",
+      "members": [
+        "science-physchem-smrt-retention-time"
+      ],
+      "families": [
+        "science_physchem_smrt_retention_time"
+      ],
+      "varying": {},
+      "decision": "singleton",
+      "reason": "The only task of its family, and not merged with a task of another family.",
+      "area": "chemistry",
+      "domain": "natural_science",
+      "scientific_contribution": "method"
     },
     {
       "id": "science-physics-ariel-atmospheric-posterior",

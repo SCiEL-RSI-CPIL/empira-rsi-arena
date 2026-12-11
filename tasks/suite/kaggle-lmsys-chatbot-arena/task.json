@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "id": "kaggle-lmsys-chatbot-arena",
+  "name": "LMSYS Chatbot Arena human preference predictions",
+  "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from 51,729 Chatbot Arena battles (a prompt, the responses of two language models and which response the user preferred) and predicts, for 5,748 other battles, the probabilities that the user preferred response A, preferred response B or declared a tie, within a 60 s wall-clock budget on one CPU thread; scored by the multi-class log loss (lower is better).",
+  "paper_ids": [
+    "kaggle-competitions"
+  ],
+  "kind": "native",
+  "status": "ready",
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/competitions/lmsys-chatbot-arena",
+      "type": "benchmark",
+      "locator": "competition definition (LMSYS - Chatbot Arena Human Preference Predictions)"
+    },
+    {
+      "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/tree/18c298340948c0e7f7727399fd459cca6ce0ca6f",
+      "type": "archive",
+      "locator": "train.csv, the competition training file published by LMSYS (Apache-2.0 per the dataset card)"
+    },
+    {
+      "url": "https://arxiv.org/abs/2403.04132",
+      "type": "paper",
+      "locator": "Chiang et al. 2024, Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference (cited by the dataset card)"
+    },
+    {
+      "url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena",
+      "type": "repository",
+      "locator": "prepare.py (90/10 split, random_state 0), grade.py (multi-class log loss), checksums.yaml, leaderboard.csv"
+    }
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "hardware": "CPU, one thread, 3.5 GB of memory",
+    "dependencies": [
+      "numpy",
+      "pandas",
+      "scikit-learn",
+      "psutil"
+    ],
+    "environment_variables": [],
+    "datasets": "lmsys: train.csv of lmarena-ai/arena-human-preference-55k (Apache-2.0), fetched and hash-locked by scripts/prepare_kaggle.py (184 MB download); not redistributed."
+  },
+  "evaluation": {
+    "metric": "score",
+    "direction": "minimize",
+    "protocol": "paper_reimplementation",
+    "benchmark": "Kaggle: LMSYS - Chatbot Arena Human Preference Predictions",
+    "paper_metric": "multi-class log loss",
+    "paper_direction": "minimize",
+    "profiles": [
+      "evaluation"
+    ]
+  },
+  "execution": {
+    "native_kind": "kaggle_lmsys_chatbot_arena",
+    "parameters": {
+      "budget_s": 60,
+      "memory_mb": 3500,
+      "threads": 1
+    },
+    "interface": "fit_predict(train, test_inputs, time_budget_s) -> predictions for the test inputs; the full contract is in README.md",
+    "label_spec": {
+      "reference": "leaderboard"
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_kaggle.py --only lmsys",
+      "documentation": "catalog/kaggle-data-lock.json"
+    },
+    "suite": {
+      "protocol": "recreated",
+      "family": "kaggle_lmsys_chatbot_arena",
+      "evaluator": "evaluator.py",
+      "initial_program": "initial_program.py",
+      "callable": "evaluate",
+      "env": {},
+      "score_key": "score",
+      "error_key": "error",
+      "requires": [
+        "py:numpy",
+        "py:sklearn",
+        "py:pandas",
+        "py:psutil",
+        "file:data/kaggle/lmsys/public/train.csv",
+        "file:data/kaggle/lmsys/public/test.csv",
+        "file:data/kaggle/lmsys/private/test_labels.csv"
+      ],
+      "timeout": 240,
+      "validity_key": "valid"
+    }
+  },
+  "limitations": [
+    "The test set is MLE-bench's: 10% of the competition's training file. Kaggle's leaderboard was computed on the competition's hidden test battles, so leaderboard values and medal thresholds are reference points for this split.",
+    "The strongest leaderboard entries fine-tuned large pretrained language models on GPUs; here models are built from the training battles alone in 60 s on one CPU thread, so the thresholds are reference points rather than attainable targets.",
+    "Prompts and responses are user and model text from a public chat service and can contain offensive content."
+  ],
+  "validation": {
+    "level": "automated_tests",
+    "upstream_reproduction": false,
+    "source_reviewed": "2026-12-12",
+    "evidence": "validation/kaggle-checks.json",
+    "tests": "tests/test_kaggle_tables.py"
+  },
+  "state_of_the_art": {
+    "kind": "published_value",
+    "value": 0.96898,
+    "statement": "Kaggle's final leaderboard of the competition, as stored by MLE-bench at 507f92e1 (1,688 teams, lower is better): best score 0.96898, gold threshold 0.98392, silver 0.99277, bronze 1.00283, median 1.05212 (MLE-bench's medal rule). The leaderboard was computed on the competition's hidden test battles; this task scores 5,748 held-out training battles (MLE-bench's split, reproduced byte for byte), under a 60 s single-thread budget without pretrained models.",
+    "as_of": "2026-12-12",
+    "sources": [
+      {
+        "title": "Final leaderboard of the competition (MLE-bench copy, pinned)",
+        "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena/leaderboard.csv"
+      },
+      {
+        "title": "MLE-bench medal rule (grade_helpers.py)",
+        "url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py"
+      }
+    ],
+    "leaderboard": {
+      "lock_source": "lmsys-leaderboard",
+      "url": "https://media.githubusercontent.com/media/openai/mle-bench/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena/leaderboard.csv",
+      "sha256": "245a02f29c7e02623abeefcd600484973cfe610630f76f5a479ac35ff1d371e6",
+      "teams": 1688,
+      "lower_is_better": true,
+      "best": 0.96898,
+      "gold": 0.98392,
+      "silver": 0.99277,
+      "bronze": 1.00283,
+      "median": 1.05212,
+      "rule": "MLE-bench medal rule (mlebench/grade_helpers.py, Grader.rank_score, at 507f92e1) on the leaderboard sorted best first: gold = score at position 10 + int(0.002 n) for n >= 250 teams; silver = position max(1, int(0.05 n)) and bronze = position max(1, int(0.1 n)) for n >= 1000 teams, positions 50 and 100 for 250 <= n < 1000; median = median of all scores",
+      "comparability": "The leaderboard was computed on the competition's hidden test battles; this task scores 5,748 held-out training battles (MLE-bench's split, reproduced byte for byte), under a 60 s single-thread budget without pretrained models."
+    }
+  },
+  "labels": {
+    "scientific_contribution": "engineering",
+    "science_tier": 3,
+    "artifact": "model",
+    "domain": "machine_learning",
+    "area": "machine_learning",
+    "data": "public_benchmark",
+    "verification": "simulation",
+    "reference": "leaderboard",
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": false
+  },
+  "science_relevance": {
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal",
+    "status": "unreviewed",
+    "papers": [],
+    "reason": "No qualifying paper whose main objective is this underlying scientific or real-world problem has been established in the evidence registry. A task's use in an agent/framework evaluation is insufficient. This label describes the available evidence, not proof that the task has no scientific value."
+  }
+}

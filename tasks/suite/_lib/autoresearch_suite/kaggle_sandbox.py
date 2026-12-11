@@ -1,9 +1,9 @@
 """Run a candidate's ``fit_predict`` in a child process that cannot see held-out labels.
 
 ``run_fit_predict(program_path, job)`` starts ``kaggle_worker.py`` with a clean environment (4 BLAS/OpenMP
-threads, ``PYTHONHASHSEED=0``), an empty temporary working directory, a memory limit (resident-set
-polling) and a wall-clock budget, and returns the candidate's predictions as float64 arrays. The
-candidate file is read as text and executed in the child only.
+threads unless the task sets ``threads``, ``PYTHONHASHSEED=0``), an empty temporary working directory, a
+memory limit (resident-set polling) and a wall-clock budget, and returns the candidate's predictions as
+float64 arrays. The candidate file is read as text and executed in the child only.
 
 Isolation of held-out labels:
 
@@ -116,8 +116,8 @@ def _profile(deny_read, allow_read, workdir):
     return "".join(rules)
 
 
-def _clean_env(workdir):
-    threads = str(THREADS)
+def _clean_env(workdir, threads=THREADS):
+    threads = str(threads)
     return {"PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", "PATH": "/usr/bin:/bin",
             "HOME": workdir, "TMPDIR": workdir, "MPLCONFIGDIR": workdir, "OMP_NUM_THREADS": threads,
             "MKL_NUM_THREADS": threads, "OPENBLAS_NUM_THREADS": threads, "VECLIB_MAXIMUM_THREADS": threads,
@@ -177,12 +177,17 @@ def _load_predictions(path):
         raise CandidateError(f"sandboxed child wrote unreadable predictions ({type(error).__name__}: {error})"[:500]) from None
 
 
-def run_fit_predict(program_path, job, *, budget_s, deny_read, allow_read, memory_mb=3500, output="array"):
+def run_fit_predict(program_path, job, *, budget_s, deny_read, allow_read, memory_mb=3500, output="array", threads=THREADS):
     """Run ``fit_predict`` from ``program_path`` on the job's public inputs; return a list of float64 arrays.
 
     ``job`` holds the worker's input specs (``train``, ``test``); ``deny_read`` lists directories the child
     must not read (the data root, raw caches); ``allow_read`` lists the public input directories.
+    ``threads`` is the number of BLAS/OpenMP/torch threads the child is configured with (environment
+    variables set before the interpreter starts; the candidate's own thread pools are not policed).
     """
+    threads = int(threads)
+    if threads < 1:
+        raise ValueError("threads must be at least 1")
     source = Path(program_path).read_text(encoding="utf-8")
     if memory_mb:
         try:
@@ -201,14 +206,14 @@ def run_fit_predict(program_path, job, *, budget_s, deny_read, allow_read, memor
         if sandbox == "sandbox-exec":
             argv = [SANDBOX_EXEC, "-p", _profile(deny_read, allow_read, workdir)] + argv
         process = subprocess.Popen(argv, pass_fds=(job_r, out_w), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                   stderr=subprocess.PIPE, cwd=workdir, env=_clean_env(workdir), start_new_session=True, close_fds=True)
+                                   stderr=subprocess.PIPE, cwd=workdir, env=_clean_env(workdir, threads), start_new_session=True, close_fds=True)
         os.close(job_r)
         os.close(out_w)
         job_r = out_w = None
         drain = threading.Thread(target=_drain, args=(process.stderr, stderr_tail), daemon=True)
         drain.start()
         _write_frame(job_w, {**job, "source": source, "filename": Path(program_path).name, "budget_s": float(budget_s),
-                             "threads": THREADS, "allow_read": [os.path.realpath(p) for p in allow_read], "output": output,
+                             "threads": threads, "allow_read": [os.path.realpath(p) for p in allow_read], "output": output,
                              "namespaces": sandbox == "linux-namespaces", "deny_read": [os.path.realpath(p) for p in deny_read]})
         reader, deadline = _Reader(out_r), started + LOAD_LIMIT_S
         budget_started = None
@@ -250,7 +255,7 @@ def run_fit_predict(program_path, job, *, budget_s, deny_read, allow_read, memor
                 raise CandidateError("sandboxed child reported an unexpected output path")
             arrays = _load_predictions(path)
             return arrays, {"fit_predict_seconds": round(time.monotonic() - budget_started, 3), "load_seconds": round(budget_started - started, 3),
-                            "os_sandbox": sandbox or "audit-hook-only"}
+                            "os_sandbox": sandbox or "audit-hook-only", "threads": threads}
     finally:
         for fd in (job_r, job_w, out_r, out_w):
             if fd is not None:

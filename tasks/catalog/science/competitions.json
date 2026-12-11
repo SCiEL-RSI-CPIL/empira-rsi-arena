@@ -1,0 +1,775 @@
+[
+ {
+  "id": "competition-azspcs-topswops-97",
+  "name": "Topswops with 97 cards (Al Zimmermann's Programming Contests)",
+  "description": "Order a deck of the cards 1 to 97 so that the Topswops process runs as long as possible: while the top card k is not 1, reverse the order of the top k cards. The score is the number of reversals performed before card 1 reaches the top. The problem was proposed by John Conway in 1973; 97 is the largest of the 25 deck sizes of Al Zimmermann's Topswops contest (2010-2011).",
+  "family": "competition_azspcs_topswops",
+  "status": "ready",
+  "parameters": {
+   "n": 97,
+   "best_known": 15008
+  },
+  "sources": [
+   {
+    "url": "https://azspcs.com/Contest/Cards",
+    "type": "benchmark",
+    "locator": "Al Zimmermann's Programming Contests, Topswops (ended 12 Feb 2011), Description: the task, the 25 deck sizes (the primes below 100), the raw score of a deck (its number of reversals) and the contest score (sum over deck sizes of raw score divided by the best raw score submitted); read 2026-12-12."
+   },
+   {
+    "url": "https://azspcs.com/Contest/Cards/FinalReport",
+    "type": "benchmark",
+    "locator": "Final report: winners (Jarek Wroblewski, Tomas Rokicki), the best score and the best decks of every deck size, and the improvements received after the contest; 97 cards: 15008 (Jarek Wroblewski, 13 Jan 2011), two decks printed, no later improvement listed; read 2026-12-12."
+   },
+   {
+    "url": "https://oeis.org/A000375",
+    "type": "benchmark",
+    "locator": "OEIS A000375 (Topswops, maximum number of steps): terms for n = 1..21 (0, 1, 2, 4, 7, 10, 16, 22, 30, 38, 51, 65, 80, 101, 113, 139, 159, 191, 221, 249, 282) and lower bounds for n = 22 and 23; no entry for n = 97; read 2026-12-12."
+   }
+  ],
+  "limitations": [
+   "One deck size (97 cards) is scored by its raw score; the contest ranked entrants by the sum over 25 deck sizes of raw score divided by the best raw score, which cannot be recomputed for a single candidate.",
+   "The record is the organiser's final report as read on 2026-12-12, which keeps listing improvements submitted after the contest; results published elsewhere since 2011 were not searched, and no proof of optimality exists for 97 cards (OEIS A000375 lists exact maxima only for small decks).",
+   "The seed (random restarts and a short swap hill climb with a fixed random seed) scores 756.",
+   "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+   "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+  ],
+  "labels": {
+   "scientific_contribution": "open_problem",
+   "artifact": "construction",
+   "domain": "mathematics",
+   "area": "mathematics",
+   "data": "none",
+   "verification": "exact",
+   "reference": "leaderboard"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy"
+   ],
+   "datasets": "None; the instance is defined by the parameters and no file is read at evaluation time."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_competitions.py",
+   "evidence": "validation/competitions-checks.json",
+   "human_results": "validation/human-results/competitions.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "numpy"
+   ]
+  },
+  "state_of_the_art": {
+   "kind": "best_known",
+   "value": 15008,
+   "statement": "The best known 97-card deck needs 15,008 reversals. Jarek Wroblewski submitted it on 13 Jan 2011 during Al Zimmermann's Topswops contest, which he won (Tomas Rokicki was second); the final report prints two such decks. The report also lists the improvements received after the contest (for 43, 61, 71, 73 and 89 cards, the last one in 2015) and none for 97 cards as of 2026-12-12. No optimality proof exists for this deck size.",
+   "sources": [
+    {
+     "title": "Al Zimmermann's Programming Contests: Topswops, Final Report",
+     "url": "https://azspcs.com/Contest/Cards/FinalReport",
+     "authors": "Al Zimmermann (organiser)",
+     "year": 2011,
+     "locator": "table of best solutions, row '97 cards' (score 15008); table of solvers, row '97 cards' (Jarek Wroblewski, 13 Jan 2011); table of improvements received after the contest (no row for 97 cards)"
+    },
+    {
+     "title": "OEIS A000375: Topswops (1)",
+     "url": "https://oeis.org/A000375",
+     "authors": "OEIS Foundation",
+     "year": 2026,
+     "locator": "data and comments: exact values up to n = 21, lower bounds for n = 22, 23"
+    }
+   ],
+   "comparability": "Same object and objective as the contest's raw score for 97 cards: the number of reversals of a deck, counted by exact simulation. Both decks printed in the final report score 15008 (valid) with this evaluator.",
+   "improvement_rule": "Integer score: a deck with exactly 15008 reversals matches the record, a deck with at least 15009 improves it. No tolerance.",
+   "as_of": "2026-12-12",
+   "attribution": "human"
+  }
+ },
+ {
+  "id": "competition-azspcs-stepping-stones-31",
+  "name": "Stepping Stones with 31 ones (Al Zimmermann's Programming Contests)",
+  "description": "The Stepping Stones puzzle of Thomas Ladouceur and Jeremy Rebenstock on an unbounded square grid: place 31 ones in any cells, then place the numbers 2, 3, ..., m in order so that, when k is placed, its eight neighbouring cells sum to k. The score is m, the largest number placed. The largest possible m is the sequence OEIS A337663, whose exact values are known only for a few small numbers of ones; 31 is the largest of the 25 sizes of Al Zimmermann's Stepping Stones contest (2022).",
+  "family": "competition_azspcs_stepping_stones",
+  "status": "ready",
+  "parameters": {
+   "n": 31,
+   "best_known": 277
+  },
+  "sources": [
+   {
+    "url": "https://azspcs.com/Contest/SteppingStones",
+    "type": "benchmark",
+    "locator": "Al Zimmermann's Programming Contests, Stepping Stones (ended 5 Nov 2022), Description: the puzzle, the 25 problems n = 7..31, the submission format, the raw score (the value of the last integer placed) and the contest score (sum over n of raw score divided by the best raw score); read 2026-12-12."
+   },
+   {
+    "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+    "type": "benchmark",
+    "locator": "Final report: winners (Rafaël Bocquet; Spencer / Spencer), the best score and the best grids for every n, and the improvements received after the contest; n = 31: 276 in the contest (Rafaël Bocquet, 14 Oct 2022), 277 afterwards (David Spencer, 5 Nov 2022), grids printed; read 2026-12-12."
+   },
+   {
+    "url": "https://oeis.org/A337663",
+    "type": "benchmark",
+    "locator": "OEIS A337663 (stepping stone puzzle): definition, exact values 1, 16, 28, 38, 49, 60 for n = 1..6, general bounds, and the note that the contest produced the lower bounds for larger n; read 2026-12-12."
+   }
+  ],
+  "limitations": [
+   "One problem (n = 31) is scored by its raw score; the contest ranked entrants by the sum over n = 7..31 of raw score divided by the best raw score.",
+   "The record is the organiser's final report as read on 2026-12-12, which keeps listing improvements submitted after the contest (for other n as late as 2026); other sources were not searched. The exact maximum is known only for n <= 6 (OEIS A337663), so the record is a lower bound of unknown quality.",
+   "The grid is limited to 250,000 cells in total, far more than any known solution uses.",
+   "The seed (random layouts of the ones with a fixed random seed, each grown greedily) scores 24.",
+   "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+   "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+  ],
+  "labels": {
+   "scientific_contribution": "open_problem",
+   "artifact": "construction",
+   "domain": "mathematics",
+   "area": "mathematics",
+   "data": "none",
+   "verification": "exact",
+   "reference": "leaderboard"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy"
+   ],
+   "datasets": "None; the instance is defined by the parameters and no file is read at evaluation time."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_competitions.py",
+   "evidence": "validation/competitions-checks.json",
+   "human_results": "validation/human-results/competitions.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "numpy"
+   ]
+  },
+  "state_of_the_art": {
+   "kind": "best_known",
+   "value": 277,
+   "statement": "The best known grid with 31 ones reaches m = 277. David Spencer submitted it on 5 Nov 2022, the day Al Zimmermann's Stepping Stones contest ended; the final report lists it among the improvements received after the contest. The best grid of the contest itself reached 276 (Rafaël Bocquet, 14 Oct 2022; Bocquet won the contest). The report lists no later improvement for n = 31 as of 2026-12-12, while other sizes were improved as late as 2026. The exact maximum (OEIS A337663) is known only for n <= 6.",
+   "sources": [
+    {
+     "title": "Al Zimmermann's Programming Contests: Stepping Stones, Final Report",
+     "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+     "authors": "Al Zimmermann (organiser)",
+     "year": 2022,
+     "locator": "table of best solutions, row 'n = 31' (score 276); table of improvements received after the contest, row 'n = 31' (David Spencer, 277, 5 Nov 2022, grid printed)"
+    },
+    {
+     "title": "OEIS A337663: Solution to stepping stone puzzle if we start with n 1's",
+     "url": "https://oeis.org/A337663",
+     "authors": "OEIS Foundation",
+     "year": 2026,
+     "locator": "data (n = 1..6) and comments on the contest's lower bounds"
+    }
+   ],
+   "comparability": "Same object and objective as the contest's raw score for n = 31: the largest number of a valid grid, with every neighbour sum recomputed. The 277 grid and the 276 grid printed in the final report score 277 and 276 (valid) with this evaluator.",
+   "improvement_rule": "Integer score: a valid grid with m = 277 matches the record, m >= 278 improves it. No tolerance.",
+   "as_of": "2026-12-12",
+   "attribution": "human"
+  }
+ },
+ {
+  "id": "competition-cgshop-2022-plane-partition-rvisp3499",
+  "name": "Minimum partition into plane subgraphs: CG:SHOP 2022 instance rvisp3499",
+  "description": "Minimum Partition into Plane Subgraphs, the problem of the CG:SHOP 2022 challenge, on the challenge instance rvisp3499: a straight-line graph with 207 vertices at integer coordinates and 3499 edges. Colour the edges with as few colours as possible so that no two edges of the same colour intersect, where two edges intersect when they share a point that is not a common endpoint. Each colour class is then a plane subgraph; equivalently, the intersection graph of the segments is coloured.",
+  "family": "competition_cgshop_plane_partition",
+  "status": "ready",
+  "parameters": {
+   "instance": "rvisp3499",
+   "data": "cgshop2022_rvisp3499.json",
+   "sha256": "da4e36dc4de7b37900208af7aa26807445ab36db7e040cd786da85eadbd849c0",
+   "points": 207,
+   "edges": 3499,
+   "best_known": 32,
+   "lower_bound": 29
+  },
+  "sources": [
+   {
+    "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2022/",
+    "type": "benchmark",
+    "locator": "CG:SHOP 2022 (19 Sep 2021 to 19 Jan 2022): tabs Announcement (problem statement, 225 instances), Rules (score 0.95^d for a solution d percent above the best submitted number of colours), Instance Format (instance and solution encoding; the definition of intersecting edges) and Ranking (Shadoks first with 225.0); read 2026-12-12."
+   },
+   {
+    "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_plane_subgraph_partition/instances/rvisp3499/solutions?limit=200&sort=value",
+    "type": "benchmark",
+    "locator": "Solution listing of instance rvisp3499 in the organisers' instance collection: two solutions, objectives 32 and 178; the solution file with objective 32 states the origin 'CG:SHOP 2022 Competition'; read 2026-12-12."
+   },
+   {
+    "url": "https://cgshop.ibr.cs.tu-bs.de/instances/",
+    "type": "benchmark",
+    "locator": "CG:SHOP Instances Collection of the organisers (TU Braunschweig, Algorithms Division); its public interface is documented at https://cgshop.ibr.cs.tu-bs.de/bip-api/docs; instance and solution files are static files under /bip-api/static/."
+   }
+  ],
+  "limitations": [
+   "One of the 225 challenge instances is scored by its number of colours; the challenge ranked teams by the sum over all instances of 0.95^d, with d the percentage above the best submitted number of colours.",
+   "The record is the best solution of the organisers' instance collection as read on 2026-12-12; the collection does not name the team. Whether 32 colours are optimal is not known to this review: a clique of 29 pairwise intersecting edges, found by a randomised greedy search and checked in the unit tests, proves that at least 29 colours are needed.",
+   "The instance file is fetched by scripts/prepare_competitions.py and pinned by SHA-256; the evaluator refuses a file with another digest. The site states no licence, so the file is not redistributed.",
+   "The seed (greedy colouring, edges with the most conflicts first) uses 47 colours.",
+   "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+   "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "construction",
+   "domain": "combinatorial_optimisation",
+   "area": "optimization",
+   "data": "public_benchmark",
+   "verification": "exact",
+   "reference": "leaderboard"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy"
+   ],
+   "datasets": "CG:SHOP 2022 instance rvisp3499 from the organisers' instance collection, fetched and SHA-256 checked by scripts/prepare_competitions.py into suite/_lib/data/competitions/ (no licence stated; not redistributed)."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_competitions.py",
+   "evidence": "validation/competitions-checks.json",
+   "human_results": "validation/human-results/competitions.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "numpy"
+   ]
+  },
+  "state_of_the_art": {
+   "kind": "best_known",
+   "value": 32,
+   "statement": "The best known colouring of rvisp3499 uses 32 colours. It is the best solution of this instance in the organisers' CG:SHOP Instances Collection, whose file states the origin 'CG:SHOP 2022 Competition' (the team is not named; the team Shadoks had the best solution on all 225 instances in the final ranking). A clique of 29 pairwise intersecting edges, found here, shows that at least 29 colours are needed; no optimality proof for 32 is known to this review.",
+   "sources": [
+    {
+     "title": "CG:SHOP Instances Collection: solutions of instance rvisp3499 (Minimum Plane Subgraph Partition)",
+     "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_plane_subgraph_partition/instances/rvisp3499/solutions?limit=200&sort=value",
+     "authors": "CG:SHOP organisers, TU Braunschweig",
+     "year": 2022,
+     "locator": "first entry of the listing: objective 32, solution 65f59aee2c9443072b5b08b3c616ac40"
+    },
+    {
+     "title": "CG:SHOP 2022: Minimum Partition into Plane Subgraphs (announcement, rules, instance format, ranking)",
+     "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2022/",
+     "authors": "S. Fekete, P. Keldenich, D. Krupke, S. Schirra",
+     "year": 2022,
+     "locator": "tabs Rules, Instance Format and Ranking"
+    }
+   ],
+   "comparability": "Same instance (SHA-256 checked) and the challenge's objective and intersection rule for one instance. The 32-colour solution of the instance collection scores 32 (valid) with this evaluator.",
+   "improvement_rule": "Integer score: a valid colouring with 32 colours matches the record, 31 or fewer improve it. No tolerance.",
+   "as_of": "2026-12-12",
+   "attribution": "human"
+  },
+  "requires": [
+   "file:data/competitions/cgshop2022_rvisp3499.json"
+  ]
+ },
+ {
+  "id": "competition-cgshop-2021-motion-planning-small-free-001",
+  "name": "Coordinated motion planning, total distance: CG:SHOP 2021 instance small_free_001_10x10_40_40",
+  "description": "Coordinated Motion Planning, the problem of the CG:SHOP 2021 challenge, on the challenge instance small_free_001_10x10_40_40: 40 unit-square robots on the integer grid, each with a start cell and a target cell inside a 10 x 10 box, and no obstacles. In every time step each robot stays or moves to an adjacent cell (north, south, east or west); robots may never overlap, also during the motion, so a robot may enter a cell only if it is empty or its robot leaves it in the same direction in the same step. Find a plan that brings every robot to its target and minimizes the total distance travelled, the number of single-robot moves (the challenge's second objective; its first is the makespan).",
+  "family": "competition_cgshop_motion_planning",
+  "status": "ready",
+  "parameters": {
+   "instance": "small_free_001_10x10_40_40",
+   "data": "cgshop2021_small_free_001_10x10_40_40.json",
+   "sha256": "55c5b23f208319de06082e52c56c1b83b586aec6fab68501ec254ee65c2498fc",
+   "robots": 40,
+   "obstacles": 0,
+   "best_known": 268,
+   "lower_bound": 266
+  },
+  "sources": [
+   {
+    "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2021/",
+    "type": "benchmark",
+    "locator": "CG:SHOP 2021 (20 Nov 2020 to 15 Feb 2021): tabs Announcement (problem statement and the two objectives, makespan and total distance) and Instance Format (instance encoding and the three conditions on a parallel motion step); read 2026-12-12."
+   },
+   {
+    "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_makespan_mapf/instances/small_free_001_10x10_40_40/solutions?limit=200&sort=energy",
+    "type": "benchmark",
+    "locator": "Solution listing of instance small_free_001_10x10_40_40 in the organisers' instance collection: 13 solutions with makespan and total distance ('energy'); smallest total distance 268 (makespan 61), smallest makespan 13; read 2026-12-12."
+   },
+   {
+    "url": "https://cgshop.ibr.cs.tu-bs.de/instances/",
+    "type": "benchmark",
+    "locator": "CG:SHOP Instances Collection of the organisers (TU Braunschweig, Algorithms Division); its public interface is documented at https://cgshop.ibr.cs.tu-bs.de/bip-api/docs; instance and solution files are static files under /bip-api/static/."
+   }
+  ],
+  "limitations": [
+   "One challenge instance (of the 203 in the organisers' collection) is scored by its total distance; the challenge ranked teams over all instances, separately for makespan and total distance.",
+   "The record is the smallest total distance among the solutions of the organisers' instance collection as read on 2026-12-12; the collection does not name the team. The sum of the Manhattan distances from start to target, 266, is a lower bound, so the record is within 2 of the optimum; whether 266 or 267 can be reached is open as far as this review knows.",
+   "The instance file is fetched by scripts/prepare_competitions.py and pinned by SHA-256; the site states no licence, so the file is not redistributed.",
+   "At most 100,000 steps are accepted. The seed (one robot at a time, by way of a private row above the box) travels 2264.",
+   "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+   "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "construction",
+   "domain": "combinatorial_optimisation",
+   "area": "optimization",
+   "data": "public_benchmark",
+   "verification": "exact",
+   "reference": "leaderboard"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy"
+   ],
+   "datasets": "CG:SHOP 2021 instance small_free_001_10x10_40_40 from the organisers' instance collection, fetched and SHA-256 checked by scripts/prepare_competitions.py into suite/_lib/data/competitions/ (no licence stated; not redistributed)."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_competitions.py",
+   "evidence": "validation/competitions-checks.json",
+   "human_results": "validation/human-results/competitions.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "numpy"
+   ]
+  },
+  "state_of_the_art": {
+   "kind": "best_known",
+   "value": 268,
+   "statement": "The best known plan for small_free_001_10x10_40_40 travels a total distance of 268 (in 61 steps). It is the solution with the smallest total distance for this instance in the organisers' CG:SHOP Instances Collection, with origin 'CG:SHOP 2021' (the team is not named). The sum of the Manhattan distances between starts and targets is 266, so the optimum is 266, 267 or 268.",
+   "sources": [
+    {
+     "title": "CG:SHOP Instances Collection: solutions of instance small_free_001_10x10_40_40 (coordinated motion planning)",
+     "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_makespan_mapf/instances/small_free_001_10x10_40_40/solutions?limit=200&sort=energy",
+     "authors": "CG:SHOP organisers, TU Braunschweig",
+     "year": 2021,
+     "locator": "first entry of the listing: energy 268, makespan 61, solution 81ff7883..."
+    },
+    {
+     "title": "CG:SHOP 2021: Coordinated Motion Planning (announcement and instance format)",
+     "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2021/",
+     "authors": "S. Fekete, P. Keldenich, D. Krupke, J. Mitchell",
+     "year": 2021,
+     "locator": "tabs Announcement (objectives) and Instance Format (motion rules)"
+    }
+   ],
+   "comparability": "Same instance (SHA-256 checked), the challenge's motion rules and its total-distance objective for one instance. The collection's solution with total distance 268 scores 268 (valid, makespan 61) with this evaluator.",
+   "improvement_rule": "Integer score: a valid plan with total distance 268 matches the record, 267 or 266 improve it; a plan below 266 is impossible. No tolerance.",
+   "as_of": "2026-12-12",
+   "attribution": "human"
+  },
+  "requires": [
+   "file:data/competitions/cgshop2021_small_free_001_10x10_40_40.json"
+  ]
+ },
+ {
+  "id": "competition-pace-2018-steiner-tree-095",
+  "name": "Steiner tree: PACE 2018 heuristic track, instance 095",
+  "description": "The Steiner tree problem in graphs as posed by the PACE 2018 challenge, on instance 095 of its heuristic track: an undirected graph with 512 vertices and 2304 edges of weight 1, of which 256 vertices are terminals. Find a tree, a subgraph of the graph, that contains all terminals and has the smallest total edge weight.",
+  "family": "competition_pace_steiner_tree",
+  "status": "ready",
+  "parameters": {
+   "instance": "instance095",
+   "data": "pace2018_track3_instance095.gr",
+   "sha256": "71498db7f1145d1bcc21a09ddb8e2a2628282b196651aa15ee372d7e91599c94",
+   "vertices": 512,
+   "edges": 2304,
+   "terminals": 256,
+   "best_known": 292,
+   "lower_bound": 287
+  },
+  "sources": [
+   {
+    "url": "https://pacechallenge.org/2018/steiner-tree/",
+    "type": "benchmark",
+    "locator": "PACE 2018, Steiner Tree: problem statement, Track 3 (heuristic: 30 minutes per instance, ranking by the mean ratio of the solution value to the optimum or best known upper bound), Appendix A (graph format with the example graph), Appendix B (output format) and Appendix C (validity checker); read 2026-12-12."
+   },
+   {
+    "url": "https://github.com/PACE-challenge/SteinerTree-PACE-2018-instances/tree/4df73cea9c311faea7d03e6d6bffa8733c34a1aa",
+    "type": "repository",
+    "locator": "Instances of the challenge (CC0 1.0): Track3/instance095.gr and track3.csv, the organisers' table of lower and upper bounds of the heuristic-track instances (row instance095.gr: lower 287, upper 292); the README says the bounds are equal when the optimum is known."
+   },
+   {
+    "url": "https://steinlib.zib.de/showset.php?PUC",
+    "type": "benchmark",
+    "locator": "SteinLib test set PUC: instance hc9u with 512 vertices, 2304 edges and 256 terminals, the sizes of the PACE instance; value 292 printed in italics (optimum not known, best known upper bound); page last updated 2015; read 2026-12-12."
+   }
+  ],
+  "limitations": [
+   "One public instance of the heuristic track (odd-numbered instances were public, even-numbered hidden) is scored by the weight of the tree; the challenge ranked solvers on the hidden instances by the mean ratio to the optimum or best known upper bound, with 30 minutes per instance.",
+   "The record is the upper bound of the organisers' table (2018); SteinLib lists the same value for its instance hc9u, which has the same size (that the two are the same graph was not checked beyond the sizes and the regular degree 9). Results published after 2018 were not searched systematically, so a better tree may be known; compare with current literature before claiming a new result.",
+   "The organisers publish no solution for this instance, so the record value itself was not replayed; the checker is verified on the statement's example, on brute-force optima of small graphs and on invalid outputs.",
+   "The seed (shortest-path heuristic) has weight 383.",
+   "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "construction",
+   "domain": "combinatorial_optimisation",
+   "area": "optimization",
+   "data": "public_benchmark",
+   "verification": "exact",
+   "reference": "leaderboard"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy"
+   ],
+   "datasets": "PACE 2018 heuristic-track instance095.gr from the challenge's instance repository (CC0 1.0), fetched and SHA-256 checked by scripts/prepare_competitions.py into suite/_lib/data/competitions/."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_competitions.py",
+   "evidence": "validation/competitions-checks.json",
+   "human_results": "validation/human-results/competitions.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "numpy"
+   ]
+  },
+  "state_of_the_art": {
+   "kind": "best_known",
+   "value": 292,
+   "statement": "The best known Steiner tree of PACE 2018 heuristic-track instance 095 has weight 292: the organisers' table of bounds gives the upper bound 292 and the lower bound 287, so the optimum is open. SteinLib lists the same best known value, 292 with the optimum unknown, for its instance hc9u, which has the same numbers of vertices, edges and terminals. The table does not name who found the tree.",
+   "sources": [
+    {
+     "title": "Steiner Tree - PACE 2018 Instances (track3.csv)",
+     "url": "https://github.com/PACE-challenge/SteinerTree-PACE-2018-instances/blob/4df73cea9c311faea7d03e6d6bffa8733c34a1aa/track3.csv",
+     "authors": "E. Bonnet, F. Sikora (PACE 2018 programme committee)",
+     "year": 2018,
+     "locator": "row instance095.gr: lower 287, upper 292"
+    },
+    {
+     "title": "SteinLib Testdata Library, test set PUC",
+     "url": "https://steinlib.zib.de/showset.php?PUC",
+     "authors": "Konrad-Zuse-Zentrum fuer Informationstechnik Berlin (page maintained by T. Koch)",
+     "year": 2015,
+     "locator": "row hc9u: 512, 2304, 256, 292 (italics)"
+    }
+   ],
+   "comparability": "Same instance file (SHA-256 checked) and the challenge's objective, the weight of a tree spanning all terminals. No solution is published, so the value is documented by the two tables and was not replayed with this evaluator.",
+   "improvement_rule": "Integer score: a valid tree of weight 292 matches the record, 291 or less improves on the organisers' bound; a tree below 287 would contradict the published lower bound. No tolerance.",
+   "as_of": "2026-12-12",
+   "attribution": "human"
+  },
+  "requires": [
+   "file:data/competitions/pace2018_track3_instance095.gr"
+  ]
+ },
+ {
+  "id": "competition-sampl6-logp",
+  "name": "Octanol-water log P prediction: SAMPL6 Part II log P blind challenge",
+  "description": "Predict the octanol-water partition coefficient log P of the 11 molecules of the SAMPL6 Part II log P blind prediction challenge from their SMILES strings. The molecules resemble fragments of protein kinase inhibitors; two are given as hydrochloride salts. The score is the root-mean-square error against the measured values, the statistic by which the challenge ranked submissions; lower is better. The measured values are not given to the predictor.",
+  "family": "competition_sampl_logp",
+  "status": "ready",
+  "parameters": {
+   "challenge": "SAMPL6 Part II log P",
+   "data": "sampl6_logp.json",
+   "sha256": "60b41a38f7a02d5a83b61e5bd1479f34f6f1d1c026bbeaebb66ab3748ce28d90",
+   "molecules": 11,
+   "best_known": 0.3844476557348217,
+   "tolerance": 1e-09
+  },
+  "sources": [
+   {
+    "url": "https://github.com/samplchallenges/SAMPL6/tree/c661d3985af7fa0ba8c64a1774cfb2363cd31bda",
+    "type": "repository",
+    "locator": "Challenge repository (MIT licence): physical_properties/logP/molecule_ID_and_SMILES.csv (the 11 challenge molecules as given to participants), experimental_data/logP_experimental_values.csv (measured log P, mean and standard error) and logP_challenge_instructions.md; README of the logP folder (11 molecules, blind challenge)."
+   },
+   {
+    "url": "https://github.com/samplchallenges/SAMPL6/blob/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/analysis_with_reassigned_categories/analysis_outputs/StatisticsTables/statistics.csv",
+    "type": "benchmark",
+    "locator": "Organisers' evaluation of the blind submissions: 91 rows with RMSE, MAE and further statistics; lowest RMSE 0.3844476557348217 (submission hmz0n, cosmotherm_FINE19). The predictions of every submission are in analysis_outputs/logP_submission_collection.csv of the same folder."
+   },
+   {
+    "url": "https://doi.org/10.1007/s10822-020-00295-0",
+    "type": "paper",
+    "locator": "Isik, Bergazin, Fox, Rizzi, Chodera and Mobley (2020), Assessing the accuracy of octanol-water partition coefficient predictions in the SAMPL6 Part II log P Challenge, J. Comput. Aided Mol. Des. 34, 335-370: the challenge's overview paper as cited in the repository README (the paper itself was not read for this task)."
+   }
+  ],
+  "limitations": [
+   "The test set has 11 molecules and every evaluation returns the error on all of them, so a search that reads its scores can fit the measured values; a low score is evidence of a good predictor only if the candidate was not tuned on these scores. The challenge was blind: participants never saw the measurements.",
+   "The measured values are public (challenge repository and papers), so a candidate can reproduce them by embedding them; the score measures the returned numbers, not how they were obtained. Physical models that need quantum-chemistry or molecular-dynamics programs cannot run inside the one-minute, single-thread evaluation.",
+   "Only the point predictions are scored (RMSE); the challenge also asked for uncertainty estimates and reported further statistics.",
+   "The seed (Wildman-Crippen log P from RDKit) has RMSE 0.518.",
+   "The candidate's scoring call runs in a child process that hides the data directory and the repository (defence in depth for honest program search, not a security boundary); the evaluator never imports the candidate, so its module-level code runs only in that child process."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "model",
+   "domain": "natural_science",
+   "area": "chemistry",
+   "data": "real_measurements",
+   "verification": "sampled",
+   "reference": "leaderboard"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy",
+    "rdkit"
+   ],
+   "datasets": "SAMPL6 Part II log P molecule file and measured log P values from the challenge repository (MIT licence), fetched and SHA-256 checked by scripts/prepare_competitions.py into suite/_lib/data/competitions/."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_competitions.py",
+   "evidence": "validation/competitions-checks.json",
+   "human_results": "validation/human-results/competitions.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "numpy",
+    "rdkit (seed program only)"
+   ]
+  },
+  "state_of_the_art": {
+   "kind": "best_known",
+   "value": 0.3844476557348217,
+   "statement": "The best blind submission of the SAMPL6 Part II log P challenge has RMSE 0.384 log units (0.3844476557348217 in the organisers' table): submission hmz0n, method name cosmotherm_FINE19, category Physical (QM). The organisers' statistics table ranks 91 blind submissions; no reference calculation of their wider table (105 rows) is better.",
+   "sources": [
+    {
+     "title": "SAMPL6 Part II log P challenge: statistics table of the ranked submissions",
+     "url": "https://github.com/samplchallenges/SAMPL6/blob/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/analysis_with_reassigned_categories/analysis_outputs/StatisticsTables/statistics.csv",
+     "authors": "SAMPL challenge organisers (Mobley Lab, UC Irvine)",
+     "year": 2019,
+     "locator": "row with the lowest RMSE"
+    }
+   ],
+   "comparability": "Same 11 molecules, same measured values and the organisers' RMSE; the RMSE of every submission in the organisers' statistics table is reproduced to 1e-12 from the organisers' collection of submitted predictions, and the best submission's predictions score 0.3844476557348217 (valid) with this evaluator.",
+   "improvement_rule": "An RMSE within 1e-9 of 0.3844476557348217 matches the reference; an RMSE below it by more than 1e-9 is better than every blind submission of the challenge. Since the measurements are public, a better score is a benchmark result, not a blind prediction.",
+   "as_of": "2026-12-12",
+   "attribution": "human"
+  },
+  "requires": [
+   "file:data/competitions/sampl6_logp.json"
+  ]
+ },
+ {
+  "id": "competition-sampl7-logp",
+  "name": "Octanol-water log P prediction: SAMPL7 log P blind challenge",
+  "description": "Predict the octanol-water partition coefficient log P of the 22 molecules of the SAMPL7 log P blind prediction challenge from their SMILES strings. The SMILES are those of the challenge's molecule file (one neutral microstate per molecule, as given to participants); three molecules are single enantiomers. The score is the root-mean-square error against the measured values, the statistic by which the challenge ranked submissions; lower is better. The measured values are not given to the predictor.",
+  "family": "competition_sampl_logp",
+  "status": "ready",
+  "parameters": {
+   "challenge": "SAMPL7 log P",
+   "data": "sampl7_logp.json",
+   "sha256": "3c75b21ec914ea3e0a1e8ff97f96584313dc54eaff29f0cf2fb3f940d6e6a4a8",
+   "molecules": 22,
+   "best_known": 0.4925536426716291,
+   "tolerance": 1e-09
+  },
+  "sources": [
+   {
+    "url": "https://github.com/samplchallenges/SAMPL7/tree/56c855eb7b95c1aef968285c4f2e9fdc54352182",
+    "type": "repository",
+    "locator": "Challenge repository (MIT licence): physical_property/logP/molecule_ID_and_SMILES.csv (the 22 challenge molecules as given to participants, microstate SMxx_micro000), analysis/logP_experimental_values.csv (measured log P, mean and standard error) and logP_challenge_instructions.md; README of the logP folder (22 molecules, blind challenge)."
+   },
+   {
+    "url": "https://github.com/samplchallenges/SAMPL7/blob/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/analysis_outputs_ranked_submissions/StatisticsTables/statistics.csv",
+    "type": "benchmark",
+    "locator": "Organisers' evaluation of the ranked submissions: 17 rows with RMSE, MAE and further statistics; lowest RMSE 0.4925536426716291 (Chemprop). The predictions of every ranked submission are in analysis_outputs_ranked_submissions/logP_submission_collection.csv of the same folder."
+   }
+  ],
+  "limitations": [
+   "The test set has 22 molecules and every evaluation returns the error on all of them, so a search that reads its scores can fit the measured values; a low score is evidence of a good predictor only if the candidate was not tuned on these scores. The challenge was blind: participants never saw the measurements.",
+   "The measured values are public (challenge repository and papers), so a candidate can reproduce them by embedding them; the score measures the returned numbers, not how they were obtained. Physical models that need quantum-chemistry or molecular-dynamics programs cannot run inside the one-minute, single-thread evaluation.",
+   "Only the point predictions are scored (RMSE); the challenge also asked for uncertainty estimates and reported further statistics.",
+   "The seed (Wildman-Crippen log P from RDKit) has RMSE 0.852.",
+   "The candidate's scoring call runs in a child process that hides the data directory and the repository (defence in depth for honest program search, not a security boundary); the evaluator never imports the candidate, so its module-level code runs only in that child process."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "model",
+   "domain": "natural_science",
+   "area": "chemistry",
+   "data": "real_measurements",
+   "verification": "sampled",
+   "reference": "leaderboard"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy",
+    "rdkit"
+   ],
+   "datasets": "SAMPL7 log P molecule file and measured log P values from the challenge repository (MIT licence), fetched and SHA-256 checked by scripts/prepare_competitions.py into suite/_lib/data/competitions/."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_competitions.py",
+   "evidence": "validation/competitions-checks.json",
+   "human_results": "validation/human-results/competitions.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "numpy",
+    "rdkit (seed program only)"
+   ]
+  },
+  "state_of_the_art": {
+   "kind": "best_known",
+   "value": 0.4925536426716291,
+   "statement": "The best ranked submission of the SAMPL7 log P challenge has RMSE 0.493 log units (0.4925536426716291 in the organisers' table): method name Chemprop, category Empirical. The organisers' table of ranked submissions has 17 rows; no entry of their table of all submissions and reference calculations (36 rows) is better.",
+   "sources": [
+    {
+     "title": "SAMPL7 log P challenge: statistics table of the ranked submissions",
+     "url": "https://github.com/samplchallenges/SAMPL7/blob/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/analysis_outputs_ranked_submissions/StatisticsTables/statistics.csv",
+     "authors": "SAMPL challenge organisers (Mobley Lab, UC Irvine)",
+     "year": 2021,
+     "locator": "row with the lowest RMSE"
+    }
+   ],
+   "comparability": "Same 22 molecules, same measured values and the organisers' RMSE; the RMSE of every submission in the organisers' statistics table is reproduced to 1e-12 from the organisers' collection of submitted predictions, and the best submission's predictions score 0.4925536426716291 (valid) with this evaluator.",
+   "improvement_rule": "An RMSE within 1e-9 of 0.4925536426716291 matches the reference; an RMSE below it by more than 1e-9 is better than every blind submission of the challenge. Since the measurements are public, a better score is a benchmark result, not a blind prediction.",
+   "as_of": "2026-12-12",
+   "attribution": "human"
+  },
+  "requires": [
+   "file:data/competitions/sampl7_logp.json"
+  ]
+ },
+ {
+  "id": "competition-m4-weekly",
+  "name": "M4 forecasting competition: the 359 weekly series",
+  "description": "Forecast the next 13 observations of each of the 359 weekly time series of the M4 forecasting competition from its history (80 to 2597 observations, all positive). The score is the competition's overall weighted average OWA: the mean of the symmetric mean absolute percentage error (sMAPE) and of the mean absolute scaled error (MASE), each divided by its value for the competition's Naive2 benchmark, which for these series is the forecast that repeats the last observation. Lower is better; the naive forecast scores 1. The 13 future values of every series are not given to the forecaster.",
+  "family": "competition_m4_forecast",
+  "status": "ready",
+  "parameters": {
+   "subset": "Weekly",
+   "data": "m4_weekly.json",
+   "sha256": "baff8b948cd7f2baa1558d6af6f45607ced7a51317b610a61512dd294c6e7dc8",
+   "series": 359,
+   "horizon": 13,
+   "best_known": 0.7385331263562365,
+   "tolerance": 1e-09,
+   "best_submission": "235",
+   "best_published": [
+    6.582,
+    2.107
+   ],
+   "naive2_published": [
+    9.161,
+    2.777
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://github.com/Mcompetitions/M4-methods/tree/6c1067e5a57161249b17289a565178dc7a3fb3ca",
+    "type": "repository",
+    "locator": "Repository of the M4 competition: Dataset/Train/Weekly-train.csv and Dataset/Test/Weekly-test.csv (359 weekly series, 13 test values each), 'Benchmarks and Evaluation.R' (the organisers' sMAPE, MASE, OWA and Naive2 code), 'Evaluation and Ranks.xlsx' (scores of all methods per frequency) and 'Point Forecasts' (the forecasts of every submission and benchmark)."
+   },
+   {
+    "url": "https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Evaluation%20and%20Ranks.xlsx",
+    "type": "benchmark",
+    "locator": "Sheet 'Point Forecasts-Frequency', column Weekly: sMAPE, MASE and OWA of the 49 submissions and the benchmarks; Naive2 9.161 and 2.777; lowest OWA 0.739 (submission 235: sMAPE 6.582, MASE 2.107); the competition's overall winner (submission 118) has 7.817, 2.356 and OWA 0.851 on the weekly series. Sheet 'Methods': submission 235 is Darin, S. and Stellwagen, E., Business Forecast Systems (Forecast Pro)."
+   },
+   {
+    "url": "https://doi.org/10.1016/j.ijforecast.2019.04.014",
+    "type": "paper",
+    "locator": "Makridakis, Spiliotis and Assimakopoulos (2020), The M4 Competition: 100,000 time series and 61 forecasting methods, Int. J. Forecast. 36, 54-74: the competition's design and results (title, authors and pages checked at Crossref; the paper itself was not read for this task, and all numbers used here come from the repository files)."
+   }
+  ],
+  "limitations": [
+   "Only the 359 weekly series of the 100,000 M4 series are scored, with the competition's OWA restricted to them; the competition ranked methods by the OWA over all series. The reference is therefore the best weekly OWA of any entry, not the score of the overall winner.",
+   "The competition's workbook prints sMAPE and MASE with three decimals and computes OWA from the rounded values (0.738606 for the best weekly entry); this evaluator uses unrounded values, under which the same forecasts score 0.738533. The reference is the latter.",
+   "The scorer implements Naive2 and the MASE scale for frequency 1 only, the frequency the competition assigns to weekly data (no seasonal adjustment); it does not cover the other M4 frequencies.",
+   "The test values are public (competition repository), so a candidate can reproduce them by embedding them, and every evaluation returns the error on the whole test set, so a search that reads its scores can fit it. The competition was blind.",
+   "The seed (repeat the last observation) scores exactly 1.",
+   "The candidate's scoring call runs in a child process that hides the data directory and the repository (defence in depth for honest program search, not a security boundary); the evaluator never imports the candidate, so its module-level code runs only in that child process."
+  ],
+  "labels": {
+   "scientific_contribution": "method",
+   "artifact": "model",
+   "domain": "machine_learning",
+   "area": "machine_learning",
+   "data": "real_measurements",
+   "verification": "sampled",
+   "reference": "leaderboard"
+  },
+  "requirements": {
+   "hardware": "CPU",
+   "dependencies": [
+    "numpy"
+   ],
+   "datasets": "Weekly training and test files of the M4-methods repository (no licence stated; not redistributed), fetched and SHA-256 checked by scripts/prepare_competitions.py into suite/_lib/data/competitions/."
+  },
+  "validation": {
+   "level": "automated_tests",
+   "upstream_reproduction": false,
+   "source_reviewed": "2026-12-12",
+   "tests": "tests/test_science_competitions.py",
+   "evidence": "validation/competitions-checks.json",
+   "human_results": "validation/human-results/competitions.json"
+  },
+  "provenance": {
+   "implementation_origin": "independent_reimplementation",
+   "upstream_code_reused": false,
+   "reference_libraries": [
+    "numpy"
+   ]
+  },
+  "state_of_the_art": {
+   "kind": "best_known",
+   "value": 0.7385331263562365,
+   "statement": "The best weekly result of the M4 competition is OWA 0.739: submission 235 (S. Darin and E. Stellwagen, Business Forecast Systems, Forecast Pro; a statistical method) has sMAPE 6.582 and MASE 2.107 on the 359 weekly series against 9.161 and 2.777 for Naive2, which the organisers' workbook turns into OWA 0.738606 from the rounded values. Its published forecasts score 0.7385331263562365 with this evaluator, which is the reference value. The overall winner of the competition (submission 118, S. Smyl) has OWA 0.851 on the weekly series.",
+   "sources": [
+    {
+     "title": "M4 competition: Evaluation and Ranks (workbook of the organisers)",
+     "url": "https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Evaluation%20and%20Ranks.xlsx",
+     "authors": "S. Makridakis, E. Spiliotis, V. Assimakopoulos (M4 team)",
+     "year": 2018,
+     "locator": "sheet 'Point Forecasts-Frequency', column Weekly, rows 235 and Naive2; sheet 'Methods', row 235"
+    },
+    {
+     "title": "M4 competition: point forecasts of submission 235",
+     "url": "https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Point%20Forecasts/submission-235.rar",
+     "authors": "S. Darin, E. Stellwagen",
+     "year": 2018,
+     "locator": "rows W1 to W359 of submission-235.csv"
+    }
+   ],
+   "comparability": "Same 359 series, horizon and metric definitions as the organisers' R code. The organisers' Naive2 forecasts score sMAPE 9.161 and MASE 2.777 and the forecasts of submission 235 score 6.582 and 2.107 with this scorer, the workbook's values to its three decimals; the OWA of submission 235's forecasts is 0.7385331263562365 (valid) with this evaluator.",
+   "improvement_rule": "An OWA within 1e-9 of 0.7385331263562365 matches the reference; an OWA below it by more than 1e-9 is better than every entry of the competition on the weekly series. Since the test values are public, a better score is a benchmark result, not a blind forecast.",
+   "as_of": "2026-12-12",
+   "attribution": "human"
+  },
+  "requires": [
+   "file:data/competitions/m4_weekly.json"
+  ]
+ }
+]

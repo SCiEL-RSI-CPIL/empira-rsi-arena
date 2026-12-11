@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "id": "competition-azspcs-topswops-97",
+  "name": "Topswops with 97 cards (Al Zimmermann's Programming Contests)",
+  "description": "Order a deck of the cards 1 to 97 so that the Topswops process runs as long as possible: while the top card k is not 1, reverse the order of the top k cards. The score is the number of reversals performed before card 1 reaches the top. The problem was proposed by John Conway in 1973; 97 is the largest of the 25 deck sizes of Al Zimmermann's Topswops contest (2010-2011).",
+  "paper_ids": [
+    "science-competitions"
+  ],
+  "kind": "native",
+  "status": "ready",
+  "sources": [
+    {
+      "url": "https://azspcs.com/Contest/Cards",
+      "type": "benchmark",
+      "locator": "Al Zimmermann's Programming Contests, Topswops (ended 12 Feb 2011), Description: the task, the 25 deck sizes (the primes below 100), the raw score of a deck (its number of reversals) and the contest score (sum over deck sizes of raw score divided by the best raw score submitted); read 2026-12-12."
+    },
+    {
+      "url": "https://azspcs.com/Contest/Cards/FinalReport",
+      "type": "benchmark",
+      "locator": "Final report: winners (Jarek Wroblewski, Tomas Rokicki), the best score and the best decks of every deck size, and the improvements received after the contest; 97 cards: 15008 (Jarek Wroblewski, 13 Jan 2011), two decks printed, no later improvement listed; read 2026-12-12."
+    },
+    {
+      "url": "https://oeis.org/A000375",
+      "type": "benchmark",
+      "locator": "OEIS A000375 (Topswops, maximum number of steps): terms for n = 1..21 (0, 1, 2, 4, 7, 10, 16, 22, 30, 38, 51, 65, 80, 101, 113, 139, 159, 191, 221, 249, 282) and lower bounds for n = 22 and 23; no entry for n = 97; read 2026-12-12."
+    }
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "hardware": "CPU",
+    "dependencies": [
+      "numpy"
+    ],
+    "environment_variables": [],
+    "datasets": "None; the instance is defined by the parameters and no file is read at evaluation time."
+  },
+  "evaluation": {
+    "metric": "score",
+    "direction": "maximize",
+    "protocol": "paper_reimplementation",
+    "benchmark": "Topswops with 97 cards (Al Zimmermann's Programming Contests)",
+    "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+    "profiles": [
+      "evaluation"
+    ]
+  },
+  "execution": {
+    "native_kind": "competition_azspcs_topswops",
+    "science_family": "competition_azspcs_topswops",
+    "parameters": {
+      "n": 97,
+      "best_known": 15008
+    },
+    "interface": "construct(n) -> list of n integers, a deck of the cards 1..n listed from the top (each card exactly once); the evaluator passes this task's n. The deck is played by the Topswops rule: while the top card k is not 1, the order of the top k cards is reversed. Score: the number of reversals until card 1 is on top, maximized; it is counted by exact simulation.",
+    "label_spec": {
+      "scientific_contribution": "open_problem",
+      "artifact": "construction",
+      "domain": "mathematics",
+      "area": "mathematics",
+      "data": "none",
+      "verification": "exact",
+      "reference": "leaderboard"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": [
+        "numpy"
+      ]
+    },
+    "additional_requires": [],
+    "suite": {
+      "protocol": "recreated_verified",
+      "family": "competition_azspcs_topswops",
+      "evaluator": "evaluator.py",
+      "initial_program": "initial_program.py",
+      "callable": "evaluate",
+      "env": {},
+      "score_key": "score",
+      "error_key": "error",
+      "requires": [
+        "py:numpy"
+      ],
+      "timeout": 60,
+      "validity_key": "valid"
+    }
+  },
+  "limitations": [
+    "One deck size (97 cards) is scored by its raw score; the contest ranked entrants by the sum over 25 deck sizes of raw score divided by the best raw score, which cannot be recomputed for a single candidate.",
+    "The record is the organiser's final report as read on 2026-12-12, which keeps listing improvements submitted after the contest; results published elsewhere since 2011 were not searched, and no proof of optimality exists for 97 cards (OEIS A000375 lists exact maxima only for small decks).",
+    "The seed (random restarts and a short swap hill climb with a fixed random seed) scores 756.",
+    "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+    "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+  ],
+  "validation": {
+    "level": "automated_tests",
+    "upstream_reproduction": false,
+    "source_reviewed": "2026-12-12",
+    "evidence": "validation/competitions-checks.json",
+    "tests": "tests/test_science_competitions.py",
+    "human_results": "validation/human-results/competitions.json"
+  },
+  "state_of_the_art": {
+    "kind": "best_known",
+    "value": 15008,
+    "statement": "The best known 97-card deck needs 15,008 reversals. Jarek Wroblewski submitted it on 13 Jan 2011 during Al Zimmermann's Topswops contest, which he won (Tomas Rokicki was second); the final report prints two such decks. The report also lists the improvements received after the contest (for 43, 61, 71, 73 and 89 cards, the last one in 2015) and none for 97 cards as of 2026-12-12. No optimality proof exists for this deck size.",
+    "sources": [
+      {
+        "title": "Al Zimmermann's Programming Contests: Topswops, Final Report",
+        "url": "https://azspcs.com/Contest/Cards/FinalReport",
+        "authors": "Al Zimmermann (organiser)",
+        "year": 2011,
+        "locator": "table of best solutions, row '97 cards' (score 15008); table of solvers, row '97 cards' (Jarek Wroblewski, 13 Jan 2011); table of improvements received after the contest (no row for 97 cards)"
+      },
+      {
+        "title": "OEIS A000375: Topswops (1)",
+        "url": "https://oeis.org/A000375",
+        "authors": "OEIS Foundation",
+        "year": 2026,
+        "locator": "data and comments: exact values up to n = 21, lower bounds for n = 22, 23"
+      }
+    ],
+    "comparability": "Same object and objective as the contest's raw score for 97 cards: the number of reversals of a deck, counted by exact simulation. Both decks printed in the final report score 15008 (valid) with this evaluator.",
+    "improvement_rule": "Integer score: a deck with exactly 15008 reversals matches the record, a deck with at least 15009 improves it. No tolerance.",
+    "as_of": "2026-12-12",
+    "attribution": "human"
+  },
+  "labels": {
+    "scientific_contribution": "open_problem",
+    "artifact": "construction",
+    "domain": "mathematics",
+    "area": "mathematics",
+    "data": "none",
+    "verification": "exact",
+    "reference": "leaderboard",
+    "science_tier": 1,
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": false
+  },
+  "science_relevance": {
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal",
+    "status": "unreviewed",
+    "papers": [],
+    "reason": "No qualifying paper whose main objective is this underlying scientific or real-world problem has been established in the evidence registry. A task's use in an agent/framework evaluation is insufficient. This label describes the available evidence, not proof that the task has no scientific value."
+  }
+}

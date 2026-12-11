@@ -1,0 +1,566 @@
+[
+  {
+    "id": "science-chemlit-freesolv-hydration-free-energy",
+    "name": "Hydration free energies of small molecules (FreeSolv)",
+    "description": "Predict the experimental hydration free energy (kcal/mol) of small neutral molecules from their structure, on the 642 compounds of the FreeSolv database with a fixed five-fold cross-validation. The evaluator scores the root-mean-square error of the out-of-fold predictions over all compounds.",
+    "family": "science_chemlit_freesolv",
+    "status": "ready",
+    "parameters": {},
+    "sources": [
+      {
+        "url": "https://doi.org/10.1007/s10822-014-9747-x",
+        "type": "paper",
+        "locator": "Mobley and Guthrie, J. Comput.-Aided Mol. Des. 28, 711-720 (2014): the FreeSolv database of experimental and calculated hydration free energies; section 3 'Database contents' gives the error statistics of the calculated values of the first release (643 compounds). Read in the author manuscript PMC4113415."
+      },
+      {
+        "url": "https://doi.org/10.1021/acs.jced.7b00104",
+        "type": "paper",
+        "locator": "Duarte Ramos Matos, Kyu, Loeffler, Chodera, Shirts and Mobley, J. Chem. Eng. Data 62, 1559-1569 (2017): recalculation of the hydration free energies of all FreeSolv compounds; section 'FreeSolv hydration free energy results' gives the average error, RMS error and average absolute error of the calculated values. Read in the author manuscript PMC5648357."
+      },
+      {
+        "url": "https://github.com/MobleyLab/FreeSolv/tree/6c7d19b4b565537365ffd22006aa2cd4643200c6",
+        "type": "repository",
+        "locator": "database.txt, version 0.52 (first line of the file), at the pinned commit; data under CC BY 4.0 (LICENSE and README section 'License')."
+      },
+      {
+        "url": "https://arxiv.org/abs/1703.00564",
+        "type": "paper",
+        "locator": "Wu et al., MoleculeNet (Chem. Sci. 9, 513, 2018; arXiv 1703.00564): Table 8, FreeSolv test RMSE of eight models on random 80/10/10 splits; text on the calculated values in the section on physical chemistry tasks."
+      }
+    ],
+    "limitations": [
+      "The source defines no split. The five folds are fixed by this library (hash-ordered, one fold per molecule), so published machine-learning errors, which come from other splits, are comparison values and not results of this protocol.",
+      "The reference calculation (alchemical free energies with GAFF, AM1-BCC charges and TIP3P water) uses no training data from this set; a candidate is trained on 80 percent of it. The comparison says whether a data-driven model reaches the accuracy of that physical model on these molecules, not whether it would outside them.",
+      "642 small neutral molecules. The notes of 583 entries say that no experimental uncertainty was available and a default value was assigned (0.6 kcal/mol for 459 entries), so differences well below that level are not meaningful.",
+      "The measured values are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+      "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+      "The fingerprint random-forest seed scores 2.108 kcal/mol in 15 s on one thread; the reference calculation scores 1.542 on the same molecules."
+    ],
+    "labels": {
+      "scientific_contribution": "method",
+      "artifact": "model",
+      "domain": "natural_science",
+      "area": "chemistry",
+      "data": "real_measurements",
+      "verification": "sampled",
+      "reference": "published_value"
+    },
+    "requirements": {
+      "hardware": "CPU, one thread",
+      "dependencies": ["numpy", "rdkit", "scikit-learn"],
+      "datasets": "FreeSolv database.txt 0.52 (MobleyLab/FreeSolv at a pinned commit, CC BY 4.0). Fetched by python3 scripts/prepare_chemistry_literature.py and verified by SHA-256 (catalog/chemistry_literature-data-lock.json); not redistributed."
+    },
+    "validation": {
+      "level": "automated_tests",
+      "upstream_reproduction": false,
+      "source_reviewed": "2026-12-12",
+      "tests": "tests/test_science_chemistry_literature.py",
+      "evidence": "validation/chemistry-literature-checks.json"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": ["numpy", "rdkit"]
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_chemistry_literature.py",
+      "documentation": "catalog/chemistry_literature-data-lock.json"
+    },
+    "requires": ["file:data/chemistry_literature/freesolv.json"],
+    "state_of_the_art": {
+      "kind": "published_value",
+      "value": 1.5416,
+      "statement": "Reference: the alchemical free-energy calculations published with the database (GAFF, AM1-BCC charges, TIP3P water) have an RMS error of 1.5416 kcal/mol against experiment on the same 642 molecules, computed here with the task's metric from the pinned file (mean absolute error 1.1135, mean signed error +0.3169). Duarte Ramos Matos et al. (2017) publish for these calculations an RMS error of 6.4 +/- 0.3 kJ/mol (1.53 kcal/mol), an average absolute error of 4.7 +/- 0.2 kJ/mol and an average error of 1.3 +/- 0.3 kJ/mol; the recomputed values are 6.45, 4.66 and 1.33 kJ/mol. This is a physical model without training data, not a best-known value. Published machine-learning errors on other splits: MoleculeNet (random 80/10/10 splits, test RMSE) 1.15 +/- 0.12 for a message-passing network, 1.74 +/- 0.15 for XGBoost and 2.03 +/- 0.22 for a random forest. Later work may report lower values.",
+      "sources": [
+        {
+          "title": "Approaches for calculating solvation free energies and enthalpies demonstrated with an update of the FreeSolv database",
+          "url": "https://doi.org/10.1021/acs.jced.7b00104"
+        },
+        {
+          "title": "FreeSolv: a database of experimental and calculated hydration free energies, with input files",
+          "url": "https://doi.org/10.1007/s10822-014-9747-x"
+        },
+        {
+          "title": "MoleculeNet: a benchmark for molecular machine learning",
+          "url": "https://arxiv.org/abs/1703.00564"
+        }
+      ],
+      "as_of": "2026-12-12",
+      "references": [
+        {
+          "name": "FreeSolv alchemical free-energy calculation (GAFF, AM1-BCC, TIP3P), recomputed from database.txt 0.52",
+          "metric": "rmse", "value": 1.5416, "unit": "kcal/mol", "origin": "recomputed_from_source_data", "protocol_identical": true,
+          "source_url": "https://github.com/MobleyLab/FreeSolv/tree/6c7d19b4b565537365ffd22006aa2cd4643200c6",
+          "locator": "database.txt, columns 'experimental value' and 'Mobley group calculated value (GAFF)'; chemlit_property.reference_scores('freesolv')",
+          "note": "Same 642 molecules and same metric; the calculation uses no training data, so the folds do not enter."
+        },
+        {
+          "name": "FreeSolv alchemical free-energy calculation, as published",
+          "metric": "rmse", "value": 1.53, "unit": "kcal/mol", "origin": "published", "protocol_identical": true,
+          "source_url": "https://doi.org/10.1021/acs.jced.7b00104",
+          "locator": "Section 'FreeSolv hydration free energy results': RMS error 6.4 +/- 0.3 kJ/mol (converted with 4.184 kJ/kcal); author manuscript PMC5648357",
+          "note": "Published in kJ/mol with one decimal; the recomputed value is 6.45 kJ/mol."
+        },
+        {
+          "name": "Calculated values of the first FreeSolv release (643 compounds)",
+          "metric": "rmse", "value": 1.51, "unit": "kcal/mol", "origin": "published", "protocol_identical": false,
+          "source_url": "https://doi.org/10.1007/s10822-014-9747-x",
+          "locator": "Section 3 'Database contents': RMS error 1.51 +/- 0.07 kcal/mol; author manuscript PMC4113415",
+          "note": "Earlier calculations and one more compound than version 0.52."
+        },
+        {
+          "name": "MoleculeNet message-passing neural network",
+          "metric": "rmse", "value": 1.15, "unit": "kcal/mol", "origin": "published", "protocol_identical": false,
+          "source_url": "https://arxiv.org/abs/1703.00564",
+          "locator": "Table 8, FreeSolv, MPNN, test: 1.15 +/- 0.12",
+          "note": "Random 80/10/10 splits of the same 642 compounds, test RMSE over repeated runs; a tenth of the data is tested per run instead of every molecule once."
+        },
+        {
+          "name": "MoleculeNet random forest",
+          "metric": "rmse", "value": 2.03, "unit": "kcal/mol", "origin": "published", "protocol_identical": false,
+          "source_url": "https://arxiv.org/abs/1703.00564",
+          "locator": "Table 8, FreeSolv, RF, test: 2.03 +/- 0.22",
+          "note": "Random 80/10/10 splits; the published value closest in method to this task's seed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "science-chemlit-esol-aqueous-solubility",
+    "name": "Aqueous solubility from molecular structure (Delaney's ESOL set)",
+    "description": "Predict the measured aqueous solubility (log10 of mol/L) of organic compounds from their structure, on the 1128 compounds of Delaney's ESOL study with a fixed five-fold cross-validation. The evaluator scores the root-mean-square error of the out-of-fold predictions over all compounds.",
+    "family": "science_chemlit_esol",
+    "status": "ready",
+    "parameters": {},
+    "sources": [
+      {
+        "url": "https://doi.org/10.1021/ci034243x",
+        "type": "paper",
+        "locator": "Delaney, 'ESOL: Estimating Aqueous Solubility Directly from Molecular Structure', J. Chem. Inf. Comput. Sci. 44, 1000-1005 (2004). Title, journal and pages from the Crossref record; the article text could not be read (the publisher's site refused automated access on 2026-12-12)."
+      },
+      {
+        "url": "https://github.com/deepchem/deepchem/blob/455d07f3e17e880a4d980b5b0365e4a02b417e14/datasets/delaney-processed.csv",
+        "type": "repository",
+        "locator": "delaney-processed.csv at the pinned commit: 1128 compounds with measured log solubility, the ESOL estimate ('ESOL predicted log solubility in mols per litre') and SMILES; repository under the MIT licence."
+      },
+      {
+        "url": "https://arxiv.org/abs/1703.00564",
+        "type": "paper",
+        "locator": "Wu et al., MoleculeNet (Chem. Sci. 9, 513, 2018; arXiv 1703.00564): Table 8, ESOL test RMSE of eight models on random 80/10/10 splits."
+      }
+    ],
+    "limitations": [
+      "Aqueous solubility is also the target of two other tasks of this library with other data (the Biogen ADME solubility task and, among the instance-level tasks, TDC's AqSolDB task, whose data collection includes Delaney's set). This task differs in the source study, the protocol and its reference, the published ESOL equation; it adds no new property.",
+      "Delaney's article could not be read. The reference is the article's estimate of each compound as distributed in the public file, scored here; the article's own error statistics are not quoted, and it could not be checked whether these 1128 compounds were part of the set the equation was fitted to (if so, the reference is an in-sample fit of a few-parameter equation).",
+      "The source defines no split. The five folds are fixed by this library (hash-ordered; the eleven molecules that occur twice in the file keep both rows in one fold), so published machine-learning errors, which come from other splits, are comparison values.",
+      "The measured values are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+      "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+      "The fingerprint random-forest seed scores 0.921 log units in 29 s on one thread; the ESOL equation's estimates score 0.910 on the same compounds."
+    ],
+    "labels": {
+      "scientific_contribution": "method",
+      "artifact": "model",
+      "domain": "natural_science",
+      "area": "chemistry",
+      "data": "real_measurements",
+      "verification": "sampled",
+      "reference": "none"
+    },
+    "requirements": {
+      "hardware": "CPU, one thread",
+      "dependencies": ["numpy", "rdkit", "scikit-learn"],
+      "datasets": "delaney-processed.csv (deepchem/deepchem at a pinned commit, MIT; data from the supporting information of Delaney 2004). Fetched by python3 scripts/prepare_chemistry_literature.py and verified by SHA-256 (catalog/chemistry_literature-data-lock.json); not redistributed."
+    },
+    "validation": {
+      "level": "automated_tests",
+      "upstream_reproduction": false,
+      "source_reviewed": "2026-12-12",
+      "tests": "tests/test_science_chemistry_literature.py",
+      "evidence": "validation/chemistry-literature-checks.json"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": ["numpy", "rdkit"]
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_chemistry_literature.py",
+      "documentation": "catalog/chemistry_literature-data-lock.json"
+    },
+    "requires": ["file:data/chemistry_literature/esol.json"],
+    "state_of_the_art": {
+      "kind": "published_value",
+      "value": 0.9101,
+      "statement": "Reference: the estimates of Delaney's ESOL equation, as distributed with the measurements, have an RMSE of 0.9101 log units against the measured solubilities of the same 1128 compounds, computed here with the task's metric from the pinned file (mean absolute error 0.6979, R^2 0.811). The article's own statistics could not be read and are not quoted. This is a simple published equation, not a best-known value. Published machine-learning errors on other splits: MoleculeNet (random 80/10/10 splits, test RMSE) 0.58 +/- 0.03 for a message-passing network, 0.99 +/- 0.14 for XGBoost and 1.07 +/- 0.19 for a random forest. Later work may report lower values.",
+      "sources": [
+        {
+          "title": "ESOL: Estimating Aqueous Solubility Directly from Molecular Structure",
+          "url": "https://doi.org/10.1021/ci034243x"
+        },
+        {
+          "title": "MoleculeNet: a benchmark for molecular machine learning",
+          "url": "https://arxiv.org/abs/1703.00564"
+        }
+      ],
+      "as_of": "2026-12-12",
+      "references": [
+        {
+          "name": "ESOL equation estimates (Delaney 2004), recomputed from delaney-processed.csv",
+          "metric": "rmse", "value": 0.9101, "unit": "log10(mol/L)", "origin": "recomputed_from_source_data", "protocol_identical": true,
+          "source_url": "https://github.com/deepchem/deepchem/blob/455d07f3e17e880a4d980b5b0365e4a02b417e14/datasets/delaney-processed.csv",
+          "locator": "Columns 'ESOL predicted log solubility in mols per litre' and 'measured log solubility in mols per litre'; chemlit_property.reference_scores('esol')",
+          "note": "Same 1128 compounds and same metric. Whether the equation was fitted with these compounds could not be checked (article not readable)."
+        },
+        {
+          "name": "MoleculeNet message-passing neural network",
+          "metric": "rmse", "value": 0.58, "unit": "log10(mol/L)", "origin": "published", "protocol_identical": false,
+          "source_url": "https://arxiv.org/abs/1703.00564",
+          "locator": "Table 8, ESOL, MPNN, test: 0.58 +/- 0.03",
+          "note": "Random 80/10/10 splits of the same 1128 compounds, test RMSE over repeated runs."
+        },
+        {
+          "name": "MoleculeNet random forest",
+          "metric": "rmse", "value": 1.07, "unit": "log10(mol/L)", "origin": "published", "protocol_identical": false,
+          "source_url": "https://arxiv.org/abs/1703.00564",
+          "locator": "Table 8, ESOL, RF, test: 1.07 +/- 0.19",
+          "note": "Random 80/10/10 splits; the published value closest in method to this task's seed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "science-chemlit-photoswitch-transition-wavelength",
+    "name": "Absorption wavelengths of molecular photoswitches",
+    "description": "Predict the experimental wavelength (nm) of the pi-pi* absorption band of the E isomer of azo photoswitch molecules from their structure, on the 392 measurements of the photoswitch dataset of Griffiths et al. with a fixed five-fold cross-validation. The evaluator scores the mean absolute error of the out-of-fold predictions over all measurements.",
+    "family": "science_chemlit_photoswitch",
+    "status": "ready",
+    "parameters": {},
+    "sources": [
+      {
+        "url": "https://doi.org/10.1039/D2SC04306H",
+        "type": "paper",
+        "locator": "Griffiths et al., 'Data-driven discovery of molecular photoswitches with multioutput Gaussian processes', Chem. Sci. 13, 13541-13551 (2022), CC BY 3.0: section 2 (dataset; 392 labels for the E isomer pi-pi* wavelength), Fig. 2 caption (20 random 80/20 train/test splits, MAE), Table 1 (comparison with TD-DFT). Read in PMC9682911."
+      },
+      {
+        "url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+        "type": "repository",
+        "locator": "dataset/photoswitches.csv (405 molecules), README section 'Property Prediction' (errors of the Gaussian process with Tanimoto kernel on fragprints for the task e_iso_pi) and property_prediction/predict_with_GPR.py (the protocol of those errors: 20 splits, train_test_split(X, y, test_size=0.2, random_state=i) for i = 0..19, mean of the 20 test errors) at the pinned commit; MIT licence."
+      }
+    ],
+    "limitations": [
+      "The source defines no fixed split. The article's own protocol is 20 random 80/20 train/test splits of the measurements, made in the dataset repository's property_prediction scripts by train_test_split(X, y, test_size=0.2, random_state=i) for i = 0..19, with the mean of the 20 test errors reported. This task uses five fixed folds in which the rows of one molecule stay together and scores the error of the pooled out-of-fold predictions. The published machine-learning error is therefore a published value that is not protocol-identical: it was obtained under the article's protocol, not on these folds, and it has not been recomputed here.",
+      "Wavelengths measured in different solvents are pooled, as in the article, and the solvent is not given to the candidate; nine molecules occur twice (seven of them with two different wavelengths), and both rows are kept in one fold.",
+      "The TD-DFT comparison is not like for like with the article's Table 1: the pinned file has CAM-B3LYP wavelengths for 117 of the 392 measurements and PBE0 wavelengths for 114, while the article's table uses 99 and 114 molecules chosen with one measurement per molecule. The values recomputed from the file (18.9 and 26.6 nm) therefore differ from the published 16.5 and 26.0 nm.",
+      "392 measurements of one family of chromophores (azo photoswitches); the score says nothing about other chromophores.",
+      "The measured values are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+      "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+      "The fingerprint random-forest seed scores 15.07 nm in 11 s on one thread."
+    ],
+    "labels": {
+      "scientific_contribution": "method",
+      "artifact": "model",
+      "domain": "natural_science",
+      "area": "chemistry",
+      "data": "real_measurements",
+      "verification": "sampled",
+      "reference": "none"
+    },
+    "requirements": {
+      "hardware": "CPU, one thread",
+      "dependencies": ["numpy", "rdkit", "scikit-learn"],
+      "datasets": "photoswitches.csv (Ryan-Rhys/The-Photoswitch-Dataset at a pinned commit, MIT). Fetched by python3 scripts/prepare_chemistry_literature.py and verified by SHA-256 (catalog/chemistry_literature-data-lock.json); not redistributed."
+    },
+    "validation": {
+      "level": "automated_tests",
+      "upstream_reproduction": false,
+      "source_reviewed": "2026-12-12",
+      "tests": "tests/test_science_chemistry_literature.py",
+      "evidence": "validation/chemistry-literature-checks.json"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": ["numpy", "rdkit"]
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_chemistry_literature.py",
+      "documentation": "catalog/chemistry_literature-data-lock.json"
+    },
+    "requires": ["file:data/chemistry_literature/photoswitch.json"],
+    "state_of_the_art": {
+      "kind": "published_value",
+      "value": 13.3,
+      "protocol_identical": false,
+      "statement": "Published value, not protocol-identical: the dataset's authors report a mean absolute error of 13.3 nm (RMSE 20.9 nm, R^2 0.90) for a Gaussian process with a Tanimoto kernel on fragprints on this property (repository README). It is the error under the article's own protocol, the mean over 20 random 80/20 train/test splits of the measurements (train_test_split(X, y, test_size=0.2, random_state=i) for i = 0..19 in property_prediction/predict_with_GPR.py of the dataset repository; the article states the 20 random 80/20 splits), not under this task's protocol of five fixed folds grouped by molecule with the error pooled over all out-of-fold predictions. It has not been recomputed on these folds, so a score of this task is compared with it, not ranked against it. Physical reference: for subsets of the molecules the article's Table 1 gives TD-DFT errors of 16.5 +/- 1.6 nm (CAM-B3LYP, 99 molecules) and 26.0 +/- 1.8 nm (PBE0, 114 molecules), and 15.3 +/- 1.4 and 15.5 +/- 1.3 nm for its multioutput Gaussian process on the same subsets; from the pinned file the TD-DFT wavelengths score 18.9 nm (CAM-B3LYP, 117 measurements) and 26.6 nm (PBE0, 114 measurements). No best-known value is recorded; later work may report lower errors.",
+      "sources": [
+        {
+          "title": "Data-driven discovery of molecular photoswitches with multioutput Gaussian processes",
+          "url": "https://doi.org/10.1039/D2SC04306H"
+        },
+        {
+          "title": "The Photoswitch Dataset (repository README)",
+          "url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b"
+        }
+      ],
+      "as_of": "2026-12-12",
+      "references": [
+        {
+          "name": "Gaussian process, Tanimoto kernel, fragprints (dataset authors)",
+          "metric": "mae", "value": 13.3, "unit": "nm", "origin": "published", "protocol_identical": false,
+          "source_url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+          "locator": "README.md, section 'Property Prediction', table for 'predict_with_GPR.py -task e_iso_pi': RMSE 20.9 nm, MAE 13.3 nm, R^2 0.90; property_prediction/predict_with_GPR.py, loop 'for i in range(0, n_trials)' with train_test_split(X, y, test_size=test_set_size, random_state=i), defaults n_trials 20 and test_set_size 0.2",
+          "note": "Same measurements and metric under the article's protocol: the mean test error over 20 random 80/20 splits of the rows (random_state 0 to 19), not this task's five folds grouped by molecule with pooled out-of-fold predictions. Not recomputed here."
+        },
+        {
+          "name": "TD-DFT CAM-B3LYP/6-31G**, as published",
+          "metric": "mae", "value": 16.5, "unit": "nm", "origin": "published", "protocol_identical": false,
+          "source_url": "https://doi.org/10.1039/D2SC04306H",
+          "locator": "Table 1, CAM-B3LYP benchmark (99 molecules), uncorrected: 16.5 +/- 1.6",
+          "note": "A subset of 99 molecules; the article's multioutput Gaussian process scores 15.3 +/- 1.4 on it in leave-one-out validation."
+        },
+        {
+          "name": "TD-DFT PBE0/6-31G**, as published",
+          "metric": "mae", "value": 26.0, "unit": "nm", "origin": "published", "protocol_identical": false,
+          "source_url": "https://doi.org/10.1039/D2SC04306H",
+          "locator": "Table 1, PBE0 benchmark (114 molecules), uncorrected: 26.0 +/- 1.8",
+          "note": "A subset of 114 molecules; the article's multioutput Gaussian process scores 15.5 +/- 1.3 on it."
+        },
+        {
+          "name": "TD-DFT CAM-B3LYP/6-31G**, recomputed from photoswitches.csv",
+          "metric": "mae", "value": 18.95, "unit": "nm", "origin": "recomputed_from_source_data", "protocol_identical": false,
+          "source_url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+          "locator": "dataset/photoswitches.csv, column 'CAM-B3LYP/6-31G** DFT E isomer pi-pi* wavelength in nm' (117 of the 392 measurements); chemlit_property.reference_scores('photoswitch')",
+          "note": "A subset; the evaluator reports the candidate's error on the same 117 measurements. Does not reproduce the published 16.5 nm, which uses 99 molecules."
+        },
+        {
+          "name": "TD-DFT PBE0/6-31G**, recomputed from photoswitches.csv",
+          "metric": "mae", "value": 26.64, "unit": "nm", "origin": "recomputed_from_source_data", "protocol_identical": false,
+          "source_url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+          "locator": "dataset/photoswitches.csv, column 'PBE0 DFT E isomer pi-pi* wavelength in nm' (114 of the 392 measurements); chemlit_property.reference_scores('photoswitch')",
+          "note": "A subset; the evaluator reports the candidate's error on the same 114 measurements. The published value for 114 molecules is 26.0 nm."
+        }
+      ]
+    }
+  },
+  {
+    "id": "science-chemlit-reaction-barrier-heights",
+    "name": "Activation energies of gas-phase elementary reactions",
+    "description": "Predict the activation energy (kcal/mol) of gas-phase elementary organic reactions from the atom-mapped reactant and product, on the 11961 reactions computed by Grambow, Pattanaik and Green at the wB97X-D3/def2-TZVP level, with a fixed five-fold cross-validation in which the reactants of the held-out reactions never occur in training. The evaluator scores the mean absolute error of the out-of-fold predictions over all reactions.",
+    "family": "science_chemlit_barrier_heights",
+    "status": "ready",
+    "parameters": {},
+    "sources": [
+      {
+        "url": "https://doi.org/10.1038/s41597-020-0460-4",
+        "type": "paper",
+        "locator": "Grambow, Pattanaik and Green, 'Reactants, products, and transition states of elementary chemical reactions based on quantum chemistry', Sci. Data 7, 137 (2020), CC BY 4.0: the data set and how activation energies were obtained."
+      },
+      {
+        "url": "https://doi.org/10.5281/zenodo.3715478",
+        "type": "archive",
+        "locator": "Zenodo record 3715478, version 1.0.1, file wb97xd3.csv (columns idx, rsmi, psmi, ea, dh; 11961 reactions); CC BY 4.0."
+      },
+      {
+        "url": "https://doi.org/10.1021/acs.jpclett.0c00500",
+        "type": "paper",
+        "locator": "Grambow, Pattanaik and Green, 'Deep Learning of Activation Energies', J. Phys. Chem. Lett. 11, 2992-2997 (2020), CC BY: the paragraph on the data split and results (reactant-scaffold split, ten folds of 85/5/10, reverse reactions added, pretraining on B97-D3 data; test MAE and RMSE). Read in PMC7311089."
+      },
+      {
+        "url": "https://doi.org/10.1021/acs.jcim.1c00975",
+        "type": "paper",
+        "locator": "Heid and Green, 'Machine Learning of Reaction Properties via Learned Representations of the Condensed Graph of Reaction', J. Chem. Inf. Model. 62, 2101-2110 (2022), CC BY 4.0: Table 1 (data set, split type, error of the mean predictor), the paragraph on data splits, and Table 2 (test MAE and RMSE of five models on the wB97X-D3 activation energies). Read in PMC9092344."
+      }
+    ],
+    "limitations": [
+      "The source defines no split. This task keeps all reactions of one reactant (and a reaction with its exact reverse) in one fold; the published models were trained on forward and reverse reactions (about 24000), pretrained on the lower-level B97-D3 reactions of the same source and tested on scaffold splits of the reactant with 80 to 85 percent training data. Their errors are comparison values, not results of this protocol, and a candidate here has neither the reverse reactions nor the pretraining data.",
+      "A product of one reaction can be the reactant of a reaction in another fold (220 products are also reactants); only exact forward/reverse pairs are kept together.",
+      "The labels are density-functional results for one conformer per species, not measurements; the authors of the source quote an RMSE of 2.28 kcal/mol for the functional against more accurate reference data, so errors below that level say little about real barriers.",
+      "The candidate has 100 s of one CPU thread for five folds, which excludes the graph neural networks behind the published values unless they are made very small.",
+      "The activation energies are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+      "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+      "The difference-fingerprint random-forest seed scores 11.66 kcal/mol in 31 s on one thread; predicting the training mean scores 18.04."
+    ],
+    "labels": {
+      "scientific_contribution": "method",
+      "artifact": "model",
+      "domain": "natural_science",
+      "area": "chemistry",
+      "data": "public_benchmark",
+      "verification": "sampled",
+      "reference": "none"
+    },
+    "requirements": {
+      "hardware": "CPU, one thread",
+      "dependencies": ["numpy", "rdkit", "scikit-learn"],
+      "datasets": "wb97xd3.csv of Zenodo record 3715478 (CC BY 4.0). Fetched by python3 scripts/prepare_chemistry_literature.py and verified by SHA-256 (catalog/chemistry_literature-data-lock.json); not redistributed."
+    },
+    "validation": {
+      "level": "automated_tests",
+      "upstream_reproduction": false,
+      "source_reviewed": "2026-12-12",
+      "tests": "tests/test_science_chemistry_literature.py",
+      "evidence": "validation/chemistry-literature-checks.json"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": ["numpy", "rdkit"]
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_chemistry_literature.py",
+      "documentation": "catalog/chemistry_literature-data-lock.json"
+    },
+    "requires": ["file:data/chemistry_literature/barriers.json"],
+    "state_of_the_art": {
+      "kind": "none",
+      "value": null,
+      "statement": "No value has been published for this protocol (forward reactions only, five folds grouped by reactant, no pretraining data). Published comparison values on the same wB97X-D3 activation energies with the reverse reactions added and pretraining on B97-D3 data: Grambow, Pattanaik and Green (2020) report a test MAE of 1.7 +/- 0.1 kcal/mol (RMSE 3.4 +/- 0.3) for a reactant-scaffold split with ten folds; Heid and Green (2022), who keep each forward/reverse pair in one set, report test MAEs of 4.25 +/- 0.19 (condensed-graph-of-reaction network, optimised), 4.84 +/- 0.29 (default), 5.26 +/- 0.15 and 6.35 +/- 0.26 (the network of Grambow et al., optimised and default) and 7.55 +/- 0.48 (best fingerprint model), and 25.1 for predicting the mean. Later work may report lower values.",
+      "sources": [
+        {
+          "title": "Deep Learning of Activation Energies",
+          "url": "https://doi.org/10.1021/acs.jpclett.0c00500"
+        },
+        {
+          "title": "Machine Learning of Reaction Properties via Learned Representations of the Condensed Graph of Reaction",
+          "url": "https://doi.org/10.1021/acs.jcim.1c00975"
+        },
+        {
+          "title": "Reactants, products, and transition states of elementary chemical reactions based on quantum chemistry",
+          "url": "https://doi.org/10.1038/s41597-020-0460-4"
+        }
+      ],
+      "as_of": "2026-12-12",
+      "references": [
+        {
+          "name": "Condensed-graph-of-reaction D-MPNN, optimised (Heid and Green 2022)",
+          "metric": "mae", "value": 4.25, "unit": "kcal/mol", "origin": "published", "protocol_identical": false,
+          "source_url": "https://doi.org/10.1021/acs.jcim.1c00975",
+          "locator": "Table 2, row 'Ea wB97X-D3 (pretr. B97-D3)', column 'CGR opt': 4.25 +/- 0.19 (MAE); RMSE 6.88 +/- 0.38",
+          "note": "23923 forward and reverse reactions, scaffold split on the reactant with forward/reverse pairs kept together, 80/10/10, five folds, pretraining on B97-D3 activation energies."
+        },
+        {
+          "name": "Best fingerprint model with a feed-forward network (Heid and Green 2022)",
+          "metric": "mae", "value": 7.55, "unit": "kcal/mol", "origin": "published", "protocol_identical": false,
+          "source_url": "https://doi.org/10.1021/acs.jcim.1c00975",
+          "locator": "Table 2, row 'Ea wB97X-D3 (pretr. B97-D3)', column 'best FP opt': 7.55 +/- 0.48 (MAE); RMSE 11.80 +/- 0.78",
+          "note": "Same data and split as the row above; the published value closest in kind to a fingerprint model."
+        },
+        {
+          "name": "Dual D-MPNN of Grambow et al., re-trained by Heid and Green (default and optimised)",
+          "metric": "mae", "value": 5.26, "unit": "kcal/mol", "origin": "published", "protocol_identical": false,
+          "source_url": "https://doi.org/10.1021/acs.jcim.1c00975",
+          "locator": "Table 2, row 'Ea wB97X-D3 (pretr. B97-D3)', columns 'Grambow default' 6.35 +/- 0.26 and 'Grambow opt' 5.26 +/- 0.15 (MAE)",
+          "note": "Same data and split as the rows above."
+        },
+        {
+          "name": "Dual D-MPNN, original report (Grambow, Pattanaik and Green 2020)",
+          "metric": "mae", "value": 1.7, "unit": "kcal/mol", "origin": "published", "protocol_identical": false,
+          "source_url": "https://doi.org/10.1021/acs.jpclett.0c00500",
+          "locator": "Paragraph on the data split: 'A split into 85% training, 5% validation, and 10% test data yields a test set mean absolute error (MAE) of 1.7 +/- 0.1 kcal/mol and a root-mean-square error (RMSE) of 3.4 +/- 0.3 kcal/mol' (ten folds)",
+          "note": "About 24000 forward and reverse reactions split by the scaffold of the reactant; the article does not say that forward/reverse pairs were kept together. Not comparable with a split that separates reactants."
+        },
+        {
+          "name": "Mean predictor (Heid and Green 2022)",
+          "metric": "mae", "value": 25.1, "unit": "kcal/mol", "origin": "published", "protocol_identical": false,
+          "source_url": "https://doi.org/10.1021/acs.jcim.1c00975",
+          "locator": "Table 1, row 'Ea wB97X-D3': MAE 25.1 +/- 0.0, RMSE 31.0 +/- 0.0",
+          "note": "Forward and reverse reactions; on this task's forward reactions the training-mean predictor scores 18.04."
+        }
+      ]
+    }
+  },
+  {
+    "id": "science-chemlit-deoxyfluorination-yield-new-alcohols",
+    "name": "Deoxyfluorination yields for alcohols outside the screen",
+    "description": "Predict the yields of the deoxyfluorination of alcohols with sulfonyl fluorides for five alcohols that are not in the training data, from the 640 screening reactions of Nielsen et al. (32 alcohols, 4 bases, 5 sulfonyl fluorides). The evaluator scores the root-mean-square error of the predicted yields (percent) over the 100 reactions of the held-out alcohols.",
+    "family": "science_chemlit_deoxyfluorination",
+    "status": "ready",
+    "parameters": {},
+    "sources": [
+      {
+        "url": "https://doi.org/10.1021/jacs.8b01523",
+        "type": "paper",
+        "locator": "Nielsen, Ahneman, Riera and Doyle, 'Deoxyfluorination with Sulfonyl Fluorides: Navigating Reaction Space with Machine Learning', J. Am. Chem. Soc. 140, 5004-5008 (2018): pages 5006-5007 and Figure 3 (640 screening reactions, random forest on computed and categorical descriptors, test RMSE on 192 held-out screening reactions, validation with substrates 1ag-1ak that do not appear in the training set). Read in the authors' copy at doyle.chem.ucla.edu."
+      },
+      {
+        "url": "https://github.com/beef-broccoli/ochem-data/tree/e739f4d4d2002218fd225de5e8b2e6c235cabd6b/deoxyF",
+        "type": "repository",
+        "locator": "rxns/dft_from_paper/train.csv (640 reactions), rxns/dft_from_paper/test.csv (100 reactions of alcohols 1ag-1ak) and rxns/smiles.csv at the pinned commit; compilation of the article's data under CC BY 4.0."
+      }
+    ],
+    "limitations": [
+      "The test set is 100 reactions of five alcohols; one alcohol with unusual behaviour moves the score by several percent yield, and five alcohols do not characterise generalisation to alcohols in general.",
+      "The article gives the error of each validation alcohol only as a range (8-13 percent for three, about 20 percent for two) and publishes no predictions and no pooled value, so nothing of the article is reproduced exactly. The recorded re-run of its approach (a random forest on its 23 descriptors, scikit-learn instead of R) is this library's computation, not the authors' result.",
+      "The data are taken from a compilation repository, not from the journal's supporting information, whose licence is not stated; the compilation's tables were checked against each other (descriptor rows, SMILES rows and yields agree for all 740 reactions) but not against the journal files.",
+      "The yields are public; a candidate that embeds them, or settings tuned on these five alcohols, overfits. Treat scores as development scores.",
+      "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+      "The fingerprint random-forest seed scores 29.47 percent yield in 5 s on one thread (predicting the training mean scores 32.32); the re-run of the article's approach scores 16.78."
+    ],
+    "labels": {
+      "scientific_contribution": "method",
+      "artifact": "model",
+      "domain": "natural_science",
+      "area": "chemistry",
+      "data": "real_measurements",
+      "verification": "sampled",
+      "reference": "none"
+    },
+    "requirements": {
+      "hardware": "CPU, one thread",
+      "dependencies": ["numpy", "rdkit", "scikit-learn"],
+      "datasets": "Deoxyfluorination tables of beef-broccoli/ochem-data at a pinned commit (CC BY 4.0; data of Nielsen et al. 2018). Fetched by python3 scripts/prepare_chemistry_literature.py and verified by SHA-256 (catalog/chemistry_literature-data-lock.json); not redistributed."
+    },
+    "validation": {
+      "level": "automated_tests",
+      "upstream_reproduction": false,
+      "source_reviewed": "2026-12-12",
+      "tests": "tests/test_science_chemistry_literature.py",
+      "evidence": "validation/chemistry-literature-checks.json"
+    },
+    "provenance": {
+      "implementation_origin": "independent_reimplementation",
+      "upstream_code_reused": false,
+      "reference_libraries": ["numpy", "rdkit"]
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_chemistry_literature.py",
+      "documentation": "catalog/chemistry_literature-data-lock.json"
+    },
+    "requires": ["file:data/chemistry_literature/deoxyfluorination.json"],
+    "state_of_the_art": {
+      "kind": "none",
+      "value": null,
+      "statement": "No pooled value has been published for the 100 validation reactions. Nielsen et al. (2018) report for their random forest an RMSE of 8-13 percent yield for the validation alcohols 1ag-1ai and about 20 percent for 1aj and 1ak (trained on the screening data), and 7.4 percent on 192 screening reactions held out at random. A re-run of that approach in this library (random forest with 500 trees on the article's 23 descriptors, trained on the 640 screening reactions, scikit-learn) scores 16.78 percent on the 100 validation reactions, with 13.0, 11.4, 14.0, 16.7 and 25.2 percent for 1ag-1ak. Later work may report lower values.",
+      "sources": [
+        {
+          "title": "Deoxyfluorination with Sulfonyl Fluorides: Navigating Reaction Space with Machine Learning",
+          "url": "https://doi.org/10.1021/jacs.8b01523"
+        }
+      ],
+      "as_of": "2026-12-12",
+      "references": [
+        {
+          "name": "Random forest on the article's descriptors, per validation alcohol (Nielsen et al. 2018)",
+          "metric": "rmse", "value": null, "value_range": [8, 20], "unit": "percent yield", "origin": "published", "protocol_identical": true,
+          "source_url": "https://doi.org/10.1021/jacs.8b01523",
+          "locator": "Page 5006: 'our model successfully predicted the yields of 2ag-2ai with reasonable accuracy (8-13% RMSE). Substantially higher variation (~20% RMSE) was observed in the case of 2aj and 2ak'; Figure 3",
+          "note": "Same training and test reactions; published per alcohol as ranges, no pooled value. The evaluator reports the candidate's RMSE for each alcohol."
+        },
+        {
+          "name": "Random forest on the article's 23 descriptors, re-run in this library",
+          "metric": "rmse", "value": 16.78, "unit": "percent yield", "origin": "recomputed_with_published_method", "protocol_identical": true,
+          "source_url": "https://github.com/beef-broccoli/ochem-data/tree/e739f4d4d2002218fd225de5e8b2e6c235cabd6b/deoxyF",
+          "locator": "validation/chemistry-literature-candidates/deoxyfluorination_article_descriptors_forest.py run through the task's evaluator; validation/chemistry-literature-checks.json",
+          "note": "scikit-learn random forest (500 trees, a third of the descriptors per split, seed 0) instead of the authors' R model; not the authors' predictions."
+        },
+        {
+          "name": "Random forest on 192 screening reactions held out at random (Nielsen et al. 2018)",
+          "metric": "rmse", "value": 7.4, "unit": "percent yield", "origin": "published", "protocol_identical": false,
+          "source_url": "https://doi.org/10.1021/jacs.8b01523",
+          "locator": "Page 5006: 'the trained model predicted the yields of the test set reactions with a root-mean-square error (RMSE) of only 7.4% yield (Figure 3A)'",
+          "note": "Random 70/30 split of the 640 screening reactions, in which every test alcohol also occurs in training; an easier question than this task's."
+        }
+      ]
+    }
+  }
+]

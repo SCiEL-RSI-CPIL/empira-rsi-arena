@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "id": "kaggle-bike-sharing-demand",
+  "name": "Bike Sharing Demand",
+  "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from the hourly bike rental counts of the first 19 days of every month of 2011 and 2012 in Washington, D.C. (with calendar and weather columns) and predicts the rental count of every hour from the 20th to the end of each month, within a 60 s wall-clock budget on one CPU thread; scored by the root mean squared logarithmic error (lower is better).",
+  "paper_ids": [
+    "kaggle-competitions"
+  ],
+  "kind": "native",
+  "status": "ready",
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/competitions/bike-sharing-demand",
+      "type": "benchmark",
+      "locator": "competition definition (Bike Sharing Demand)"
+    },
+    {
+      "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+      "type": "archive",
+      "locator": "UCI Bike Sharing (Fanaee-T; CC BY 4.0): hour.csv and Readme.txt with the normalisation of the weather columns"
+    },
+    {
+      "url": "https://doi.org/10.1007/s13748-013-0040-3",
+      "type": "paper",
+      "locator": "Fanaee-T and Gama 2013, Progress in Artificial Intelligence: Event labeling combining ensemble detectors and background knowledge (the citation the competition and the dataset ask for)"
+    },
+    {
+      "url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand",
+      "type": "repository",
+      "locator": "info/description.txt (training set: first 19 days of each month; test set: 20th to end of month; RMSLE; data fields), info/private_leaderboard.csv"
+    }
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "hardware": "CPU, one thread, 3.5 GB of memory",
+    "dependencies": [
+      "numpy",
+      "pandas",
+      "scikit-learn",
+      "psutil"
+    ],
+    "environment_variables": [],
+    "datasets": "bike: UCI Bike Sharing (CC BY 4.0), fetched and hash-locked by scripts/prepare_kaggle.py (0.3 MB download); not redistributed."
+  },
+  "evaluation": {
+    "metric": "score",
+    "direction": "minimize",
+    "protocol": "paper_reimplementation",
+    "benchmark": "Kaggle: Bike Sharing Demand",
+    "paper_metric": "root mean squared logarithmic error",
+    "paper_direction": "minimize",
+    "profiles": [
+      "evaluation"
+    ]
+  },
+  "execution": {
+    "native_kind": "kaggle_bike_sharing_demand",
+    "parameters": {
+      "budget_s": 60,
+      "memory_mb": 3500,
+      "threads": 1
+    },
+    "interface": "fit_predict(train, test_inputs, time_budget_s) -> predictions for the test inputs; the full contract is in README.md",
+    "label_spec": {
+      "reference": "leaderboard"
+    },
+    "setup": {
+      "command": "python3 scripts/prepare_kaggle.py --only bike",
+      "documentation": "catalog/kaggle-data-lock.json"
+    },
+    "suite": {
+      "protocol": "recreated",
+      "family": "kaggle_bike_sharing_demand",
+      "evaluator": "evaluator.py",
+      "initial_program": "initial_program.py",
+      "callable": "evaluate",
+      "env": {},
+      "score_key": "score",
+      "error_key": "error",
+      "requires": [
+        "py:numpy",
+        "py:sklearn",
+        "py:pandas",
+        "py:psutil",
+        "file:data/kaggle/bike/public/train.csv",
+        "file:data/kaggle/bike/public/test.csv",
+        "file:data/kaggle/bike/private/test_labels.csv"
+      ],
+      "timeout": 240,
+      "validity_key": "valid"
+    }
+  },
+  "limitations": [
+    "Recreated from the UCI source of the competition data, not from Kaggle's files: the split rule and the columns are the competition's, but identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+    "The competition asked participants to use only information available before each rental period; neither Kaggle's leaderboard nor this evaluator enforces that.",
+    "The labels of the competition test set are public (UCI); the leaderboard may contain entries that used them, which was not examined. The score here covers all 6,493 test hours; which part of them Kaggle's final leaderboard used is not known here.",
+    "The pinned leaderboard is the one MLE-Dojo stores (its public and private files are identical for this competition)."
+  ],
+  "validation": {
+    "level": "automated_tests",
+    "upstream_reproduction": false,
+    "source_reviewed": "2026-12-12",
+    "evidence": "validation/kaggle-checks.json",
+    "tests": "tests/test_kaggle_tables.py"
+  },
+  "state_of_the_art": {
+    "kind": "published_value",
+    "value": 0.33756,
+    "statement": "Kaggle's final leaderboard of the competition, as stored by MLE-Dojo at 667a8fd0 (3,242 teams, lower is better): best score 0.33756, gold threshold 0.36367, silver 0.3901, bronze 0.40856, median 0.49644 (MLE-bench's medal rule). The score here covers all 6,493 competition test hours, in the competition's own split; the test labels are public (UCI Bike Sharing), so leaderboard entries may have used them, and the leaderboard had no compute limit.",
+    "as_of": "2026-12-12",
+    "sources": [
+      {
+        "title": "Final leaderboard of the competition (MLE-Dojo copy, pinned)",
+        "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand/info/private_leaderboard.csv"
+      },
+      {
+        "title": "MLE-bench medal rule (grade_helpers.py)",
+        "url": "https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/grade_helpers.py"
+      }
+    ],
+    "leaderboard": {
+      "lock_source": "bike-leaderboard",
+      "url": "https://raw.githubusercontent.com/MLE-Dojo/MLE-Dojo/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand/info/private_leaderboard.csv",
+      "sha256": "f859ebb0d52d0d90fcc678afc726af161edabd96ec84eaa4a179b8f855c57349",
+      "teams": 3242,
+      "lower_is_better": true,
+      "best": 0.33756,
+      "gold": 0.36367,
+      "silver": 0.3901,
+      "bronze": 0.40856,
+      "median": 0.49644,
+      "rule": "MLE-bench medal rule (mlebench/grade_helpers.py, Grader.rank_score, at 507f92e1) on the leaderboard sorted best first: gold = score at position 10 + int(0.002 n) for n >= 250 teams; silver = position max(1, int(0.05 n)) and bronze = position max(1, int(0.1 n)) for n >= 1000 teams, positions 50 and 100 for 250 <= n < 1000; median = median of all scores",
+      "comparability": "The score here covers all 6,493 competition test hours, in the competition's own split; the test labels are public (UCI Bike Sharing), so leaderboard entries may have used them, and the leaderboard had no compute limit."
+    }
+  },
+  "labels": {
+    "scientific_contribution": "engineering",
+    "science_tier": 3,
+    "artifact": "model",
+    "domain": "machine_learning",
+    "area": "machine_learning",
+    "data": "real_measurements",
+    "verification": "simulation",
+    "reference": "leaderboard",
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": false
+  },
+  "science_relevance": {
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal",
+    "status": "unreviewed",
+    "papers": [],
+    "reason": "No qualifying paper whose main objective is this underlying scientific or real-world problem has been established in the evidence registry. A task's use in an agent/framework evaluation is insufficient. This label describes the available evidence, not proof that the task has no scientific value."
+  }
+}

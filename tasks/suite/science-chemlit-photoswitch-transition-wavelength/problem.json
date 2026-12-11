@@ -1,0 +1,164 @@
+{
+  "protocol": "recreated",
+  "family": "science_chemlit_photoswitch",
+  "direction": "minimize",
+  "contract": "predict(train_molecules, train_values, test_molecules, info) -> list of len(test_molecules) floats: predicted wavelengths in nm. The 392 measured pi-pi* transition wavelengths of the E isomers in the photoswitch dataset of Griffiths et al. (2022), a collection of azo photoswitch molecules; molecule = {'smiles', 'name' (empty)}. Called once for each of five fixed folds: a call gets the other four folds with their values as training data and the held-out fold without values; info = {'dataset', 'property', 'unit', 'metric', 'fold', 'n_folds', 'n_train', 'n_test'}. Rows that are the same molecule (measured in different solvents) are in the same fold. Every call runs in a fresh child process that receives only these arguments (no held-out values), on one thread (OMP/MKL/OpenBLAS set to 1; CPU time is limited to the wall-clock limit plus 30 s), with at most 3 GB of memory, no network, no subprocesses and no read access to the repository or the prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); the five calls together must finish within 100 s of wall-clock time and one call within 40 s. Score: mean absolute error in nm of the pooled out-of-fold predictions for all 392 measurements (minimize); MAE, RMSE, R^2, correlations, the error of each fold and the error of the training-mean predictor are reported, and the MAE on the molecules for which the source file also has TD-DFT wavelengths",
+  "parameters": {},
+  "requires": [
+    "py:numpy",
+    "py:rdkit",
+    "py:sklearn",
+    "file:data/chemistry_literature/photoswitch.json"
+  ],
+  "timeout": 120,
+  "notes": [
+    "The source defines no split; the five folds are fixed at preparation by ordering the groups that must stay together by a salted SHA-256 of their key and dealing them to the folds in turn (chemlit_sources.fold_assignment), and are part of the hash-locked prepared file. The article evaluates on 20 random 80/20 splits of the rows (seeded, random_state 0 to 19, in the dataset repository's property_prediction scripts) and reports the mean test error; five folds give five 80/20 splits in which every measurement is held out once and the rows of one molecule stay together. The published machine-learning error belongs to the article's protocol, not to these folds: it is compared, not reproduced (not protocol-identical). The TD-DFT wavelengths in the source file are scored on the molecules that have them; they do not reproduce the article's TD-DFT table exactly, because the article used a different selection of molecules (see the task's limitations)."
+  ],
+  "protocol_description": "Locally implemented or adapted evaluator for the cited task or benchmark. Data sources, generated instances, evaluation budgets and protocol differences are specified in the candidate contract, requirements and notes; scores are not automatically comparable with published results.",
+  "id": "science-chemlit-photoswitch-transition-wavelength",
+  "name": "Absorption wavelengths of molecular photoswitches",
+  "paper_ids": [
+    "science-chemistry_literature"
+  ],
+  "description": "Predict the experimental wavelength (nm) of the pi-pi* absorption band of the E isomer of azo photoswitch molecules from their structure, on the 392 measurements of the photoswitch dataset of Griffiths et al. with a fixed five-fold cross-validation. The evaluator scores the mean absolute error of the out-of-fold predictions over all measurements.",
+  "benchmark": "Absorption wavelengths of molecular photoswitches",
+  "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+  "paper_direction": null,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1039/D2SC04306H",
+      "type": "paper",
+      "locator": "Griffiths et al., 'Data-driven discovery of molecular photoswitches with multioutput Gaussian processes', Chem. Sci. 13, 13541-13551 (2022), CC BY 3.0: section 2 (dataset; 392 labels for the E isomer pi-pi* wavelength), Fig. 2 caption (20 random 80/20 train/test splits, MAE), Table 1 (comparison with TD-DFT). Read in PMC9682911."
+    },
+    {
+      "url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+      "type": "repository",
+      "locator": "dataset/photoswitches.csv (405 molecules), README section 'Property Prediction' (errors of the Gaussian process with Tanimoto kernel on fragprints for the task e_iso_pi) and property_prediction/predict_with_GPR.py (the protocol of those errors: 20 splits, train_test_split(X, y, test_size=0.2, random_state=i) for i = 0..19, mean of the 20 test errors) at the pinned commit; MIT licence."
+    }
+  ],
+  "limitations": [
+    "The source defines no fixed split. The article's own protocol is 20 random 80/20 train/test splits of the measurements, made in the dataset repository's property_prediction scripts by train_test_split(X, y, test_size=0.2, random_state=i) for i = 0..19, with the mean of the 20 test errors reported. This task uses five fixed folds in which the rows of one molecule stay together and scores the error of the pooled out-of-fold predictions. The published machine-learning error is therefore a published value that is not protocol-identical: it was obtained under the article's protocol, not on these folds, and it has not been recomputed here.",
+    "Wavelengths measured in different solvents are pooled, as in the article, and the solvent is not given to the candidate; nine molecules occur twice (seven of them with two different wavelengths), and both rows are kept in one fold.",
+    "The TD-DFT comparison is not like for like with the article's Table 1: the pinned file has CAM-B3LYP wavelengths for 117 of the 392 measurements and PBE0 wavelengths for 114, while the article's table uses 99 and 114 molecules chosen with one measurement per molecule. The values recomputed from the file (18.9 and 26.6 nm) therefore differ from the published 16.5 and 26.0 nm.",
+    "392 measurements of one family of chromophores (azo photoswitches); the score says nothing about other chromophores.",
+    "The measured values are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+    "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+    "The fingerprint random-forest seed scores 15.07 nm in 11 s on one thread."
+  ],
+  "evaluator": "evaluator.py",
+  "initial_program": "initial_program.py",
+  "papers": [
+    {
+      "id": "science-chemistry_literature",
+      "title": "Chemistry from the primary literature: molecular property and reactivity prediction: source-based research tasks",
+      "url": "https://doi.org/10.1007/s10822-014-9747-x"
+    }
+  ],
+  "state_of_the_art": {
+    "kind": "published_value",
+    "value": 13.3,
+    "protocol_identical": false,
+    "statement": "Published value, not protocol-identical: the dataset's authors report a mean absolute error of 13.3 nm (RMSE 20.9 nm, R^2 0.90) for a Gaussian process with a Tanimoto kernel on fragprints on this property (repository README). It is the error under the article's own protocol, the mean over 20 random 80/20 train/test splits of the measurements (train_test_split(X, y, test_size=0.2, random_state=i) for i = 0..19 in property_prediction/predict_with_GPR.py of the dataset repository; the article states the 20 random 80/20 splits), not under this task's protocol of five fixed folds grouped by molecule with the error pooled over all out-of-fold predictions. It has not been recomputed on these folds, so a score of this task is compared with it, not ranked against it. Physical reference: for subsets of the molecules the article's Table 1 gives TD-DFT errors of 16.5 +/- 1.6 nm (CAM-B3LYP, 99 molecules) and 26.0 +/- 1.8 nm (PBE0, 114 molecules), and 15.3 +/- 1.4 and 15.5 +/- 1.3 nm for its multioutput Gaussian process on the same subsets; from the pinned file the TD-DFT wavelengths score 18.9 nm (CAM-B3LYP, 117 measurements) and 26.6 nm (PBE0, 114 measurements). No best-known value is recorded; later work may report lower errors.",
+    "sources": [
+      {
+        "title": "Data-driven discovery of molecular photoswitches with multioutput Gaussian processes",
+        "url": "https://doi.org/10.1039/D2SC04306H"
+      },
+      {
+        "title": "The Photoswitch Dataset (repository README)",
+        "url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b"
+      }
+    ],
+    "as_of": "2026-12-12",
+    "references": [
+      {
+        "name": "Gaussian process, Tanimoto kernel, fragprints (dataset authors)",
+        "metric": "mae",
+        "value": 13.3,
+        "unit": "nm",
+        "origin": "published",
+        "protocol_identical": false,
+        "source_url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+        "locator": "README.md, section 'Property Prediction', table for 'predict_with_GPR.py -task e_iso_pi': RMSE 20.9 nm, MAE 13.3 nm, R^2 0.90; property_prediction/predict_with_GPR.py, loop 'for i in range(0, n_trials)' with train_test_split(X, y, test_size=test_set_size, random_state=i), defaults n_trials 20 and test_set_size 0.2",
+        "note": "Same measurements and metric under the article's protocol: the mean test error over 20 random 80/20 splits of the rows (random_state 0 to 19), not this task's five folds grouped by molecule with pooled out-of-fold predictions. Not recomputed here."
+      },
+      {
+        "name": "TD-DFT CAM-B3LYP/6-31G**, as published",
+        "metric": "mae",
+        "value": 16.5,
+        "unit": "nm",
+        "origin": "published",
+        "protocol_identical": false,
+        "source_url": "https://doi.org/10.1039/D2SC04306H",
+        "locator": "Table 1, CAM-B3LYP benchmark (99 molecules), uncorrected: 16.5 +/- 1.6",
+        "note": "A subset of 99 molecules; the article's multioutput Gaussian process scores 15.3 +/- 1.4 on it in leave-one-out validation."
+      },
+      {
+        "name": "TD-DFT PBE0/6-31G**, as published",
+        "metric": "mae",
+        "value": 26.0,
+        "unit": "nm",
+        "origin": "published",
+        "protocol_identical": false,
+        "source_url": "https://doi.org/10.1039/D2SC04306H",
+        "locator": "Table 1, PBE0 benchmark (114 molecules), uncorrected: 26.0 +/- 1.8",
+        "note": "A subset of 114 molecules; the article's multioutput Gaussian process scores 15.5 +/- 1.3 on it."
+      },
+      {
+        "name": "TD-DFT CAM-B3LYP/6-31G**, recomputed from photoswitches.csv",
+        "metric": "mae",
+        "value": 18.95,
+        "unit": "nm",
+        "origin": "recomputed_from_source_data",
+        "protocol_identical": false,
+        "source_url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+        "locator": "dataset/photoswitches.csv, column 'CAM-B3LYP/6-31G** DFT E isomer pi-pi* wavelength in nm' (117 of the 392 measurements); chemlit_property.reference_scores('photoswitch')",
+        "note": "A subset; the evaluator reports the candidate's error on the same 117 measurements. Does not reproduce the published 16.5 nm, which uses 99 molecules."
+      },
+      {
+        "name": "TD-DFT PBE0/6-31G**, recomputed from photoswitches.csv",
+        "metric": "mae",
+        "value": 26.64,
+        "unit": "nm",
+        "origin": "recomputed_from_source_data",
+        "protocol_identical": false,
+        "source_url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+        "locator": "dataset/photoswitches.csv, column 'PBE0 DFT E isomer pi-pi* wavelength in nm' (114 of the 392 measurements); chemlit_property.reference_scores('photoswitch')",
+        "note": "A subset; the evaluator reports the candidate's error on the same 114 measurements. The published value for 114 molecules is 26.0 nm."
+      }
+    ]
+  },
+  "science_relevance": {
+    "status": "supported",
+    "scientific_problem": "Predict at which wavelengths the isomers of a molecular photoswitch absorb light, from the molecule's structure.",
+    "importance_rationale": "Photoswitches are useful when the absorption bands of their isomers are separated and shifted to the red (selective switching, less ultraviolet damage, deeper tissue penetration in photopharmacology); predicting the band positions replaces synthesis or lengthy TD-DFT calculations when candidates are screened.",
+    "papers": [
+      {
+        "title": "Data-driven discovery of molecular photoswitches with multioutput Gaussian processes",
+        "url": "https://doi.org/10.1039/D2SC04306H",
+        "primary_goal": "Curate experimental photophysical data of 405 photoswitches, predict their transition wavelengths with Gaussian processes at an accuracy comparable to TD-DFT, and use the model to find and synthesise new photoswitch motifs.",
+        "evidence_role": "primary_problem",
+        "task_relation": "The task predicts the article's most populated target, the pi-pi* wavelength of the E isomer, on the article's dataset with its metric."
+      }
+    ],
+    "reason": "The cited article's main objective is the prediction the task scores; the local split and the limits of the TD-DFT comparison are stated in the task's limitations.",
+    "reviewed_at": "2026-12-12",
+    "definition": "A task is important to science when it addresses a substantive scientific or real-world problem, and a cited research paper's main objective is to solve that problem or advance understanding of it. The evidence must explain why the problem matters and how the local task represents it. Using a task to evaluate an agent, framework, or general-purpose model, or citing only a benchmark, dataset, or tool, does not establish scientific importance.",
+    "criterion": "primary_research_goal"
+  },
+  "labels": {
+    "scientific_contribution": "method",
+    "artifact": "model",
+    "domain": "natural_science",
+    "area": "chemistry",
+    "data": "real_measurements",
+    "verification": "sampled",
+    "reference": "none",
+    "science_tier": 2,
+    "resources": [
+      "cpu"
+    ],
+    "cost": "not_run",
+    "important_to_science": true
+  }
+}

@@ -294,6 +294,31 @@ class FamilyTest(unittest.TestCase):
         for name, spec in registered.items():
             compile(spec["seed"], name, "exec")
 
+    def test_new_community_tasks_declare_their_evaluators_with_the_collection(self):
+        """catalog/upgrades holds evaluator upgrades of tasks that were catalogued without one. The kaggle-<slug>
+        tasks are new packages: their families are named in their collection of catalog/community.json, with the
+        checks made above for the upgrade entries. The generated packages are compared with that declaration."""
+        (collection,) = [c for c in load("catalog/community.json")["collections"] if c["supplemental_paper"]["id"] == "kaggle-competitions"]
+        tasks = {t["id"]: t for t in collection["tasks"]}
+        evaluators = collection["evaluators"]
+        self.assertEqual(set(evaluators), set(tasks))
+        upgraded = {tid for path in (ROOT / "catalog" / "upgrades").glob("*.json") for tid in json.loads(path.read_text())["tasks"]}
+        self.assertFalse(upgraded & set(tasks))
+        for task_id, spec in evaluators.items():
+            with self.subTest(task=task_id):
+                generated, problem = package(task_id), load(f"suite/{task_id}/problem.json")
+                self.assertEqual(set(spec), {"family", "params", "protocol", "requires", "notes"})
+                self.assertEqual((spec["family"], spec["params"]), (tasks[task_id]["execution"]["native_kind"], tasks[task_id]["execution"]["parameters"]))
+                self.assertEqual((generated["family"], generated["parameters"], generated["protocol"]), (spec["family"], spec["params"], spec["protocol"]))
+                self.assertTrue(spec["notes"])
+                self.assertEqual(problem["notes"][:len(spec["notes"])], spec["notes"])  # the package adds its data summary
+                self.assertLessEqual(set(spec["requires"]), set(problem["requires"]))
+                self.assertTrue(all(item.startswith("file:data/kaggle/") for item in spec["requires"] if item.startswith("file:")))
+                budget = spec["params"]["budget_s"]
+                self.assertIn(f"time_budget_s = {budget}", generated["contract"])
+                limit = budget + kaggle_sandbox.LOAD_LIMIT_S + kaggle_sandbox.GRACE_S + 30
+                self.assertGreaterEqual(generated["timeout"], limit)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,8 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "suite/_lib")]
 from autoresearch_suite import runtime, sandboxed
 
-# Library modules that run candidate code in a child process, and the wrappers that use them.
-SANDBOX = re.compile(r"software_sandbox|chem_sandbox|earth_sandbox|bio_physics_common|finance_sandbox|run_sandboxed|clrs_sandbox|kaggle_sandbox")
+# Library modules that run candidate code in a child process, and the wrappers that use them. chemlit_common and
+# physchem_common wrap chem_sandbox for the modules their evaluators import.
+SANDBOX = re.compile(r"software_sandbox|chem_sandbox|earth_sandbox|bio_physics_common|finance_sandbox|run_sandboxed|clrs_sandbox|kaggle_sandbox"
+                     r"|chemlit_common|physchem_common")
 LIBRARY = ROOT / "suite/_lib/autoresearch_suite"
 SANDBOXED = {path.stem for path in LIBRARY.glob("*.py") if SANDBOX.search(path.read_text())}
 NASH = "science-economics-maximum-nash-welfare"
@@ -102,6 +104,9 @@ class CandidateIsolationTests(unittest.TestCase):
     def test_every_sandboxed_wrapper_loads_the_candidate_unexecuted(self):
         wrappers = [path for path in sorted((ROOT / "suite").glob("*/evaluator.py")) if imported(path.read_text()) & SANDBOXED]
         self.assertGreaterEqual(len(wrappers), 85)
+        covered = {path.parent.name for path in wrappers}
+        added = [name for name in covered if name.startswith(("science-chemlit-", "science-physchem-", "competition-", "kaggle-"))]
+        self.assertEqual(len(added), 16)  # every prediction task of the literature and competition collections
         for path in wrappers:
             text = path.read_text()
             self.assertIn("sandboxed.run(program_path, task", text, path.parent.name)

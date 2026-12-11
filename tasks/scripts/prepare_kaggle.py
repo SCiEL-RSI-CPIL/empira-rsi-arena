@@ -12,9 +12,13 @@ the candidate sandbox denies reading kaggle-raw.
 Preparation needs packages that evaluation does not: pyarrow (nomad, patent), h5py (pcam) and Pillow
 (noisyoffice).
 
-    python3 scripts/prepare_kaggle.py                    # all tasks (2.2 GB of downloads, 1.6 GB of them PCam)
+    python3 scripts/prepare_kaggle.py                    # all tasks (2.8 GB of downloads, 1.6 GB of them PCam)
     python3 scripts/prepare_kaggle.py --only nomad patent
+    python3 scripts/prepare_kaggle.py --only champs lmsys covertype bike   # the kaggle-<slug> community tasks (0.6 GB)
     python3 scripts/prepare_kaggle.py --update-lock      # maintainers: record new hashes
+
+Sources with a role other than 'data' are never fetched here: 'verification' sources were read once for
+recorded checks, 'reference' sources are the pinned leaderboards read by scripts/kaggle_leaderboards.py.
 """
 from __future__ import annotations
 
@@ -31,11 +35,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "suite" / "_lib"))
-from autoresearch_suite import kaggle_data, kaggle_derive, kaggle_derive_images  # noqa: E402
+from autoresearch_suite import kaggle_data, kaggle_derive, kaggle_derive_images, kaggle_derive_tables  # noqa: E402
 
 LOCK = ROOT / "catalog" / "kaggle-data-lock.json"
 DERIVE = {"jigsaw": kaggle_derive.jigsaw, "noisyoffice": kaggle_derive_images.noisyoffice, "pcam": kaggle_derive_images.pcam,
-          "nomad": kaggle_derive.nomad, "openvaccine": kaggle_derive.openvaccine, "patent": kaggle_derive.patent}
+          "nomad": kaggle_derive.nomad, "openvaccine": kaggle_derive.openvaccine, "patent": kaggle_derive.patent,
+          "champs": kaggle_derive_tables.champs, "lmsys": kaggle_derive_tables.lmsys, "covertype": kaggle_derive_tables.covertype,
+          "bike": kaggle_derive_tables.bike}
 # what a derivation imports beyond numpy and pandas (module, distribution)
 NEEDS = {"noisyoffice": [("PIL", "Pillow")], "pcam": [("h5py", "h5py")], "nomad": [("pyarrow", "pyarrow")], "patent": [("pyarrow", "pyarrow")]}
 
