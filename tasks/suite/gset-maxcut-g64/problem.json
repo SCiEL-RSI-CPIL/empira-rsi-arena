@@ -2,13 +2,13 @@
   "id": "gset-maxcut-g64",
   "name": "Max-cut, G-set G64",
   "description": "Partition the 7000 vertices of the G-set graph G64 into two sides so that the total weight of the edges whose endpoints are on different sides is as large as possible (max-cut). The graph is undirected and has 41459 edges, each given once; every edge has weight 1 or -1, and an edge of weight -1 that is cut lowers the total.",
-  "protocol": "recreated",
+  "protocol": "recreated_verified",
   "family": "maxcut",
   "direction": "maximize",
   "contract": "solve(n, edges) -> sequence of n integers, each 0 or 1: the side of every vertex. edges is an int64 array with one row (i, j, w) per edge, vertices numbered from 0. Score: total weight of the edges whose endpoints are on different sides, maximized.",
   "parameters": {
     "instance": "G64",
-    "best_known": null
+    "best_known": 8753
   },
   "requires": [
     "py:numpy",
@@ -16,7 +16,7 @@
   ],
   "timeout": 600,
   "notes": [
-    "The best-known cut was not read for this instance; check the G-set literature before claiming a record.",
+    "Best known cut 8753, not proven optimal (smallest published upper bound 10465). Reported by Zick, Shukla and Marakov 2026; this task's verifier replayed it on this instance file from the solution published by Zick, Shukla and Marakov 2026 (checked 2026-12-12).",
     "G-set file G64 from https://web.stanford.edu/~yyye/yyye/Gset/G64",
     "G-set graph G64: a sparse planar-type graph of the generator's 'union of planar graphs' class (edge count below twice the planar maximum 3n-6; a few high-degree hubs; 7000 vertices, 41459 edges, weights +1 and -1); the weight of a cut is the sum of the weights of edges whose endpoints lie on different sides.",
     "Specialised solvers (breakout local search, simulated bifurcation, GES-PR) are strong on this set.",
@@ -29,7 +29,7 @@
     "domain": "combinatorial_optimisation",
     "data": "public_benchmark",
     "verification": "exact",
-    "reference": "none",
+    "reference": "published_value",
     "resources": [
       "cpu"
     ],
@@ -90,12 +90,22 @@
       "url": "https://arxiv.org/abs/2510.21105",
       "type": "paper",
       "locator": "Khan and Shukla (2025), New Best-Known Max-Cut Solution for the G63 Instance in the G-Set Benchmark: describes the set as random, toroidal and planar graphs with 1 or +-1 weights, and gives the earlier best value for G63."
+    },
+    {
+      "url": "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1941-09.pdf",
+      "type": "paper",
+      "locator": "Ikuta, Imai and Yano (2015), Solving max-cut benchmark by optimization solvers (in Japanese): upper bound 10465 (SDP upper bound quoted in Ikuta, Imai, Yano 2015, Table 1)."
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.30355",
+      "type": "paper",
+      "locator": "Zick, Shukla and Marakov (2026), Cosm: orchestrated collective dynamics give rise to rapid computational search at the solution frontier: cut 8753 in Section 4.4/4.5 and Supplementary Table S5, row Cosm (other rows quote earlier work); cut 8753 in Supplementary Section S5 (hexadecimal solution bitstring), replayed by the record validation."
     }
   ],
   "limitations": [
     "Specialised solvers (breakout local search, simulated bifurcation, GES-PR) are strong on this set.",
     "The data file digest is not pinned until scripts/new_open_problems/prepare_new_data.py has fetched it.",
-    "The task states no record. See VALIDITY.md."
+    "The record was reproduced by this task's verifier from a published solution (or an optimiser run). See VALIDITY.md."
   ],
   "evaluator": "evaluator.py",
   "initial_program": "initial_program.py",
@@ -140,7 +150,7 @@
       {
         "title": "Breakout Local Search for the Max-Cutproblem",
         "url": "https://doi.org/10.1016/j.engappai.2012.09.001",
-        "task_relation": "A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were not read (publisher page blocked).",
+        "task_relation": "A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were read on 2026-12-12 in the author-accepted version (the publisher page was blocked).",
         "primary_goal": "Design a breakout local search heuristic for max-cut and report improved cuts on benchmark graphs.",
         "evidence_role": "primary_problem"
       }

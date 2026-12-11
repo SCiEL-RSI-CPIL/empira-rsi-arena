@@ -123,9 +123,9 @@ def test_papers_and_supplements_are_separate_and_coverage_is_not_readiness(input
     coverage = {row["id"]: row for row in insights["coverage"]}
     assert coverage["runtime_verified"]["total"] == 0
     assert coverage["original"]["total"] == 113
-    assert coverage["recreated"]["total"] == 994
+    assert coverage["recreated"]["total"] == 923
     assert coverage["recorded_contract"]["total"] == 2403
-    assert coverage["recreated_verified"]["total"] == 1296
+    assert coverage["recreated_verified"]["total"] == 1367
     assert "not independently" in coverage["recreated_verified"]["description"]
     assert "editorial inference" in insights["methodology"]["classification_authority"]
     assert "not counts of unique scientific problems" in insights["methodology"]["unit"]

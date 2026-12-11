@@ -114,8 +114,21 @@ ADMET = {
 }
 assert len(ADMET) == 22
 
-# ---- G-set (Helmberg and Rendl; files at web.stanford.edu/~yyye/yyye/Gset/). Best-known cuts were not fetched except
-# ---- the two 2025 reports (G81 14060, G63 27047); the rest stay None until read from a primary table.
+# ---- G-set (Helmberg and Rendl; files at web.stanford.edu/~yyye/yyye/Gset/). Best-known cuts as of 2026-12-12: each value is the cut of a
+# ---- published solution vector, replayed on the Stanford file with arnew.maxcut.cut_value; validation/gset-record-checks.json lists the
+# ---- works read, the upper bounds and the digest of every replayed solution. The first version stored two 2025 reports only (G81 14060 and
+# ---- G63 27047, superseded by 27052). GSET_PROVEN_OPTIMAL: the instances whose cut a cited source proves optimal (not re-run here).
 GSET = [f"G{i}" for i in range(1, 68)] + ["G70", "G72", "G77", "G81"]
-GSET_REPORTED = {"G81": 14060, "G63": 27047}
-assert len(GSET) == 71
+GSET_REPORTED = {
+    "G1": 11624, "G2": 11620, "G3": 11622, "G4": 11646, "G5": 11631, "G6": 2178, "G7": 2006, "G8": 2005,
+    "G9": 2054, "G10": 2000, "G11": 564, "G12": 556, "G13": 582, "G14": 3064, "G15": 3050, "G16": 3052,
+    "G17": 3047, "G18": 992, "G19": 906, "G20": 941, "G21": 931, "G22": 13359, "G23": 13344, "G24": 13337,
+    "G25": 13340, "G26": 13328, "G27": 3341, "G28": 3298, "G29": 3405, "G30": 3413, "G31": 3310, "G32": 1410,
+    "G33": 1382, "G34": 1384, "G35": 7687, "G36": 7680, "G37": 7691, "G38": 7688, "G39": 2408, "G40": 2400,
+    "G41": 2405, "G42": 2481, "G43": 6660, "G44": 6650, "G45": 6654, "G46": 6649, "G47": 6657, "G48": 6000,
+    "G49": 6000, "G50": 5880, "G51": 3848, "G52": 3851, "G53": 3850, "G54": 3852, "G55": 10299, "G56": 4017,
+    "G57": 3494, "G58": 19294, "G59": 6088, "G60": 14190, "G61": 5799, "G62": 4872, "G63": 27052, "G64": 8753,
+    "G65": 5562, "G66": 6364, "G67": 6950, "G70": 9595, "G72": 7008, "G77": 9940, "G81": 14060,
+}
+GSET_PROVEN_OPTIMAL = {"G11", "G12", "G13", "G32", "G33", "G34", "G48", "G49", "G50", "G57", "G62", "G65", "G66", "G67", "G72", "G77", "G81"}
+assert len(GSET) == 71 and set(GSET_REPORTED) == set(GSET) and len(GSET_PROVEN_OPTIMAL) == 17 and GSET_PROVEN_OPTIMAL <= set(GSET)

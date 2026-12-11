@@ -240,11 +240,11 @@
     },
     {
       "path": "catalog/tasks.json",
-      "sha256": "0d871a7fbaf2d2ff093988ff72f7ebc6a739b6f7433327dbde78a5e01160c952",
+      "sha256": "f41105b29ee1fd7fab10d4fc3a85f5078cbe3dcbc0e5fc2cf289ec515ce67d66",
       "source_path": "catalog/tasks.json",
       "source_sha256": "448c918105cdf434369ef9eb08218d209c8f5325f6b85e7a184dce9852f75b68",
       "origin": "adapted",
-      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); statement corrected: 1 reference value out of date; 1 reference value out of date (shared limitation sentence); 2 enforced limit of 1000 pairs not stated; 3 wrong lower bound for f(4); 4a solved instance: optimum 7372; 4b solved instance: optimum 28; 4c solved instance: optimum 143; 4d solved instance: optimum 64; 4e solved instance: optimum 121; 5a number of chains; 5b number of numerically solved instances; 5c FTSE tabu-search value; 5e authors of the cited paper; 5f Füredi's lower bound; 5g block order in the contract; 5h authors of arXiv:2603.07088; extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; contracts and limitations of the 18 finance and economics packages state the sandbox; statements, labels or lock text corrected in the evaluator audit of 2026-11-24; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json)"
+      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); statement corrected: 1 reference value out of date; 1 reference value out of date (shared limitation sentence); 2 enforced limit of 1000 pairs not stated; 3 wrong lower bound for f(4); 4a solved instance: optimum 7372; 4b solved instance: optimum 28; 4c solved instance: optimum 143; 4d solved instance: optimum 64; 4e solved instance: optimum 121; 5a number of chains; 5b number of numerically solved instances; 5c FTSE tabu-search value; 5e authors of the cited paper; 5f Füredi's lower bound; 5g block order in the contract; 5h authors of arXiv:2603.07088; extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; contracts and limitations of the 18 finance and economics packages state the sandbox; statements, labels or lock text corrected in the evaluator audit of 2026-11-24; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json); best-known cuts of the 71 G-set packages recorded on 2026-12-12 (validation/gset-record-checks.json)"
     },
     {
       "path": "context/LABELS.txt",
@@ -1038,11 +1038,11 @@
     },
     {
       "path": "suite/index.json",
-      "sha256": "a2b3d6fbd4097bc04d73a865718eba7e24d43ef2e94530c8d4c76db482ba9c7e",
+      "sha256": "29544d17292efd2ae903c6d063527564808ade5da2c3040c6ae76a075418ce3a",
       "source_path": "suite/index.json",
       "source_sha256": "8995a1f90274a948139d7bf18ce568925395512d7eecc05ec7fb03b9c50a9d48",
       "origin": "adapted",
-      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); statement corrected: 4a solved instance: optimum 7372; 4b solved instance: optimum 28; 4c solved instance: optimum 143; 4d solved instance: optimum 64; 4e solved instance: optimum 121; extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; statements, labels or lock text corrected in the evaluator audit of 2026-11-24; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json)"
+      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); statement corrected: 4a solved instance: optimum 7372; 4b solved instance: optimum 28; 4c solved instance: optimum 143; 4d solved instance: optimum 64; 4e solved instance: optimum 121; extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; statements, labels or lock text corrected in the evaluator audit of 2026-11-24; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json); best-known cuts of the 71 G-set packages recorded on 2026-12-12 (validation/gset-record-checks.json)"
     },
     {
       "path": "suite/mcts-ahd-asp-constructive/README.txt",
@@ -15268,9 +15268,9 @@
     },
     {
       "path": "tests/test_audit_open_problems.py",
-      "sha256": "bb610833ed732cd9398f5f323ed650fa816720be219af5cbf75ac1ad7ce2444e",
+      "sha256": "b2f9fd90c2c01b762b5f11c54b67b5b631c8a77d2aac9404f514b7c260da02a3",
       "origin": "written for this addition",
-      "note": "regression tests of the evaluator audit of 2026-11-24"
+      "note": "regression tests of the evaluator audit of 2026-11-24; test of the G-set records added on 2026-12-12"
     },
     {
       "path": "tests/test_audit_prize_a.py",

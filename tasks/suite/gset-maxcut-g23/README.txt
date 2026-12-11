@@ -29,13 +29,13 @@ Papers whose main objective is this problem (the evidence for `important_to_scie
 - [An Application of Combinatorial Optimization to Statistical Physics and Circuit Layout Design](https://doi.org/10.1287/opre.36.3.493): Reduce spin-glass ground states and via minimisation in circuit layout to max-cut and solve the resulting instances with a cutting-plane algorithm. States why max-cut matters (spin-glass ground states, layout); the task scores the max-cut weight of the G-set graph G23, with a heuristic instead of a cutting-plane method.
 - [Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming](https://doi.org/10.1145/227683.227684): Give a randomised approximation algorithm for max-cut based on a semidefinite programming relaxation. Introduces the semidefinite relaxation that bounds and approximates the quantity the task maximises; the task has no guarantee requirement.
 - [Rank-Two Relaxation Heuristics for MAX-CUT and Other Binary Quadratic Programs](https://doi.org/10.1137/S1052623400382467): Develop fast rank-two relaxation heuristics for large max-cut instances and compare them with semidefinite programming codes. A heuristic for large max-cut graphs of the kind the task poses; the task asks for a better cut on one fixed graph. The paper's use of the G-set files was not read.
-- [Breakout Local Search for the Max-Cutproblem](https://doi.org/10.1016/j.engappai.2012.09.001): Design a breakout local search heuristic for max-cut and report improved cuts on benchmark graphs. A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were not read (publisher page blocked).
+- [Breakout Local Search for the Max-Cutproblem](https://doi.org/10.1016/j.engappai.2012.09.001): Design a breakout local search heuristic for max-cut and report improved cuts on benchmark graphs. A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were read on 2026-12-12 in the author-accepted version (the publisher page was blocked).
 
 ## Record
 
-The best-known cut was not read for this instance; check the G-set literature before claiming a record.
+Best known cut 13344, not proven optimal (no published upper bound was found for this graph). Reported by Benlic and Hao 2013 and Ma and Hao 2017; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12).
 
-**Record validation:** no record claimed. no best-known cut stored for this instance.
+**Record validation:** reproduced. published solution of Ma and Hao 2017 evaluated by our verifier = 13344; 4 of the works read on 2026-12-12 state 13344, 2 of them as their own result or solution; not proven optimal: no upper bound for this graph was found in a source read. Note: Benlic and Hao 2013 list 13354 as the best value before their paper (Table 2, column f_prev); no source read gives a solution or an origin for it, and Ma and Hao 2017 and the later tables read list 13344 as the best known value, so 13354 is kept in the receipt and not taken. Two different graphs are called G23 in the literature (see the limitations); the replay is on the Stanford file.
 
 ## Data and requirements
 
@@ -47,6 +47,7 @@ Requires: `py:numpy`, `file:data/arnew/gset/G23`. Run `python3 scripts/new_open_
 
 - Specialised solvers (breakout local search, simulated bifurcation, GES-PR) are strong on this set.
 - The data file digest is not pinned until scripts/new_open_problems/prepare_new_data.py has fetched it.
+- Two different graphs are called G23 in the literature: the copy in the code repository of Goudet, Goeffon and Hao 2024 has the same 2000 vertices and 19990 edges as the Stanford file used here but shares only 181 edges with it, and Garvardt et al. 2024 left G23 out because the published solutions did not reproduce on their copy. The record 13344 is the cut of the solution of Ma and Hao 2017 on the Stanford file; check which graph a published G23 value belongs to before comparing with it.
 - A record is the best published value that could be confirmed (see "Record validation" above and VALIDITY.md), not a proof that nothing better exists; read the source again before claiming an improvement.
 
 ## Run

@@ -2,13 +2,13 @@
   "id": "gset-maxcut-g65",
   "name": "Max-cut, G-set G65",
   "description": "Partition the 8000 vertices of the G-set graph G65 into two sides so that the total weight of the edges whose endpoints are on different sides is as large as possible (max-cut). The graph is undirected and has 16000 edges, each given once; every edge has weight 1 or -1, and an edge of weight -1 that is cut lowers the total.",
-  "protocol": "recreated",
+  "protocol": "recreated_verified",
   "family": "maxcut",
   "direction": "maximize",
   "contract": "solve(n, edges) -> sequence of n integers, each 0 or 1: the side of every vertex. edges is an int64 array with one row (i, j, w) per edge, vertices numbered from 0. Score: total weight of the edges whose endpoints are on different sides, maximized.",
   "parameters": {
     "instance": "G65",
-    "best_known": null
+    "best_known": 5562
   },
   "requires": [
     "py:numpy",
@@ -16,7 +16,7 @@
   ],
   "timeout": 600,
   "notes": [
-    "The best-known cut was not read for this instance; check the G-set literature before claiming a record.",
+    "Best known cut 5562, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound) and the upper bound of Glass and Feder 2026; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Ikuta, Imai and Yano 2015, Shylo, Glover and Sergienko 2015, Garvardt et al. 2024, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Goudet, Goeffon and Hao 2024 and Glass and Feder 2026 (checked 2026-12-12).",
     "G-set file G65 from https://web.stanford.edu/~yyye/yyye/Gset/G65",
     "G-set graph G65: a two-dimensional toroidal grid graph (4-regular, 8000 vertices, 16000 edges, weights +1 and -1); the weight of a cut is the sum of the weights of edges whose endpoints lie on different sides.",
     "Specialised solvers (breakout local search, simulated bifurcation, GES-PR) are strong on this set.",
@@ -29,7 +29,7 @@
     "domain": "combinatorial_optimisation",
     "data": "public_benchmark",
     "verification": "exact",
-    "reference": "none",
+    "reference": "published_value",
     "resources": [
       "cpu"
     ],
@@ -90,12 +90,47 @@
       "url": "https://arxiv.org/abs/2510.21105",
       "type": "paper",
       "locator": "Khan and Shukla (2025), New Best-Known Max-Cut Solution for the G63 Instance in the G-Set Benchmark: describes the set as random, toroidal and planar graphs with 1 or +-1 weights, and gives the earlier best value for G63."
+    },
+    {
+      "url": "https://doi.org/10.1007/s10559-015-9692-2",
+      "type": "paper",
+      "locator": "Shylo, Glover and Sergienko (2015), Teams of global equilibrium search algorithms for solving the weighted maximum cut problem in parallel: cut 5562 in Table 3, column GESPR."
+    },
+    {
+      "url": "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1941-09.pdf",
+      "type": "paper",
+      "locator": "Ikuta, Imai and Yano (2015), Solving max-cut benchmark by optimization solvers (in Japanese): cut 5562 in Table 1 (p. 54), column 'CPLEX lower bound' = value of the best solution CPLEX 12.6 found; 'CPLEX upper bound' and 'SDP upper bound' alongside; 'best published' is the literature value the authors list; optimality in Table 1(c): CPLEX 12.6 lower bound = upper bound = 5562 (the paper states that equal bounds mean an optimal solution was obtained)."
+    },
+    {
+      "url": "https://arxiv.org/abs/2409.13380",
+      "type": "paper",
+      "locator": "Garvardt et al. (2024), Parameterized Local Search for Max c-Cut: cut 5562 in Table 3 (c = 2): column MOH = value of the published Ma-Hao vector as recomputed by the authors, LS and ILP = their own improved solutions (blank if none), UB = better upper bound of two 30-minute Gurobi 9.5 ILP runs."
+    },
+    {
+      "url": "https://doi.org/10.1016/j.cor.2024.106684",
+      "type": "paper",
+      "locator": "Goudet, Goeffon and Hao (2024), A large population island framework for the unconstrained binary quadratic problem: cut 5562 in Table 2, column LPI Best (column BKS: best known score the authors list); cut 5562 in Table 3, column LPI (best score including calibration runs; column BKS: best known before the paper); cut 5562 in code repository, best_solutions/solution_ubqp_G65_score_-*.csv, replayed by the record validation."
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.28478",
+      "type": "paper",
+      "locator": "Glass and Feder (2026), Maximum Cut Algorithms and Upper Bounds for Planar and Toroidal Graphs: cut 5562 in Table 1, column 'Our Result' (columns 'Known Result' and 'Upper Bound' alongside); cut 5562 in code repository, sols/gset_65_maxcut_groups_hex.txt, replayed by the record validation; optimality in Table 1: upper bound 5562 equals the cut."
+    },
+    {
+      "url": "https://github.com/GoudetOlivier/LPI_UBQP/blob/038ea23e3ec2746b81f51fe3b1a18f2cb7e5d59d/best_solutions/solution_ubqp_G65_score_-5562.csv",
+      "type": "repository",
+      "locator": "Goudet, Goeffon and Hao (2024), published solution: cut 5562 when replayed by the record validation."
+    },
+    {
+      "url": "https://github.com/mrkgs/MaxCutPlanarAndToroidal/blob/4c31b20432abf799bcbee721012d3dd1dc27745e/sols/gset_65_maxcut_groups_hex.txt",
+      "type": "repository",
+      "locator": "Glass and Feder (2026), published solution: cut 5562 when replayed by the record validation."
     }
   ],
   "limitations": [
     "Specialised solvers (breakout local search, simulated bifurcation, GES-PR) are strong on this set.",
     "The data file digest is not pinned until scripts/new_open_problems/prepare_new_data.py has fetched it.",
-    "The task states no record. See VALIDITY.md."
+    "The record was reproduced by this task's verifier from a published solution (or an optimiser run). See VALIDITY.md."
   ],
   "evaluator": "evaluator.py",
   "initial_program": "initial_program.py",
@@ -140,7 +175,7 @@
       {
         "title": "Breakout Local Search for the Max-Cutproblem",
         "url": "https://doi.org/10.1016/j.engappai.2012.09.001",
-        "task_relation": "A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were not read (publisher page blocked).",
+        "task_relation": "A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were read on 2026-12-12 in the author-accepted version (the publisher page was blocked).",
         "primary_goal": "Design a breakout local search heuristic for max-cut and report improved cuts on benchmark graphs.",
         "evidence_role": "primary_problem"
       }

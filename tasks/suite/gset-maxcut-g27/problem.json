@@ -2,13 +2,13 @@
   "id": "gset-maxcut-g27",
   "name": "Max-cut, G-set G27",
   "description": "Partition the 2000 vertices of the G-set graph G27 into two sides so that the total weight of the edges whose endpoints are on different sides is as large as possible (max-cut). The graph is undirected and has 19990 edges, each given once; every edge has weight 1 or -1, and an edge of weight -1 that is cut lowers the total.",
-  "protocol": "recreated",
+  "protocol": "recreated_verified",
   "family": "maxcut",
   "direction": "maximize",
   "contract": "solve(n, edges) -> sequence of n integers, each 0 or 1: the side of every vertex. edges is an int64 array with one row (i, j, w) per edge, vertices numbered from 0. Score: total weight of the edges whose endpoints are on different sides, maximized.",
   "parameters": {
     "instance": "G27",
-    "best_known": null
+    "best_known": 3341
   },
   "requires": [
     "py:numpy",
@@ -16,7 +16,7 @@
   ],
   "timeout": 600,
   "notes": [
-    "The best-known cut was not read for this instance; check the G-set literature before claiming a record.",
+    "Best known cut 3341, not proven optimal (smallest published upper bound 4141). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12).",
     "G-set file G27 from https://web.stanford.edu/~yyye/yyye/Gset/G27",
     "G-set graph G27: a sparse random graph of density 1 percent (2000 vertices, 19990 edges, weights +1 and -1, average degree 20.0); the weight of a cut is the sum of the weights of edges whose endpoints lie on different sides.",
     "Specialised solvers (breakout local search, simulated bifurcation, GES-PR) are strong on this set.",
@@ -29,7 +29,7 @@
     "domain": "combinatorial_optimisation",
     "data": "public_benchmark",
     "verification": "exact",
-    "reference": "none",
+    "reference": "published_value",
     "resources": [
       "cpu"
     ],
@@ -79,7 +79,7 @@
     {
       "url": "https://doi.org/10.1016/j.engappai.2012.09.001",
       "type": "paper",
-      "locator": "Breakout Local Search for the Max-Cutproblem"
+      "locator": "Breakout Local Search for the Max-Cutproblem; cut 3341 in Table 2, column f_best (column f_prev: best value in the literature before the paper); cut 3341 in result page https://leria-info.univ-angers.fr/~jinkao.hao/BLS_max_cut.html (states 3341) and solution file BLS-MaxCut/G27.out, replayed by the record validation"
     },
     {
       "url": "https://doi.org/10.1137/s1052623497328987",
@@ -90,12 +90,37 @@
       "url": "https://arxiv.org/abs/2510.21105",
       "type": "paper",
       "locator": "Khan and Shukla (2025), New Best-Known Max-Cut Solution for the G63 Instance in the G-Set Benchmark: describes the set as random, toroidal and planar graphs with 1 or +-1 weights, and gives the earlier best value for G63."
+    },
+    {
+      "url": "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1941-09.pdf",
+      "type": "paper",
+      "locator": "Ikuta, Imai and Yano (2015), Solving max-cut benchmark by optimization solvers (in Japanese): upper bound 4141 (SDP upper bound quoted in Ikuta, Imai, Yano 2015, Table 1)."
+    },
+    {
+      "url": "https://doi.org/10.1007/s10479-016-2234-0",
+      "type": "paper",
+      "locator": "Ma and Hao (2017), A multiple search operator heuristic for the max-k-cut problem: cut 3341 in arXiv:1510.09156v1, Table 5, column MOH (the column f_pre is the best value the authors found in the earlier literature); cut 3341 in result archive MOHResults.zip, file results-for-mkc/results-gset-m2c.rlt, row '27' (value and solution vector), replayed by the record validation."
+    },
+    {
+      "url": "https://doi.org/10.1016/j.cor.2024.106684",
+      "type": "paper",
+      "locator": "Goudet, Goeffon and Hao (2024), A large population island framework for the unconstrained binary quadratic problem: cut 3341 in Table 2, column LPI Best (column BKS: best known score the authors list)."
+    },
+    {
+      "url": "https://leria-info.univ-angers.fr/~jinkao.hao/maxkcut/MOHResults.zip",
+      "type": "archive",
+      "locator": "Ma and Hao (2017), published solution (results-for-mkc/results-gset-m2c.rlt; archive SHA-256 bef088dfe267d9a7cc96294a107291459f99f73450194c03d277e0bc5fd5de32): cut 3341 when replayed by the record validation."
+    },
+    {
+      "url": "https://leria-info.univ-angers.fr/~jinkao.hao/BLS-MaxCut/G27.out",
+      "type": "archive",
+      "locator": "Benlic and Hao (2013), published solution (linked from https://leria-info.univ-angers.fr/~jinkao.hao/BLS_max_cut.html, which states 3341): cut 3341 when replayed by the record validation."
     }
   ],
   "limitations": [
     "Specialised solvers (breakout local search, simulated bifurcation, GES-PR) are strong on this set.",
     "The data file digest is not pinned until scripts/new_open_problems/prepare_new_data.py has fetched it.",
-    "The task states no record. See VALIDITY.md."
+    "The record was reproduced by this task's verifier from a published solution (or an optimiser run). See VALIDITY.md."
   ],
   "evaluator": "evaluator.py",
   "initial_program": "initial_program.py",
@@ -140,7 +165,7 @@
       {
         "title": "Breakout Local Search for the Max-Cutproblem",
         "url": "https://doi.org/10.1016/j.engappai.2012.09.001",
-        "task_relation": "A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were not read (publisher page blocked).",
+        "task_relation": "A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were read on 2026-12-12 in the author-accepted version (the publisher page was blocked).",
         "primary_goal": "Design a breakout local search heuristic for max-cut and report improved cuts on benchmark graphs.",
         "evidence_role": "primary_problem"
       }

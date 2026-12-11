@@ -29,13 +29,13 @@ Papers whose main objective is this problem (the evidence for `important_to_scie
 - [An Application of Combinatorial Optimization to Statistical Physics and Circuit Layout Design](https://doi.org/10.1287/opre.36.3.493): Reduce spin-glass ground states and via minimisation in circuit layout to max-cut and solve the resulting instances with a cutting-plane algorithm. States why max-cut matters (spin-glass ground states, layout); the task scores the max-cut weight of the G-set graph G10, with a heuristic instead of a cutting-plane method.
 - [Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming](https://doi.org/10.1145/227683.227684): Give a randomised approximation algorithm for max-cut based on a semidefinite programming relaxation. Introduces the semidefinite relaxation that bounds and approximates the quantity the task maximises; the task has no guarantee requirement.
 - [Rank-Two Relaxation Heuristics for MAX-CUT and Other Binary Quadratic Programs](https://doi.org/10.1137/S1052623400382467): Develop fast rank-two relaxation heuristics for large max-cut instances and compare them with semidefinite programming codes. A heuristic for large max-cut graphs of the kind the task poses; the task asks for a better cut on one fixed graph. The paper's use of the G-set files was not read.
-- [Breakout Local Search for the Max-Cutproblem](https://doi.org/10.1016/j.engappai.2012.09.001): Design a breakout local search heuristic for max-cut and report improved cuts on benchmark graphs. A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were not read (publisher page blocked).
+- [Breakout Local Search for the Max-Cutproblem](https://doi.org/10.1016/j.engappai.2012.09.001): Design a breakout local search heuristic for max-cut and report improved cuts on benchmark graphs. A heuristic whose main objective is the cut weight the task scores on G-set graphs. The title is as Crossref spells it; its tables were read on 2026-12-12 in the author-accepted version (the publisher page was blocked).
 
 ## Record
 
-The best-known cut was not read for this instance; check the G-set literature before claiming a record.
+Best known cut 2000, not proven optimal (smallest published upper bound 6315). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12).
 
-**Record validation:** no record claimed. no best-known cut stored for this instance.
+**Record validation:** reproduced. published solution of Ma and Hao 2017 evaluated by our verifier = 2000; 7 of the works read on 2026-12-12 state 2000, 4 of them as their own result or solution; not proven optimal: the smallest upper bound in a source read is 6315 (Gurobi 9.5 ILP upper bound (two 30-minute runs), Garvardt et al. 2024, Table 3 (c = 2)).
 
 ## Data and requirements
 

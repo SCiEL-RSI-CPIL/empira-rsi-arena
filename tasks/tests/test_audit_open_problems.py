@@ -4,6 +4,7 @@ from __future__ import annotations
 import ast
 import contextlib
 import gzip
+import hashlib
 import importlib.util
 import io
 import itertools
@@ -11,6 +12,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -331,6 +333,50 @@ class RegistryAndPackages(unittest.TestCase):
             parameters = evaluator_parameters(task)
             metric, best, _ = registry_misc.ADMET[parameters["name"]]
             self.assertEqual((parameters["metric"], parameters["best_known"]), (metric, best), task)
+
+    def test_max_cut_records(self):
+        """A G-set package states the cut that a published solution gives on its instance file (validation/gset-record-checks.json)."""
+        receipt = json.loads((ROOT / "validation/gset-record-checks.json").read_text(encoding="utf-8"))
+        records, tasks = receipt["records"], packages("gset-maxcut-")
+        self.assertEqual((set(records), len(tasks)), (set(tasks), 71))
+        verifier = hashlib.sha256((ROOT / "suite/_lib/arnew/maxcut.py").read_bytes()).hexdigest()
+        self.assertEqual(receipt["verifier_sha256"]["suite/_lib/arnew/maxcut.py"], verifier)  # the replays were scored by this file
+        text = json.dumps(receipt)
+        self.assertNotIn("/home/", text)
+        self.assertIsNone(re.search(r"[01]{200,}|[0-9a-f]{200,}", text))  # digests only: the solutions are not redistributed
+        optimal = set()
+        for task in tasks:
+            record, parameters = records[task], evaluator_parameters(task)
+            best = parameters["best_known"]
+            self.assertIs(type(best), int, task)
+            self.assertEqual((parameters["instance"], best), (record["instance"], record["best_known"]), task)
+            self.assertEqual(registry_misc.GSET_REPORTED[record["instance"]], best, task)
+            self.assertEqual(max(replay["cut"] for replay in record["replays"]), best, task)
+            self.assertTrue(all(re.fullmatch(r"[0-9a-f]{64}", replay["sha256"]) and replay["published_at"]
+                                for replay in record["replays"]), task)
+            problem = json.loads((ROOT / "suite" / task / "problem.json").read_text(encoding="utf-8"))
+            declared = json.loads((ROOT / "suite" / task / "task.json").read_text(encoding="utf-8"))
+            self.assertEqual((problem["parameters"], declared["execution"]["parameters"]), (parameters, parameters), task)
+            self.assertEqual((problem["labels"]["reference"], problem["protocol"]), ("published_value", "recreated_verified"), task)
+            validation = declared["validation"]
+            self.assertEqual((validation["record_level"], validation["upstream_reproduction"], validation["unsure"]),
+                             ("record_reproduced", True, False), task)
+            checked = validation["record_validation"]
+            self.assertEqual((checked["record"], checked["sources"][0]), (best, "validation/gset-record-checks.json"), task)
+            for evidence in record["optimality_evidence"]:
+                self.assertTrue(any(evidence in check for check in checked["checks"]), task)
+            readme = (ROOT / "suite" / task / "README.txt").read_text(encoding="utf-8")
+            self.assertIn(problem["notes"][0] + "\n\n**Record validation:** reproduced. " + checked["checks"][0], readme, task)
+            if record["kind"] == "optimum":
+                optimal.add(record["instance"])
+                self.assertEqual(record["upper_bound"], best, task)
+                self.assertIn("cannot be improved", problem["notes"][0], task)
+            else:
+                self.assertEqual(record["kind"], "best_known", task)
+                self.assertIn("not proven optimal", problem["notes"][0], task)
+                self.assertTrue(record["upper_bound"] is None or record["upper_bound"] > best, task)
+        self.assertEqual(optimal, registry_misc.GSET_PROVEN_OPTIMAL)
+        self.assertEqual((len(optimal), set(registry_misc.GSET_REPORTED)), (17, set(registry_misc.GSET)))
 
     def test_seeds_that_matched_the_record_were_replaced(self):
         for task in ("epfl-alu-control-unit-depth", "epfl-barrel-shifter-size", "epfl-barrel-shifter-depth", "epfl-decoder-depth"):

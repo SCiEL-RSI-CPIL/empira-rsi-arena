@@ -66,7 +66,22 @@ class OpenProblemSeedTests(unittest.TestCase):
             self.assertFalse(row["result"]["beats_best_known"], row["id"])
             worse = row["score"] > best if problem["direction"] == "minimize" else row["score"] < best
             self.assertTrue(worse, f"{row['id']}: seed {row['score']} against record {best}")
-        self.assertGreaterEqual(compared, 990)
+        self.assertGreaterEqual(compared, 1060)
+
+    def test_max_cut_seeds_ran_on_the_replayed_instance_files_and_stay_below_the_record(self):
+        """The G-set records are cuts of published solutions on one instance file; the seeds ran on the same file."""
+        records = load("validation/gset-record-checks.json")["records"]
+        rows = [row for row in self.rows.values() if row["family"] == "maxcut"]
+        self.assertEqual({row["id"] for row in rows}, set(records))
+        self.assertEqual(len(rows), 71)
+        for row in rows:
+            record = records[row["id"]]
+            self.assertEqual((row["status"], row["valid"], row["protocol"]), ("ok", True, "recreated_verified"), row["id"])
+            self.assertEqual(row["prepared_data_sha256"],
+                             {f"data/arnew/gset/{record['instance']}": record["instance_sha256"]}, row["id"])
+            self.assertEqual(row["result"]["best_known"], record["best_known"], row["id"])
+            self.assertIs(row["result"]["beats_best_known"], False, row["id"])
+            self.assertLess(row["score"], record["best_known"], row["id"])
 
     def test_wall_clock_seeds_are_flagged(self):
         for row in self.rows.values():

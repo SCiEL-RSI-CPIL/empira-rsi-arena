@@ -40,17 +40,17 @@ Our contribution is turning research problems into task packages with a shared e
 | Reused from upstream implementations | 113 | 4.70% |
 | **Total** | **2,403** | **100.00%** |
 
-Evaluator definitions cover **100%** of the catalog. **1,296** adapted definitions are recorded as verified reconstructions. Recorded numeric seed baselines are available for **2,021 packages (84.10%)**; **1,493 (62.13%)** carry a published or best-known numeric reference: 1,225 are the record of an instance-level package in its maintained public table, 168 the proven optimum or best-known value stated in the task's catalog record, and 100 a value published for the task's exact parameters; **147 (6.12%)** have no numeric reference yet.
+Evaluator definitions cover **100%** of the catalog. **1,367** adapted definitions are recorded as verified reconstructions. Recorded numeric seed baselines are available for **2,021 packages (84.10%)**; **1,563 (65.04%)** carry a published or best-known numeric reference: 1,295 are the record of an instance-level package (its maintained public table or, for the 71 G-set graphs, the best cut in the literature, replayed from a published solution), 168 the proven optimum or best-known value stated in the task's catalog record, and 100 a value published for the task's exact parameters; **147 (6.12%)** have no numeric reference yet.
 
 | Task source | Task packages | Seed executed and scored | Published or best-known value |
 | --- | ---: | ---: | ---: |
 | Scientific literature | 189 | 174 | 52 |
 | RSI paper evals and benchmarks | 616 | 516 | 73 |
-| Public leaderboards | 1,301 | 1,060 | 1,225 |
+| Public leaderboards | 1,301 | 1,060 | 1,295 |
 | Prize problems | 203 | 203 | 143 |
 | Competitions | 1 | 1 | 0 |
 | SCiEL | 93 | 67 | 0 |
-| **Total** | **2,403** | **2,021** | **1,493** |
+| **Total** | **2,403** | **2,021** | **1,563** |
 
 A task's source is the first group its paper identifiers match: instance-level open problems (public leaderboards), the SCiEL examples, the prize problem bank, the scientific source collections, then the papers of the research corpus; a task outside all of them is a competition. A seed score is one recorded execution of the starting program by the task's own evaluator ([receipts](tasks/validation)); the 241 instance-level packages still without one need a compute job (MIPLIB, Matbench, TDC ADMET and two EPFL circuits).
 

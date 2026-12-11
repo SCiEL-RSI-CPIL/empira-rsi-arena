@@ -56,7 +56,7 @@ def test_every_stated_record_is_an_anchor_in_the_task_score(snapshot, record_pac
         assert anchor["source"]["locator"] == RECORD_LOCATOR
         assert anchor["record"]["maintained_as"] == RECORD_FAMILIES[problem["family"]]
         assert anchor["current_sota"] == "not_assessed" and anchor["automatic_comparison"] is False
-    assert stated == 1019
+    assert stated == 1089
     assert snapshot["summary"]["tasks_with_best_known_record"] == sum(bool(rows) for rows in found.values())
     assert set(task_id for task_id, rows in found.items() if rows) <= set(record_packages)
     assert len(record_packages) == 1301 and found["dga2d-maximum-cut"] == []
@@ -74,10 +74,44 @@ def test_instances_without_a_readable_record_have_no_anchor(snapshot, record_pac
     found = anchors(snapshot)
     rows = {row["task_id"]: row for row in snapshot["tasks"]}
     unread = [task_id for task_id, problem in record_packages.items() if problem["parameters"].get("best_known") is None]
-    assert len(unread) == 76
+    assert len(unread) == 6 and {record_packages[task_id]["family"] for task_id in unread} == {"miplib"}
     for task_id in unread:
         assert found[task_id] == []
         assert any("no best-known value" in note for note in rows[task_id]["evaluation"]["notes"])
+
+
+def test_max_cut_records_are_the_replayed_cuts_of_the_receipt(snapshot, record_packages):
+    """Every G-set package states the cut that a published solution gives on its instance file."""
+    receipt = json.loads((SUITE.parent / "validation" / "gset-record-checks.json").read_text(encoding="utf-8"))
+    records = receipt["records"]
+    found = anchors(snapshot)
+    packages = {task_id: problem for task_id, problem in record_packages.items() if task_id.startswith("gset-maxcut-")}
+    assert set(packages) == set(records) and len(records) == 71
+    optimal = set()
+    for task_id, problem in packages.items():
+        record, best = records[task_id], problem["parameters"]["best_known"]
+        assert type(best) is int and best == record["best_known"] and problem["parameters"]["instance"] == record["instance"]
+        (anchor,) = found[task_id]
+        assert anchor["value"] == best and anchor["record"]["package_note"] == problem["notes"][0]
+        assert f"Best known cut {best}, " in problem["notes"][0] and "replayed" in problem["notes"][0]
+        replayed = [replay for replay in record["replays"] if replay["cut"] == best]
+        assert replayed and max(replay["cut"] for replay in record["replays"]) == best
+        for replay in replayed:
+            assert len(replay["sha256"]) == 64 and set(replay["sha256"]) <= set("0123456789abcdef")
+            assert replay["sha256_of"] in receipt["digest_kinds"] and replay["published_at"]
+        assert record["kind"] in ("optimum", "best_known")
+        if record["kind"] == "optimum":
+            optimal.add(task_id)
+            assert record["upper_bound"] == best and record["optimality_evidence"]
+            assert "proven optimal according to" in problem["notes"][0] and "cannot be improved" in problem["notes"][0]
+        else:
+            assert "not proven optimal" in problem["notes"][0] and not record["optimality_evidence"]
+            assert record["upper_bound"] is None or record["upper_bound"] > best
+    assert len(optimal) == 17 == receipt["summary"]["optimum"]
+    assert {"gset-maxcut-g72", "gset-maxcut-g77", "gset-maxcut-g81"} <= optimal and "gset-maxcut-g63" not in optimal
+    assert packages["gset-maxcut-g63"]["parameters"]["best_known"] == 27052
+    assert packages["gset-maxcut-g23"]["parameters"]["best_known"] == 13344
+    assert any("Two different graphs are called G23" in note for note in packages["gset-maxcut-g23"]["limitations"])
 
 
 def test_miplib_record_needs_the_recorded_objective_sense(snapshot, record_packages):

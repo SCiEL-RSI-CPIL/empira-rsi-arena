@@ -19630,7 +19630,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19648,7 +19648,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G1"
@@ -19666,7 +19666,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19684,7 +19684,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G10"
@@ -19702,7 +19702,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19720,7 +19720,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G11"
@@ -19738,7 +19738,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19756,7 +19756,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G12"
@@ -19774,7 +19774,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19792,7 +19792,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G13"
@@ -19810,7 +19810,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19828,7 +19828,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G14"
@@ -19846,7 +19846,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19864,7 +19864,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G15"
@@ -19882,7 +19882,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19900,7 +19900,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G16"
@@ -19918,7 +19918,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19936,7 +19936,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G17"
@@ -19954,7 +19954,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -19972,7 +19972,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G18"
@@ -19990,7 +19990,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20008,7 +20008,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G19"
@@ -20026,7 +20026,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20044,7 +20044,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G2"
@@ -20062,7 +20062,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20080,7 +20080,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G20"
@@ -20098,7 +20098,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20116,7 +20116,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G21"
@@ -20134,7 +20134,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20152,7 +20152,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G22"
@@ -20170,7 +20170,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20188,7 +20188,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G23"
@@ -20206,7 +20206,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20224,7 +20224,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G24"
@@ -20242,7 +20242,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20260,7 +20260,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G25"
@@ -20278,7 +20278,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20296,7 +20296,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G26"
@@ -20314,7 +20314,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20332,7 +20332,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G27"
@@ -20350,7 +20350,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20368,7 +20368,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G28"
@@ -20386,7 +20386,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20404,7 +20404,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G29"
@@ -20422,7 +20422,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20440,7 +20440,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G3"
@@ -20458,7 +20458,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20476,7 +20476,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G30"
@@ -20494,7 +20494,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20512,7 +20512,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G31"
@@ -20530,7 +20530,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20548,7 +20548,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G32"
@@ -20566,7 +20566,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20584,7 +20584,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G33"
@@ -20602,7 +20602,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20620,7 +20620,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G34"
@@ -20638,7 +20638,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20656,7 +20656,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G35"
@@ -20674,7 +20674,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20692,7 +20692,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G36"
@@ -20710,7 +20710,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20728,7 +20728,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G37"
@@ -20746,7 +20746,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20764,7 +20764,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G38"
@@ -20782,7 +20782,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20800,7 +20800,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G39"
@@ -20818,7 +20818,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20836,7 +20836,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G4"
@@ -20854,7 +20854,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20872,7 +20872,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G40"
@@ -20890,7 +20890,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20908,7 +20908,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G41"
@@ -20926,7 +20926,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20944,7 +20944,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G42"
@@ -20962,7 +20962,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -20980,7 +20980,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G43"
@@ -20998,7 +20998,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21016,7 +21016,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G44"
@@ -21034,7 +21034,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21052,7 +21052,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G45"
@@ -21070,7 +21070,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21088,7 +21088,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G46"
@@ -21106,7 +21106,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21124,7 +21124,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G47"
@@ -21142,7 +21142,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21160,7 +21160,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G48"
@@ -21178,7 +21178,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21196,7 +21196,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G49"
@@ -21214,7 +21214,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21232,7 +21232,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G5"
@@ -21250,7 +21250,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21268,7 +21268,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G50"
@@ -21286,7 +21286,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21304,7 +21304,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G51"
@@ -21322,7 +21322,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21340,7 +21340,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G52"
@@ -21358,7 +21358,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21376,7 +21376,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G53"
@@ -21394,7 +21394,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21412,7 +21412,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G54"
@@ -21430,7 +21430,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21448,7 +21448,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G55"
@@ -21466,7 +21466,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21484,7 +21484,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G56"
@@ -21502,7 +21502,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21520,7 +21520,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G57"
@@ -21538,7 +21538,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21556,7 +21556,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G58"
@@ -21574,7 +21574,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21592,7 +21592,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G59"
@@ -21610,7 +21610,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21628,7 +21628,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G6"
@@ -21646,7 +21646,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21664,7 +21664,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G60"
@@ -21682,7 +21682,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21700,7 +21700,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G61"
@@ -21718,7 +21718,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21736,7 +21736,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G62"
@@ -21754,7 +21754,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21772,7 +21772,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G63"
@@ -21790,7 +21790,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21808,7 +21808,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G64"
@@ -21826,7 +21826,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21844,7 +21844,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G65"
@@ -21862,7 +21862,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21880,7 +21880,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G66"
@@ -21898,7 +21898,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21916,7 +21916,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G67"
@@ -21934,7 +21934,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21952,7 +21952,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G7"
@@ -21970,7 +21970,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -21988,7 +21988,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G70"
@@ -22006,7 +22006,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -22024,7 +22024,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G72"
@@ -22042,7 +22042,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -22060,7 +22060,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G77"
@@ -22078,7 +22078,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -22096,7 +22096,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G8"
@@ -22132,7 +22132,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G81"
@@ -22150,7 +22150,7 @@
         "domain": "combinatorial_optimisation",
         "data": "public_benchmark",
         "verification": "exact",
-        "reference": "none",
+        "reference": "published_value",
         "resources": [
           "cpu"
         ],
@@ -22168,7 +22168,7 @@
       "paper_ids": [
         "open-problems-2026-11"
       ],
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "requires": [
         "py:numpy",
         "file:data/arnew/gset/G9"

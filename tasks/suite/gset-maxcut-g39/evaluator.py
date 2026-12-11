@@ -20,7 +20,7 @@ from arnew import maxcut  # noqa: E402
 runtime = common.runtime
 DIRECTION = "maximize"
 TIMEOUT = 600
-P = {'instance': 'G39', 'best_known': None}
+P = {'instance': 'G39', 'best_known': 2408}
 
 
 def task(module):

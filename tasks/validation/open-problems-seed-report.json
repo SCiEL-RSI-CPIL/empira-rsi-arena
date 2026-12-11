@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-11T20:47:01+00:00",
+  "created_at": "2026-12-11T21:40:20+00:00",
   "mode": "open_problems_validation",
   "scope": "Seed-program executions of the instance-level open-problem packages, run in this library's layout with tasks/run.py evaluate: one fresh interpreter per task, one thread, at most 100 seconds on a shared login node. Instance files were read from a prepared-data directory whose files are checked against its MANIFEST.json. No model was called. recorded_in_source is the seed score the source repository recorded for the same package; a difference is reported, not corrected. Three kinds of difference occur: seeds that search until a wall-clock budget is used (seed_uses_wall_clock) score lower on a busier machine; large Thomson seeds differ in the seventh significant digit; and four EPFL seeds were replaced in this library because the source seed already matched the record.",
   "environment": {
@@ -16667,7 +16667,7 @@
     },
     {
       "id": "gset-maxcut-g1",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 11342.0,
@@ -16687,11 +16687,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g1/evaluator.py": "e9f8a49feed8b1d5f4f0d28f86493540d979a1f8ff8b3c96e6c01e3cf18d76f7",
+        "suite/gset-maxcut-g1/evaluator.py": "9f194ab120f3e96c018bbe22811300235b1d15403f3b3199a9471bf48ed164c5",
         "suite/gset-maxcut-g1/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "e9f8a49feed8b1d5f4f0d28f86493540d979a1f8ff8b3c96e6c01e3cf18d76f7",
+      "evaluator_sha256": "9f194ab120f3e96c018bbe22811300235b1d15403f3b3199a9471bf48ed164c5",
       "prepared_data_sha256": {
         "data/arnew/gset/G1": "73bf704d8ffc55ba42260ab4cb659e3dcb6e729be70404d2cf476ba4e46d1665"
       },
@@ -16704,29 +16704,29 @@
         "valid": true,
         "error": null,
         "instance": "G1",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 11624,
+        "beats_best_known": false,
         "cut": 11342,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.128765
+        "elapsed_seconds": 0.128756
       },
       "recorded_in_source": {
         "score": 11342.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:21.954907+00:00"
+      "finished_at": "2026-12-11T21:39:20.013664+00:00"
     },
     {
       "id": "gset-maxcut-g10",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1770.0,
       "valid": true,
-      "seconds": 0.8,
+      "seconds": 0.9,
       "reason": null,
       "file_sha256": {
         "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
@@ -16741,11 +16741,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g10/evaluator.py": "eab9a661237e9257a703138acdba68b47fca1de625c8314f67fdd360723c8794",
+        "suite/gset-maxcut-g10/evaluator.py": "340128479f7dfb4a450288ea6eadbe6a3fe73083211fea3376b62abef32c112a",
         "suite/gset-maxcut-g10/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "eab9a661237e9257a703138acdba68b47fca1de625c8314f67fdd360723c8794",
+      "evaluator_sha256": "340128479f7dfb4a450288ea6eadbe6a3fe73083211fea3376b62abef32c112a",
       "prepared_data_sha256": {
         "data/arnew/gset/G10": "e010c59afa642f79c3262c17912c991f27f6fd7c0dc56729afa0b37275e14826"
       },
@@ -16758,135 +16758,27 @@
         "valid": true,
         "error": null,
         "instance": "G10",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 2000,
+        "beats_best_known": false,
         "cut": 1770,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.093287
+        "elapsed_seconds": 0.093464
       },
       "recorded_in_source": {
         "score": 1770.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:22.803347+00:00"
+      "finished_at": "2026-12-11T21:39:20.013668+00:00"
     },
     {
       "id": "gset-maxcut-g11",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 428.0,
-      "valid": true,
-      "seconds": 0.7,
-      "reason": null,
-      "file_sha256": {
-        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
-        "suite/_lib/arnew/__init__.py": "0f2f7b6b8da265393fa04619caf99216d36668019f5c4acbf1269eaca67744d0",
-        "suite/_lib/arnew/common.py": "2c3b523eee87ca2dca20c3884b2c7607a8ea2f99cafde373ce6b5169e9c7794f",
-        "suite/_lib/arnew/maxcut.py": "d0330a928c59058ed84731cb58795d34a3487b833d8825394105b8f3b0f34c42",
-        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
-        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
-        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
-        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
-        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
-        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
-        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
-        "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g11/evaluator.py": "f37289dc98dda4a569da2d92d6c088869ae905a46f7e04868b745fd585132fb1",
-        "suite/gset-maxcut-g11/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
-      },
-      "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "f37289dc98dda4a569da2d92d6c088869ae905a46f7e04868b745fd585132fb1",
-      "prepared_data_sha256": {
-        "data/arnew/gset/G11": "c2a760d2926db4fefd23b25c098dcd6311f711b355dbd1cc689fa25660c73174"
-      },
-      "source_execution": true,
-      "fixture_only": false,
-      "result": {
-        "combined_score": 428.0,
-        "score": 428.0,
-        "direction": "maximize",
-        "valid": true,
-        "error": null,
-        "instance": "G11",
-        "best_known": null,
-        "beats_best_known": null,
-        "cut": 428,
-        "n": 800,
-        "edges": 1600,
-        "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.006057
-      },
-      "recorded_in_source": {
-        "score": 428.0,
-        "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
-      },
-      "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:23.558736+00:00"
-    },
-    {
-      "id": "gset-maxcut-g12",
-      "protocol": "recreated",
-      "family": "maxcut",
-      "status": "ok",
-      "score": 416.0,
-      "valid": true,
-      "seconds": 0.7,
-      "reason": null,
-      "file_sha256": {
-        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
-        "suite/_lib/arnew/__init__.py": "0f2f7b6b8da265393fa04619caf99216d36668019f5c4acbf1269eaca67744d0",
-        "suite/_lib/arnew/common.py": "2c3b523eee87ca2dca20c3884b2c7607a8ea2f99cafde373ce6b5169e9c7794f",
-        "suite/_lib/arnew/maxcut.py": "d0330a928c59058ed84731cb58795d34a3487b833d8825394105b8f3b0f34c42",
-        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
-        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
-        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
-        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
-        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
-        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
-        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
-        "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g12/evaluator.py": "b04044473f8430ae41015d41af24be7c6c8f53653ca22555543eb6f7d9d71ca0",
-        "suite/gset-maxcut-g12/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
-      },
-      "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "b04044473f8430ae41015d41af24be7c6c8f53653ca22555543eb6f7d9d71ca0",
-      "prepared_data_sha256": {
-        "data/arnew/gset/G12": "a8628108d95d74b90a342fabe97faaa566dabfb3f64382a93548b3bdf131f8e3"
-      },
-      "source_execution": true,
-      "fixture_only": false,
-      "result": {
-        "combined_score": 416.0,
-        "score": 416.0,
-        "direction": "maximize",
-        "valid": true,
-        "error": null,
-        "instance": "G12",
-        "best_known": null,
-        "beats_best_known": null,
-        "cut": 416,
-        "n": 800,
-        "edges": 1600,
-        "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.007019
-      },
-      "recorded_in_source": {
-        "score": 416.0,
-        "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
-      },
-      "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:24.305457+00:00"
-    },
-    {
-      "id": "gset-maxcut-g13",
-      "protocol": "recreated",
-      "family": "maxcut",
-      "status": "ok",
-      "score": 444.0,
       "valid": true,
       "seconds": 0.8,
       "reason": null,
@@ -16903,11 +16795,119 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g13/evaluator.py": "c2f814672b6ab48e516185bd43c439e5326b00adf6fba5794fe28babacf67294",
+        "suite/gset-maxcut-g11/evaluator.py": "2c25eddd8d0b5671509c27a29f4f2da507f0aac46e42df3992c2d4d4c9c70db9",
+        "suite/gset-maxcut-g11/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
+      },
+      "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
+      "evaluator_sha256": "2c25eddd8d0b5671509c27a29f4f2da507f0aac46e42df3992c2d4d4c9c70db9",
+      "prepared_data_sha256": {
+        "data/arnew/gset/G11": "c2a760d2926db4fefd23b25c098dcd6311f711b355dbd1cc689fa25660c73174"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": 428.0,
+        "score": 428.0,
+        "direction": "maximize",
+        "valid": true,
+        "error": null,
+        "instance": "G11",
+        "best_known": 564,
+        "beats_best_known": false,
+        "cut": 428,
+        "n": 800,
+        "edges": 1600,
+        "verification": "exact_integer_cut",
+        "elapsed_seconds": 0.006493
+      },
+      "recorded_in_source": {
+        "score": 428.0,
+        "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
+      },
+      "agreement": "identical_to_recorded",
+      "finished_at": "2026-12-11T21:39:19.913611+00:00"
+    },
+    {
+      "id": "gset-maxcut-g12",
+      "protocol": "recreated_verified",
+      "family": "maxcut",
+      "status": "ok",
+      "score": 416.0,
+      "valid": true,
+      "seconds": 0.8,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/arnew/__init__.py": "0f2f7b6b8da265393fa04619caf99216d36668019f5c4acbf1269eaca67744d0",
+        "suite/_lib/arnew/common.py": "2c3b523eee87ca2dca20c3884b2c7607a8ea2f99cafde373ce6b5169e9c7794f",
+        "suite/_lib/arnew/maxcut.py": "d0330a928c59058ed84731cb58795d34a3487b833d8825394105b8f3b0f34c42",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
+        "suite/gset-maxcut-g12/evaluator.py": "b9f2e0572e50d0f08f754a94c74f687ddaadde349294823cb30d374e535b3682",
+        "suite/gset-maxcut-g12/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
+      },
+      "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
+      "evaluator_sha256": "b9f2e0572e50d0f08f754a94c74f687ddaadde349294823cb30d374e535b3682",
+      "prepared_data_sha256": {
+        "data/arnew/gset/G12": "a8628108d95d74b90a342fabe97faaa566dabfb3f64382a93548b3bdf131f8e3"
+      },
+      "source_execution": true,
+      "fixture_only": false,
+      "result": {
+        "combined_score": 416.0,
+        "score": 416.0,
+        "direction": "maximize",
+        "valid": true,
+        "error": null,
+        "instance": "G12",
+        "best_known": 556,
+        "beats_best_known": false,
+        "cut": 416,
+        "n": 800,
+        "edges": 1600,
+        "verification": "exact_integer_cut",
+        "elapsed_seconds": 0.007089
+      },
+      "recorded_in_source": {
+        "score": 416.0,
+        "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
+      },
+      "agreement": "identical_to_recorded",
+      "finished_at": "2026-12-11T21:39:20.710943+00:00"
+    },
+    {
+      "id": "gset-maxcut-g13",
+      "protocol": "recreated_verified",
+      "family": "maxcut",
+      "status": "ok",
+      "score": 444.0,
+      "valid": true,
+      "seconds": 0.7,
+      "reason": null,
+      "file_sha256": {
+        "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
+        "suite/_lib/arnew/__init__.py": "0f2f7b6b8da265393fa04619caf99216d36668019f5c4acbf1269eaca67744d0",
+        "suite/_lib/arnew/common.py": "2c3b523eee87ca2dca20c3884b2c7607a8ea2f99cafde373ce6b5169e9c7794f",
+        "suite/_lib/arnew/maxcut.py": "d0330a928c59058ed84731cb58795d34a3487b833d8825394105b8f3b0f34c42",
+        "suite/_lib/autoresearch_suite/__init__.py": "54e80b2666bf9df10a140b4ee0f0623799bec01d01e8221bd67e647687a7ff8a",
+        "suite/_lib/autoresearch_suite/chem_common.py": "d73a58b9de3cf1a9509f97c9af7d1cd55b645eadcc48afc31f8f5b15838668ab",
+        "suite/_lib/autoresearch_suite/chem_sandbox.py": "10984f23b0cb273f17729db9d1a60219462b853290daa62c1da9bcfe877950e3",
+        "suite/_lib/autoresearch_suite/chem_worker.py": "8558756cd79cce3af09c3ac6b0f8076ee24dafdc9799d5c2b9dc0640c7f6714b",
+        "suite/_lib/autoresearch_suite/runtime.py": "e5274a3bab8202885a7d57e009e8f74075fc206d0f52c70cf5ce917f7f1a4248",
+        "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
+        "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
+        "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
+        "suite/gset-maxcut-g13/evaluator.py": "487a3572e4704b8c0438b253f11a6cbf7e903ded2c3dd3d4691bd05dc5bad1ac",
         "suite/gset-maxcut-g13/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "c2f814672b6ab48e516185bd43c439e5326b00adf6fba5794fe28babacf67294",
+      "evaluator_sha256": "487a3572e4704b8c0438b253f11a6cbf7e903ded2c3dd3d4691bd05dc5bad1ac",
       "prepared_data_sha256": {
         "data/arnew/gset/G13": "44af0d3aa232d0a8ca2f881321b24f1f8b4581264c8114cd238bc5b52c2091ea"
       },
@@ -16920,24 +16920,24 @@
         "valid": true,
         "error": null,
         "instance": "G13",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 582,
+        "beats_best_known": false,
         "cut": 444,
         "n": 800,
         "edges": 1600,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.007076
+        "elapsed_seconds": 0.006958
       },
       "recorded_in_source": {
         "score": 444.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:25.099272+00:00"
+      "finished_at": "2026-12-11T21:39:20.760468+00:00"
     },
     {
       "id": "gset-maxcut-g14",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2911.0,
@@ -16957,11 +16957,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g14/evaluator.py": "5b93350368a8c64c8eaf3016d38a007715a04389ee3cf5e793b817a2356eea4e",
+        "suite/gset-maxcut-g14/evaluator.py": "90f75f9588625d7455a098e0064506b3fa384c82011661a4b33e822952973c8c",
         "suite/gset-maxcut-g14/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "5b93350368a8c64c8eaf3016d38a007715a04389ee3cf5e793b817a2356eea4e",
+      "evaluator_sha256": "90f75f9588625d7455a098e0064506b3fa384c82011661a4b33e822952973c8c",
       "prepared_data_sha256": {
         "data/arnew/gset/G14": "dc769b978a40d458f693d5bd2cf8b8cceabd430b8e976204746696179c3d5945"
       },
@@ -16974,24 +16974,24 @@
         "valid": true,
         "error": null,
         "instance": "G14",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3064,
+        "beats_best_known": false,
         "cut": 2911,
         "n": 800,
         "edges": 4694,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.015327
+        "elapsed_seconds": 0.015357
       },
       "recorded_in_source": {
         "score": 2911.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:25.895966+00:00"
+      "finished_at": "2026-12-11T21:39:20.810423+00:00"
     },
     {
       "id": "gset-maxcut-g15",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2916.0,
@@ -17011,11 +17011,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g15/evaluator.py": "750cf77b422c8312f88685fd58ea62fbcc3c914fe2548de79f10da48db93ca0d",
+        "suite/gset-maxcut-g15/evaluator.py": "b5a157c77336ef6420719c5391eea748f299b538afecc08b9849a51714e4eaa4",
         "suite/gset-maxcut-g15/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "750cf77b422c8312f88685fd58ea62fbcc3c914fe2548de79f10da48db93ca0d",
+      "evaluator_sha256": "b5a157c77336ef6420719c5391eea748f299b538afecc08b9849a51714e4eaa4",
       "prepared_data_sha256": {
         "data/arnew/gset/G15": "2f1808f074bccc18b77b4e8c045a35a57f7d450c64e098852bb52d9b3bf54c18"
       },
@@ -17028,24 +17028,24 @@
         "valid": true,
         "error": null,
         "instance": "G15",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3050,
+        "beats_best_known": false,
         "cut": 2916,
         "n": 800,
         "edges": 4661,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.01544
+        "elapsed_seconds": 0.015298
       },
       "recorded_in_source": {
         "score": 2916.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:26.691428+00:00"
+      "finished_at": "2026-12-11T21:39:21.510768+00:00"
     },
     {
       "id": "gset-maxcut-g16",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2914.0,
@@ -17065,11 +17065,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g16/evaluator.py": "057970202e5934a9b5a6f6c4a0d99c5f6b6c80d76d46aa772dcda286ffdbfadd",
+        "suite/gset-maxcut-g16/evaluator.py": "e108f604d2235c6e83eb88f662ab6801fb8662c8940f1765c70fcb000c23d0ef",
         "suite/gset-maxcut-g16/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "057970202e5934a9b5a6f6c4a0d99c5f6b6c80d76d46aa772dcda286ffdbfadd",
+      "evaluator_sha256": "e108f604d2235c6e83eb88f662ab6801fb8662c8940f1765c70fcb000c23d0ef",
       "prepared_data_sha256": {
         "data/arnew/gset/G16": "5a70eec4649ace1b40b2367ec21e0680e9b8b241c6c1cd62473c0ed6086534ee"
       },
@@ -17082,24 +17082,24 @@
         "valid": true,
         "error": null,
         "instance": "G16",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3052,
+        "beats_best_known": false,
         "cut": 2914,
         "n": 800,
         "edges": 4672,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.01759
+        "elapsed_seconds": 0.017293
       },
       "recorded_in_source": {
         "score": 2914.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:27.484710+00:00"
+      "finished_at": "2026-12-11T21:39:21.555054+00:00"
     },
     {
       "id": "gset-maxcut-g17",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2903.0,
@@ -17119,11 +17119,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g17/evaluator.py": "1c5306f2abf7ea2aff86c34453fdf83a2c4470a3cca1896cd0593bc2c07d5c14",
+        "suite/gset-maxcut-g17/evaluator.py": "eefb27df28144af6dcb22b8a65b05496e3d94091eaf30129a17aabd0a2973891",
         "suite/gset-maxcut-g17/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "1c5306f2abf7ea2aff86c34453fdf83a2c4470a3cca1896cd0593bc2c07d5c14",
+      "evaluator_sha256": "eefb27df28144af6dcb22b8a65b05496e3d94091eaf30129a17aabd0a2973891",
       "prepared_data_sha256": {
         "data/arnew/gset/G17": "18fdaa8ff24a55fb0f1e4a303d7c7056aa6c73e2bc356bd13127ae74c8947144"
       },
@@ -17136,24 +17136,24 @@
         "valid": true,
         "error": null,
         "instance": "G17",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3047,
+        "beats_best_known": false,
         "cut": 2903,
         "n": 800,
         "edges": 4667,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.015151
+        "elapsed_seconds": 0.015202
       },
       "recorded_in_source": {
         "score": 2903.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:28.279987+00:00"
+      "finished_at": "2026-12-11T21:39:21.612712+00:00"
     },
     {
       "id": "gset-maxcut-g18",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 785.0,
@@ -17173,11 +17173,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g18/evaluator.py": "f884a8ce4911d9eb445b9b4cae8da8ac2301056b2062642b24dcf155074dc27b",
+        "suite/gset-maxcut-g18/evaluator.py": "e93ce9a962ab8b761ce134c64695129d01372cfe3551a57431c585a542410034",
         "suite/gset-maxcut-g18/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "f884a8ce4911d9eb445b9b4cae8da8ac2301056b2062642b24dcf155074dc27b",
+      "evaluator_sha256": "e93ce9a962ab8b761ce134c64695129d01372cfe3551a57431c585a542410034",
       "prepared_data_sha256": {
         "data/arnew/gset/G18": "6185af31fae0f7d59e232dad91178753574b7caa111dd6e6bf52f11c80e928d8"
       },
@@ -17190,24 +17190,24 @@
         "valid": true,
         "error": null,
         "instance": "G18",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 992,
+        "beats_best_known": false,
         "cut": 785,
         "n": 800,
         "edges": 4694,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.015405
+        "elapsed_seconds": 0.015466
       },
       "recorded_in_source": {
         "score": 785.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:29.077322+00:00"
+      "finished_at": "2026-12-11T21:39:22.304266+00:00"
     },
     {
       "id": "gset-maxcut-g19",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 712.0,
@@ -17227,11 +17227,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g19/evaluator.py": "853390f7763e80be99288cf7cddc68f6fb784eecb92ade68342b593b55936108",
+        "suite/gset-maxcut-g19/evaluator.py": "fce90d118e9d1091900bb1f46ba9d9f6ded5f7e19496966a3e15a90d5bbe12db",
         "suite/gset-maxcut-g19/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "853390f7763e80be99288cf7cddc68f6fb784eecb92ade68342b593b55936108",
+      "evaluator_sha256": "fce90d118e9d1091900bb1f46ba9d9f6ded5f7e19496966a3e15a90d5bbe12db",
       "prepared_data_sha256": {
         "data/arnew/gset/G19": "a5057d6ed7e5dcec5997ffe2c25c4bc24c38ef5806fcbff88b581b1f612efcfa"
       },
@@ -17244,29 +17244,29 @@
         "valid": true,
         "error": null,
         "instance": "G19",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 906,
+        "beats_best_known": false,
         "cut": 712,
         "n": 800,
         "edges": 4661,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.015311
+        "elapsed_seconds": 0.015214
       },
       "recorded_in_source": {
         "score": 712.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:29.877833+00:00"
+      "finished_at": "2026-12-11T21:39:22.352679+00:00"
     },
     {
       "id": "gset-maxcut-g2",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 11373.0,
       "valid": true,
-      "seconds": 0.9,
+      "seconds": 0.8,
       "reason": null,
       "file_sha256": {
         "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
@@ -17281,11 +17281,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g2/evaluator.py": "9410fc7059d62654be75a742c54966031317832c42e3f35a369e3d4bbd697fa6",
+        "suite/gset-maxcut-g2/evaluator.py": "ed01d6f87bcab077fb79cf5d86a6a370b529cdd09a263d4edf09f4a4c83a37f8",
         "suite/gset-maxcut-g2/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "9410fc7059d62654be75a742c54966031317832c42e3f35a369e3d4bbd697fa6",
+      "evaluator_sha256": "ed01d6f87bcab077fb79cf5d86a6a370b529cdd09a263d4edf09f4a4c83a37f8",
       "prepared_data_sha256": {
         "data/arnew/gset/G2": "732d57480a0151e81253a08535da539ff579f77dbc8673d2b58f4b051f6ccdac"
       },
@@ -17298,24 +17298,24 @@
         "valid": true,
         "error": null,
         "instance": "G2",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 11620,
+        "beats_best_known": false,
         "cut": 11373,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.100765
+        "elapsed_seconds": 0.10073
       },
       "recorded_in_source": {
         "score": 11373.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:30.785767+00:00"
+      "finished_at": "2026-12-11T21:39:22.458276+00:00"
     },
     {
       "id": "gset-maxcut-g20",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 743.0,
@@ -17335,11 +17335,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g20/evaluator.py": "86d97b2a6dec9a294c926f0ee3460574ccb49946b0301766f42bb0d4eaf225e5",
+        "suite/gset-maxcut-g20/evaluator.py": "52fc29e2a5c86070780973b3b81cc0c62c16d2f4988b7cb72f5c6e44c01f7f0e",
         "suite/gset-maxcut-g20/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "86d97b2a6dec9a294c926f0ee3460574ccb49946b0301766f42bb0d4eaf225e5",
+      "evaluator_sha256": "52fc29e2a5c86070780973b3b81cc0c62c16d2f4988b7cb72f5c6e44c01f7f0e",
       "prepared_data_sha256": {
         "data/arnew/gset/G20": "9758181ecba92f5815f7d771b2e025258074b992473630aabe46e381288ad012"
       },
@@ -17352,24 +17352,24 @@
         "valid": true,
         "error": null,
         "instance": "G20",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 941,
+        "beats_best_known": false,
         "cut": 743,
         "n": 800,
         "edges": 4672,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.017852
+        "elapsed_seconds": 0.017791
       },
       "recorded_in_source": {
         "score": 743.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:31.601826+00:00"
+      "finished_at": "2026-12-11T21:39:23.098973+00:00"
     },
     {
       "id": "gset-maxcut-g21",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 713.0,
@@ -17389,11 +17389,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g21/evaluator.py": "df8388c8211a840597b14c2f85e8dc4b7b303131f7e55fdf7da813e968e2e585",
+        "suite/gset-maxcut-g21/evaluator.py": "3eb8ea67516123ef232b842b22eb47a12ad444dfcb2b4557cb0791ba600d1a3f",
         "suite/gset-maxcut-g21/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "df8388c8211a840597b14c2f85e8dc4b7b303131f7e55fdf7da813e968e2e585",
+      "evaluator_sha256": "3eb8ea67516123ef232b842b22eb47a12ad444dfcb2b4557cb0791ba600d1a3f",
       "prepared_data_sha256": {
         "data/arnew/gset/G21": "dd0727663c79cc9b49f65a65cdeb74ab731ed4c136c54d59234e9cdd3ffe455b"
       },
@@ -17406,24 +17406,24 @@
         "valid": true,
         "error": null,
         "instance": "G21",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 931,
+        "beats_best_known": false,
         "cut": 713,
         "n": 800,
         "edges": 4667,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.017946
+        "elapsed_seconds": 0.017981
       },
       "recorded_in_source": {
         "score": 713.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:32.402507+00:00"
+      "finished_at": "2026-12-11T21:39:23.146146+00:00"
     },
     {
       "id": "gset-maxcut-g22",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 12786.0,
@@ -17443,11 +17443,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g22/evaluator.py": "fbbbebaa4fedc6f441caf6554818b5d610a50bfd5194002a5398f9e4a6567c79",
+        "suite/gset-maxcut-g22/evaluator.py": "f7bbc96609786540067268266340d5319daefae1380f395229e9364525ba455d",
         "suite/gset-maxcut-g22/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "fbbbebaa4fedc6f441caf6554818b5d610a50bfd5194002a5398f9e4a6567c79",
+      "evaluator_sha256": "f7bbc96609786540067268266340d5319daefae1380f395229e9364525ba455d",
       "prepared_data_sha256": {
         "data/arnew/gset/G22": "9baeee06eb147b1c9ca42b43be86592d4e6fc60784a85af9be5b63d1362ef28e"
       },
@@ -17460,24 +17460,24 @@
         "valid": true,
         "error": null,
         "instance": "G22",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 13359,
+        "beats_best_known": false,
         "cut": 12786,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.098891
+        "elapsed_seconds": 0.097869
       },
       "recorded_in_source": {
         "score": 12786.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:32.657785+00:00"
+      "finished_at": "2026-12-11T21:39:23.304414+00:00"
     },
     {
       "id": "gset-maxcut-g23",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 12715.0,
@@ -17497,11 +17497,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g23/evaluator.py": "964816d0bfd649bbdc99de1d96bb0d26eb0379a07beb262d321acae9d25cbfb7",
+        "suite/gset-maxcut-g23/evaluator.py": "e3582e09b411d574957fd5ecf4beac20df739745089d92e62d081094444bd62b",
         "suite/gset-maxcut-g23/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "964816d0bfd649bbdc99de1d96bb0d26eb0379a07beb262d321acae9d25cbfb7",
+      "evaluator_sha256": "e3582e09b411d574957fd5ecf4beac20df739745089d92e62d081094444bd62b",
       "prepared_data_sha256": {
         "data/arnew/gset/G23": "3669c719ebbc111d7c1433ab48304a419852ffa8a988930de85c5ce84c0ae05e"
       },
@@ -17514,24 +17514,24 @@
         "valid": true,
         "error": null,
         "instance": "G23",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 13344,
+        "beats_best_known": false,
         "cut": 12715,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.088713
+        "elapsed_seconds": 0.089241
       },
       "recorded_in_source": {
         "score": 12715.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:33.250822+00:00"
+      "finished_at": "2026-12-11T21:39:23.940350+00:00"
     },
     {
       "id": "gset-maxcut-g24",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 12845.0,
@@ -17551,11 +17551,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g24/evaluator.py": "c711d779fa9e3ec71ff6acf5a2eeaa7df8a5086b72170f749a33d1b87a22abaf",
+        "suite/gset-maxcut-g24/evaluator.py": "1817ab9e10f149b3a061cd201028303e06364d3aef060681573a19bd985847a3",
         "suite/gset-maxcut-g24/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "c711d779fa9e3ec71ff6acf5a2eeaa7df8a5086b72170f749a33d1b87a22abaf",
+      "evaluator_sha256": "1817ab9e10f149b3a061cd201028303e06364d3aef060681573a19bd985847a3",
       "prepared_data_sha256": {
         "data/arnew/gset/G24": "9aff2abd74d14eb04ed991f8fe202931b874f5faf5477c51179e1095f1649939"
       },
@@ -17568,24 +17568,24 @@
         "valid": true,
         "error": null,
         "instance": "G24",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 13337,
+        "beats_best_known": false,
         "cut": 12845,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.08813
+        "elapsed_seconds": 0.089498
       },
       "recorded_in_source": {
         "score": 12845.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:33.542184+00:00"
+      "finished_at": "2026-12-11T21:39:23.987243+00:00"
     },
     {
       "id": "gset-maxcut-g25",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 12779.0,
@@ -17605,11 +17605,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g25/evaluator.py": "11806d8e11acbbbbc3a3f6ce44fa0f48ac1383c8e7a9357ffd8b353437a351d7",
+        "suite/gset-maxcut-g25/evaluator.py": "5bd18afd867f5159ebb485b542187dc454619d3977a0070d310183c7e7a6caaf",
         "suite/gset-maxcut-g25/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "11806d8e11acbbbbc3a3f6ce44fa0f48ac1383c8e7a9357ffd8b353437a351d7",
+      "evaluator_sha256": "5bd18afd867f5159ebb485b542187dc454619d3977a0070d310183c7e7a6caaf",
       "prepared_data_sha256": {
         "data/arnew/gset/G25": "10270bb8208e89952186a2700848bc1045ab93483aa11106a1bcfc3b9fb040e6"
       },
@@ -17622,24 +17622,24 @@
         "valid": true,
         "error": null,
         "instance": "G25",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 13340,
+        "beats_best_known": false,
         "cut": 12779,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.130065
+        "elapsed_seconds": 0.128772
       },
       "recorded_in_source": {
         "score": 12779.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:33.603677+00:00"
+      "finished_at": "2026-12-11T21:39:24.195782+00:00"
     },
     {
       "id": "gset-maxcut-g26",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 12785.0,
@@ -17659,11 +17659,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g26/evaluator.py": "cce3d23a1cbffa54cb4ce7cb9a05425d3b8c11c78811e25e445ce21deea2616b",
+        "suite/gset-maxcut-g26/evaluator.py": "68fbebde116288e5380b525b7c76552104ac2dda32652803ba659f52400fad1d",
         "suite/gset-maxcut-g26/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "cce3d23a1cbffa54cb4ce7cb9a05425d3b8c11c78811e25e445ce21deea2616b",
+      "evaluator_sha256": "68fbebde116288e5380b525b7c76552104ac2dda32652803ba659f52400fad1d",
       "prepared_data_sha256": {
         "data/arnew/gset/G26": "255e19b0ab7c08cf920551aa23b83ee96bb4092f6fd1b4223126693ef76c1dc9"
       },
@@ -17676,24 +17676,24 @@
         "valid": true,
         "error": null,
         "instance": "G26",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 13328,
+        "beats_best_known": false,
         "cut": 12785,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.090639
+        "elapsed_seconds": 0.088358
       },
       "recorded_in_source": {
         "score": 12785.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:34.131868+00:00"
+      "finished_at": "2026-12-11T21:39:24.794619+00:00"
     },
     {
       "id": "gset-maxcut-g27",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2719.0,
@@ -17713,11 +17713,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g27/evaluator.py": "7b01736b68c19a17a6b37252a99e5eec4069f65d6ad481cd919777a4094c1c96",
+        "suite/gset-maxcut-g27/evaluator.py": "43fd18f85741c16fc5d71a87e2a085d7ea9e0490c026acc21dd891674ef9b287",
         "suite/gset-maxcut-g27/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "7b01736b68c19a17a6b37252a99e5eec4069f65d6ad481cd919777a4094c1c96",
+      "evaluator_sha256": "43fd18f85741c16fc5d71a87e2a085d7ea9e0490c026acc21dd891674ef9b287",
       "prepared_data_sha256": {
         "data/arnew/gset/G27": "63db007e22ed29ce961476a6059c2c85e997f573d5f378d9ad3b069e3ecd7074"
       },
@@ -17730,29 +17730,29 @@
         "valid": true,
         "error": null,
         "instance": "G27",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3341,
+        "beats_best_known": false,
         "cut": 2719,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.121561
+        "elapsed_seconds": 0.121854
       },
       "recorded_in_source": {
         "score": 2719.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:34.450859+00:00"
+      "finished_at": "2026-12-11T21:39:24.882958+00:00"
     },
     {
       "id": "gset-maxcut-g28",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2787.0,
       "valid": true,
-      "seconds": 0.9,
+      "seconds": 0.8,
       "reason": null,
       "file_sha256": {
         "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
@@ -17767,11 +17767,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g28/evaluator.py": "c57ca44e5c5ced0af00ff9041acdc2d5346dd869461a504c34a65c6e3966982f",
+        "suite/gset-maxcut-g28/evaluator.py": "abd87dbba98a06cf27f8be783624c277bfd3f7a8bfe4873799310208bdc21fff",
         "suite/gset-maxcut-g28/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "c57ca44e5c5ced0af00ff9041acdc2d5346dd869461a504c34a65c6e3966982f",
+      "evaluator_sha256": "abd87dbba98a06cf27f8be783624c277bfd3f7a8bfe4873799310208bdc21fff",
       "prepared_data_sha256": {
         "data/arnew/gset/G28": "7216936ca2d112c30ec39c7fe6dec37c1d2e65c3b3e0f18e4197924bc4b747bd"
       },
@@ -17784,24 +17784,24 @@
         "valid": true,
         "error": null,
         "instance": "G28",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3298,
+        "beats_best_known": false,
         "cut": 2787,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.108558
+        "elapsed_seconds": 0.100197
       },
       "recorded_in_source": {
         "score": 2787.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:34.521798+00:00"
+      "finished_at": "2026-12-11T21:39:25.038639+00:00"
     },
     {
       "id": "gset-maxcut-g29",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2821.0,
@@ -17821,11 +17821,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g29/evaluator.py": "e5a1ea01d3bf472e56b003b3d66598ab31a38ae49d86a82a5fa026d399d50446",
+        "suite/gset-maxcut-g29/evaluator.py": "8c453ed2d385cfe5408e006ab05a403d9ca1c4d4c6b98085ae23be87a83476ba",
         "suite/gset-maxcut-g29/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "e5a1ea01d3bf472e56b003b3d66598ab31a38ae49d86a82a5fa026d399d50446",
+      "evaluator_sha256": "8c453ed2d385cfe5408e006ab05a403d9ca1c4d4c6b98085ae23be87a83476ba",
       "prepared_data_sha256": {
         "data/arnew/gset/G29": "ee3b6c5d8a85451322ef779712f5e421c8de60475cc7ab43bfef4e8aa9228a0f"
       },
@@ -17838,24 +17838,24 @@
         "valid": true,
         "error": null,
         "instance": "G29",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3405,
+        "beats_best_known": false,
         "cut": 2821,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.133765
+        "elapsed_seconds": 0.132719
       },
       "recorded_in_source": {
         "score": 2821.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:35.048833+00:00"
+      "finished_at": "2026-12-11T21:39:25.688834+00:00"
     },
     {
       "id": "gset-maxcut-g3",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 11301.0,
@@ -17875,11 +17875,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g3/evaluator.py": "2164225f294f999fe3bc20adeb5154456302ff0d3dbc95dc741d23d8789f5a94",
+        "suite/gset-maxcut-g3/evaluator.py": "01fa483f60727998b66c444f8300f5ac8ed90b84e9f1b2d4a3ed0a21912449dd",
         "suite/gset-maxcut-g3/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "2164225f294f999fe3bc20adeb5154456302ff0d3dbc95dc741d23d8789f5a94",
+      "evaluator_sha256": "01fa483f60727998b66c444f8300f5ac8ed90b84e9f1b2d4a3ed0a21912449dd",
       "prepared_data_sha256": {
         "data/arnew/gset/G3": "999e49b5e093408bbb9e9d8aa76a4d05d61b7f8d4704cb1e35b596a6f1ad2897"
       },
@@ -17892,29 +17892,29 @@
         "valid": true,
         "error": null,
         "instance": "G3",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 11622,
+        "beats_best_known": false,
         "cut": 11301,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.082027
+        "elapsed_seconds": 0.081746
       },
       "recorded_in_source": {
         "score": 11301.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:35.315453+00:00"
+      "finished_at": "2026-12-11T21:39:25.724513+00:00"
     },
     {
       "id": "gset-maxcut-g30",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2908.0,
       "valid": true,
-      "seconds": 0.9,
+      "seconds": 0.8,
       "reason": null,
       "file_sha256": {
         "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
@@ -17929,11 +17929,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g30/evaluator.py": "695fe4d3e68e99bc932138785c3e79be34a859eb8a9a05819b0eee17d5c08ad9",
+        "suite/gset-maxcut-g30/evaluator.py": "97bac3bdf0770a3ef5891f676b68a57e7fd013691c33cd12705007e1ec2d78a1",
         "suite/gset-maxcut-g30/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "695fe4d3e68e99bc932138785c3e79be34a859eb8a9a05819b0eee17d5c08ad9",
+      "evaluator_sha256": "97bac3bdf0770a3ef5891f676b68a57e7fd013691c33cd12705007e1ec2d78a1",
       "prepared_data_sha256": {
         "data/arnew/gset/G30": "3d228a594651b3fa697c6ca2d5c528a0e1dc8fde30fbae4b5752bbdfae447cab"
       },
@@ -17946,24 +17946,24 @@
         "valid": true,
         "error": null,
         "instance": "G30",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3413,
+        "beats_best_known": false,
         "cut": 2908,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.099977
+        "elapsed_seconds": 0.100073
       },
       "recorded_in_source": {
         "score": 2908.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:35.439364+00:00"
+      "finished_at": "2026-12-11T21:39:25.880991+00:00"
     },
     {
       "id": "gset-maxcut-g31",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2756.0,
@@ -17983,11 +17983,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g31/evaluator.py": "6e23908b8fb23f4c5f1ce2d24f32f0d995c793a7bfc05425a98159f1b87e8c94",
+        "suite/gset-maxcut-g31/evaluator.py": "5396d282bd578ce56b20aa1e5da2b98d7e68c77d22d57af7bc58d0fa7aedf841",
         "suite/gset-maxcut-g31/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "6e23908b8fb23f4c5f1ce2d24f32f0d995c793a7bfc05425a98159f1b87e8c94",
+      "evaluator_sha256": "5396d282bd578ce56b20aa1e5da2b98d7e68c77d22d57af7bc58d0fa7aedf841",
       "prepared_data_sha256": {
         "data/arnew/gset/G31": "0ec2bd7b8e70e02f0e6ab4f152ca600ebca417749548f4d429c9fffa33bd71ad"
       },
@@ -18000,24 +18000,24 @@
         "valid": true,
         "error": null,
         "instance": "G31",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3310,
+        "beats_best_known": false,
         "cut": 2756,
         "n": 2000,
         "edges": 19990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.110541
+        "elapsed_seconds": 0.110026
       },
       "recorded_in_source": {
         "score": 2756.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:35.965864+00:00"
+      "finished_at": "2026-12-11T21:39:26.586138+00:00"
     },
     {
       "id": "gset-maxcut-g32",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1056.0,
@@ -18037,11 +18037,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g32/evaluator.py": "acda45adcb3bbbe31bb78534ee645952cd5889dfcfdb4db0538b09fca5428be6",
+        "suite/gset-maxcut-g32/evaluator.py": "4309e15f8f01a75b0045d29f98ac8b5f72b74decd998bec7252fe080f256a618",
         "suite/gset-maxcut-g32/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "acda45adcb3bbbe31bb78534ee645952cd5889dfcfdb4db0538b09fca5428be6",
+      "evaluator_sha256": "4309e15f8f01a75b0045d29f98ac8b5f72b74decd998bec7252fe080f256a618",
       "prepared_data_sha256": {
         "data/arnew/gset/G32": "9760fce6b601832db1b1173c1a09c8556d64bfb27ba603ef52ca24ee6c8527cc"
       },
@@ -18054,24 +18054,24 @@
         "valid": true,
         "error": null,
         "instance": "G32",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 1410,
+        "beats_best_known": false,
         "cut": 1056,
         "n": 2000,
         "edges": 4000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.017316
+        "elapsed_seconds": 0.017087
       },
       "recorded_in_source": {
         "score": 1056.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:36.126300+00:00"
+      "finished_at": "2026-12-11T21:39:26.517800+00:00"
     },
     {
       "id": "gset-maxcut-g33",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 988.0,
@@ -18091,11 +18091,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g33/evaluator.py": "c1f3a72de6713e190c5f55de1b7fd31493e0f8179d8776a64afc314f48a75b12",
+        "suite/gset-maxcut-g33/evaluator.py": "42b2e450b706b1c7cad043ffa38b0e502d52b70527e67903fbcfe0132bc580cf",
         "suite/gset-maxcut-g33/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "c1f3a72de6713e190c5f55de1b7fd31493e0f8179d8776a64afc314f48a75b12",
+      "evaluator_sha256": "42b2e450b706b1c7cad043ffa38b0e502d52b70527e67903fbcfe0132bc580cf",
       "prepared_data_sha256": {
         "data/arnew/gset/G33": "4791e1bd9ac29ade558683a2936e9bb40379582859c31981bdb58338f0f7cac5"
       },
@@ -18108,24 +18108,24 @@
         "valid": true,
         "error": null,
         "instance": "G33",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 1382,
+        "beats_best_known": false,
         "cut": 988,
         "n": 2000,
         "edges": 4000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.014948
+        "elapsed_seconds": 0.014867
       },
       "recorded_in_source": {
         "score": 988.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:36.239908+00:00"
+      "finished_at": "2026-12-11T21:39:26.687108+00:00"
     },
     {
       "id": "gset-maxcut-g34",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1012.0,
@@ -18145,11 +18145,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g34/evaluator.py": "60c4dd196401b5604dc4535151447f4ea4746600c6f7844ac95a043233e02260",
+        "suite/gset-maxcut-g34/evaluator.py": "04b41f7fdd31479b7f9500dfee085fc7e6b2600ff4314ab87bccafb2b8b1a23c",
         "suite/gset-maxcut-g34/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "60c4dd196401b5604dc4535151447f4ea4746600c6f7844ac95a043233e02260",
+      "evaluator_sha256": "04b41f7fdd31479b7f9500dfee085fc7e6b2600ff4314ab87bccafb2b8b1a23c",
       "prepared_data_sha256": {
         "data/arnew/gset/G34": "e84c77938fcda1e119c1c0572356bd00133434018884521b3ec5c33918ec8e73"
       },
@@ -18162,24 +18162,24 @@
         "valid": true,
         "error": null,
         "instance": "G34",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 1384,
+        "beats_best_known": false,
         "cut": 1012,
         "n": 2000,
         "edges": 4000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.01481
+        "elapsed_seconds": 0.014764
       },
       "recorded_in_source": {
         "score": 1012.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:36.785536+00:00"
+      "finished_at": "2026-12-11T21:39:27.316606+00:00"
     },
     {
       "id": "gset-maxcut-g35",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 7295.0,
@@ -18199,11 +18199,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g35/evaluator.py": "a260d33284f4f152e66987cd3b0e192e530883a4240e468ecea3342ef171cbe1",
+        "suite/gset-maxcut-g35/evaluator.py": "3e328b52633317ee19c7d9f262355f23bf28e6ea0fce54e9429c4f7f48336d25",
         "suite/gset-maxcut-g35/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "a260d33284f4f152e66987cd3b0e192e530883a4240e468ecea3342ef171cbe1",
+      "evaluator_sha256": "3e328b52633317ee19c7d9f262355f23bf28e6ea0fce54e9429c4f7f48336d25",
       "prepared_data_sha256": {
         "data/arnew/gset/G35": "3df35a2abbe8b73a8ade2509363b9f84c060ff46e3693675e204aa1ade1da3f4"
       },
@@ -18216,24 +18216,24 @@
         "valid": true,
         "error": null,
         "instance": "G35",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 7687,
+        "beats_best_known": false,
         "cut": 7295,
         "n": 2000,
         "edges": 11778,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.035653
+        "elapsed_seconds": 0.035924
       },
       "recorded_in_source": {
         "score": 7295.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:36.927451+00:00"
+      "finished_at": "2026-12-11T21:39:27.379826+00:00"
     },
     {
       "id": "gset-maxcut-g36",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 7288.0,
@@ -18253,11 +18253,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g36/evaluator.py": "ac03a43f3f7a7441ee59495b0f5a5b78a010dab43120751f3a8d913c18e3677b",
+        "suite/gset-maxcut-g36/evaluator.py": "cb6357b463c413893ca17862f84da41fe9d699693b45c5beca8c21ac15a06eb6",
         "suite/gset-maxcut-g36/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "ac03a43f3f7a7441ee59495b0f5a5b78a010dab43120751f3a8d913c18e3677b",
+      "evaluator_sha256": "cb6357b463c413893ca17862f84da41fe9d699693b45c5beca8c21ac15a06eb6",
       "prepared_data_sha256": {
         "data/arnew/gset/G36": "022423749f4e3b6b51bcd80c5e7e5a130a86f000b9e62a57482ac0925a9a3d9b"
       },
@@ -18270,24 +18270,24 @@
         "valid": true,
         "error": null,
         "instance": "G36",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 7680,
+        "beats_best_known": false,
         "cut": 7288,
         "n": 2000,
         "edges": 11766,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.03571
+        "elapsed_seconds": 0.03592
       },
       "recorded_in_source": {
         "score": 7288.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:37.051280+00:00"
+      "finished_at": "2026-12-11T21:39:27.486682+00:00"
     },
     {
       "id": "gset-maxcut-g37",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 7282.0,
@@ -18307,11 +18307,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g37/evaluator.py": "68d31b0652e7fc36fdec287eb4abf26476c04d308313bccf8effbcd25b60271d",
+        "suite/gset-maxcut-g37/evaluator.py": "94af782c2ffde0b6f22ef66fb0b51ea0bea7e705aac73410e5ecdacebcc0725e",
         "suite/gset-maxcut-g37/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "68d31b0652e7fc36fdec287eb4abf26476c04d308313bccf8effbcd25b60271d",
+      "evaluator_sha256": "94af782c2ffde0b6f22ef66fb0b51ea0bea7e705aac73410e5ecdacebcc0725e",
       "prepared_data_sha256": {
         "data/arnew/gset/G37": "e0e54884adb8afd8e85a0f1610289ee4092847a4307909e4485c2170cf39d080"
       },
@@ -18324,24 +18324,24 @@
         "valid": true,
         "error": null,
         "instance": "G37",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 7691,
+        "beats_best_known": false,
         "cut": 7282,
         "n": 2000,
         "edges": 11785,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.04342
+        "elapsed_seconds": 0.042248
       },
       "recorded_in_source": {
         "score": 7282.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:37.579147+00:00"
+      "finished_at": "2026-12-11T21:39:28.107974+00:00"
     },
     {
       "id": "gset-maxcut-g38",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 7270.0,
@@ -18361,11 +18361,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g38/evaluator.py": "74cb63458c9cec9058217454596fdf5c1c4eaf858b31ef5c5683f842c0247e04",
+        "suite/gset-maxcut-g38/evaluator.py": "afdfa52df805c397b3e9f6a27c9acd72ce70eba655602f91a2c0bae5d2604e09",
         "suite/gset-maxcut-g38/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "74cb63458c9cec9058217454596fdf5c1c4eaf858b31ef5c5683f842c0247e04",
+      "evaluator_sha256": "afdfa52df805c397b3e9f6a27c9acd72ce70eba655602f91a2c0bae5d2604e09",
       "prepared_data_sha256": {
         "data/arnew/gset/G38": "fa1d6944433f78c64effe343beb7142365dcc5fe862af50126cf92708432b474"
       },
@@ -18378,24 +18378,24 @@
         "valid": true,
         "error": null,
         "instance": "G38",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 7688,
+        "beats_best_known": false,
         "cut": 7270,
         "n": 2000,
         "edges": 11779,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.03645
+        "elapsed_seconds": 0.035722
       },
       "recorded_in_source": {
         "score": 7270.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:37.789882+00:00"
+      "finished_at": "2026-12-11T21:39:28.170175+00:00"
     },
     {
       "id": "gset-maxcut-g39",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1952.0,
@@ -18415,11 +18415,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g39/evaluator.py": "6eb57419dcc6151ad022ca60ed18d769ee055bfb6f18b10c56042ab1e2c58f88",
+        "suite/gset-maxcut-g39/evaluator.py": "5611120b6ca03a53a49832fd00509ca0f61067d2b8a8105cf3c6edea4ad42690",
         "suite/gset-maxcut-g39/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "6eb57419dcc6151ad022ca60ed18d769ee055bfb6f18b10c56042ab1e2c58f88",
+      "evaluator_sha256": "5611120b6ca03a53a49832fd00509ca0f61067d2b8a8105cf3c6edea4ad42690",
       "prepared_data_sha256": {
         "data/arnew/gset/G39": "daeeaf681937495345ca35519bf25b2e274e4bcbdbb2f16bf7f271f1d430ee13"
       },
@@ -18432,24 +18432,24 @@
         "valid": true,
         "error": null,
         "instance": "G39",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 2408,
+        "beats_best_known": false,
         "cut": 1952,
         "n": 2000,
         "edges": 11778,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.04388
+        "elapsed_seconds": 0.046009
       },
       "recorded_in_source": {
         "score": 1952.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:37.908074+00:00"
+      "finished_at": "2026-12-11T21:39:28.279903+00:00"
     },
     {
       "id": "gset-maxcut-g4",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 11398.0,
@@ -18469,11 +18469,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g4/evaluator.py": "068a6493689e9be2abd4fa46bb270d88ede58004930a8f168e911b2bd7dc9f83",
+        "suite/gset-maxcut-g4/evaluator.py": "6d3b7dadb86bf4e5dc7c92993d12629f5e9792c66232a84827a1c46e185c5503",
         "suite/gset-maxcut-g4/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "068a6493689e9be2abd4fa46bb270d88ede58004930a8f168e911b2bd7dc9f83",
+      "evaluator_sha256": "6d3b7dadb86bf4e5dc7c92993d12629f5e9792c66232a84827a1c46e185c5503",
       "prepared_data_sha256": {
         "data/arnew/gset/G4": "df9872b8f1a5970d2d8f8345d259a6ea72480b6b00cf522a858b9d78a3804071"
       },
@@ -18486,24 +18486,24 @@
         "valid": true,
         "error": null,
         "instance": "G4",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 11646,
+        "beats_best_known": false,
         "cut": 11398,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.130623
+        "elapsed_seconds": 0.130126
       },
       "recorded_in_source": {
         "score": 11398.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:38.489994+00:00"
+      "finished_at": "2026-12-11T21:39:29.006804+00:00"
     },
     {
       "id": "gset-maxcut-g40",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1932.0,
@@ -18523,11 +18523,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g40/evaluator.py": "145a59d33600192e7823094f027cf37dc8f70808533baab905823a9a0d44545d",
+        "suite/gset-maxcut-g40/evaluator.py": "6bcbc50477d45834d4168e81d75c103625d4b1c6157febd9973617bfd66aa449",
         "suite/gset-maxcut-g40/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "145a59d33600192e7823094f027cf37dc8f70808533baab905823a9a0d44545d",
+      "evaluator_sha256": "6bcbc50477d45834d4168e81d75c103625d4b1c6157febd9973617bfd66aa449",
       "prepared_data_sha256": {
         "data/arnew/gset/G40": "00e92b86091c7239bbb6185f73565b4b1c366888e88e0b848c5ace9f255ac8c0"
       },
@@ -18540,24 +18540,24 @@
         "valid": true,
         "error": null,
         "instance": "G40",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 2400,
+        "beats_best_known": false,
         "cut": 1932,
         "n": 2000,
         "edges": 11766,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.043332
+        "elapsed_seconds": 0.042928
       },
       "recorded_in_source": {
         "score": 1932.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:38.623023+00:00"
+      "finished_at": "2026-12-11T21:39:28.962496+00:00"
     },
     {
       "id": "gset-maxcut-g41",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1980.0,
@@ -18577,11 +18577,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g41/evaluator.py": "f78e8f2647c925f873050775a2221df683268f74f4b2567ca3d4030ee67575de",
+        "suite/gset-maxcut-g41/evaluator.py": "ad344fde09e2cdc13e0d5d980654a37c8cab2b67f10fa85afece4b62e6b1db40",
         "suite/gset-maxcut-g41/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "f78e8f2647c925f873050775a2221df683268f74f4b2567ca3d4030ee67575de",
+      "evaluator_sha256": "ad344fde09e2cdc13e0d5d980654a37c8cab2b67f10fa85afece4b62e6b1db40",
       "prepared_data_sha256": {
         "data/arnew/gset/G41": "03312cdeb2e1b28880c7e94b618ba00125379e7b1bd26d6703b63a35a23ae8c6"
       },
@@ -18594,24 +18594,24 @@
         "valid": true,
         "error": null,
         "instance": "G41",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 2405,
+        "beats_best_known": false,
         "cut": 1980,
         "n": 2000,
         "edges": 11785,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.061076
+        "elapsed_seconds": 0.061816
       },
       "recorded_in_source": {
         "score": 1980.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:38.789521+00:00"
+      "finished_at": "2026-12-11T21:39:29.129209+00:00"
     },
     {
       "id": "gset-maxcut-g42",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1978.0,
@@ -18631,11 +18631,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g42/evaluator.py": "1487d2eff95fb035b89bbcc65e57855f55ccc6b3ee4ce057b2e3a9ffb8548519",
+        "suite/gset-maxcut-g42/evaluator.py": "67fb2a71cd4706ea494e17a2501758ff353b1c75f70c0fc4b0fe594d2f0e1d25",
         "suite/gset-maxcut-g42/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "1487d2eff95fb035b89bbcc65e57855f55ccc6b3ee4ce057b2e3a9ffb8548519",
+      "evaluator_sha256": "67fb2a71cd4706ea494e17a2501758ff353b1c75f70c0fc4b0fe594d2f0e1d25",
       "prepared_data_sha256": {
         "data/arnew/gset/G42": "a5839dad2766791e7a1bdc20692d9b8fc8332b847099a8af8b8cd417ce98adbb"
       },
@@ -18648,24 +18648,24 @@
         "valid": true,
         "error": null,
         "instance": "G42",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 2481,
+        "beats_best_known": false,
         "cut": 1978,
         "n": 2000,
         "edges": 11779,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.037165
+        "elapsed_seconds": 0.036397
       },
       "recorded_in_source": {
         "score": 1978.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:39.291198+00:00"
+      "finished_at": "2026-12-11T21:39:29.758092+00:00"
     },
     {
       "id": "gset-maxcut-g43",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 6421.0,
@@ -18685,11 +18685,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g43/evaluator.py": "ee67cc2604b17c48f3c98c74bebbda3c1717ebeba5eac62be06b14e6927897ea",
+        "suite/gset-maxcut-g43/evaluator.py": "8e0071a0beca1dbf6eb31b9d41f394dfa1137330422fc22f0471d49aa52290b3",
         "suite/gset-maxcut-g43/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "ee67cc2604b17c48f3c98c74bebbda3c1717ebeba5eac62be06b14e6927897ea",
+      "evaluator_sha256": "8e0071a0beca1dbf6eb31b9d41f394dfa1137330422fc22f0471d49aa52290b3",
       "prepared_data_sha256": {
         "data/arnew/gset/G43": "9af5445b4b066cbf1eabe218d4e0d907cb6f211651cae557c761ec344dc37be8"
       },
@@ -18702,24 +18702,24 @@
         "valid": true,
         "error": null,
         "instance": "G43",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6660,
+        "beats_best_known": false,
         "cut": 6421,
         "n": 1000,
         "edges": 9990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.055658
+        "elapsed_seconds": 0.055611
       },
       "recorded_in_source": {
         "score": 6421.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:39.473476+00:00"
+      "finished_at": "2026-12-11T21:39:29.803850+00:00"
     },
     {
       "id": "gset-maxcut-g44",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 6438.0,
@@ -18739,11 +18739,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g44/evaluator.py": "6926cfe18115459c4093df6aa3254d44ee2227cb4bb48941395ba0fba2dd0484",
+        "suite/gset-maxcut-g44/evaluator.py": "24ac96b2fc91685353ebf788205d6d5c6eb0e2772681ef3470ccfb0a9107af97",
         "suite/gset-maxcut-g44/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "6926cfe18115459c4093df6aa3254d44ee2227cb4bb48941395ba0fba2dd0484",
+      "evaluator_sha256": "24ac96b2fc91685353ebf788205d6d5c6eb0e2772681ef3470ccfb0a9107af97",
       "prepared_data_sha256": {
         "data/arnew/gset/G44": "929e7687b9a04699d6b1c1399a0cff0d0a5bfed9b650732f496ca422cb51c181"
       },
@@ -18756,24 +18756,24 @@
         "valid": true,
         "error": null,
         "instance": "G44",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6650,
+        "beats_best_known": false,
         "cut": 6438,
         "n": 1000,
         "edges": 9990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.040524
+        "elapsed_seconds": 0.040593
       },
       "recorded_in_source": {
         "score": 6438.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:39.593626+00:00"
+      "finished_at": "2026-12-11T21:39:29.927328+00:00"
     },
     {
       "id": "gset-maxcut-g45",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 6381.0,
@@ -18793,11 +18793,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g45/evaluator.py": "c0913eb7edf7e9c379815534b47286af29e3f031425dd39597f8a86bc8024585",
+        "suite/gset-maxcut-g45/evaluator.py": "ed58ea0801c9652c690e8eda594908394506c02a35641fb2d6e6a2e6b8734fc8",
         "suite/gset-maxcut-g45/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "c0913eb7edf7e9c379815534b47286af29e3f031425dd39597f8a86bc8024585",
+      "evaluator_sha256": "ed58ea0801c9652c690e8eda594908394506c02a35641fb2d6e6a2e6b8734fc8",
       "prepared_data_sha256": {
         "data/arnew/gset/G45": "e1514f22a23c5b6822c22c484f9cfa1459e3114e52f0c87c9dee0f472bbdf21d"
       },
@@ -18810,24 +18810,24 @@
         "valid": true,
         "error": null,
         "instance": "G45",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6654,
+        "beats_best_known": false,
         "cut": 6381,
         "n": 1000,
         "edges": 9990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.045337
+        "elapsed_seconds": 0.045026
       },
       "recorded_in_source": {
         "score": 6381.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:40.101051+00:00"
+      "finished_at": "2026-12-11T21:39:30.549961+00:00"
     },
     {
       "id": "gset-maxcut-g46",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 6343.0,
@@ -18847,11 +18847,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g46/evaluator.py": "1e067407cd88a04ada536507edff93deb6c66b0b365474ce70db45920fb23973",
+        "suite/gset-maxcut-g46/evaluator.py": "8cd9b15a08d1d0982f292fe260b33c21ca49e2db551a75cedfd95f97f0dafaf5",
         "suite/gset-maxcut-g46/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "1e067407cd88a04ada536507edff93deb6c66b0b365474ce70db45920fb23973",
+      "evaluator_sha256": "8cd9b15a08d1d0982f292fe260b33c21ca49e2db551a75cedfd95f97f0dafaf5",
       "prepared_data_sha256": {
         "data/arnew/gset/G46": "f734bc1d84824610066134f30642da14a54d5f02f4a3a3e608800bdafa25a1ef"
       },
@@ -18864,24 +18864,24 @@
         "valid": true,
         "error": null,
         "instance": "G46",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6649,
+        "beats_best_known": false,
         "cut": 6343,
         "n": 1000,
         "edges": 9990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.054706
+        "elapsed_seconds": 0.050752
       },
       "recorded_in_source": {
         "score": 6343.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:40.344251+00:00"
+      "finished_at": "2026-12-11T21:39:30.603796+00:00"
     },
     {
       "id": "gset-maxcut-g47",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 6368.0,
@@ -18901,11 +18901,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g47/evaluator.py": "d2f03cf9f530aec772e353c5f0ea568d9a34b3631ec2ab21f0e9782295506631",
+        "suite/gset-maxcut-g47/evaluator.py": "f9a7f21c2e24f4e0c4d43733125659d5f2677db2e7dbe6d0c797de75e0737242",
         "suite/gset-maxcut-g47/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "d2f03cf9f530aec772e353c5f0ea568d9a34b3631ec2ab21f0e9782295506631",
+      "evaluator_sha256": "f9a7f21c2e24f4e0c4d43733125659d5f2677db2e7dbe6d0c797de75e0737242",
       "prepared_data_sha256": {
         "data/arnew/gset/G47": "1e4b6fd99bfa1a14886bf15f49b8f11fc31051660d1a0b629de71ff91cbf8ee5"
       },
@@ -18918,24 +18918,24 @@
         "valid": true,
         "error": null,
         "instance": "G47",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6657,
+        "beats_best_known": false,
         "cut": 6368,
         "n": 1000,
         "edges": 9990,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.061035
+        "elapsed_seconds": 0.061047
       },
       "recorded_in_source": {
         "score": 6368.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:40.461610+00:00"
+      "finished_at": "2026-12-11T21:39:30.773063+00:00"
     },
     {
       "id": "gset-maxcut-g48",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 3000.0,
@@ -18955,11 +18955,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g48/evaluator.py": "d4939ee062c4773ce2640a62e8bd19a09e997117c230f374f18bcc81d512bb57",
+        "suite/gset-maxcut-g48/evaluator.py": "d72927eb2c0dd96160885c697a14f58d14ec619537aebbd4fe8f80e8b001bf25",
         "suite/gset-maxcut-g48/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "d4939ee062c4773ce2640a62e8bd19a09e997117c230f374f18bcc81d512bb57",
+      "evaluator_sha256": "d72927eb2c0dd96160885c697a14f58d14ec619537aebbd4fe8f80e8b001bf25",
       "prepared_data_sha256": {
         "data/arnew/gset/G48": "2c2daba39d1f1ff1657e015f58b1a8c1cbef198fa25175c182c50eae40269b6d"
       },
@@ -18972,29 +18972,29 @@
         "valid": true,
         "error": null,
         "instance": "G48",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6000,
+        "beats_best_known": false,
         "cut": 3000,
         "n": 3000,
         "edges": 6000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.010201
+        "elapsed_seconds": 0.009958
       },
       "recorded_in_source": {
         "score": 3000.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:40.902694+00:00"
+      "finished_at": "2026-12-11T21:39:31.344065+00:00"
     },
     {
       "id": "gset-maxcut-g49",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 3000.0,
       "valid": true,
-      "seconds": 0.7,
+      "seconds": 0.8,
       "reason": null,
       "file_sha256": {
         "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
@@ -19009,11 +19009,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g49/evaluator.py": "03c80287eb9b11b3f5b631ee6a9073793557a836dfc4d8884cc9c3e324b752a0",
+        "suite/gset-maxcut-g49/evaluator.py": "c7b94a4d19e3df48c5593d22a07d2993a5e7417bc8ad88a5604e9d87328e120d",
         "suite/gset-maxcut-g49/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "03c80287eb9b11b3f5b631ee6a9073793557a836dfc4d8884cc9c3e324b752a0",
+      "evaluator_sha256": "c7b94a4d19e3df48c5593d22a07d2993a5e7417bc8ad88a5604e9d87328e120d",
       "prepared_data_sha256": {
         "data/arnew/gset/G49": "01733a64e25ea975b8f0f2e02be68e126b2bd8e69d2fe3553742bd2d5d66d4a3"
       },
@@ -19026,29 +19026,29 @@
         "valid": true,
         "error": null,
         "instance": "G49",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6000,
+        "beats_best_known": false,
         "cut": 3000,
         "n": 3000,
         "edges": 6000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.010013
+        "elapsed_seconds": 0.009839
       },
       "recorded_in_source": {
         "score": 3000.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:41.092557+00:00"
+      "finished_at": "2026-12-11T21:39:31.401539+00:00"
     },
     {
       "id": "gset-maxcut-g5",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 11354.0,
       "valid": true,
-      "seconds": 0.9,
+      "seconds": 0.8,
       "reason": null,
       "file_sha256": {
         "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
@@ -19063,11 +19063,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g5/evaluator.py": "5d18247174489895331ce406f0893d2b22fa661707ade75f9525c21f39ea9dbc",
+        "suite/gset-maxcut-g5/evaluator.py": "af19777d0398902280bbbc2b5d9a509d584b5fd2f4da666ad545499b7d1f8926",
         "suite/gset-maxcut-g5/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "5d18247174489895331ce406f0893d2b22fa661707ade75f9525c21f39ea9dbc",
+      "evaluator_sha256": "af19777d0398902280bbbc2b5d9a509d584b5fd2f4da666ad545499b7d1f8926",
       "prepared_data_sha256": {
         "data/arnew/gset/G5": "0e69826d8ba546aa6bd20fddd7d5b9fd125c851e5d7fda227a5656ee456f27ea"
       },
@@ -19080,29 +19080,29 @@
         "valid": true,
         "error": null,
         "instance": "G5",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 11631,
+        "beats_best_known": false,
         "cut": 11354,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.101691
+        "elapsed_seconds": 0.101116
       },
       "recorded_in_source": {
         "score": 11354.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:41.384871+00:00"
+      "finished_at": "2026-12-11T21:39:31.622390+00:00"
     },
     {
       "id": "gset-maxcut-g50",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 3000.0,
       "valid": true,
-      "seconds": 0.7,
+      "seconds": 0.8,
       "reason": null,
       "file_sha256": {
         "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
@@ -19117,11 +19117,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g50/evaluator.py": "2446ac3a4cf86506c9909b20cb998d99ded3b5b88d1acd2e6facd35bde4c36eb",
+        "suite/gset-maxcut-g50/evaluator.py": "7dea9f298ac59c4e268273a30dcf50ae5383e57968b50081b2e23a6c3e8f029a",
         "suite/gset-maxcut-g50/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "2446ac3a4cf86506c9909b20cb998d99ded3b5b88d1acd2e6facd35bde4c36eb",
+      "evaluator_sha256": "7dea9f298ac59c4e268273a30dcf50ae5383e57968b50081b2e23a6c3e8f029a",
       "prepared_data_sha256": {
         "data/arnew/gset/G50": "d3f5f31c50898e99e3d12fe4c8b6e4768e16eaa9016bc62fc181cabf7cf55c8b"
       },
@@ -19134,24 +19134,24 @@
         "valid": true,
         "error": null,
         "instance": "G50",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 5880,
+        "beats_best_known": false,
         "cut": 3000,
         "n": 3000,
         "edges": 6000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.010006
+        "elapsed_seconds": 0.010097
       },
       "recorded_in_source": {
         "score": 3000.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:41.651601+00:00"
+      "finished_at": "2026-12-11T21:39:32.142047+00:00"
     },
     {
       "id": "gset-maxcut-g51",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 3640.0,
@@ -19171,11 +19171,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g51/evaluator.py": "869c1a739bb0d55dc81d1b82649f4e22a8eac66ab2c54d4b9cee7673ed26a67b",
+        "suite/gset-maxcut-g51/evaluator.py": "5789e01dda827c21a236e8e345ebe5bc06dfca442e2a132ad3e121d562509ce5",
         "suite/gset-maxcut-g51/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "869c1a739bb0d55dc81d1b82649f4e22a8eac66ab2c54d4b9cee7673ed26a67b",
+      "evaluator_sha256": "5789e01dda827c21a236e8e345ebe5bc06dfca442e2a132ad3e121d562509ce5",
       "prepared_data_sha256": {
         "data/arnew/gset/G51": "23b7111e929fe1c9be8dfc75d9b8d2f395552e59981bb1f2d23f5e14a7a987a5"
       },
@@ -19188,24 +19188,24 @@
         "valid": true,
         "error": null,
         "instance": "G51",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3848,
+        "beats_best_known": false,
         "cut": 3640,
         "n": 1000,
         "edges": 5909,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.01876
+        "elapsed_seconds": 0.018986
       },
       "recorded_in_source": {
         "score": 3640.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:41.886928+00:00"
+      "finished_at": "2026-12-11T21:39:32.193840+00:00"
     },
     {
       "id": "gset-maxcut-g52",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 3654.0,
@@ -19225,11 +19225,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g52/evaluator.py": "77a47f6d9ebbecd0e04bf3e923095466b0ed5989d3d45f2a9af564f97fef296d",
+        "suite/gset-maxcut-g52/evaluator.py": "b002f24f77fc2e102f0713e9bb9e33059e9375d4575a8f355a7a359f16c467f2",
         "suite/gset-maxcut-g52/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "77a47f6d9ebbecd0e04bf3e923095466b0ed5989d3d45f2a9af564f97fef296d",
+      "evaluator_sha256": "b002f24f77fc2e102f0713e9bb9e33059e9375d4575a8f355a7a359f16c467f2",
       "prepared_data_sha256": {
         "data/arnew/gset/G52": "48ab066f1a3b0c104b21d91bcc358aac1a50160bff13d17b2b0967191cb74469"
       },
@@ -19242,24 +19242,24 @@
         "valid": true,
         "error": null,
         "instance": "G52",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3851,
+        "beats_best_known": false,
         "cut": 3654,
         "n": 1000,
         "edges": 5916,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.018827
+        "elapsed_seconds": 0.018954
       },
       "recorded_in_source": {
         "score": 3654.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:42.201224+00:00"
+      "finished_at": "2026-12-11T21:39:32.417433+00:00"
     },
     {
       "id": "gset-maxcut-g53",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 3704.0,
@@ -19279,11 +19279,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g53/evaluator.py": "b6419610bb93587cf6e3eb0eee12ffb836bf2ac8b89b30a86cbd3b088724ebab",
+        "suite/gset-maxcut-g53/evaluator.py": "a739994c06fbff27da35b0245609eb28878c4331dc0a590cc372dc47c04ca7df",
         "suite/gset-maxcut-g53/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "b6419610bb93587cf6e3eb0eee12ffb836bf2ac8b89b30a86cbd3b088724ebab",
+      "evaluator_sha256": "a739994c06fbff27da35b0245609eb28878c4331dc0a590cc372dc47c04ca7df",
       "prepared_data_sha256": {
         "data/arnew/gset/G53": "10ebfc718012f0855535bf360ca0d1dab9f7d2205e033e23d9ccd4467c87ce66"
       },
@@ -19296,24 +19296,24 @@
         "valid": true,
         "error": null,
         "instance": "G53",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3850,
+        "beats_best_known": false,
         "cut": 3704,
         "n": 1000,
         "edges": 5914,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.022202
+        "elapsed_seconds": 0.02177
       },
       "recorded_in_source": {
         "score": 3704.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:42.446141+00:00"
+      "finished_at": "2026-12-11T21:39:32.941798+00:00"
     },
     {
       "id": "gset-maxcut-g54",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 3670.0,
@@ -19333,11 +19333,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g54/evaluator.py": "a034cb772669e53fb1277e841527f99f5fc21f97edee11c75448427563896ff4",
+        "suite/gset-maxcut-g54/evaluator.py": "a2509b08c465347d83071a1e62de73c95ab119daaca4f7161262fd393764e037",
         "suite/gset-maxcut-g54/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "a034cb772669e53fb1277e841527f99f5fc21f97edee11c75448427563896ff4",
+      "evaluator_sha256": "a2509b08c465347d83071a1e62de73c95ab119daaca4f7161262fd393764e037",
       "prepared_data_sha256": {
         "data/arnew/gset/G54": "a6150a5ff80de8f268c3e60a9b37c708cbbfdff7f079008e9501e8a89569e7cc"
       },
@@ -19350,24 +19350,24 @@
         "valid": true,
         "error": null,
         "instance": "G54",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3852,
+        "beats_best_known": false,
         "cut": 3670,
         "n": 1000,
         "edges": 5916,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.018678
+        "elapsed_seconds": 0.018806
       },
       "recorded_in_source": {
         "score": 3670.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:42.693833+00:00"
+      "finished_at": "2026-12-11T21:39:32.989741+00:00"
     },
     {
       "id": "gset-maxcut-g55",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 9354.0,
@@ -19387,11 +19387,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g55/evaluator.py": "574a1aae6b23f5915f9038b755eb1cc332e1a382bef9943f7b51fa7abd5f5229",
+        "suite/gset-maxcut-g55/evaluator.py": "87f556067c586b47d951c38c8745fc77e485c282fdf027e8ca4650f342fb9e28",
         "suite/gset-maxcut-g55/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "574a1aae6b23f5915f9038b755eb1cc332e1a382bef9943f7b51fa7abd5f5229",
+      "evaluator_sha256": "87f556067c586b47d951c38c8745fc77e485c282fdf027e8ca4650f342fb9e28",
       "prepared_data_sha256": {
         "data/arnew/gset/G55": "7537bbb613a6e6d0fe784937be68099eeb36227d85bb273299f22cb7d3ff2227"
       },
@@ -19404,24 +19404,24 @@
         "valid": true,
         "error": null,
         "instance": "G55",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 10299,
+        "beats_best_known": false,
         "cut": 9354,
         "n": 5000,
         "edges": 12498,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.064077
+        "elapsed_seconds": 0.064692
       },
       "recorded_in_source": {
         "score": 9354.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:43.060178+00:00"
+      "finished_at": "2026-12-11T21:39:33.263931+00:00"
     },
     {
       "id": "gset-maxcut-g56",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 3040.0,
@@ -19441,11 +19441,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g56/evaluator.py": "24f483fa7d25ae00b3eae121a6de62ce5f82f3cc2446b4149594a19a4a08e7d4",
+        "suite/gset-maxcut-g56/evaluator.py": "4a7d19469b8859804db03044f5dcebd21fa317ba244a228761ef155438a62d83",
         "suite/gset-maxcut-g56/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "24f483fa7d25ae00b3eae121a6de62ce5f82f3cc2446b4149594a19a4a08e7d4",
+      "evaluator_sha256": "4a7d19469b8859804db03044f5dcebd21fa317ba244a228761ef155438a62d83",
       "prepared_data_sha256": {
         "data/arnew/gset/G56": "72a74905f3f950519f427ba1b8290a9f7a12d948501c1bdcd0f2248428de87ed"
       },
@@ -19458,24 +19458,24 @@
         "valid": true,
         "error": null,
         "instance": "G56",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 4017,
+        "beats_best_known": false,
         "cut": 3040,
         "n": 5000,
         "edges": 12498,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.053945
+        "elapsed_seconds": 0.050332
       },
       "recorded_in_source": {
         "score": 3040.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:43.239011+00:00"
+      "finished_at": "2026-12-11T21:39:33.737912+00:00"
     },
     {
       "id": "gset-maxcut-g57",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 2670.0,
@@ -19495,11 +19495,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g57/evaluator.py": "8c3b01c5bf4ded6fb857c06d6d0bea59d4dfd089c10db955058e5e1710f645d8",
+        "suite/gset-maxcut-g57/evaluator.py": "3619341445ebaae02002910a6c7db335d6fc8981fe775c9d0e07741b1d786103",
         "suite/gset-maxcut-g57/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "8c3b01c5bf4ded6fb857c06d6d0bea59d4dfd089c10db955058e5e1710f645d8",
+      "evaluator_sha256": "3619341445ebaae02002910a6c7db335d6fc8981fe775c9d0e07741b1d786103",
       "prepared_data_sha256": {
         "data/arnew/gset/G57": "1206f13e1b2a1034685abe9a25fcecc85b9d21c21bfc4de876246928b7012d66"
       },
@@ -19512,24 +19512,24 @@
         "valid": true,
         "error": null,
         "instance": "G57",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 3494,
+        "beats_best_known": false,
         "cut": 2670,
         "n": 5000,
         "edges": 10000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.040788
+        "elapsed_seconds": 0.041332
       },
       "recorded_in_source": {
         "score": 2670.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:43.489586+00:00"
+      "finished_at": "2026-12-11T21:39:33.783588+00:00"
     },
     {
       "id": "gset-maxcut-g58",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 18339.0,
@@ -19549,11 +19549,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g58/evaluator.py": "56f2ffc500f08aa89a2ba6af7eac4091fed1d4810f1cf11926b6765bc291db76",
+        "suite/gset-maxcut-g58/evaluator.py": "76d4965740c4dba1e38a860e64fc2a22d895576df91fb5d4529907306d6c7f74",
         "suite/gset-maxcut-g58/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "56f2ffc500f08aa89a2ba6af7eac4091fed1d4810f1cf11926b6765bc291db76",
+      "evaluator_sha256": "76d4965740c4dba1e38a860e64fc2a22d895576df91fb5d4529907306d6c7f74",
       "prepared_data_sha256": {
         "data/arnew/gset/G58": "1ea4ab92ac9f025eb3d1f578741e00ddf0f61f2432cd49ecfb9d87583ddb874e"
       },
@@ -19566,24 +19566,24 @@
         "valid": true,
         "error": null,
         "instance": "G58",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 19294,
+        "beats_best_known": false,
         "cut": 18339,
         "n": 5000,
         "edges": 29570,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.114582
+        "elapsed_seconds": 0.11475
       },
       "recorded_in_source": {
         "score": 18339.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:43.958044+00:00"
+      "finished_at": "2026-12-11T21:39:34.170412+00:00"
     },
     {
       "id": "gset-maxcut-g59",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 4914.0,
@@ -19603,11 +19603,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g59/evaluator.py": "63d1e0f9f1c2a72d80e0d8ead880c913e077f06a1199cbf6a52a6351f9e9602e",
+        "suite/gset-maxcut-g59/evaluator.py": "b05e4195b0b57389bd9a9c1625fd390c9ff2df8393d796226581b840792eec52",
         "suite/gset-maxcut-g59/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "63d1e0f9f1c2a72d80e0d8ead880c913e077f06a1199cbf6a52a6351f9e9602e",
+      "evaluator_sha256": "b05e4195b0b57389bd9a9c1625fd390c9ff2df8393d796226581b840792eec52",
       "prepared_data_sha256": {
         "data/arnew/gset/G59": "8fe4d266ea07f0815d66ffd223a57f120c8c70fd637185c0f5f02a4d9625b6c9"
       },
@@ -19620,24 +19620,24 @@
         "valid": true,
         "error": null,
         "instance": "G59",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6088,
+        "beats_best_known": false,
         "cut": 4914,
         "n": 5000,
         "edges": 29570,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.133271
+        "elapsed_seconds": 0.130952
       },
       "recorded_in_source": {
         "score": 4914.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:44.140769+00:00"
+      "finished_at": "2026-12-11T21:39:34.631198+00:00"
     },
     {
       "id": "gset-maxcut-g6",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1916.0,
@@ -19657,11 +19657,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g6/evaluator.py": "11a1ae82e5cf87fd5783634a9bae7a91cf3b90ce8868c079e1a52c47eeb2945e",
+        "suite/gset-maxcut-g6/evaluator.py": "b3fdcf71fbe331db3384ee314abcc3415c7cf390fb0f957dc0f70ddbf7de8c20",
         "suite/gset-maxcut-g6/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "11a1ae82e5cf87fd5783634a9bae7a91cf3b90ce8868c079e1a52c47eeb2945e",
+      "evaluator_sha256": "b3fdcf71fbe331db3384ee314abcc3415c7cf390fb0f957dc0f70ddbf7de8c20",
       "prepared_data_sha256": {
         "data/arnew/gset/G6": "e3dd8b29205280f1ad5806849321cdff6f11324c75cb95647d5783f3e47a1103"
       },
@@ -19674,24 +19674,24 @@
         "valid": true,
         "error": null,
         "instance": "G6",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 2178,
+        "beats_best_known": false,
         "cut": 1916,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.094026
+        "elapsed_seconds": 0.092871
       },
       "recorded_in_source": {
         "score": 1916.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:44.371438+00:00"
+      "finished_at": "2026-12-11T21:39:34.620459+00:00"
     },
     {
       "id": "gset-maxcut-g60",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 12876.0,
@@ -19711,11 +19711,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g60/evaluator.py": "56efed58dd13d8a4a3366273ec3d3b7ce7d451392dc3e0f67a8a19025adb9790",
+        "suite/gset-maxcut-g60/evaluator.py": "9c191b4f667bd8c803dad9f1929d54101c7c660ab85cd3e679c48b7c1cf3dabf",
         "suite/gset-maxcut-g60/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "56efed58dd13d8a4a3366273ec3d3b7ce7d451392dc3e0f67a8a19025adb9790",
+      "evaluator_sha256": "9c191b4f667bd8c803dad9f1929d54101c7c660ab85cd3e679c48b7c1cf3dabf",
       "prepared_data_sha256": {
         "data/arnew/gset/G60": "b6480c1716ecca3bb9dac8e444746d6bf0914e9faed2d4e63cececa2af68a5c4"
       },
@@ -19728,24 +19728,24 @@
         "valid": true,
         "error": null,
         "instance": "G60",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 14190,
+        "beats_best_known": false,
         "cut": 12876,
         "n": 7000,
         "edges": 17148,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.073011
+        "elapsed_seconds": 0.068115
       },
       "recorded_in_source": {
         "score": 12876.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:44.800252+00:00"
+      "finished_at": "2026-12-11T21:39:35.018669+00:00"
     },
     {
       "id": "gset-maxcut-g61",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 4513.0,
@@ -19765,11 +19765,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g61/evaluator.py": "af01fbd3d69b802ee200f04efc8f8e6355cfcb80e1eccc561d02401c5c4a51bc",
+        "suite/gset-maxcut-g61/evaluator.py": "4a3c300d3b95645009778848d8ac2d69c835a550676a5ed3f1117e49e2403512",
         "suite/gset-maxcut-g61/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "af01fbd3d69b802ee200f04efc8f8e6355cfcb80e1eccc561d02401c5c4a51bc",
+      "evaluator_sha256": "4a3c300d3b95645009778848d8ac2d69c835a550676a5ed3f1117e49e2403512",
       "prepared_data_sha256": {
         "data/arnew/gset/G61": "a9ed3b396a12e932ebe0ab4fa0dec418bbbdb3a416c5ed8ba8b7774fd7268914"
       },
@@ -19782,24 +19782,24 @@
         "valid": true,
         "error": null,
         "instance": "G61",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 5799,
+        "beats_best_known": false,
         "cut": 4513,
         "n": 7000,
         "edges": 17148,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.080916
+        "elapsed_seconds": 0.079443
       },
       "recorded_in_source": {
         "score": 4513.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:44.987770+00:00"
+      "finished_at": "2026-12-11T21:39:35.476444+00:00"
     },
     {
       "id": "gset-maxcut-g62",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 3602.0,
@@ -19819,11 +19819,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g62/evaluator.py": "51a12d8d4614b3ba907513e6d3695cef36117f977b8f8a2508a0f6d5cee95f6d",
+        "suite/gset-maxcut-g62/evaluator.py": "94b48118cc4b56c69278bd4b7facca5d880af9a4607663b14ac26b3e66f402f7",
         "suite/gset-maxcut-g62/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "51a12d8d4614b3ba907513e6d3695cef36117f977b8f8a2508a0f6d5cee95f6d",
+      "evaluator_sha256": "94b48118cc4b56c69278bd4b7facca5d880af9a4607663b14ac26b3e66f402f7",
       "prepared_data_sha256": {
         "data/arnew/gset/G62": "9f896f35bf8ff1049663fa0db6dd2f7958d9bf96b946e349a3c39a63ae8c9384"
       },
@@ -19836,24 +19836,24 @@
         "valid": true,
         "error": null,
         "instance": "G62",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 4872,
+        "beats_best_known": false,
         "cut": 3602,
         "n": 7000,
         "edges": 14000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.047778
+        "elapsed_seconds": 0.0479
       },
       "recorded_in_source": {
         "score": 3602.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:45.165805+00:00"
+      "finished_at": "2026-12-11T21:39:35.429081+00:00"
     },
     {
       "id": "gset-maxcut-g63",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 25711.0,
@@ -19873,11 +19873,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g63/evaluator.py": "bfcb7f4eddbab582c601bfd2e513579507569ae3cdef7059881a6ad3a8962b98",
+        "suite/gset-maxcut-g63/evaluator.py": "95419a9e818da3ec3fde76e3862208f399c2e050c9cb5db7c2cc163b0706be03",
         "suite/gset-maxcut-g63/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "bfcb7f4eddbab582c601bfd2e513579507569ae3cdef7059881a6ad3a8962b98",
+      "evaluator_sha256": "95419a9e818da3ec3fde76e3862208f399c2e050c9cb5db7c2cc163b0706be03",
       "prepared_data_sha256": {
         "data/arnew/gset/G63": "a1d08e1eed7a32c480e1e71b106c96c6ee280fda1bc7314a33651a8cf493a99b"
       },
@@ -19890,29 +19890,29 @@
         "valid": true,
         "error": null,
         "instance": "G63",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 27052,
+        "beats_best_known": false,
         "cut": 25711,
         "n": 7000,
         "edges": 41459,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.133948
+        "elapsed_seconds": 0.136575
       },
       "recorded_in_source": {
         "score": 25711.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:45.704862+00:00"
+      "finished_at": "2026-12-11T21:39:35.917936+00:00"
     },
     {
       "id": "gset-maxcut-g64",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 7150.0,
       "valid": true,
-      "seconds": 1.0,
+      "seconds": 0.9,
       "reason": null,
       "file_sha256": {
         "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
@@ -19927,11 +19927,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g64/evaluator.py": "e6defecfdfe2b0afbbb36810a305405436c17a3022cf49c564717c3f491e6cde",
+        "suite/gset-maxcut-g64/evaluator.py": "d19774eae6684dce811d212616ffa1a6b1d7fa491b2d341fb312b3e6146a9997",
         "suite/gset-maxcut-g64/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "e6defecfdfe2b0afbbb36810a305405436c17a3022cf49c564717c3f491e6cde",
+      "evaluator_sha256": "d19774eae6684dce811d212616ffa1a6b1d7fa491b2d341fb312b3e6146a9997",
       "prepared_data_sha256": {
         "data/arnew/gset/G64": "6d7f70ddf413bdd622b2c9e0fe42a5e4bcbb3ab6ef553951347ff7cbb74bcb27"
       },
@@ -19944,24 +19944,24 @@
         "valid": true,
         "error": null,
         "instance": "G64",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 8753,
+        "beats_best_known": false,
         "cut": 7150,
         "n": 7000,
         "edges": 41459,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.198684
+        "elapsed_seconds": 0.184691
       },
       "recorded_in_source": {
         "score": 7150.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:45.987649+00:00"
+      "finished_at": "2026-12-11T21:39:36.380232+00:00"
     },
     {
       "id": "gset-maxcut-g65",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 4124.0,
@@ -19981,11 +19981,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g65/evaluator.py": "0f4e81d200f2ddc4c250c61cc07110d774879589c8cfcc29d79b1dc7c68c7b49",
+        "suite/gset-maxcut-g65/evaluator.py": "ce687ebbb5a5df31afd13cedb27cc13cbde9a2f5765d75b8857019bed6430ec7",
         "suite/gset-maxcut-g65/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "0f4e81d200f2ddc4c250c61cc07110d774879589c8cfcc29d79b1dc7c68c7b49",
+      "evaluator_sha256": "ce687ebbb5a5df31afd13cedb27cc13cbde9a2f5765d75b8857019bed6430ec7",
       "prepared_data_sha256": {
         "data/arnew/gset/G65": "8f110238fb6b9b7f19d6ba981f69768a8a55dda8005dae2ff9a463e8d4e12a04"
       },
@@ -19998,24 +19998,24 @@
         "valid": true,
         "error": null,
         "instance": "G65",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 5562,
+        "beats_best_known": false,
         "cut": 4124,
         "n": 8000,
         "edges": 16000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.074569
+        "elapsed_seconds": 0.075265
       },
       "recorded_in_source": {
         "score": 4124.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:46.017248+00:00"
+      "finished_at": "2026-12-11T21:39:36.323978+00:00"
     },
     {
       "id": "gset-maxcut-g66",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 4732.0,
@@ -20035,11 +20035,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g66/evaluator.py": "ca7711663cf198b2403ef74b73e5d81d5221db60383fcab525b47fbb99c6656b",
+        "suite/gset-maxcut-g66/evaluator.py": "6f4dcddefb479fad569a823b42c6fbe3cfe84647b6f209c7db2cf5a29817ef51",
         "suite/gset-maxcut-g66/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "ca7711663cf198b2403ef74b73e5d81d5221db60383fcab525b47fbb99c6656b",
+      "evaluator_sha256": "6f4dcddefb479fad569a823b42c6fbe3cfe84647b6f209c7db2cf5a29817ef51",
       "prepared_data_sha256": {
         "data/arnew/gset/G66": "0af24b7e39277c707faab38f3a8baf773c2b4fa283454915f0c0371233a9a163"
       },
@@ -20052,24 +20052,24 @@
         "valid": true,
         "error": null,
         "instance": "G66",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6364,
+        "beats_best_known": false,
         "cut": 4732,
         "n": 9000,
         "edges": 18000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.061192
+        "elapsed_seconds": 0.061528
       },
       "recorded_in_source": {
         "score": 4732.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:46.500042+00:00"
+      "finished_at": "2026-12-11T21:39:36.770215+00:00"
     },
     {
       "id": "gset-maxcut-g67",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 5148.0,
@@ -20089,11 +20089,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g67/evaluator.py": "5d5a295a396ed24b81aeffbd9f07c828ae7047a118f57d0bcb4aab55cbb26606",
+        "suite/gset-maxcut-g67/evaluator.py": "21674ce397561119348d1a51d3678626a2b3dd90863da81d198f7feeb10ba242",
         "suite/gset-maxcut-g67/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "5d5a295a396ed24b81aeffbd9f07c828ae7047a118f57d0bcb4aab55cbb26606",
+      "evaluator_sha256": "21674ce397561119348d1a51d3678626a2b3dd90863da81d198f7feeb10ba242",
       "prepared_data_sha256": {
         "data/arnew/gset/G67": "2a8bd22b13b13e43ccc2c1fd936397e5c1680b60bf6086b794dd9bf487fc82d5"
       },
@@ -20106,24 +20106,24 @@
         "valid": true,
         "error": null,
         "instance": "G67",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 6950,
+        "beats_best_known": false,
         "cut": 5148,
         "n": 10000,
         "edges": 20000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.068463
+        "elapsed_seconds": 0.068972
       },
       "recorded_in_source": {
         "score": 5148.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:46.835403+00:00"
+      "finished_at": "2026-12-11T21:39:37.179189+00:00"
     },
     {
       "id": "gset-maxcut-g7",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1595.0,
@@ -20143,11 +20143,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g7/evaluator.py": "d20224dd19ac3f238132a08b95f46c2b6b4a21baff10c6de94d28f65e5808257",
+        "suite/gset-maxcut-g7/evaluator.py": "dc722795ad0e10e9bc631d2f918a69ba95cc81f7c3abac5b31e4483cd95d70a7",
         "suite/gset-maxcut-g7/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "d20224dd19ac3f238132a08b95f46c2b6b4a21baff10c6de94d28f65e5808257",
+      "evaluator_sha256": "dc722795ad0e10e9bc631d2f918a69ba95cc81f7c3abac5b31e4483cd95d70a7",
       "prepared_data_sha256": {
         "data/arnew/gset/G7": "62a49edc162b2548ea4a58f2b65a6398f9a54a24ea448f3939f1526326200329"
       },
@@ -20160,24 +20160,24 @@
         "valid": true,
         "error": null,
         "instance": "G7",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 2006,
+        "beats_best_known": false,
         "cut": 1595,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.084001
+        "elapsed_seconds": 0.082493
       },
       "recorded_in_source": {
         "score": 1595.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:46.863062+00:00"
+      "finished_at": "2026-12-11T21:39:37.227072+00:00"
     },
     {
       "id": "gset-maxcut-g70",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 8460.0,
@@ -20197,11 +20197,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g70/evaluator.py": "83e4aa8177356d6f3a30e3832edaf1a05fd23a243a5ef70ef6475a01eb811b7c",
+        "suite/gset-maxcut-g70/evaluator.py": "f399691d91febb9dc5965f62e1ccd270f3aaa408f80e03f3ac543f790cc9ca46",
         "suite/gset-maxcut-g70/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "83e4aa8177356d6f3a30e3832edaf1a05fd23a243a5ef70ef6475a01eb811b7c",
+      "evaluator_sha256": "f399691d91febb9dc5965f62e1ccd270f3aaa408f80e03f3ac543f790cc9ca46",
       "prepared_data_sha256": {
         "data/arnew/gset/G70": "0d965a2ff1444cc71d7740824b5b3a5e09fc1843cbf6d90691b52d5221987061"
       },
@@ -20214,24 +20214,24 @@
         "valid": true,
         "error": null,
         "instance": "G70",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 9595,
+        "beats_best_known": false,
         "cut": 8460,
         "n": 10000,
         "edges": 9999,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.042571
+        "elapsed_seconds": 0.043019
       },
       "recorded_in_source": {
         "score": 8460.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:47.294013+00:00"
+      "finished_at": "2026-12-11T21:39:37.570395+00:00"
     },
     {
       "id": "gset-maxcut-g72",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 5168.0,
@@ -20251,11 +20251,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g72/evaluator.py": "01dd7b45cd0713daea971e80a17cd791718435b63bacc14ffbe8df003c824a1f",
+        "suite/gset-maxcut-g72/evaluator.py": "d8e9e9451fad54095a93555445b7a84347ccef5fcf41f2f504554f7ef1a20966",
         "suite/gset-maxcut-g72/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "01dd7b45cd0713daea971e80a17cd791718435b63bacc14ffbe8df003c824a1f",
+      "evaluator_sha256": "d8e9e9451fad54095a93555445b7a84347ccef5fcf41f2f504554f7ef1a20966",
       "prepared_data_sha256": {
         "data/arnew/gset/G72": "d0495e1325cf400bfd6488d7b843670a32ffae7dcdeda0c2a9d9c2452223ef18"
       },
@@ -20268,24 +20268,24 @@
         "valid": true,
         "error": null,
         "instance": "G72",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 7008,
+        "beats_best_known": false,
         "cut": 5168,
         "n": 10000,
         "edges": 20000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.080889
+        "elapsed_seconds": 0.080836
       },
       "recorded_in_source": {
         "score": 5168.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:47.681466+00:00"
+      "finished_at": "2026-12-11T21:39:38.029707+00:00"
     },
     {
       "id": "gset-maxcut-g77",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 7462.0,
@@ -20305,11 +20305,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g77/evaluator.py": "8392b21a3067a503f72bd1c0ba2c5273ee0b3e5fdd8f953907a075ca5a96a56e",
+        "suite/gset-maxcut-g77/evaluator.py": "9c4f6e335228e9b66b0a876d56e799b281a4be37648cc0cc5dc7da15c96e4455",
         "suite/gset-maxcut-g77/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "8392b21a3067a503f72bd1c0ba2c5273ee0b3e5fdd8f953907a075ca5a96a56e",
+      "evaluator_sha256": "9c4f6e335228e9b66b0a876d56e799b281a4be37648cc0cc5dc7da15c96e4455",
       "prepared_data_sha256": {
         "data/arnew/gset/G77": "b90932aa0d671319aed088853a6054739e5879986f314b4a98a1233b71b96fb1"
       },
@@ -20322,24 +20322,24 @@
         "valid": true,
         "error": null,
         "instance": "G77",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 9940,
+        "beats_best_known": false,
         "cut": 7462,
         "n": 14000,
         "edges": 28000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.120557
+        "elapsed_seconds": 0.120043
       },
       "recorded_in_source": {
         "score": 7462.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:47.757193+00:00"
+      "finished_at": "2026-12-11T21:39:38.121445+00:00"
     },
     {
       "id": "gset-maxcut-g8",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1776.0,
@@ -20359,11 +20359,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g8/evaluator.py": "9a369c4f36d7d0f61c154fa90b4f71493e75d866d39508cef9edaee694cb544a",
+        "suite/gset-maxcut-g8/evaluator.py": "bfda0a7ac59853eac88e9185b5ef48161dfa9d5e9d597d4966b22127161fcd6d",
         "suite/gset-maxcut-g8/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "9a369c4f36d7d0f61c154fa90b4f71493e75d866d39508cef9edaee694cb544a",
+      "evaluator_sha256": "bfda0a7ac59853eac88e9185b5ef48161dfa9d5e9d597d4966b22127161fcd6d",
       "prepared_data_sha256": {
         "data/arnew/gset/G8": "c792a36a35577c9c25b923be51e7397d2247271c5bc5547ed535b411cace84fd"
       },
@@ -20376,24 +20376,24 @@
         "valid": true,
         "error": null,
         "instance": "G8",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 2005,
+        "beats_best_known": false,
         "cut": 1776,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.073361
+        "elapsed_seconds": 0.074336
       },
       "recorded_in_source": {
         "score": 1776.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:48.132992+00:00"
+      "finished_at": "2026-12-11T21:39:38.418175+00:00"
     },
     {
       "id": "gset-maxcut-g81",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 10454.0,
@@ -20436,23 +20436,23 @@
         "n": 20000,
         "edges": 40000,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.171455
+        "elapsed_seconds": 0.16971
       },
       "recorded_in_source": {
         "score": 10454.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:48.626541+00:00"
+      "finished_at": "2026-12-11T21:39:38.982856+00:00"
     },
     {
       "id": "gset-maxcut-g9",
-      "protocol": "recreated",
+      "protocol": "recreated_verified",
       "family": "maxcut",
       "status": "ok",
       "score": 1708.0,
       "valid": true,
-      "seconds": 0.8,
+      "seconds": 0.9,
       "reason": null,
       "file_sha256": {
         "suite/_lib/arena_task_paths.py": "a232fa1b8bb0def22ba57173217aaeb319cae544450fe16cfbe898d9d7dee732",
@@ -20467,11 +20467,11 @@
         "suite/_lib/autoresearch_suite/sandboxed.py": "b6abdde1d0960b73b7a0d2a1403bf593051ce350c3570f36401036e2fc6f755b",
         "suite/_lib/autoresearch_suite/software_sandbox.py": "0eabfb63882db04e980583aace258ac2d7c44ac80964761a3df360b31fd694b4",
         "suite/_lib/autoresearch_suite/software_worker.py": "94f58ddc9fec0cc29e52f6e3dc7667f0cedd1b76d70db952308332eebee1705e",
-        "suite/gset-maxcut-g9/evaluator.py": "06ebb8245ab5702fbb9bb13bf18a53cf725c1bedc54478d67db8c9b802640de5",
+        "suite/gset-maxcut-g9/evaluator.py": "45c3d5cdb5a87ed98508d37d5a0e91c34d71ff379363d7de6f7775838af47183",
         "suite/gset-maxcut-g9/initial_program.py": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66"
       },
       "candidate_sha256": "03c427cc5e4742d181a77fa53b4131f0fc68f4d97d286fb526d1d2425721ff66",
-      "evaluator_sha256": "06ebb8245ab5702fbb9bb13bf18a53cf725c1bedc54478d67db8c9b802640de5",
+      "evaluator_sha256": "45c3d5cdb5a87ed98508d37d5a0e91c34d71ff379363d7de6f7775838af47183",
       "prepared_data_sha256": {
         "data/arnew/gset/G9": "a29ce383615282e0f49cfffd4f2eceed876a58e9247f71227afe6608dc8ca8fe"
       },
@@ -20484,20 +20484,20 @@
         "valid": true,
         "error": null,
         "instance": "G9",
-        "best_known": null,
-        "beats_best_known": null,
+        "best_known": 2054,
+        "beats_best_known": false,
         "cut": 1708,
         "n": 800,
         "edges": 19176,
         "verification": "exact_integer_cut",
-        "elapsed_seconds": 0.103
+        "elapsed_seconds": 0.102744
       },
       "recorded_in_source": {
         "score": 1708.0,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       },
       "agreement": "identical_to_recorded",
-      "finished_at": "2026-12-11T20:45:48.599726+00:00"
+      "finished_at": "2026-12-11T21:39:39.018568+00:00"
     },
     {
       "id": "jssp-dmu11",

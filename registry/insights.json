@@ -1,6 +1,6 @@
 {
   "schema": "arena.insights/1",
-  "catalog_digest": "529ffebec30e64078cb5fdca6b3c04503ccd8a17e43a5c70df01ea9862c633c5",
+  "catalog_digest": "d5f320ef9df6ed5e1513dacdcc5b6bc9e2510c379b4c16606ea4c1336c49e16b",
   "taxonomy_digest": "aa490a545b4cfe346763d2daac0f2e7bda77f70bdc1b4d800963c4ff92260971",
   "sources": [
     {
@@ -10,11 +10,11 @@
       "repository_url": "https://github.com/Doldrums/arena",
       "revision": "main",
       "manifest_path": "registry/task-library-manifest.json",
-      "manifest_sha256": "cfa96f7145b4d2d2099048869e52760b8ea02b18f89ccfc52d9d1f113d04176d",
+      "manifest_sha256": "0e8575cec4b4b57e4681ce263af26c42cd0580cb6c5aad69114c7f5d971128d0",
       "catalog_path": "catalog/tasks.json",
       "index_path": "suite/index.json",
-      "catalog_sha256": "0d871a7fbaf2d2ff093988ff72f7ebc6a739b6f7433327dbde78a5e01160c952",
-      "index_sha256": "a2b3d6fbd4097bc04d73a865718eba7e24d43ef2e94530c8d4c76db482ba9c7e"
+      "catalog_sha256": "f41105b29ee1fd7fab10d4fc3a85f5078cbe3dcbc0e5fc2cf289ec515ce67d66",
+      "index_sha256": "29544d17292efd2ae903c6d063527564808ade5da2c3040c6ae76a075418ce3a"
     }
   ],
   "denominator": {
@@ -592,15 +592,15 @@
     {
       "id": "recreated_verified",
       "label": "Source-declared verified reconstruction",
-      "total": 1296,
-      "percentage": 53.9,
+      "total": 1367,
+      "percentage": 56.9,
       "description": "Source labels these reconstructions verified. Arena has not independently rerun that verification."
     },
     {
       "id": "recreated",
       "label": "Recreated protocol",
-      "total": 994,
-      "percentage": 41.4,
+      "total": 923,
+      "percentage": 38.4,
       "description": "Recreated evaluators without the source's recreated_verified designation."
     },
     {
