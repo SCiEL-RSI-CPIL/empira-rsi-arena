@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from arena.reference_records import (RECORD_FAMILIES, RECORD_LOCATOR, RECORD_SUFFIX, STATE_KINDS, STATE_LOCATOR,
+from arena.reference_records import (RECORD_FAMILIES, RECORD_LABELS, RECORD_LOCATOR, RECORD_SUFFIX, STATE_KINDS, STATE_LOCATOR,
                                      STATE_SUFFIX, has_state_of_the_art, is_record_anchor, is_state_anchor,
                                      record_anchor, record_value, score_definition)
 from arena.references import get_references, summarize, validate_references
@@ -55,6 +55,7 @@ def test_every_stated_record_is_an_anchor_in_the_task_score(snapshot, record_pac
         assert anchor["source"]["path"] == f"suite/{task_id}/problem.json"
         assert anchor["source"]["locator"] == RECORD_LOCATOR
         assert anchor["record"]["maintained_as"] == RECORD_FAMILIES[problem["family"]]
+        assert anchor["label"] == RECORD_LABELS[anchor["record"]["maintained_as"]]
         assert anchor["current_sota"] == "not_assessed" and anchor["automatic_comparison"] is False
     assert stated == 1089
     assert snapshot["summary"]["tasks_with_best_known_record"] == sum(bool(rows) for rows in found.values())

@@ -72631,7 +72631,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g1:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 11624,
           "metric": "score",
@@ -72728,7 +72728,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 11624,
             "package_note": "Best known cut 11624, not proven optimal (smallest published upper bound 12083). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Grebeshok 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Grebeshok 2026 (checked 2026-12-12)."
           },
@@ -72823,7 +72823,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g10:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 2000,
           "metric": "score",
@@ -72915,7 +72915,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 2000,
             "package_note": "Best known cut 2000, not proven optimal (smallest published upper bound 6315). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -73010,7 +73010,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g11:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 564,
           "metric": "score",
@@ -73117,7 +73117,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 564,
             "package_note": "Best known cut 564, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound), the upper bound of Glass and Feder 2026 and the Gurobi upper bound of Garvardt et al. 2024; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ikuta, Imai and Yano 2015, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -73212,7 +73212,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g12:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 556,
           "metric": "score",
@@ -73319,7 +73319,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 556,
             "package_note": "Best known cut 556, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound) and the Gurobi upper bound of Garvardt et al. 2024; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ikuta, Imai and Yano 2015, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -73414,7 +73414,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g13:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 582,
           "metric": "score",
@@ -73516,7 +73516,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 582,
             "package_note": "Best known cut 582, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound) and the Gurobi upper bound of Garvardt et al. 2024; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Benlic and Hao 2013, Ikuta, Imai and Yano 2015, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -73611,7 +73611,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g14:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3064,
           "metric": "score",
@@ -73703,7 +73703,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3064,
             "package_note": "Best known cut 3064, not proven optimal (smallest published upper bound 3158). Reported by Benlic and Hao 2013, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Grebeshok 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Grebeshok 2026 (checked 2026-12-12)."
           },
@@ -73798,7 +73798,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g15:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3050,
           "metric": "score",
@@ -73890,7 +73890,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3050,
             "package_note": "Best known cut 3050, not proven optimal (smallest published upper bound 3139). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -73985,7 +73985,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g16:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3052,
           "metric": "score",
@@ -74077,7 +74077,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3052,
             "package_note": "Best known cut 3052, not proven optimal (smallest published upper bound 3144). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -74172,7 +74172,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g17:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3047,
           "metric": "score",
@@ -74259,7 +74259,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3047,
             "package_note": "Best known cut 3047, not proven optimal (smallest published upper bound 3144). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -74354,7 +74354,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g18:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 992,
           "metric": "score",
@@ -74441,7 +74441,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 992,
             "package_note": "Best known cut 992, not proven optimal (smallest published upper bound 1137). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -74536,7 +74536,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g19:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 906,
           "metric": "score",
@@ -74623,7 +74623,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 906,
             "package_note": "Best known cut 906, not proven optimal (smallest published upper bound 1044). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -74718,7 +74718,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g2:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 11620,
           "metric": "score",
@@ -74815,7 +74815,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 11620,
             "package_note": "Best known cut 11620, not proven optimal (smallest published upper bound 15915). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Grebeshok 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Grebeshok 2026 (checked 2026-12-12)."
           },
@@ -74910,7 +74910,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g20:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 941,
           "metric": "score",
@@ -75002,7 +75002,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 941,
             "package_note": "Best known cut 941, not proven optimal (smallest published upper bound 1069). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -75097,7 +75097,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g21:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 931,
           "metric": "score",
@@ -75189,7 +75189,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 931,
             "package_note": "Best known cut 931, not proven optimal (smallest published upper bound 1072). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -75284,7 +75284,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g22:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 13359,
           "metric": "score",
@@ -75381,7 +75381,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 13359,
             "package_note": "Best known cut 13359, not proven optimal (smallest published upper bound 14135). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Grebeshok 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Grebeshok 2026 (checked 2026-12-12)."
           },
@@ -75476,7 +75476,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g23:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 13344,
           "metric": "score",
@@ -75553,7 +75553,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 13344,
             "package_note": "Best known cut 13344, not proven optimal (no published upper bound was found for this graph). Reported by Benlic and Hao 2013 and Ma and Hao 2017; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -75648,7 +75648,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g24:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 13337,
           "metric": "score",
@@ -75740,7 +75740,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 13337,
             "package_note": "Best known cut 13337, not proven optimal (smallest published upper bound 17905). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -75835,7 +75835,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g25:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 13340,
           "metric": "score",
@@ -75927,7 +75927,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 13340,
             "package_note": "Best known cut 13340, not proven optimal (smallest published upper bound 17993). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -76022,7 +76022,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g26:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 13328,
           "metric": "score",
@@ -76119,7 +76119,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 13328,
             "package_note": "Best known cut 13328, not proven optimal (smallest published upper bound 17744). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -76214,7 +76214,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g27:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3341,
           "metric": "score",
@@ -76306,7 +76306,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3341,
             "package_note": "Best known cut 3341, not proven optimal (smallest published upper bound 4141). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -76401,7 +76401,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g28:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3298,
           "metric": "score",
@@ -76493,7 +76493,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3298,
             "package_note": "Best known cut 3298, not proven optimal (smallest published upper bound 7505). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -76588,7 +76588,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g29:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3405,
           "metric": "score",
@@ -76680,7 +76680,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3405,
             "package_note": "Best known cut 3405, not proven optimal (smallest published upper bound 7594). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -76775,7 +76775,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g3:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 11622,
           "metric": "score",
@@ -76867,7 +76867,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 11622,
             "package_note": "Best known cut 11622, not proven optimal (smallest published upper bound 15766). Reported by Benlic and Hao 2013, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Grebeshok 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Grebeshok 2026 (checked 2026-12-12)."
           },
@@ -76962,7 +76962,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g30:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3413,
           "metric": "score",
@@ -77054,7 +77054,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3413,
             "package_note": "Best known cut 3413, not proven optimal (smallest published upper bound 8033). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -77149,7 +77149,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g31:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3310,
           "metric": "score",
@@ -77236,7 +77236,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3310,
             "package_note": "Best known cut 3310, not proven optimal (smallest published upper bound 7688). Reported by Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -77331,7 +77331,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g32:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 1410,
           "metric": "score",
@@ -77433,7 +77433,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 1410,
             "package_note": "Best known cut 1410, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound) and the Gurobi upper bound of Garvardt et al. 2024; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Benlic and Hao 2013, Ikuta, Imai and Yano 2015, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -77528,7 +77528,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g33:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 1382,
           "metric": "score",
@@ -77630,7 +77630,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 1382,
             "package_note": "Best known cut 1382, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound) and the Gurobi upper bound of Garvardt et al. 2024; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Benlic and Hao 2013, Ikuta, Imai and Yano 2015, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -77725,7 +77725,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g34:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 1384,
           "metric": "score",
@@ -77827,7 +77827,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 1384,
             "package_note": "Best known cut 1384, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound) and the Gurobi upper bound of Garvardt et al. 2024; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Benlic and Hao 2013, Ikuta, Imai and Yano 2015, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -77922,7 +77922,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g35:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 7687,
           "metric": "score",
@@ -78004,7 +78004,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 7687,
             "package_note": "Best known cut 7687, not proven optimal (smallest published upper bound 8014). Reported by Ma and Hao 2017; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -78099,7 +78099,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g36:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 7680,
           "metric": "score",
@@ -78186,7 +78186,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 7680,
             "package_note": "Best known cut 7680, not proven optimal (smallest published upper bound 9125). Reported by Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -78281,7 +78281,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g37:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 7691,
           "metric": "score",
@@ -78368,7 +78368,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 7691,
             "package_note": "Best known cut 7691, not proven optimal (smallest published upper bound 9056). Reported by Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -78463,7 +78463,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g38:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 7688,
           "metric": "score",
@@ -78550,7 +78550,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 7688,
             "package_note": "Best known cut 7688, not proven optimal (smallest published upper bound 8923). Reported by Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -78645,7 +78645,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g39:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 2408,
           "metric": "score",
@@ -78737,7 +78737,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 2408,
             "package_note": "Best known cut 2408, not proven optimal (smallest published upper bound 2877). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -78832,7 +78832,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g4:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 11646,
           "metric": "score",
@@ -78924,7 +78924,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 11646,
             "package_note": "Best known cut 11646, not proven optimal (smallest published upper bound 16059). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -79019,7 +79019,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g40:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 2400,
           "metric": "score",
@@ -79111,7 +79111,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 2400,
             "package_note": "Best known cut 2400, not proven optimal (smallest published upper bound 3157). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -79206,7 +79206,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g41:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 2405,
           "metric": "score",
@@ -79298,7 +79298,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 2405,
             "package_note": "Best known cut 2405, not proven optimal (smallest published upper bound 3196). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -79393,7 +79393,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g42:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 2481,
           "metric": "score",
@@ -79485,7 +79485,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 2481,
             "package_note": "Best known cut 2481, not proven optimal (smallest published upper bound 3228). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -79580,7 +79580,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g43:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6660,
           "metric": "score",
@@ -79672,7 +79672,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6660,
             "package_note": "Best known cut 6660, not proven optimal (smallest published upper bound 7032). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -79767,7 +79767,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g44:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6650,
           "metric": "score",
@@ -79854,7 +79854,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6650,
             "package_note": "Best known cut 6650, not proven optimal (smallest published upper bound 8228). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -79949,7 +79949,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g45:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6654,
           "metric": "score",
@@ -80036,7 +80036,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6654,
             "package_note": "Best known cut 6654, not proven optimal (smallest published upper bound 8146). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -80131,7 +80131,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g46:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6649,
           "metric": "score",
@@ -80223,7 +80223,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6649,
             "package_note": "Best known cut 6649, not proven optimal (smallest published upper bound 8148). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -80318,7 +80318,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g47:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6657,
           "metric": "score",
@@ -80410,7 +80410,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6657,
             "package_note": "Best known cut 6657, not proven optimal (smallest published upper bound 8075). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -80505,7 +80505,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g48:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6000,
           "metric": "score",
@@ -80607,7 +80607,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6000,
             "package_note": "Best known cut 6000, proven optimal according to the upper bound of Glass and Feder 2026, the Gurobi upper bound of Garvardt et al. 2024 and the fact that the cut contains every edge of the graph; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -80702,7 +80702,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g49:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6000,
           "metric": "score",
@@ -80804,7 +80804,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6000,
             "package_note": "Best known cut 6000, proven optimal according to the upper bound of Glass and Feder 2026, the Gurobi upper bound of Garvardt et al. 2024 and the fact that the cut contains every edge of the graph; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -80899,7 +80899,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g5:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 11631,
           "metric": "score",
@@ -80991,7 +80991,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 11631,
             "package_note": "Best known cut 11631, not proven optimal (smallest published upper bound 16182). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -81086,7 +81086,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g50:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 5880,
           "metric": "score",
@@ -81188,7 +81188,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 5880,
             "package_note": "Best known cut 5880, proven optimal according to the Gurobi upper bound of Garvardt et al. 2024; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -81283,7 +81283,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g51:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3848,
           "metric": "score",
@@ -81375,7 +81375,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3848,
             "package_note": "Best known cut 3848, not proven optimal (smallest published upper bound 3972). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -81470,7 +81470,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g52:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3851,
           "metric": "score",
@@ -81562,7 +81562,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3851,
             "package_note": "Best known cut 3851, not proven optimal (smallest published upper bound 4095). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -81657,7 +81657,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g53:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3850,
           "metric": "score",
@@ -81749,7 +81749,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3850,
             "package_note": "Best known cut 3850, not proven optimal (smallest published upper bound 3971). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -81844,7 +81844,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g54:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3852,
           "metric": "score",
@@ -81936,7 +81936,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3852,
             "package_note": "Best known cut 3852, not proven optimal (smallest published upper bound 4073). Reported by Benlic and Hao 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Benlic and Hao 2013 and Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -82031,7 +82031,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g55:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 10299,
           "metric": "score",
@@ -82128,7 +82128,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 10299,
             "package_note": "Best known cut 10299, not proven optimal (smallest published upper bound 11039). Reported by Shylo, Glover and Sergienko 2015, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Goudet, Goeffon and Hao 2024 (checked 2026-12-12)."
           },
@@ -82223,7 +82223,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g56:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 4017,
           "metric": "score",
@@ -82310,7 +82310,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 4017,
             "package_note": "Best known cut 4017, not proven optimal (smallest published upper bound 5378). Reported by Shylo, Glover and Sergienko 2015 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Goudet, Goeffon and Hao 2024 (checked 2026-12-12)."
           },
@@ -82405,7 +82405,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g57:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 3494,
           "metric": "score",
@@ -82517,7 +82517,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 3494,
             "package_note": "Best known cut 3494, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound), the upper bound of Glass and Feder 2026 and the Gurobi upper bound of Garvardt et al. 2024; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Ikuta, Imai and Yano 2015, Shylo, Glover and Sergienko 2015, Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -82612,7 +82612,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g58:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 19294,
           "metric": "score",
@@ -82694,7 +82694,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 19294,
             "package_note": "Best known cut 19294, not proven optimal (smallest published upper bound 20135). Reported by Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Goudet, Goeffon and Hao 2024 (checked 2026-12-12)."
           },
@@ -82789,7 +82789,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g59:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6088,
           "metric": "score",
@@ -82871,7 +82871,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6088,
             "package_note": "Best known cut 6088, not proven optimal (smallest published upper bound 7312). Reported by Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Goudet, Goeffon and Hao 2024 (checked 2026-12-12)."
           },
@@ -82966,7 +82966,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g6:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 2178,
           "metric": "score",
@@ -83058,7 +83058,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 2178,
             "package_note": "Best known cut 2178, not proven optimal (smallest published upper bound 2656). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -83153,7 +83153,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g60:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 14190,
           "metric": "score",
@@ -83250,7 +83250,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 14190,
             "package_note": "Best known cut 14190, not proven optimal (smallest published upper bound 15222). Reported by Ma and Hao 2017, Goudet, Goeffon and Hao 2024 and Zick, Shukla and Marakov 2026; this task's verifier replayed it on this instance file from the solutions published by Ma and Hao 2017 and Goudet, Goeffon and Hao 2024 (checked 2026-12-12)."
           },
@@ -83345,7 +83345,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g61:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 5799,
           "metric": "score",
@@ -83432,7 +83432,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 5799,
             "package_note": "Best known cut 5799, not proven optimal (smallest published upper bound 7767). Reported by Goudet, Goeffon and Hao 2024 and Zick, Shukla and Marakov 2026; this task's verifier replayed it on this instance file from the solution published by Goudet, Goeffon and Hao 2024 (checked 2026-12-12)."
           },
@@ -83527,7 +83527,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g62:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 4872,
           "metric": "score",
@@ -83624,7 +83624,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 4872,
             "package_note": "Best known cut 4872, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound), the upper bound of Glass and Feder 2026 and the Gurobi upper bound of Garvardt et al. 2024; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Ikuta, Imai and Yano 2015, Garvardt et al. 2024, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Goudet, Goeffon and Hao 2024 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -83719,7 +83719,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g63:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 27052,
           "metric": "score",
@@ -83796,7 +83796,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 27052,
             "package_note": "Best known cut 27052, not proven optimal (smallest published upper bound 28243). Reported by Ota and Okada 2026; this task's verifier replayed it on this instance file from the solution published by Ota and Okada 2026 (checked 2026-12-12)."
           },
@@ -83891,7 +83891,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g64:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 8753,
           "metric": "score",
@@ -83968,7 +83968,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 8753,
             "package_note": "Best known cut 8753, not proven optimal (smallest published upper bound 10465). Reported by Zick, Shukla and Marakov 2026; this task's verifier replayed it on this instance file from the solution published by Zick, Shukla and Marakov 2026 (checked 2026-12-12)."
           },
@@ -84063,7 +84063,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g65:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 5562,
           "metric": "score",
@@ -84165,7 +84165,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 5562,
             "package_note": "Best known cut 5562, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound) and the upper bound of Glass and Feder 2026; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Ikuta, Imai and Yano 2015, Shylo, Glover and Sergienko 2015, Garvardt et al. 2024, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Goudet, Goeffon and Hao 2024 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -84260,7 +84260,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g66:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6364,
           "metric": "score",
@@ -84362,7 +84362,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6364,
             "package_note": "Best known cut 6364, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound); the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Ikuta, Imai and Yano 2015, Shylo, Glover and Sergienko 2015, Garvardt et al. 2024, Goudet, Goeffon and Hao 2024 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solutions published by Goudet, Goeffon and Hao 2024 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -84457,7 +84457,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g67:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 6950,
           "metric": "score",
@@ -84544,7 +84544,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 6950,
             "package_note": "Best known cut 6950, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound); the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Ikuta, Imai and Yano 2015, Shylo, Glover and Sergienko 2015 and Glass and Feder 2026; this task's verifier replayed it on this instance file from the solution published by Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -84639,7 +84639,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g7:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 2006,
           "metric": "score",
@@ -84731,7 +84731,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 2006,
             "package_note": "Best known cut 2006, not proven optimal (smallest published upper bound 6225). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -84826,7 +84826,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g70:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 9595,
           "metric": "score",
@@ -84918,7 +84918,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 9595,
             "package_note": "Best known cut 9595, not proven optimal (smallest published upper bound 9714). Reported by Chen et al. 2023, Goudet, Goeffon and Hao 2024 and Zick, Shukla and Marakov 2026; this task's verifier replayed it on this instance file from the solution published by Goudet, Goeffon and Hao 2024 (checked 2026-12-12)."
           },
@@ -85013,7 +85013,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g72:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 7008,
           "metric": "score",
@@ -85100,7 +85100,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 7008,
             "package_note": "Best known cut 7008, proven optimal according to the CPLEX run of Ikuta, Imai and Yano 2015 (lower bound equal to upper bound), the upper bound of Glass and Feder 2026 and the Gurobi run reported by Zick, Shukla and Marakov 2026; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Ikuta, Imai and Yano 2015, Zick 2025, Glass and Feder 2026 and Zick, Shukla and Marakov 2026; this task's verifier replayed it on this instance file from the solutions published by Zick 2025 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -85195,7 +85195,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g77:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 9940,
           "metric": "score",
@@ -85282,7 +85282,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 9940,
             "package_note": "Best known cut 9940, proven optimal according to the upper bound of Glass and Feder 2026 and the Gurobi run reported by Zick, Shukla and Marakov 2026; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Ikuta, Imai and Yano 2015, Zick 2025, Glass and Feder 2026 and Zick, Shukla and Marakov 2026; this task's verifier replayed it on this instance file from the solutions published by Zick 2025 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -85377,7 +85377,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g8:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 2005,
           "metric": "score",
@@ -85469,7 +85469,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 2005,
             "package_note": "Best known cut 2005, not proven optimal (smallest published upper bound 6209). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -85564,7 +85564,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g81:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 14060,
           "metric": "score",
@@ -85646,7 +85646,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 14060,
             "package_note": "Best known cut 14060, proven optimal according to the upper bound of Glass and Feder 2026 and the Gurobi run reported by Zick, Shukla and Marakov 2026; the record cannot be improved, only matched (the evaluator's beats_best_known stays false). Reported by Zick 2025, Glass and Feder 2026 and Zick, Shukla and Marakov 2026; this task's verifier replayed it on this instance file from the solutions published by Zick 2025 and Glass and Feder 2026 (checked 2026-12-12)."
           },
@@ -85741,7 +85741,7 @@
       "anchors": [
         {
           "id": "gset-maxcut-g9:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best-known value in the literature, replayed from a published solution",
           "kind": "published_reference",
           "value": 2054,
           "metric": "score",
@@ -85833,7 +85833,7 @@
             "case_count_kind": "candidate_construction"
           },
           "record": {
-            "maintained_as": "maintained_table",
+            "maintained_as": "literature",
             "listed_value": 2054,
             "package_note": "Best known cut 2054, not proven optimal (smallest published upper bound 6106). Reported by Benlic and Hao 2013, Kochenberger et al. 2013, Ma and Hao 2017 and Goudet, Goeffon and Hao 2024; this task's verifier replayed it on this instance file from the solution published by Ma and Hao 2017 (checked 2026-12-12)."
           },
@@ -162766,7 +162766,7 @@
       "anchors": [
         {
           "id": "science-materials-matbench-glass:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.9603,
           "metric": "score",
@@ -162861,7 +162861,7 @@
       "anchors": [
         {
           "id": "science-materials-matbench-log-kvrh:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.0491,
           "metric": "score",
@@ -163088,7 +163088,7 @@
       "anchors": [
         {
           "id": "science-materials-matbench-mp-e-form:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.017,
           "metric": "score",
@@ -163178,7 +163178,7 @@
       "anchors": [
         {
           "id": "science-materials-matbench-mp-gap:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.1559,
           "metric": "score",
@@ -163268,7 +163268,7 @@
       "anchors": [
         {
           "id": "science-materials-matbench-mp-is-metal:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.952,
           "metric": "score",
@@ -248948,7 +248948,7 @@
       "anchors": [
         {
           "id": "tdc-admet-ames:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.871,
           "metric": "score",
@@ -249038,7 +249038,7 @@
       "anchors": [
         {
           "id": "tdc-admet-bbb-martins:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.924,
           "metric": "score",
@@ -249128,7 +249128,7 @@
       "anchors": [
         {
           "id": "tdc-admet-bioavailability-ma:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.942,
           "metric": "score",
@@ -249218,7 +249218,7 @@
       "anchors": [
         {
           "id": "tdc-admet-caco2-wang:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.256,
           "metric": "score",
@@ -249308,7 +249308,7 @@
       "anchors": [
         {
           "id": "tdc-admet-clearance-hepatocyte-az:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.536,
           "metric": "score",
@@ -249398,7 +249398,7 @@
       "anchors": [
         {
           "id": "tdc-admet-clearance-microsome-az:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.63,
           "metric": "score",
@@ -249488,7 +249488,7 @@
       "anchors": [
         {
           "id": "tdc-admet-cyp2c9-substrate-carbonmangels:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.474,
           "metric": "score",
@@ -249583,7 +249583,7 @@
       "anchors": [
         {
           "id": "tdc-admet-cyp2c9-veith:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.859,
           "metric": "score",
@@ -249673,7 +249673,7 @@
       "anchors": [
         {
           "id": "tdc-admet-cyp2d6-substrate-carbonmangels:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.736,
           "metric": "score",
@@ -249768,7 +249768,7 @@
       "anchors": [
         {
           "id": "tdc-admet-cyp2d6-veith:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.79,
           "metric": "score",
@@ -249858,7 +249858,7 @@
       "anchors": [
         {
           "id": "tdc-admet-cyp3a4-substrate-carbonmangels:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.667,
           "metric": "score",
@@ -249953,7 +249953,7 @@
       "anchors": [
         {
           "id": "tdc-admet-cyp3a4-veith:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.916,
           "metric": "score",
@@ -250043,7 +250043,7 @@
       "anchors": [
         {
           "id": "tdc-admet-dili:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.956,
           "metric": "score",
@@ -250133,7 +250133,7 @@
       "anchors": [
         {
           "id": "tdc-admet-half-life-obach:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.576,
           "metric": "score",
@@ -250223,7 +250223,7 @@
       "anchors": [
         {
           "id": "tdc-admet-herg:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.88,
           "metric": "score",
@@ -250313,7 +250313,7 @@
       "anchors": [
         {
           "id": "tdc-admet-hia-hou:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.993,
           "metric": "score",
@@ -250403,7 +250403,7 @@
       "anchors": [
         {
           "id": "tdc-admet-ld50-zhu:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.552,
           "metric": "score",
@@ -250493,7 +250493,7 @@
       "anchors": [
         {
           "id": "tdc-admet-lipophilicity-astrazeneca:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.456,
           "metric": "score",
@@ -250578,7 +250578,7 @@
       "anchors": [
         {
           "id": "tdc-admet-pgp-broccatelli:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.938,
           "metric": "score",
@@ -250668,7 +250668,7 @@
       "anchors": [
         {
           "id": "tdc-admet-ppbr-az:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 7.44,
           "metric": "score",
@@ -250758,7 +250758,7 @@
       "anchors": [
         {
           "id": "tdc-admet-solubility-aqsoldb:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.741,
           "metric": "score",
@@ -250853,7 +250853,7 @@
       "anchors": [
         {
           "id": "tdc-admet-vdss-lombardo:best-known",
-          "label": "Best-known value in the maintained public record",
+          "label": "Best value on the benchmark's public leaderboard",
           "kind": "published_reference",
           "value": 0.713,
           "metric": "score",

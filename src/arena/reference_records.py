@@ -11,13 +11,20 @@ import math
 import re
 
 # How the record of a family is maintained. A leaderboard value was measured by its
-# submitters under the benchmark's protocol; a table value belongs to one construction.
+# submitters under the benchmark's protocol; a table value belongs to one construction;
+# a literature value has no maintained table and is the best cut found in the papers read,
+# replayed from a published solution (the G-set graphs).
 RECORD_FAMILIES = {
     "admet": "leaderboard", "matbench": "leaderboard",
     "cvrp": "maintained_table", "dnacode": "maintained_table", "epfl": "maintained_table",
-    "jssp": "maintained_table", "maxcut": "maintained_table", "miplib": "maintained_table",
+    "jssp": "maintained_table", "maxcut": "literature", "miplib": "maintained_table",
     "qap": "maintained_table", "snake": "maintained_table", "sortnet": "maintained_table",
     "sphere": "maintained_table", "thomson": "maintained_table",
+}
+RECORD_LABELS = {
+    "leaderboard": "Best value on the benchmark's public leaderboard",
+    "maintained_table": "Best-known value in the maintained public record",
+    "literature": "Best-known value in the literature, replayed from a published solution",
 }
 RECORD_LOCATOR = "#/parameters/best_known"
 RECORD_SUFFIX = ":best-known"
@@ -124,9 +131,9 @@ def record_anchor(task_id: str, problem: dict, source: dict, facts: dict | None)
     package_notes = problem.get("notes") or []
     if package_notes:
         record["package_note"] = package_notes[0]
-    single = maintained == "maintained_table"
+    single = maintained != "leaderboard"
     return {
-        "id": task_id + RECORD_SUFFIX, "label": "Best-known value in the maintained public record",
+        "id": task_id + RECORD_SUFFIX, "label": RECORD_LABELS[maintained],
         "kind": "published_reference", "value": value,
         "metric": "score", "metric_label": score_definition(problem["contract"]), "score_space": "raw_task_metric",
         "direction": problem["direction"], "status": "source_reference",
