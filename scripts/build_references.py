@@ -16,7 +16,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from arena.registry import get_catalog
-from arena.reference_records import RECORD_FAMILIES, RECORD_LOCATOR, record_anchor
+from arena.reference_records import (RECORD_FAMILIES, RECORD_LOCATOR, STATE_LOCATOR, has_state_of_the_art,
+                                     record_anchor, state_of_the_art_anchor)
 from arena.references import EXPANSION_REPORTS, summarize, validate_references
 from arena.task_source_reader import TaskSourceReader
 
@@ -273,6 +274,9 @@ def build(source: Path, catalog: dict, *, registry_root=None) -> dict:
                 anchors.append(record)
             elif reason:
                 evaluation["notes"].append(reason)
+
+        if not anchors and task["protocol"] != "unsupported" and has_state_of_the_art(problem):
+            anchors.append(state_of_the_art_anchor(task_id, problem, evidence(problem_path, STATE_LOCATOR)))
 
         receipt = smoke.get(task_id)
         identity = None

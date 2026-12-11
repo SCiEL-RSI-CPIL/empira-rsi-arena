@@ -6,7 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from arena.reference_records import (RECORD_FAMILIES, RECORD_LOCATOR, RECORD_SUFFIX, is_record_anchor,
+from arena.reference_records import (RECORD_FAMILIES, RECORD_LOCATOR, RECORD_SUFFIX, STATE_KINDS, STATE_LOCATOR,
+                                     STATE_SUFFIX, has_state_of_the_art, is_record_anchor, is_state_anchor,
                                      record_anchor, record_value, score_definition)
 from arena.references import get_references, summarize, validate_references
 from arena.registry import RegistryError, get_catalog
@@ -137,3 +138,61 @@ def test_tampered_record_anchor_is_rejected(snapshot, catalog, mutation):
     changed["summary"] = summarize(changed["tasks"])
     with pytest.raises(RegistryError):
         validate_references(changed, catalog)
+
+
+# The one task whose starting program already attains the recorded optimum (a yes/no witness task).
+SEED_ATTAINS_REFERENCE = {"science-number-theory-powerful-consecutive-counterexample"}
+
+
+def test_catalog_state_of_the_art_is_a_reference_where_no_other_value_is_published(snapshot, catalog):
+    stated = 0
+    for row in snapshot["tasks"]:
+        problem = json.loads((SUITE / row["task_id"] / "problem.json").read_text(encoding="utf-8"))
+        published = [a for a in row["anchors"] if a["kind"] == "published_reference"]
+        state = [a for a in published if is_state_anchor(a)]
+        if not has_state_of_the_art(problem):
+            assert state == [], row["task_id"]
+            continue
+        assert len(published) == 1, row["task_id"]          # one published value per task, whatever its source
+        if not state:
+            continue                                         # the value is already carried by parameters.published
+        stated += 1
+        (anchor,) = state
+        recorded = problem["state_of_the_art"]
+        assert anchor["id"] == row["task_id"] + STATE_SUFFIX and anchor["source"]["locator"] == STATE_LOCATOR
+        assert anchor["value"] == recorded["value"] and anchor["record"]["state_kind"] == recorded["kind"]
+        assert anchor["label"] == STATE_KINDS[recorded["kind"]][0] and anchor["direction"] == problem["direction"]
+        assert anchor["primary_sources"] == recorded["sources"] and anchor["primary_sources"]
+    assert stated == 168 == snapshot["summary"]["tasks_with_catalog_state_of_the_art"]
+
+
+def test_no_recorded_seed_is_better_than_the_catalog_reference(snapshot):
+    """Evidence that the reference lives in the task's own score: no executed seed beats it."""
+    compared = 0
+    for row in snapshot["tasks"]:
+        state = next((a for a in row["anchors"] if is_state_anchor(a)), None)
+        seed = next((a for a in row["anchors"] if a["kind"] == "recorded_seed_baseline"), None)
+        if state is None or seed is None:
+            continue
+        compared += 1
+        if row["task_id"] in SEED_ATTAINS_REFERENCE:
+            assert seed["value"] == state["value"]
+            continue
+        worse = seed["value"] > state["value"] if row["direction"] == "minimize" else seed["value"] < state["value"]
+        assert worse, f"{row['task_id']}: seed {seed['value']} against reference {state['value']}"
+    assert compared == 168
+
+
+@pytest.mark.parametrize("mutation", ["kind", "value"])
+def test_tampered_state_of_the_art_anchor_is_rejected(snapshot, catalog, mutation):
+    changed = deepcopy(snapshot)
+    row = next(row for row in changed["tasks"] if row["task_id"] == "science-acyclic-vertex-coloring")
+    anchor = next(a for a in row["anchors"] if is_state_anchor(a))
+    if mutation == "kind":
+        anchor["record"]["state_kind"] = "none"
+    else:
+        anchor["record"]["listed_value"] = anchor["value"] + 1
+    changed["summary"] = summarize(changed["tasks"])
+    with pytest.raises(RegistryError):
+        validate_references(changed, catalog)
+

@@ -12,8 +12,8 @@ from collections import Counter
 import json
 import math
 
-from .reference_records import (OBJECTIVE_SENSES, RECORD_FAMILIES, RECORD_LOCATOR,
-                                is_record_anchor)
+from .reference_records import (OBJECTIVE_SENSES, RECORD_FAMILIES, RECORD_LOCATOR, STATE_KINDS,
+                                STATE_LOCATOR, is_record_anchor, is_state_anchor)
 from .registry import (RegistryError, _json, _relative, _require, _text, _url,
                        _hash, _SHA256, get_catalog, resolve_registry_root)
 
@@ -36,6 +36,7 @@ def summarize(tasks):
         "tasks_with_references": sum(bool(task["anchors"]) for task in tasks),
         "tasks_with_published_reference": len(published),
         "tasks_with_best_known_record": sum(any(is_record_anchor(a) for a in task["anchors"]) for task in tasks),
+        "tasks_with_catalog_state_of_the_art": sum(any(is_state_anchor(a) for a in task["anchors"]) for task in tasks),
         "tasks_with_recorded_baseline": len(baselines),
         "tasks_without_numeric_reference": sum(not task["anchors"] for task in tasks),
         "tasks_without_published_reference": len(tasks) - len(published),
@@ -153,10 +154,16 @@ def validate_references(data, catalog):
             if kind == "published_reference":
                 _require(anchor["comparison"] == "same_task_protocol_reference" and anchor["score_space"] == "raw_task_metric", "published reference must bind raw task metric")
                 _require(anchor["validity"] is None, "published reference is not a candidate validity result")
-                locator = RECORD_LOCATOR if is_record_anchor(anchor) else "#/parameters/published"
+                locator = (RECORD_LOCATOR if is_record_anchor(anchor) else STATE_LOCATOR if is_state_anchor(anchor)
+                           else "#/parameters/published")
                 _require(anchor["source"]["path"] == f"suite/{task_id}/problem.json" and anchor["source"]["locator"] == locator, "published anchor: exact source parameter required")
                 if is_record_anchor(anchor):
                     _record(anchor, declared)
+                if is_state_anchor(anchor):
+                    state = anchor.get("record")
+                    _require(type(state) is dict and state.get("maintained_as") == "catalog_record"
+                             and state.get("state_kind") in STATE_KINDS and state.get("listed_value") == anchor["value"],
+                             "state-of-the-art anchor: reviewed kind and the listed value required")
                 _require(anchor["source"]["sha256"] == declared["contract_source"]["sha256"], "published anchor: problem digest differs from catalog contract")
             else:
                 _require(anchor["comparison"] == "historical_smoke_only", "seed smoke cannot authorize benchmark comparisons")

@@ -50,8 +50,9 @@ def test_full_coverage_and_honest_evidence_counts(snapshot, catalog):
     assert {row["task_id"] for row in snapshot["tasks"]} == {row["id"] for row in catalog["tasks"]}
     summary = snapshot["summary"]
     assert summary["task_count"] == 2403
-    assert summary["tasks_with_published_reference"] == 1325
+    assert summary["tasks_with_published_reference"] == 1493
     assert summary["tasks_with_best_known_record"] == 1225
+    assert summary["tasks_with_catalog_state_of_the_art"] == 168
     assert summary["tasks_with_recorded_baseline"] == 2021
     assert summary["valid_recorded_baselines"] == 1952
     assert summary["validity_unknown_baselines"] == 69
@@ -81,7 +82,13 @@ def test_missing_is_empty_not_zero_and_zero_is_a_real_score(snapshot):
     missing = [row for row in snapshot["tasks"] if row["status"] == "missing"]
     assert missing and all(row["anchors"] == [] for row in missing)
     zeros = [a for row in snapshot["tasks"] for a in row["anchors"] if a["value"] == 0]
-    assert zeros and all(a["kind"] == "recorded_seed_baseline" for a in zeros)
+    # A zero is a recorded value: a seed score of a reviewed report, or a catalog reference whose record states 0
+    # (a gap or an error that the record says is attainable).
+    stated = [a for a in zeros if a["kind"] == "published_reference"]
+    assert all(a["id"].endswith(":state-of-the-art") and a["record"]["listed_value"] == 0 for a in stated)
+    assert len(stated) == 5
+    zeros = [a for a in zeros if a["kind"] == "recorded_seed_baseline"]
+    assert zeros and len(zeros) + len(stated) == sum(a["value"] == 0 for row in snapshot["tasks"] for a in row["anchors"])
     assert all(a["source"]["path"] in {"validation/suite-report.json", "validation/science-expansion-report.json",
                                        "validation/suite-additions-report.json"} for a in zeros)
 
