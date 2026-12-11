@@ -8,21 +8,21 @@
       "repository_url": "https://github.com/Doldrums/arena",
       "revision": "main",
       "manifest_path": "registry/task-library-manifest.json",
-      "manifest_sha256": "0e8575cec4b4b57e4681ce263af26c42cd0580cb6c5aad69114c7f5d971128d0",
+      "manifest_sha256": "5b02da6d5e7fce1e531abe5a2ae611a647817f67af58bb91ac15686c99ad902e",
       "catalog_path": "catalog/tasks.json",
       "index_path": "suite/index.json",
-      "catalog_sha256": "f41105b29ee1fd7fab10d4fc3a85f5078cbe3dcbc0e5fc2cf289ec515ce67d66",
-      "index_sha256": "29544d17292efd2ae903c6d063527564808ade5da2c3040c6ae76a075418ce3a"
+      "catalog_sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
+      "index_sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458"
     }
   ],
   "summary": {
-    "task_count": 2403,
-    "executable_count": 2403,
+    "task_count": 2424,
+    "executable_count": 2424,
     "unsupported_count": 0,
     "protocol_counts": {
       "original": 113,
-      "recreated_verified": 1367,
-      "recreated": 923,
+      "recreated_verified": 1376,
+      "recreated": 935,
       "unsupported": 0
     },
     "runtime_readiness": "not_verified"
@@ -9016,6 +9016,509 @@
           "url": "https://github.com/pgg3/CoEvo",
           "commit": "dcad65e9799961cf67cf29865ff41dda2902a808"
         },
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "competition-azspcs-stepping-stones-31",
+      "name": "Stepping Stones with 31 ones (Al Zimmermann's Programming Contests)",
+      "description": "The Stepping Stones puzzle of Thomas Ladouceur and Jeremy Rebenstock on an unbounded square grid: place 31 ones in any cells, then place the numbers 2, 3, ..., m in order so that, when k is placed, its eight neighbouring cells sum to k. The score is m, the largest number placed. The largest possible m is the sequence OEIS A337663, whose exact values are known only for a few small numbers of ones; 31 is the largest of the 25 sizes of Al Zimmermann's Stepping Stones contest (2022).",
+      "family": "competition_azspcs_stepping_stones",
+      "protocol": "recreated_verified",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "maximize",
+      "requirements": [
+        "py:numpy"
+      ],
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "construct(n) -> grid: a list of rows, each a list of nonnegative integers; 0 is an empty cell and rows may have different lengths (missing cells are empty); at most 250000 cells. The evaluator passes this task's n. The grid must hold exactly n ones and the numbers 2, 3, ..., m once each, and for every k from 2 to m the eight neighbours of the cell holding k that hold a smaller number must sum to k (the numbers are placed in order, so these are the cells filled when k is placed). Score: m, the largest number, maximized.",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-stepping-stones-31/problem.json",
+        "path": "suite/competition-azspcs-stepping-stones-31/problem.json",
+        "sha256": "00ea0f2945bc7f39da061635ab7e0d5ec52ef93404358bae94210edb62e19d50"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://azspcs.com/Contest/SteppingStones",
+            "type": "benchmark",
+            "locator": "Al Zimmermann's Programming Contests, Stepping Stones (ended 5 Nov 2022), Description: the puzzle, the 25 problems n = 7..31, the submission format, the raw score (the value of the last integer placed) and the contest score (sum over n of raw score divided by the best raw score); read 2026-12-12."
+          },
+          {
+            "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+            "type": "benchmark",
+            "locator": "Final report: winners (Rafaël Bocquet; Spencer / Spencer), the best score and the best grids for every n, and the improvements received after the contest; n = 31: 276 in the contest (Rafaël Bocquet, 14 Oct 2022), 277 afterwards (David Spencer, 5 Nov 2022), grids printed; read 2026-12-12."
+          },
+          {
+            "url": "https://oeis.org/A337663",
+            "type": "benchmark",
+            "locator": "OEIS A337663 (stepping stone puzzle): definition, exact values 1, 16, 28, 38, 49, 60 for n = 1..6, general bounds, and the note that the contest produced the lower bounds for larger n; read 2026-12-12."
+          }
+        ],
+        "limitations": [
+          "One problem (n = 31) is scored by its raw score; the contest ranked entrants by the sum over n = 7..31 of raw score divided by the best raw score.",
+          "The record is the organiser's final report as read on 2026-12-12, which keeps listing improvements submitted after the contest (for other n as late as 2026); other sources were not searched. The exact maximum is known only for n <= 6 (OEIS A337663), so the record is a lower bound of unknown quality.",
+          "The grid is limited to 250,000 cells in total, far more than any known solution uses.",
+          "The seed (random layouts of the ones with a fixed random seed, each grown greedily) scores 24.",
+          "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+          "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Stepping Stones with 31 ones (Al Zimmermann's Programming Contests)",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "competition-azspcs-topswops-97",
+      "name": "Topswops with 97 cards (Al Zimmermann's Programming Contests)",
+      "description": "Order a deck of the cards 1 to 97 so that the Topswops process runs as long as possible: while the top card k is not 1, reverse the order of the top k cards. The score is the number of reversals performed before card 1 reaches the top. The problem was proposed by John Conway in 1973; 97 is the largest of the 25 deck sizes of Al Zimmermann's Topswops contest (2010-2011).",
+      "family": "competition_azspcs_topswops",
+      "protocol": "recreated_verified",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "maximize",
+      "requirements": [
+        "py:numpy"
+      ],
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "construct(n) -> list of n integers, a deck of the cards 1..n listed from the top (each card exactly once); the evaluator passes this task's n. The deck is played by the Topswops rule: while the top card k is not 1, the order of the top k cards is reversed. Score: the number of reversals until card 1 is on top, maximized; it is counted by exact simulation.",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-topswops-97/problem.json",
+        "path": "suite/competition-azspcs-topswops-97/problem.json",
+        "sha256": "9bad4863617ba9734b791b09bb65a47ad52e49e0bdcb08b9300edb70b75a372f"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://azspcs.com/Contest/Cards",
+            "type": "benchmark",
+            "locator": "Al Zimmermann's Programming Contests, Topswops (ended 12 Feb 2011), Description: the task, the 25 deck sizes (the primes below 100), the raw score of a deck (its number of reversals) and the contest score (sum over deck sizes of raw score divided by the best raw score submitted); read 2026-12-12."
+          },
+          {
+            "url": "https://azspcs.com/Contest/Cards/FinalReport",
+            "type": "benchmark",
+            "locator": "Final report: winners (Jarek Wroblewski, Tomas Rokicki), the best score and the best decks of every deck size, and the improvements received after the contest; 97 cards: 15008 (Jarek Wroblewski, 13 Jan 2011), two decks printed, no later improvement listed; read 2026-12-12."
+          },
+          {
+            "url": "https://oeis.org/A000375",
+            "type": "benchmark",
+            "locator": "OEIS A000375 (Topswops, maximum number of steps): terms for n = 1..21 (0, 1, 2, 4, 7, 10, 16, 22, 30, 38, 51, 65, 80, 101, 113, 139, 159, 191, 221, 249, 282) and lower bounds for n = 22 and 23; no entry for n = 97; read 2026-12-12."
+          }
+        ],
+        "limitations": [
+          "One deck size (97 cards) is scored by its raw score; the contest ranked entrants by the sum over 25 deck sizes of raw score divided by the best raw score, which cannot be recomputed for a single candidate.",
+          "The record is the organiser's final report as read on 2026-12-12, which keeps listing improvements submitted after the contest; results published elsewhere since 2011 were not searched, and no proof of optimality exists for 97 cards (OEIS A000375 lists exact maxima only for small decks).",
+          "The seed (random restarts and a short swap hill climb with a fixed random seed) scores 756.",
+          "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+          "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Topswops with 97 cards (Al Zimmermann's Programming Contests)",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "competition-cgshop-2021-motion-planning-small-free-001",
+      "name": "Coordinated motion planning, total distance: CG:SHOP 2021 instance small_free_001_10x10_40_40",
+      "description": "Coordinated Motion Planning, the problem of the CG:SHOP 2021 challenge, on the challenge instance small_free_001_10x10_40_40: 40 unit-square robots on the integer grid, each with a start cell and a target cell inside a 10 x 10 box, and no obstacles. In every time step each robot stays or moves to an adjacent cell (north, south, east or west); robots may never overlap, also during the motion, so a robot may enter a cell only if it is empty or its robot leaves it in the same direction in the same step. Find a plan that brings every robot to its target and minimizes the total distance travelled, the number of single-robot moves (the challenge's second objective; its first is the makespan).",
+      "family": "competition_cgshop_motion_planning",
+      "protocol": "recreated_verified",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/competitions/cgshop2021_small_free_001_10x10_40_40.json",
+        "py:numpy"
+      ],
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "plan(starts, targets, obstacles) -> list of parallel motion steps. starts, targets and obstacles are lists of (x, y) integer cells; robot i must go from starts[i] to targets[i]. A step is a dict {robot index: 'N' | 'S' | 'E' | 'W'} naming the robots that move one cell in that step (N is +y, E is +x); at most 100000 steps. Rules of the challenge: a robot moves at most once per step; no robot enters an obstacle; no two robots enter the same cell; a robot may enter a cell that is occupied at the start of the step only if the robot there moves in the same direction in the same step (so swaps are impossible); robots may leave the bounding box of the instance. After the last step every robot must be on its target. Score: the total distance, the number of single-robot moves over all steps, minimized; the makespan (number of steps) is reported too. The instance file is read from the prepared data directory and its SHA-256 is checked before every evaluation.",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2021-motion-planning-small-free-001/problem.json",
+        "path": "suite/competition-cgshop-2021-motion-planning-small-free-001/problem.json",
+        "sha256": "fbd6ddcee22898d22044276b88bb5dbaad4622a898050649c4f0c7a6ca7cadda"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2021/",
+            "type": "benchmark",
+            "locator": "CG:SHOP 2021 (20 Nov 2020 to 15 Feb 2021): tabs Announcement (problem statement and the two objectives, makespan and total distance) and Instance Format (instance encoding and the three conditions on a parallel motion step); read 2026-12-12."
+          },
+          {
+            "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_makespan_mapf/instances/small_free_001_10x10_40_40/solutions?limit=200&sort=energy",
+            "type": "benchmark",
+            "locator": "Solution listing of instance small_free_001_10x10_40_40 in the organisers' instance collection: 13 solutions with makespan and total distance ('energy'); smallest total distance 268 (makespan 61), smallest makespan 13; read 2026-12-12."
+          },
+          {
+            "url": "https://cgshop.ibr.cs.tu-bs.de/instances/",
+            "type": "benchmark",
+            "locator": "CG:SHOP Instances Collection of the organisers (TU Braunschweig, Algorithms Division); its public interface is documented at https://cgshop.ibr.cs.tu-bs.de/bip-api/docs; instance and solution files are static files under /bip-api/static/."
+          }
+        ],
+        "limitations": [
+          "One challenge instance (of the 203 in the organisers' collection) is scored by its total distance; the challenge ranked teams over all instances, separately for makespan and total distance.",
+          "The record is the smallest total distance among the solutions of the organisers' instance collection as read on 2026-12-12; the collection does not name the team. The sum of the Manhattan distances from start to target, 266, is a lower bound, so the record is within 2 of the optimum; whether 266 or 267 can be reached is open as far as this review knows.",
+          "The instance file is fetched by scripts/prepare_competitions.py and pinned by SHA-256; the site states no licence, so the file is not redistributed.",
+          "At most 100,000 steps are accepted. The seed (one robot at a time, by way of a private row above the box) travels 2264.",
+          "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+          "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Coordinated motion planning, total distance: CG:SHOP 2021 instance small_free_001_10x10_40_40",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "competition-cgshop-2022-plane-partition-rvisp3499",
+      "name": "Minimum partition into plane subgraphs: CG:SHOP 2022 instance rvisp3499",
+      "description": "Minimum Partition into Plane Subgraphs, the problem of the CG:SHOP 2022 challenge, on the challenge instance rvisp3499: a straight-line graph with 207 vertices at integer coordinates and 3499 edges. Colour the edges with as few colours as possible so that no two edges of the same colour intersect, where two edges intersect when they share a point that is not a common endpoint. Each colour class is then a plane subgraph; equivalently, the intersection graph of the segments is coloured.",
+      "family": "competition_cgshop_plane_partition",
+      "protocol": "recreated_verified",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/competitions/cgshop2022_rvisp3499.json",
+        "py:numpy"
+      ],
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "solve(points, edges) -> list of m nonnegative integers, the colour of every edge in the order given. points is an int64 NumPy array of shape (n, 2) with the vertex coordinates and edges an int64 array of shape (m, 2) with vertex indices, both passed as copies. Edges are straight segments. Valid when no two edges of the same colour intersect, where two edges intersect if they have a common point that is not a common endpoint (a crossing, an endpoint of one inside the other, or a collinear overlap); every pair inside every colour class is tested with exact integer arithmetic. Score: the number of distinct colours used, minimized. The instance file is read from the prepared data directory and its SHA-256 is checked before every evaluation.",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2022-plane-partition-rvisp3499/problem.json",
+        "path": "suite/competition-cgshop-2022-plane-partition-rvisp3499/problem.json",
+        "sha256": "9362b460ca4e17e240f0787a3c178a1625f4f69edf90b03f17fa5e53596084af"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2022/",
+            "type": "benchmark",
+            "locator": "CG:SHOP 2022 (19 Sep 2021 to 19 Jan 2022): tabs Announcement (problem statement, 225 instances), Rules (score 0.95^d for a solution d percent above the best submitted number of colours), Instance Format (instance and solution encoding; the definition of intersecting edges) and Ranking (Shadoks first with 225.0); read 2026-12-12."
+          },
+          {
+            "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_plane_subgraph_partition/instances/rvisp3499/solutions?limit=200&sort=value",
+            "type": "benchmark",
+            "locator": "Solution listing of instance rvisp3499 in the organisers' instance collection: two solutions, objectives 32 and 178; the solution file with objective 32 states the origin 'CG:SHOP 2022 Competition'; read 2026-12-12."
+          },
+          {
+            "url": "https://cgshop.ibr.cs.tu-bs.de/instances/",
+            "type": "benchmark",
+            "locator": "CG:SHOP Instances Collection of the organisers (TU Braunschweig, Algorithms Division); its public interface is documented at https://cgshop.ibr.cs.tu-bs.de/bip-api/docs; instance and solution files are static files under /bip-api/static/."
+          }
+        ],
+        "limitations": [
+          "One of the 225 challenge instances is scored by its number of colours; the challenge ranked teams by the sum over all instances of 0.95^d, with d the percentage above the best submitted number of colours.",
+          "The record is the best solution of the organisers' instance collection as read on 2026-12-12; the collection does not name the team. Whether 32 colours are optimal is not known to this review: a clique of 29 pairwise intersecting edges, found by a randomised greedy search and checked in the unit tests, proves that at least 29 colours are needed.",
+          "The instance file is fetched by scripts/prepare_competitions.py and pinned by SHA-256; the evaluator refuses a file with another digest. The site states no licence, so the file is not redistributed.",
+          "The seed (greedy colouring, edges with the most conflicts first) uses 47 colours.",
+          "The record solution is public, so a candidate can reproduce the record by embedding it; the score measures the returned object, not the search that produced it, and only a strictly better score than the best known value is a new result.",
+          "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Minimum partition into plane subgraphs: CG:SHOP 2022 instance rvisp3499",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "competition-m4-weekly",
+      "name": "M4 forecasting competition: the 359 weekly series",
+      "description": "Forecast the next 13 observations of each of the 359 weekly time series of the M4 forecasting competition from its history (80 to 2597 observations, all positive). The score is the competition's overall weighted average OWA: the mean of the symmetric mean absolute percentage error (sMAPE) and of the mean absolute scaled error (MASE), each divided by its value for the competition's Naive2 benchmark, which for these series is the forecast that repeats the last observation. Lower is better; the naive forecast scores 1. The 13 future values of every series are not given to the forecaster.",
+      "family": "competition_m4_forecast",
+      "protocol": "recreated_verified",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/competitions/m4_weekly.json",
+        "py:numpy"
+      ],
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "forecast(series, horizon) -> list of forecasts, one per series in the order given, each a list of horizon floats for the next horizon observations. series is a list of lists of floats (the training part of every series, oldest value first; lengths differ). The function is called once in a child process with one thread and about 50 s; it cannot read files outside the Python installation, start processes or use the network, and NumPy, SciPy and scikit-learn can be imported. Forecasts must be finite numbers of absolute value at most 1e12. Score: the overall weighted average OWA = (sMAPE / sMAPE_naive + MASE / MASE_naive) / 2 against the test part of the series, which the candidate never receives, minimized. sMAPE is the mean of 200 * |y - f| / (|y| + |f|) and MASE the mean of |y - f| divided by the series' mean absolute first difference in the training part, both over all forecasts of all series; the naive reference repeats the last observation.",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-m4-weekly/problem.json",
+        "path": "suite/competition-m4-weekly/problem.json",
+        "sha256": "d8a3b403482d0e7f6c3cbce080644dc46c457aa3b16b9c0ca1686fdd1fae8d15"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://github.com/Mcompetitions/M4-methods/tree/6c1067e5a57161249b17289a565178dc7a3fb3ca",
+            "type": "repository",
+            "locator": "Repository of the M4 competition: Dataset/Train/Weekly-train.csv and Dataset/Test/Weekly-test.csv (359 weekly series, 13 test values each), 'Benchmarks and Evaluation.R' (the organisers' sMAPE, MASE, OWA and Naive2 code), 'Evaluation and Ranks.xlsx' (scores of all methods per frequency) and 'Point Forecasts' (the forecasts of every submission and benchmark)."
+          },
+          {
+            "url": "https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Evaluation%20and%20Ranks.xlsx",
+            "type": "benchmark",
+            "locator": "Sheet 'Point Forecasts-Frequency', column Weekly: sMAPE, MASE and OWA of the 49 submissions and the benchmarks; Naive2 9.161 and 2.777; lowest OWA 0.739 (submission 235: sMAPE 6.582, MASE 2.107); the competition's overall winner (submission 118) has 7.817, 2.356 and OWA 0.851 on the weekly series. Sheet 'Methods': submission 235 is Darin, S. and Stellwagen, E., Business Forecast Systems (Forecast Pro)."
+          },
+          {
+            "url": "https://doi.org/10.1016/j.ijforecast.2019.04.014",
+            "type": "paper",
+            "locator": "Makridakis, Spiliotis and Assimakopoulos (2020), The M4 Competition: 100,000 time series and 61 forecasting methods, Int. J. Forecast. 36, 54-74: the competition's design and results (title, authors and pages checked at Crossref; the paper itself was not read for this task, and all numbers used here come from the repository files)."
+          }
+        ],
+        "limitations": [
+          "Only the 359 weekly series of the 100,000 M4 series are scored, with the competition's OWA restricted to them; the competition ranked methods by the OWA over all series. The reference is therefore the best weekly OWA of any entry, not the score of the overall winner.",
+          "The competition's workbook prints sMAPE and MASE with three decimals and computes OWA from the rounded values (0.738606 for the best weekly entry); this evaluator uses unrounded values, under which the same forecasts score 0.738533. The reference is the latter.",
+          "The scorer implements Naive2 and the MASE scale for frequency 1 only, the frequency the competition assigns to weekly data (no seasonal adjustment); it does not cover the other M4 frequencies.",
+          "The test values are public (competition repository), so a candidate can reproduce them by embedding them, and every evaluation returns the error on the whole test set, so a search that reads its scores can fit it. The competition was blind.",
+          "The seed (repeat the last observation) scores exactly 1.",
+          "The candidate's scoring call runs in a child process that hides the data directory and the repository (defence in depth for honest program search, not a security boundary); the evaluator never imports the candidate, so its module-level code runs only in that child process."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "M4 forecasting competition: the 359 weekly series",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "competition-pace-2018-steiner-tree-095",
+      "name": "Steiner tree: PACE 2018 heuristic track, instance 095",
+      "description": "The Steiner tree problem in graphs as posed by the PACE 2018 challenge, on instance 095 of its heuristic track: an undirected graph with 512 vertices and 2304 edges of weight 1, of which 256 vertices are terminals. Find a tree, a subgraph of the graph, that contains all terminals and has the smallest total edge weight.",
+      "family": "competition_pace_steiner_tree",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/competitions/pace2018_track3_instance095.gr",
+        "py:numpy"
+      ],
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "solve(n, edges, terminals) -> list of edges (u, v) of the graph. The vertices are 1..n, edges is the list of (u, v, weight) triples of the instance with positive integer weights, and terminals is the list of terminal vertices; all are passed as copies. Valid when every returned pair is an edge of the graph (either orientation), no edge is repeated, and the edges form one tree (connected and without a cycle) that contains every terminal. Score: the sum of the weights of the returned edges, an exact integer, minimized. The instance file is read from the prepared data directory and its SHA-256 is checked before every evaluation.",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-pace-2018-steiner-tree-095/problem.json",
+        "path": "suite/competition-pace-2018-steiner-tree-095/problem.json",
+        "sha256": "872d54ee7de9a10690a67aa50eafc4d368db47909fbdaae1b91b9472031ca72a"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://pacechallenge.org/2018/steiner-tree/",
+            "type": "benchmark",
+            "locator": "PACE 2018, Steiner Tree: problem statement, Track 3 (heuristic: 30 minutes per instance, ranking by the mean ratio of the solution value to the optimum or best known upper bound), Appendix A (graph format with the example graph), Appendix B (output format) and Appendix C (validity checker); read 2026-12-12."
+          },
+          {
+            "url": "https://github.com/PACE-challenge/SteinerTree-PACE-2018-instances/tree/4df73cea9c311faea7d03e6d6bffa8733c34a1aa",
+            "type": "repository",
+            "locator": "Instances of the challenge (CC0 1.0): Track3/instance095.gr and track3.csv, the organisers' table of lower and upper bounds of the heuristic-track instances (row instance095.gr: lower 287, upper 292); the README says the bounds are equal when the optimum is known."
+          },
+          {
+            "url": "https://steinlib.zib.de/showset.php?PUC",
+            "type": "benchmark",
+            "locator": "SteinLib test set PUC: instance hc9u with 512 vertices, 2304 edges and 256 terminals, the sizes of the PACE instance; value 292 printed in italics (optimum not known, best known upper bound); page last updated 2015; read 2026-12-12."
+          }
+        ],
+        "limitations": [
+          "One public instance of the heuristic track (odd-numbered instances were public, even-numbered hidden) is scored by the weight of the tree; the challenge ranked solvers on the hidden instances by the mean ratio to the optimum or best known upper bound, with 30 minutes per instance.",
+          "The record is the upper bound of the organisers' table (2018); SteinLib lists the same value for its instance hc9u, which has the same size (that the two are the same graph was not checked beyond the sizes and the regular degree 9). Results published after 2018 were not searched systematically, so a better tree may be known; compare with current literature before claiming a new result.",
+          "The organisers publish no solution for this instance, so the record value itself was not replayed; the checker is verified on the statement's example, on brute-force optima of small graphs and on invalid outputs.",
+          "The seed (shortest-path heuristic) has weight 383.",
+          "Candidate Python runs inside the evaluator process as trusted research code; the evaluator recomputes every property of the returned object exactly and trusts nothing the candidate reports."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Steiner tree: PACE 2018 heuristic track, instance 095",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "competition-sampl6-logp",
+      "name": "Octanol-water log P prediction: SAMPL6 Part II log P blind challenge",
+      "description": "Predict the octanol-water partition coefficient log P of the 11 molecules of the SAMPL6 Part II log P blind prediction challenge from their SMILES strings. The molecules resemble fragments of protein kinase inhibitors; two are given as hydrochloride salts. The score is the root-mean-square error against the measured values, the statistic by which the challenge ranked submissions; lower is better. The measured values are not given to the predictor.",
+      "family": "competition_sampl_logp",
+      "protocol": "recreated_verified",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/competitions/sampl6_logp.json",
+        "py:numpy",
+        "py:rdkit"
+      ],
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(smiles) -> list of floats, one predicted octanol-water log P per molecule, in the order given. smiles is the list of SMILES strings of the challenge's molecule file. The function is called once in a child process with one thread and about 50 s; it cannot read files outside the Python installation, start processes or use the network, and RDKit, NumPy, SciPy and scikit-learn can be imported. Predictions must be finite numbers in [-100, 100]. Score: the root-mean-square error against the measured log P values, which the candidate never receives, minimized.",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl6-logp/problem.json",
+        "path": "suite/competition-sampl6-logp/problem.json",
+        "sha256": "8b8ecd646e353391535f34bd4cc662ff1e1ab2a99cf8ebc836b0c76b03aadaee"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://github.com/samplchallenges/SAMPL6/tree/c661d3985af7fa0ba8c64a1774cfb2363cd31bda",
+            "type": "repository",
+            "locator": "Challenge repository (MIT licence): physical_properties/logP/molecule_ID_and_SMILES.csv (the 11 challenge molecules as given to participants), experimental_data/logP_experimental_values.csv (measured log P, mean and standard error) and logP_challenge_instructions.md; README of the logP folder (11 molecules, blind challenge)."
+          },
+          {
+            "url": "https://github.com/samplchallenges/SAMPL6/blob/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/analysis_with_reassigned_categories/analysis_outputs/StatisticsTables/statistics.csv",
+            "type": "benchmark",
+            "locator": "Organisers' evaluation of the blind submissions: 91 rows with RMSE, MAE and further statistics; lowest RMSE 0.3844476557348217 (submission hmz0n, cosmotherm_FINE19). The predictions of every submission are in analysis_outputs/logP_submission_collection.csv of the same folder."
+          },
+          {
+            "url": "https://doi.org/10.1007/s10822-020-00295-0",
+            "type": "paper",
+            "locator": "Isik, Bergazin, Fox, Rizzi, Chodera and Mobley (2020), Assessing the accuracy of octanol-water partition coefficient predictions in the SAMPL6 Part II log P Challenge, J. Comput. Aided Mol. Des. 34, 335-370: the challenge's overview paper as cited in the repository README (the paper itself was not read for this task)."
+          }
+        ],
+        "limitations": [
+          "The test set has 11 molecules and every evaluation returns the error on all of them, so a search that reads its scores can fit the measured values; a low score is evidence of a good predictor only if the candidate was not tuned on these scores. The challenge was blind: participants never saw the measurements.",
+          "The measured values are public (challenge repository and papers), so a candidate can reproduce them by embedding them; the score measures the returned numbers, not how they were obtained. Physical models that need quantum-chemistry or molecular-dynamics programs cannot run inside the one-minute, single-thread evaluation.",
+          "Only the point predictions are scored (RMSE); the challenge also asked for uncertainty estimates and reported further statistics.",
+          "The seed (Wildman-Crippen log P from RDKit) has RMSE 0.518.",
+          "The candidate's scoring call runs in a child process that hides the data directory and the repository (defence in depth for honest program search, not a security boundary); the evaluator never imports the candidate, so its module-level code runs only in that child process."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Octanol-water log P prediction: SAMPL6 Part II log P blind challenge",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "competition-sampl7-logp",
+      "name": "Octanol-water log P prediction: SAMPL7 log P blind challenge",
+      "description": "Predict the octanol-water partition coefficient log P of the 22 molecules of the SAMPL7 log P blind prediction challenge from their SMILES strings. The SMILES are those of the challenge's molecule file (one neutral microstate per molecule, as given to participants); three molecules are single enantiomers. The score is the root-mean-square error against the measured values, the statistic by which the challenge ranked submissions; lower is better. The measured values are not given to the predictor.",
+      "family": "competition_sampl_logp",
+      "protocol": "recreated_verified",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/competitions/sampl7_logp.json",
+        "py:numpy",
+        "py:rdkit"
+      ],
+      "paper_ids": [
+        "science-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(smiles) -> list of floats, one predicted octanol-water log P per molecule, in the order given. smiles is the list of SMILES strings of the challenge's molecule file. The function is called once in a child process with one thread and about 50 s; it cannot read files outside the Python installation, start processes or use the network, and RDKit, NumPy, SciPy and scikit-learn can be imported. Predictions must be finite numbers in [-100, 100]. Score: the root-mean-square error against the measured log P values, which the candidate never receives, minimized.",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl7-logp/problem.json",
+        "path": "suite/competition-sampl7-logp/problem.json",
+        "sha256": "878a156c8b499106f76f4cbeb989849965608ae8b5031b6b3d29327947fe5053"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://github.com/samplchallenges/SAMPL7/tree/56c855eb7b95c1aef968285c4f2e9fdc54352182",
+            "type": "repository",
+            "locator": "Challenge repository (MIT licence): physical_property/logP/molecule_ID_and_SMILES.csv (the 22 challenge molecules as given to participants, microstate SMxx_micro000), analysis/logP_experimental_values.csv (measured log P, mean and standard error) and logP_challenge_instructions.md; README of the logP folder (22 molecules, blind challenge)."
+          },
+          {
+            "url": "https://github.com/samplchallenges/SAMPL7/blob/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/analysis_outputs_ranked_submissions/StatisticsTables/statistics.csv",
+            "type": "benchmark",
+            "locator": "Organisers' evaluation of the ranked submissions: 17 rows with RMSE, MAE and further statistics; lowest RMSE 0.4925536426716291 (Chemprop). The predictions of every ranked submission are in analysis_outputs_ranked_submissions/logP_submission_collection.csv of the same folder."
+          }
+        ],
+        "limitations": [
+          "The test set has 22 molecules and every evaluation returns the error on all of them, so a search that reads its scores can fit the measured values; a low score is evidence of a good predictor only if the candidate was not tuned on these scores. The challenge was blind: participants never saw the measurements.",
+          "The measured values are public (challenge repository and papers), so a candidate can reproduce them by embedding them; the score measures the returned numbers, not how they were obtained. Physical models that need quantum-chemistry or molecular-dynamics programs cannot run inside the one-minute, single-thread evaluation.",
+          "Only the point predictions are scored (RMSE); the challenge also asked for uncertainty estimates and reported further statistics.",
+          "The seed (Wildman-Crippen log P from RDKit) has RMSE 0.852.",
+          "The candidate's scoring call runs in a child process that hides the data directory and the repository (defence in depth for honest program search, not a security boundary); the evaluator never imports the candidate, so its module-level code runs only in that child process."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Octanol-water log P prediction: SAMPL7 log P blind challenge",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
         "index_requirements": null,
         "metadata_notes": []
       }
@@ -58805,6 +59308,298 @@
       }
     },
     {
+      "id": "kaggle-bike-sharing-demand",
+      "name": "Bike Sharing Demand",
+      "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from the hourly bike rental counts of the first 19 days of every month of 2011 and 2012 in Washington, D.C. (with calendar and weather columns) and predicts the rental count of every hour from the 20th to the end of each month, within a 60 s wall-clock budget on one CPU thread; scored by the root mean squared logarithmic error (lower is better).",
+      "family": "kaggle_bike_sharing_demand",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/kaggle/bike/private/test_labels.csv",
+        "file:data/kaggle/bike/public/test.csv",
+        "file:data/kaggle/bike/public/train.csv",
+        "py:numpy",
+        "py:pandas",
+        "py:psutil",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "kaggle-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "fit_predict(train, test_inputs, time_budget_s) -> float array of shape (n_test,): the predicted number of bike rentals (non-negative) in each test hour, in the order of test_inputs. train: pandas.DataFrame with one row per recorded hour of the first 19 days of every month of 2011 and 2012 (10,886 rows): datetime (str, 'YYYY-MM-DD HH:MM:SS'), season (1 to 4), holiday (0/1), workingday (0/1), weather (1 clear or few clouds, 2 mist or cloudy, 3 light rain or snow, 4 heavy rain or snow), temp and atemp (temperature and felt temperature in Celsius), humidity (per cent), windspeed, casual, registered and count (= casual + registered rentals started in the hour); test_inputs: the columns datetime to windspeed for the hours from the 20th to the end of each month (6,493 rows). time_budget_s = 60. fit_predict runs in a sandboxed child process: 1 CPU thread (BLAS and OpenMP pools are set to one thread), no GPU, no network, no child processes, no pretrained weights or external data, reads limited to the Python installation and the task's public inputs, writes limited to a temporary working directory, memory limit 3.5 GB. time_budget_s wall-clock seconds start when the candidate's source starts executing in the child (imports and module-level code count); the process is killed 15 s after the budget (score: invalid). The evaluator holds the test labels and recomputes the metric; nothing the candidate reports is trusted. Score (minimize): root mean squared logarithmic error, sqrt(mean((log(p + 1) - log(a + 1))^2)) over the test hours for predicted counts p and actual counts a",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-bike-sharing-demand/problem.json",
+        "path": "suite/kaggle-bike-sharing-demand/problem.json",
+        "sha256": "cf93f3e4f634e19b7f41310be010e31c3dcb3753726b221fa1f8790823f586fc"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://www.kaggle.com/competitions/bike-sharing-demand",
+            "type": "benchmark",
+            "locator": "competition definition (Bike Sharing Demand)"
+          },
+          {
+            "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+            "type": "archive",
+            "locator": "UCI Bike Sharing (Fanaee-T; CC BY 4.0): hour.csv and Readme.txt with the normalisation of the weather columns"
+          },
+          {
+            "url": "https://doi.org/10.1007/s13748-013-0040-3",
+            "type": "paper",
+            "locator": "Fanaee-T and Gama 2013, Progress in Artificial Intelligence: Event labeling combining ensemble detectors and background knowledge (the citation the competition and the dataset ask for)"
+          },
+          {
+            "url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/bike-sharing-demand",
+            "type": "repository",
+            "locator": "info/description.txt (training set: first 19 days of each month; test set: 20th to end of month; RMSLE; data fields), info/private_leaderboard.csv"
+          }
+        ],
+        "limitations": [
+          "Recreated from the UCI source of the competition data, not from Kaggle's files: the split rule and the columns are the competition's, but identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+          "The competition asked participants to use only information available before each rental period; neither Kaggle's leaderboard nor this evaluator enforces that.",
+          "The labels of the competition test set are public (UCI); the leaderboard may contain entries that used them, which was not examined. The score here covers all 6,493 test hours; which part of them Kaggle's final leaderboard used is not known here.",
+          "The pinned leaderboard is the one MLE-Dojo stores (its public and private files are identical for this competition)."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Kaggle: Bike Sharing Demand",
+        "paper_metric": "root mean squared logarithmic error",
+        "paper_direction": "minimize",
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "kaggle-champs-scalar-coupling",
+      "name": "Predicting Molecular Properties (CHAMPS scalar coupling)",
+      "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from the NMR scalar coupling constants of 76,502 small organic molecules (atom pairs with their coupling type and the molecule's 3-D geometry) and predicts the coupling constant of every listed atom pair in 8,501 other molecules, within a 60 s wall-clock budget on one CPU thread; scored by the mean over the eight coupling types of the logarithm of the mean absolute error (lower is better).",
+      "family": "kaggle_champs_scalar_coupling",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/kaggle/champs/private/test_labels.npz",
+        "file:data/kaggle/champs/public/test.npz",
+        "file:data/kaggle/champs/public/train.npz",
+        "py:numpy",
+        "py:pandas",
+        "py:psutil",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "kaggle-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "fit_predict(train, test_inputs, time_budget_s) -> float array of shape (n_test,): the scalar coupling constant (Hz) of every test atom pair, in the order of test_inputs. train: dict of numpy arrays for 76,502 molecules of H, C, N, O and F with 4,194,325 couplings. Per coupling: id (int64), molecule (int32 index of its molecule), atom_index_0 and atom_index_1 (int16, the two coupled atoms; atom_index_0 is always a hydrogen), type (int8 code into ['1JHC', '1JHN', '2JHC', '2JHH', '2JHN', '3JHC', '3JHH', '3JHN']: the number of bonds between the two atoms and the element of the second atom) and scalar_coupling_constant (float64). Per molecule: molecule_name and molecule_atom_start (int64, length n_molecules + 1); atom i of molecule m is row molecule_atom_start[m] + i of the atom arrays. Per atom: atom_element (int8 atomic number: 1, 6, 7, 8 or 9) and atom_xyz (float64 (n_atoms, 3), Cartesian coordinates in Angstrom). test_inputs: the same arrays for 8,501 other molecules (463,822 couplings) without scalar_coupling_constant. time_budget_s = 60. fit_predict runs in a sandboxed child process: 1 CPU thread (BLAS and OpenMP pools are set to one thread), no GPU, no network, no child processes, no pretrained weights or external data, reads limited to the Python installation and the task's public inputs, writes limited to a temporary working directory, memory limit 3.5 GB. time_budget_s wall-clock seconds start when the candidate's source starts executing in the child (imports and module-level code count); the process is killed 15 s after the budget (score: invalid). The evaluator holds the test labels and recomputes the metric; nothing the candidate reports is trusted. Score (minimize): mean over the eight coupling types of the natural logarithm of the mean absolute error within the type (MLE-bench grade.py; a type predicted with zero error has no logarithm and makes the candidate invalid)",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-champs-scalar-coupling/problem.json",
+        "path": "suite/kaggle-champs-scalar-coupling/problem.json",
+        "sha256": "8fe6ab1d5a9243b9bbd2980c066c2c76e2a6702095f69f19b51028e8950e9eeb"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://www.kaggle.com/c/champs-scalar-coupling",
+            "type": "benchmark",
+            "locator": "competition definition (Predicting Molecular Properties, hosted by CHAMPS)"
+          },
+          {
+            "url": "https://osf.io/kcaht/",
+            "type": "archive",
+            "locator": "organisers' release: kaggle_dataset.tar.gz (version 1) with data_train.csv and structures.csv"
+          },
+          {
+            "url": "https://github.com/larsbratholm/champs_kaggle/tree/fda4f213d02fd5e0138a86c52b4140c9f94fec6e",
+            "type": "repository",
+            "locator": "organisers' repository: dataset_generation/data/LICENCE (CC BY-NC-SA 4.0), list of training molecules, analysis of the submissions"
+          },
+          {
+            "url": "https://doi.org/10.1371/journal.pone.0253612",
+            "type": "paper",
+            "locator": "Bratholm et al. 2021, A community-powered search of machine learning strategy space to find NMR property prediction models (data availability: osf.io/kcaht and the repository)"
+          },
+          {
+            "url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/champs-scalar-coupling",
+            "type": "repository",
+            "locator": "prepare.py (90/10 split of the training molecules, random_state 0), grade.py (mean over types of log MAE), leaderboard.csv"
+          }
+        ],
+        "limitations": [
+          "The data licence is CC BY-NC-SA 4.0 (non-commercial, share-alike); this repository redistributes none of it.",
+          "The test set is MLE-bench's: 10% of the competition's training molecules. Kaggle's leaderboard was computed on the competition's own hidden test molecules, so leaderboard values and medal thresholds are reference points for this split, not scores on the same molecules.",
+          "MLE-bench's recorded MD5 checksums of its prepared files are not reproduced from the organisers' release, so identity of this test set with the one MLE-bench grades on is not established (see the notes).",
+          "Leaderboard entries were trained on GPUs for hours to days; the 60 s single-thread budget makes the thresholds reference points rather than attainable targets."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Kaggle: Predicting Molecular Properties",
+        "paper_metric": "mean over coupling types of log(mean absolute error)",
+        "paper_direction": "minimize",
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "kaggle-forest-cover-type-kernels-only",
+      "name": "Forest Cover Type (Kernels Only)",
+      "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from 15,120 forest cells of the Roosevelt National Forest (elevation, aspect, slope, distances to water, roads and fire points, hillshade, wilderness area and soil type, with the cover type) and predicts the cover type (1 to 7) of 565,892 other cells, within a 60 s wall-clock budget on one CPU thread; scored by classification accuracy (higher is better).",
+      "family": "kaggle_forest_cover_type",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "maximize",
+      "requirements": [
+        "file:data/kaggle/covertype/private/test_labels.npz",
+        "file:data/kaggle/covertype/public/test.npz",
+        "file:data/kaggle/covertype/public/train.npz",
+        "py:numpy",
+        "py:pandas",
+        "py:psutil",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "kaggle-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "fit_predict(train, test_inputs, time_budget_s) -> array of shape (n_test,): the forest cover type of each test cell, an integer from 1 to 7 (1 Spruce/Fir, 2 Lodgepole Pine, 3 Ponderosa Pine, 4 Cottonwood/Willow, 5 Aspen, 6 Douglas-fir, 7 Krummholz). train: dict with 'features' (int16 array (15120, 54)) and 'labels' (int8; 2,160 cells of each cover type); test_inputs: dict with 'features' for 565,892 other cells. Rows are in a random order that carries no information, and record numbers are not given. Each row is a 30 m x 30 m cell of the Roosevelt National Forest; feature columns in order: Elevation (m), Aspect (degrees azimuth), Slope (degrees), Horizontal_Distance_To_Hydrology, Vertical_Distance_To_Hydrology, Horizontal_Distance_To_Roadways (m), Hillshade_9am, Hillshade_Noon, Hillshade_3pm (0 to 255), Horizontal_Distance_To_Fire_Points (m), Wilderness_Area1 to 4 (0/1, exactly one set) and Soil_Type1 to 40 (0/1, exactly one set). time_budget_s = 60. fit_predict runs in a sandboxed child process: 1 CPU thread (BLAS and OpenMP pools are set to one thread), no GPU, no network, no child processes, no pretrained weights or external data, reads limited to the Python installation and the task's public inputs, writes limited to a temporary working directory, memory limit 3.5 GB. time_budget_s wall-clock seconds start when the candidate's source starts executing in the child (imports and module-level code count); the process is killed 15 s after the budget (score: invalid). The evaluator holds the test labels and recomputes the metric; nothing the candidate reports is trusted. Score (maximize): classification accuracy, the fraction of test cells with the correct cover type",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-forest-cover-type-kernels-only/problem.json",
+        "path": "suite/kaggle-forest-cover-type-kernels-only/problem.json",
+        "sha256": "1b18c5321558f167444457d311e3f70fd7efeade8d6c825351fcad7bd98dbad7"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://www.kaggle.com/competitions/forest-cover-type-kernels-only",
+            "type": "benchmark",
+            "locator": "competition definition (Forest Cover Type (Kernels Only), the kernels-only re-run of the forest cover type competition)"
+          },
+          {
+            "url": "https://archive.ics.uci.edu/dataset/31/covertype",
+            "type": "archive",
+            "locator": "UCI Covertype (Blackard; CC BY 4.0): covtype.data.gz and covtype.info with the training, validation and test subsets"
+          },
+          {
+            "url": "https://doi.org/10.1016/S0168-1699(99)00046-0",
+            "type": "paper",
+            "locator": "Blackard and Dean, Computers and Electronics in Agriculture 24(3), 131-151: Comparative accuracies of artificial neural networks and discriminant analysis in predicting forest cover types from cartographic variables (cited in covtype.info)"
+          },
+          {
+            "url": "https://github.com/MLE-Dojo/MLE-Dojo/tree/667a8fd0e959eb47f140ce7e621f831fdb55e5dd/mledojo/competitions/forest-cover-type-kernels-only",
+            "type": "repository",
+            "locator": "info/description.txt (15,120 training and 565,892 test observations, accuracy, submission Ids from 15121), info/private_leaderboard.csv"
+          }
+        ],
+        "limitations": [
+          "Recreated from the UCI source of the competition data, not from Kaggle's files: the split is the competition's (UCI's training and validation subsets train, its test subset tests), but identity of the rows with Kaggle's train.csv and test.csv was not checked (no Kaggle access).",
+          "Cells are presented in a seeded random order without record numbers, because the record order of the source carries the labels; the competition gave an Id column.",
+          "The labels of the competition test set are public (UCI), and the first leaderboard entry scores exactly 1.0; leaderboard values near the top may reflect use of the public labels and are reference points only. The score here covers all 565,892 test cells; which part of them Kaggle's final leaderboard used is not known here.",
+          "The pinned leaderboard is the one MLE-Dojo stores (its public and private files are identical for this competition)."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Kaggle: Forest Cover Type (Kernels Only)",
+        "paper_metric": "multi-class classification accuracy",
+        "paper_direction": "maximize",
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "kaggle-lmsys-chatbot-arena",
+      "name": "LMSYS Chatbot Arena human preference predictions",
+      "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from 51,729 Chatbot Arena battles (a prompt, the responses of two language models and which response the user preferred) and predicts, for 5,748 other battles, the probabilities that the user preferred response A, preferred response B or declared a tie, within a 60 s wall-clock budget on one CPU thread; scored by the multi-class log loss (lower is better).",
+      "family": "kaggle_lmsys_chatbot_arena",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/kaggle/lmsys/private/test_labels.csv",
+        "file:data/kaggle/lmsys/public/test.csv",
+        "file:data/kaggle/lmsys/public/train.csv",
+        "py:numpy",
+        "py:pandas",
+        "py:psutil",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "kaggle-competitions"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "fit_predict(train, test_inputs, time_budget_s) -> float array of shape (n_test, 3): for each test battle the probabilities that the user preferred model A, preferred model B, or declared a tie (values in [0, 1], each row summing to 1). train: pandas.DataFrame with columns id (int), model_a and model_b (model names), prompt, response_a and response_b (str: JSON-encoded lists with one string, or null, per conversation turn) and the 0/1 columns winner_model_a, winner_model_b, winner_tie (51,729 Chatbot Arena battles); test_inputs: id, prompt, response_a, response_b for 5,748 other battles (model names are not given). time_budget_s = 60. fit_predict runs in a sandboxed child process: 1 CPU thread (BLAS and OpenMP pools are set to one thread), no GPU, no network, no child processes, no pretrained weights or external data, reads limited to the Python installation and the task's public inputs, writes limited to a temporary working directory, memory limit 3.5 GB. time_budget_s wall-clock seconds start when the candidate's source starts executing in the child (imports and module-level code count); the process is killed 15 s after the budget (score: invalid). The evaluator holds the test labels and recomputes the metric; nothing the candidate reports is trusted. Score (minimize): multi-class log loss (MLE-bench grade.py, scikit-learn's log_loss)",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-lmsys-chatbot-arena/problem.json",
+        "path": "suite/kaggle-lmsys-chatbot-arena/problem.json",
+        "sha256": "6188880cf1dae940c97371a2fbfe31f1abb4f30cf2b11872c1f1ef1473f64c27"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://www.kaggle.com/competitions/lmsys-chatbot-arena",
+            "type": "benchmark",
+            "locator": "competition definition (LMSYS - Chatbot Arena Human Preference Predictions)"
+          },
+          {
+            "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k/tree/18c298340948c0e7f7727399fd459cca6ce0ca6f",
+            "type": "archive",
+            "locator": "train.csv, the competition training file published by LMSYS (Apache-2.0 per the dataset card)"
+          },
+          {
+            "url": "https://arxiv.org/abs/2403.04132",
+            "type": "paper",
+            "locator": "Chiang et al. 2024, Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference (cited by the dataset card)"
+          },
+          {
+            "url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/mlebench/competitions/lmsys-chatbot-arena",
+            "type": "repository",
+            "locator": "prepare.py (90/10 split, random_state 0), grade.py (multi-class log loss), checksums.yaml, leaderboard.csv"
+          }
+        ],
+        "limitations": [
+          "The test set is MLE-bench's: 10% of the competition's training file. Kaggle's leaderboard was computed on the competition's hidden test battles, so leaderboard values and medal thresholds are reference points for this split.",
+          "The strongest leaderboard entries fine-tuned large pretrained language models on GPUs; here models are built from the training battles alone in 60 s on one CPU thread, so the thresholds are reference points rather than attainable targets.",
+          "Prompts and responses are user and model text from a public chat service and can contain offensive content."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Kaggle: LMSYS - Chatbot Arena Human Preference Predictions",
+        "paper_metric": "multi-class log loss",
+        "paper_direction": "minimize",
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
       "id": "kaggle-santa-2025-christmas-tree-packing",
       "name": "Santa 2025: Christmas tree packing (n = 1..200)",
       "description": "For every n from 1 to 200 place n copies of the competition's fixed 15-vertex tree polygon (rotations allowed, no overlaps, coordinates within [-100, 100]) so that the bounding square of each configuration is as small as possible; the score is the sum over n of (bounding-square area / n), lower is better.",
@@ -100169,6 +100964,338 @@
       }
     },
     {
+      "id": "science-chemlit-deoxyfluorination-yield-new-alcohols",
+      "name": "Deoxyfluorination yields for alcohols outside the screen",
+      "description": "Predict the yields of the deoxyfluorination of alcohols with sulfonyl fluorides for five alcohols that are not in the training data, from the 640 screening reactions of Nielsen et al. (32 alcohols, 4 bases, 5 sulfonyl fluorides). The evaluator scores the root-mean-square error of the predicted yields (percent) over the 100 reactions of the held-out alcohols.",
+      "family": "science_chemlit_deoxyfluorination",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/chemistry_literature/deoxyfluorination.json",
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(train_reactions, train_yields, test_reactions, info) -> list of len(test_reactions) floats: predicted yields in percent. Deoxyfluorination of alcohols with sulfonyl fluorides and a base (Nielsen et al. 2018); reaction = {'alcohol', 'base', 'sulfonyl_fluoride' (the article's labels), 'alcohol_smiles', 'base_smiles', 'sulfonyl_fluoride_smiles', 'descriptors': {name: value} with the article's 23 computed and categorical descriptors}. One call: the 640 screening reactions (32 alcohols x 4 bases x 5 sulfonyl fluorides) with their yields are the training set and the 100 reactions of five alcohols that do not occur in training are the test set; info = {'dataset', 'property', 'unit', 'metric', 'n_train', 'n_test', 'descriptor_names'}. Every call runs in a fresh child process that receives only these arguments (no held-out values), on one thread (OMP/MKL/OpenBLAS set to 1; CPU time is limited to the wall-clock limit plus 30 s), with at most 3 GB of memory, no network, no subprocesses and no read access to the repository or the prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); wall-clock limit 90 s. Score: root-mean-square error in percent yield over the 100 test reactions (minimize); MAE, R^2, correlations, the RMSE of each test alcohol and the error of the training-mean predictor are reported",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-deoxyfluorination-yield-new-alcohols/problem.json",
+        "path": "suite/science-chemlit-deoxyfluorination-yield-new-alcohols/problem.json",
+        "sha256": "7ac1f7b959d35bc7fc85b65648b248b958d6967bc19275215c64d82b605732fd"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://doi.org/10.1021/jacs.8b01523",
+            "type": "paper",
+            "locator": "Nielsen, Ahneman, Riera and Doyle, 'Deoxyfluorination with Sulfonyl Fluorides: Navigating Reaction Space with Machine Learning', J. Am. Chem. Soc. 140, 5004-5008 (2018): pages 5006-5007 and Figure 3 (640 screening reactions, random forest on computed and categorical descriptors, test RMSE on 192 held-out screening reactions, validation with substrates 1ag-1ak that do not appear in the training set). Read in the authors' copy at doyle.chem.ucla.edu."
+          },
+          {
+            "url": "https://github.com/beef-broccoli/ochem-data/tree/e739f4d4d2002218fd225de5e8b2e6c235cabd6b/deoxyF",
+            "type": "repository",
+            "locator": "rxns/dft_from_paper/train.csv (640 reactions), rxns/dft_from_paper/test.csv (100 reactions of alcohols 1ag-1ak) and rxns/smiles.csv at the pinned commit; compilation of the article's data under CC BY 4.0."
+          }
+        ],
+        "limitations": [
+          "The test set is 100 reactions of five alcohols; one alcohol with unusual behaviour moves the score by several percent yield, and five alcohols do not characterise generalisation to alcohols in general.",
+          "The article gives the error of each validation alcohol only as a range (8-13 percent for three, about 20 percent for two) and publishes no predictions and no pooled value, so nothing of the article is reproduced exactly. The recorded re-run of its approach (a random forest on its 23 descriptors, scikit-learn instead of R) is this library's computation, not the authors' result.",
+          "The data are taken from a compilation repository, not from the journal's supporting information, whose licence is not stated; the compilation's tables were checked against each other (descriptor rows, SMILES rows and yields agree for all 740 reactions) but not against the journal files.",
+          "The yields are public; a candidate that embeds them, or settings tuned on these five alcohols, overfits. Treat scores as development scores.",
+          "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+          "The fingerprint random-forest seed scores 29.47 percent yield in 5 s on one thread (predicting the training mean scores 32.32); the re-run of the article's approach scores 16.78."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Deoxyfluorination yields for alcohols outside the screen",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "science-chemlit-esol-aqueous-solubility",
+      "name": "Aqueous solubility from molecular structure (Delaney's ESOL set)",
+      "description": "Predict the measured aqueous solubility (log10 of mol/L) of organic compounds from their structure, on the 1128 compounds of Delaney's ESOL study with a fixed five-fold cross-validation. The evaluator scores the root-mean-square error of the out-of-fold predictions over all compounds.",
+      "family": "science_chemlit_esol",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/chemistry_literature/esol.json",
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(train_molecules, train_values, test_molecules, info) -> list of len(test_molecules) floats: predicted log10 aqueous solubilities in mol/L. The 1128 compounds of Delaney (2004) with their measured solubilities; molecule = {'smiles', 'name' (compound name)}. Called once for each of five fixed folds: a call gets the other four folds with their values as training data and the held-out fold without values; info = {'dataset', 'property', 'unit', 'metric', 'fold', 'n_folds', 'n_train', 'n_test'}. Rows that are the same molecule are in the same fold. Every call runs in a fresh child process that receives only these arguments (no held-out values), on one thread (OMP/MKL/OpenBLAS set to 1; CPU time is limited to the wall-clock limit plus 30 s), with at most 3 GB of memory, no network, no subprocesses and no read access to the repository or the prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); the five calls together must finish within 100 s of wall-clock time and one call within 40 s. Score: root-mean-square error in log10(mol/L) of the pooled out-of-fold predictions for all 1128 compounds (minimize); MAE, RMSE, R^2, correlations, the error of each fold and the error of the training-mean predictor are reported",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-esol-aqueous-solubility/problem.json",
+        "path": "suite/science-chemlit-esol-aqueous-solubility/problem.json",
+        "sha256": "9d3608247fcd1fc37fbad0ec050905af0162412f3fbfa916202d1c000ca5c823"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://doi.org/10.1021/ci034243x",
+            "type": "paper",
+            "locator": "Delaney, 'ESOL: Estimating Aqueous Solubility Directly from Molecular Structure', J. Chem. Inf. Comput. Sci. 44, 1000-1005 (2004). Title, journal and pages from the Crossref record; the article text could not be read (the publisher's site refused automated access on 2026-12-12)."
+          },
+          {
+            "url": "https://github.com/deepchem/deepchem/blob/455d07f3e17e880a4d980b5b0365e4a02b417e14/datasets/delaney-processed.csv",
+            "type": "repository",
+            "locator": "delaney-processed.csv at the pinned commit: 1128 compounds with measured log solubility, the ESOL estimate ('ESOL predicted log solubility in mols per litre') and SMILES; repository under the MIT licence."
+          },
+          {
+            "url": "https://arxiv.org/abs/1703.00564",
+            "type": "paper",
+            "locator": "Wu et al., MoleculeNet (Chem. Sci. 9, 513, 2018; arXiv 1703.00564): Table 8, ESOL test RMSE of eight models on random 80/10/10 splits."
+          }
+        ],
+        "limitations": [
+          "Aqueous solubility is also the target of two other tasks of this library with other data (the Biogen ADME solubility task and, among the instance-level tasks, TDC's AqSolDB task, whose data collection includes Delaney's set). This task differs in the source study, the protocol and its reference, the published ESOL equation; it adds no new property.",
+          "Delaney's article could not be read. The reference is the article's estimate of each compound as distributed in the public file, scored here; the article's own error statistics are not quoted, and it could not be checked whether these 1128 compounds were part of the set the equation was fitted to (if so, the reference is an in-sample fit of a few-parameter equation).",
+          "The source defines no split. The five folds are fixed by this library (hash-ordered; the eleven molecules that occur twice in the file keep both rows in one fold), so published machine-learning errors, which come from other splits, are comparison values.",
+          "The measured values are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+          "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+          "The fingerprint random-forest seed scores 0.921 log units in 29 s on one thread; the ESOL equation's estimates score 0.910 on the same compounds."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Aqueous solubility from molecular structure (Delaney's ESOL set)",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "science-chemlit-freesolv-hydration-free-energy",
+      "name": "Hydration free energies of small molecules (FreeSolv)",
+      "description": "Predict the experimental hydration free energy (kcal/mol) of small neutral molecules from their structure, on the 642 compounds of the FreeSolv database with a fixed five-fold cross-validation. The evaluator scores the root-mean-square error of the out-of-fold predictions over all compounds.",
+      "family": "science_chemlit_freesolv",
+      "protocol": "recreated_verified",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/chemistry_literature/freesolv.json",
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(train_molecules, train_values, test_molecules, info) -> list of len(test_molecules) floats: predicted hydration free energies in kcal/mol. The 642 neutral molecules of FreeSolv 0.52 (Mobley and Guthrie 2014) with their experimental hydration free energies; molecule = {'smiles', 'name' (IUPAC name)}. Called once for each of five fixed folds: a call gets the other four folds with their values as training data and the held-out fold without values; info = {'dataset', 'property', 'unit', 'metric', 'fold', 'n_folds', 'n_train', 'n_test'}. Every call runs in a fresh child process that receives only these arguments (no held-out values), on one thread (OMP/MKL/OpenBLAS set to 1; CPU time is limited to the wall-clock limit plus 30 s), with at most 3 GB of memory, no network, no subprocesses and no read access to the repository or the prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); the five calls together must finish within 100 s of wall-clock time and one call within 40 s. Score: root-mean-square error in kcal/mol of the pooled out-of-fold predictions for all 642 molecules (minimize); MAE, RMSE, R^2, correlations, the error of each fold and the error of the training-mean predictor are reported",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-freesolv-hydration-free-energy/problem.json",
+        "path": "suite/science-chemlit-freesolv-hydration-free-energy/problem.json",
+        "sha256": "763bfc25df033c52d88e38909250ae002297bbde2aa96e7eb3d21a61ae936637"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://doi.org/10.1007/s10822-014-9747-x",
+            "type": "paper",
+            "locator": "Mobley and Guthrie, J. Comput.-Aided Mol. Des. 28, 711-720 (2014): the FreeSolv database of experimental and calculated hydration free energies; section 3 'Database contents' gives the error statistics of the calculated values of the first release (643 compounds). Read in the author manuscript PMC4113415."
+          },
+          {
+            "url": "https://doi.org/10.1021/acs.jced.7b00104",
+            "type": "paper",
+            "locator": "Duarte Ramos Matos, Kyu, Loeffler, Chodera, Shirts and Mobley, J. Chem. Eng. Data 62, 1559-1569 (2017): recalculation of the hydration free energies of all FreeSolv compounds; section 'FreeSolv hydration free energy results' gives the average error, RMS error and average absolute error of the calculated values. Read in the author manuscript PMC5648357."
+          },
+          {
+            "url": "https://github.com/MobleyLab/FreeSolv/tree/6c7d19b4b565537365ffd22006aa2cd4643200c6",
+            "type": "repository",
+            "locator": "database.txt, version 0.52 (first line of the file), at the pinned commit; data under CC BY 4.0 (LICENSE and README section 'License')."
+          },
+          {
+            "url": "https://arxiv.org/abs/1703.00564",
+            "type": "paper",
+            "locator": "Wu et al., MoleculeNet (Chem. Sci. 9, 513, 2018; arXiv 1703.00564): Table 8, FreeSolv test RMSE of eight models on random 80/10/10 splits; text on the calculated values in the section on physical chemistry tasks."
+          }
+        ],
+        "limitations": [
+          "The source defines no split. The five folds are fixed by this library (hash-ordered, one fold per molecule), so published machine-learning errors, which come from other splits, are comparison values and not results of this protocol.",
+          "The reference calculation (alchemical free energies with GAFF, AM1-BCC charges and TIP3P water) uses no training data from this set; a candidate is trained on 80 percent of it. The comparison says whether a data-driven model reaches the accuracy of that physical model on these molecules, not whether it would outside them.",
+          "642 small neutral molecules. The notes of 583 entries say that no experimental uncertainty was available and a default value was assigned (0.6 kcal/mol for 459 entries), so differences well below that level are not meaningful.",
+          "The measured values are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+          "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+          "The fingerprint random-forest seed scores 2.108 kcal/mol in 15 s on one thread; the reference calculation scores 1.542 on the same molecules."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Hydration free energies of small molecules (FreeSolv)",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "science-chemlit-photoswitch-transition-wavelength",
+      "name": "Absorption wavelengths of molecular photoswitches",
+      "description": "Predict the experimental wavelength (nm) of the pi-pi* absorption band of the E isomer of azo photoswitch molecules from their structure, on the 392 measurements of the photoswitch dataset of Griffiths et al. with a fixed five-fold cross-validation. The evaluator scores the mean absolute error of the out-of-fold predictions over all measurements.",
+      "family": "science_chemlit_photoswitch",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/chemistry_literature/photoswitch.json",
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(train_molecules, train_values, test_molecules, info) -> list of len(test_molecules) floats: predicted wavelengths in nm. The 392 measured pi-pi* transition wavelengths of the E isomers in the photoswitch dataset of Griffiths et al. (2022), a collection of azo photoswitch molecules; molecule = {'smiles', 'name' (empty)}. Called once for each of five fixed folds: a call gets the other four folds with their values as training data and the held-out fold without values; info = {'dataset', 'property', 'unit', 'metric', 'fold', 'n_folds', 'n_train', 'n_test'}. Rows that are the same molecule (measured in different solvents) are in the same fold. Every call runs in a fresh child process that receives only these arguments (no held-out values), on one thread (OMP/MKL/OpenBLAS set to 1; CPU time is limited to the wall-clock limit plus 30 s), with at most 3 GB of memory, no network, no subprocesses and no read access to the repository or the prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); the five calls together must finish within 100 s of wall-clock time and one call within 40 s. Score: mean absolute error in nm of the pooled out-of-fold predictions for all 392 measurements (minimize); MAE, RMSE, R^2, correlations, the error of each fold and the error of the training-mean predictor are reported, and the MAE on the molecules for which the source file also has TD-DFT wavelengths",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-photoswitch-transition-wavelength/problem.json",
+        "path": "suite/science-chemlit-photoswitch-transition-wavelength/problem.json",
+        "sha256": "97eff05b57543bb93eb1719fb0ef90c69e7f08701b48dcfb298bc6c6731a74d7"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://doi.org/10.1039/D2SC04306H",
+            "type": "paper",
+            "locator": "Griffiths et al., 'Data-driven discovery of molecular photoswitches with multioutput Gaussian processes', Chem. Sci. 13, 13541-13551 (2022), CC BY 3.0: section 2 (dataset; 392 labels for the E isomer pi-pi* wavelength), Fig. 2 caption (20 random 80/20 train/test splits, MAE), Table 1 (comparison with TD-DFT). Read in PMC9682911."
+          },
+          {
+            "url": "https://github.com/Ryan-Rhys/The-Photoswitch-Dataset/tree/e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+            "type": "repository",
+            "locator": "dataset/photoswitches.csv (405 molecules), README section 'Property Prediction' (errors of the Gaussian process with Tanimoto kernel on fragprints for the task e_iso_pi) and property_prediction/predict_with_GPR.py (the protocol of those errors: 20 splits, train_test_split(X, y, test_size=0.2, random_state=i) for i = 0..19, mean of the 20 test errors) at the pinned commit; MIT licence."
+          }
+        ],
+        "limitations": [
+          "The source defines no fixed split. The article's own protocol is 20 random 80/20 train/test splits of the measurements, made in the dataset repository's property_prediction scripts by train_test_split(X, y, test_size=0.2, random_state=i) for i = 0..19, with the mean of the 20 test errors reported. This task uses five fixed folds in which the rows of one molecule stay together and scores the error of the pooled out-of-fold predictions. The published machine-learning error is therefore a published value that is not protocol-identical: it was obtained under the article's protocol, not on these folds, and it has not been recomputed here.",
+          "Wavelengths measured in different solvents are pooled, as in the article, and the solvent is not given to the candidate; nine molecules occur twice (seven of them with two different wavelengths), and both rows are kept in one fold.",
+          "The TD-DFT comparison is not like for like with the article's Table 1: the pinned file has CAM-B3LYP wavelengths for 117 of the 392 measurements and PBE0 wavelengths for 114, while the article's table uses 99 and 114 molecules chosen with one measurement per molecule. The values recomputed from the file (18.9 and 26.6 nm) therefore differ from the published 16.5 and 26.0 nm.",
+          "392 measurements of one family of chromophores (azo photoswitches); the score says nothing about other chromophores.",
+          "The measured values are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+          "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+          "The fingerprint random-forest seed scores 15.07 nm in 11 s on one thread."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Absorption wavelengths of molecular photoswitches",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "science-chemlit-reaction-barrier-heights",
+      "name": "Activation energies of gas-phase elementary reactions",
+      "description": "Predict the activation energy (kcal/mol) of gas-phase elementary organic reactions from the atom-mapped reactant and product, on the 11961 reactions computed by Grambow, Pattanaik and Green at the wB97X-D3/def2-TZVP level, with a fixed five-fold cross-validation in which the reactants of the held-out reactions never occur in training. The evaluator scores the mean absolute error of the out-of-fold predictions over all reactions.",
+      "family": "science_chemlit_barrier_heights",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/chemistry_literature/barriers.json",
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "science-chemistry_literature"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(train_reactions, train_values, test_reactions, info) -> list of len(test_reactions) floats: predicted activation energies in kcal/mol. The 11961 gas-phase elementary reactions of Grambow, Pattanaik and Green (2020), molecules with up to seven C, N and O atoms, activation energy = transition state minus reactant at wB97X-D3/def2-TZVP including zero-point energy; reaction = {'reactant', 'product'}: atom-mapped SMILES with explicit hydrogens (a map number marks the same atom on both sides; a product can have several fragments). Called once for each of five fixed folds: a call gets the other four folds with their values as training data and the held-out fold without values; info = {'dataset', 'property', 'unit', 'metric', 'fold', 'n_folds', 'n_train', 'n_test'}. All reactions of one reactant, and a reaction and its exact reverse, are in the same fold, so the reactants of the held-out reactions never occur as training reactants. Every call runs in a fresh child process that receives only these arguments (no held-out values), on one thread (OMP/MKL/OpenBLAS set to 1; CPU time is limited to the wall-clock limit plus 30 s), with at most 3 GB of memory, no network, no subprocesses and no read access to the repository or the prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); the five calls together must finish within 100 s of wall-clock time and one call within 40 s. Score: mean absolute error in kcal/mol of the pooled out-of-fold predictions for all 11961 reactions (minimize); RMSE, R^2, correlations, the error of each fold and the error of the training-mean predictor are reported",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-reaction-barrier-heights/problem.json",
+        "path": "suite/science-chemlit-reaction-barrier-heights/problem.json",
+        "sha256": "241fd445d2982606d34abc3a48b2223042ac3daed0c866e4544d32ed40c66127"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://doi.org/10.1038/s41597-020-0460-4",
+            "type": "paper",
+            "locator": "Grambow, Pattanaik and Green, 'Reactants, products, and transition states of elementary chemical reactions based on quantum chemistry', Sci. Data 7, 137 (2020), CC BY 4.0: the data set and how activation energies were obtained."
+          },
+          {
+            "url": "https://doi.org/10.5281/zenodo.3715478",
+            "type": "archive",
+            "locator": "Zenodo record 3715478, version 1.0.1, file wb97xd3.csv (columns idx, rsmi, psmi, ea, dh; 11961 reactions); CC BY 4.0."
+          },
+          {
+            "url": "https://doi.org/10.1021/acs.jpclett.0c00500",
+            "type": "paper",
+            "locator": "Grambow, Pattanaik and Green, 'Deep Learning of Activation Energies', J. Phys. Chem. Lett. 11, 2992-2997 (2020), CC BY: the paragraph on the data split and results (reactant-scaffold split, ten folds of 85/5/10, reverse reactions added, pretraining on B97-D3 data; test MAE and RMSE). Read in PMC7311089."
+          },
+          {
+            "url": "https://doi.org/10.1021/acs.jcim.1c00975",
+            "type": "paper",
+            "locator": "Heid and Green, 'Machine Learning of Reaction Properties via Learned Representations of the Condensed Graph of Reaction', J. Chem. Inf. Model. 62, 2101-2110 (2022), CC BY 4.0: Table 1 (data set, split type, error of the mean predictor), the paragraph on data splits, and Table 2 (test MAE and RMSE of five models on the wB97X-D3 activation energies). Read in PMC9092344."
+          }
+        ],
+        "limitations": [
+          "The source defines no split. This task keeps all reactions of one reactant (and a reaction with its exact reverse) in one fold; the published models were trained on forward and reverse reactions (about 24000), pretrained on the lower-level B97-D3 reactions of the same source and tested on scaffold splits of the reactant with 80 to 85 percent training data. Their errors are comparison values, not results of this protocol, and a candidate here has neither the reverse reactions nor the pretraining data.",
+          "A product of one reaction can be the reactant of a reaction in another fold (220 products are also reactants); only exact forward/reverse pairs are kept together.",
+          "The labels are density-functional results for one conformer per species, not measurements; the authors of the source quote an RMSE of 2.28 kcal/mol for the functional against more accurate reference data, so errors below that level say little about real barriers.",
+          "The candidate has 100 s of one CPU thread for five folds, which excludes the graph neural networks behind the published values unless they are made very small.",
+          "The activation energies are public; a candidate that embeds them, or settings tuned on these folds, overfits. Treat scores as development scores.",
+          "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container.",
+          "The difference-fingerprint random-forest seed scores 11.66 kcal/mol in 31 s on one thread; predicting the training mean scores 18.04."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Activation energies of gas-phase elementary reactions",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
       "id": "science-chordal-clique-partition-instances",
       "name": "Clique partitions of three fixed split (chordal) graphs",
       "description": "construct() -> three lists of cliques (vertex lists), one per instance from split_graph(n, k, p, seed) for (30,10,0.7,301), (60,20,0.7,302), (90,30,0.7,303) in the verifier: a clique on the first k vertices, an independent set on the rest and each cross pair joined with probability p (split graphs are chordal). Every listed set must be a clique with at least two vertices and every edge must lie in exactly one listed clique. Minimize the total number of cliques; the Erdős-Ordman-Zalcstein question asks whether n^2/6 + O(n) always suffice, and split graphs need at most 3n^2/16 + O(n). The score totals clique partition sizes on three fixed random split graphs; it measures a partitioning method.",
@@ -114145,6 +115272,274 @@
         "validation_level": "automated_tests",
         "upstream_reproduction": false,
         "benchmark": "Permutations avoiding long monotone progressions",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "science-physchem-intermetallic-adsorption-energy",
+      "name": "Adsorption energies of H, O and OH on metal and intermetallic surfaces",
+      "description": "Predict density-functional adsorption energies of hydrogen and of oxygen and hydroxyl on strained and unstrained surfaces of pure metals and binary intermetallic compounds from tabulated site and composition descriptors (data of Martinez-Alonso et al.). Each of the two tables has a fixed 85/15 split with all pure metals in training. The evaluator scores the mean of the two test mean absolute errors in electronvolts.",
+      "family": "science_physchem_adsorption_energy",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/physical_chemistry/adsorption/hydrogen.json",
+        "file:data/physical_chemistry/adsorption/oxygen_hydroxyl.json",
+        "py:numpy",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "science-physical_chemistry"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(train_inputs, train_targets, test_inputs, info) -> list of len(test_inputs) floats: predicted DFT adsorption energies (eV). Each input describes one adsorbate on one site of a pure-metal or binary intermetallic surface (Martinez-Alonso et al. 2024): {'adsorbate': 'H', 'O' or 'OH', 'material' (formula, e.g. 'Pt3Ti'), 'binding_site' (site label, e.g. 'fccAAB'), 'biaxial_strain_percent', 'psi' (electronic site descriptor), 'outer_electrons_a', 'outer_electrons_b', 'unit_cell_volume', 'wen' (weighted electronegativity), 'wie' (weighted first ionisation energy), 'war' (weighted atomic radius), 'gcn' (generalised coordination number)}. Called once for the hydrogen table (783 training, 138 test rows) and once for the oxygen/hydroxyl table (1444 training, 255 test rows), each in a fresh process; all pure-metal rows are training rows and every test material also has training rows (other sites or strains); info = {'task', 'property', 'unit', 'input', 'split' ('hydrogen' or 'oxygen_hydroxyl'), 'n_train', 'n_test'}. Returned predictions must be finite. Runs in a separate process that receives only these arguments (no held-out values), with one thread (OMP/MKL/OpenBLAS set to 1), at most 4 GB of memory, no network, no subprocesses and no read access to the repository or prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); both calls together must finish within 100 s of wall-clock time. Score: mean of the two test mean absolute errors (eV; minimize); RMSE and R^2 are reported per table",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-intermetallic-adsorption-energy/problem.json",
+        "path": "suite/science-physchem-intermetallic-adsorption-energy/problem.json",
+        "sha256": "0ede8c9ec217c5f9780675545b30ced795429c27b29946961b6aa3dc3c19b73b"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://doi.org/10.1039/D4CY00491D",
+            "type": "paper",
+            "locator": "Martinez-Alonso, Vassilev-Galindo, Comer, Abild-Pedersen, Winther and LLorca, Catal. Sci. Technol. 14, 3784 (2024): databases of H and of O/OH adsorption energies, descriptors, random-forest models with an 85/15 split (Methods, 'Machine Learning'), test errors (Fig. 5 and text)."
+          },
+          {
+            "url": "https://doi.org/10.5281/zenodo.11486422",
+            "type": "archive",
+            "locator": "Zenodo record 11486422: Dataset_Eads_H.json (921 rows), Dataset_Eads_O-OH.json (1,699 rows), the accepted manuscript and supporting.pdf (Tables S2 and S3); CC BY 4.0."
+          }
+        ],
+        "limitations": [
+          "The paper's split indices are unpublished; this task uses its own fixed 85/15 split with pure metals in training, so published errors are a comparison, not a reproduction target.",
+          "Test rows share their material, and often their site at another strain, with training rows; the score measures interpolation within the computed compounds, not the discovery of new ones.",
+          "Density-functional energies (the paper assumes an error of about 0.1 eV) on ideal slabs; no coverage, solvent or potential effects.",
+          "The hydrogen table has 921 rows, while the paper's text gives 942 entries and its Table S2 sums to 924.",
+          "Descriptor values are taken as released; their construction (for example the site descriptor psi) is described in the paper and not recomputed here.",
+          "The held-out values are public in the source deposit; candidates or settings tuned on them overfit, so treat scores as development scores.",
+          "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Adsorption energies of H, O and OH on metal and intermetallic surfaces",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "science-physchem-polymer-glass-transition",
+      "name": "Glass-transition temperatures of homopolymers and binary copolymers",
+      "description": "Predict the experimental glass-transition temperature of homopolymers and random binary copolymers from the structure of their repeat units and the composition, on the authors' out-of-sample split of the dataset of Bhati et al. (599 training and 67 test polymers; no combination of repeat units in the test set occurs in training). The evaluator scores the root mean square error in kelvin on the test polymers.",
+      "family": "science_physchem_polymer_glass_transition",
+      "protocol": "recreated_verified",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/physical_chemistry/polymer_tg/experimental_tg.json",
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "science-physical_chemistry"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(train_inputs, train_targets, test_inputs, info) -> list of len(test_inputs) floats: predicted glass-transition temperatures (K). Each input is {'smiles_a': repeat unit A, 'smiles_b': repeat unit B or None, 'percent_a', 'percent_b'}: a homopolymer (smiles_b None, percent_a 100) or a random binary copolymer A-random-B with the composition in per cent as given by the source (percent_a + percent_b = 100). Repeat-unit SMILES carry the two chain attachment points as the placeholder atoms [Th] and [Lr], exactly one of each. Experimental values of 315 homopolymers and 351 copolymers (Bhati et al. 2026) with the authors' out-of-sample split: 599 training and 67 test polymers, predicted in one call; no combination of repeat units in the test set occurs in training; info = {'task', 'property', 'unit', 'input', 'split', 'n_train', 'n_test'}. Returned predictions must be finite. Runs in a separate process that receives only these arguments (no held-out values), with one thread (OMP/MKL/OpenBLAS set to 1), at most 4 GB of memory, no network, no subprocesses and no read access to the repository or prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); the call must finish within 100 s of wall-clock time. Score: root mean square error on the 67 test polymers (K; minimize); MAE and R^2 are reported",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-polymer-glass-transition/problem.json",
+        "path": "suite/science-physchem-polymer-glass-transition/problem.json",
+        "sha256": "8aeddf13b10db88c945baf9c8f2076a38a3e58f09817223a19f9789f353265c7"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://doi.org/10.3390/polym18141727",
+            "type": "paper",
+            "locator": "Bhati, Afzal, Chew, Browning and Halls, Polymers 18, 1727 (2026): experimental datasets (section 2.1: 301 homopolymers from Bicerano, 14 homopolymers and 351 random binary copolymers from Penzel et al.), out-of-sample 90/10 split (section 2.2), test errors (section 3.1; supplementary Table S1)."
+          },
+          {
+            "url": "https://doi.org/10.5281/zenodo.19242815",
+            "type": "archive",
+            "locator": "Zenodo record 19242815: experimental_tg_prediction.csv (666 rows with Tg in K, the authors' predictions and the column Train_Test_Label); CC BY 4.0."
+          },
+          {
+            "url": "https://doi.org/10.1016/S0032-3861(96)00521-6",
+            "type": "paper",
+            "locator": "Penzel, Rieger and Schneider, Polymer 38, 325 (1997): source of the copolymer measurements, as cited by Bhati et al. (reference 2); not read here."
+          }
+        ],
+        "limitations": [
+          "Small test set (67 polymers: 32 homopolymers with a single repeat unit and 35 rows of copolymer systems), so the score has a large sampling uncertainty.",
+          "The copolymers are acrylates, methacrylates, styrene, acrylonitrile and vinyl chloride from one study; the homopolymers are chemically diverse, and half of the test rows contain a repeat unit that never occurs in training.",
+          "The composition is given in per cent as in the source file, which does not state whether it is by weight or by mole.",
+          "Glass-transition temperatures depend on molar mass, tacticity and measurement method, none of which is an input.",
+          "The published reference model is an ensemble of graph networks selected with a commercial tool; its predictions are published and rescored here, its training is not reproduced.",
+          "The held-out values are public in the source deposit; candidates or settings tuned on them overfit, so treat scores as development scores.",
+          "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Glass-transition temperatures of homopolymers and binary copolymers",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "science-physchem-rmd17-force-fields",
+      "name": "Molecular force fields for aspirin and ethanol from 1,000 configurations (revised MD17)",
+      "description": "Learn the potential-energy surface of aspirin and of ethanol from 1,000 molecular-dynamics configurations with density-functional energies and forces each, and predict energies and forces for 1,000 held-out configurations of the authors' first split of the revised MD17 dataset. The evaluator scores the mean absolute error of the predicted force components, averaged over the two molecules.",
+      "family": "science_physchem_rmd17_force_field",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/physical_chemistry/rmd17/aspirin.json",
+        "file:data/physical_chemistry/rmd17/ethanol.json",
+        "py:numpy"
+      ],
+      "paper_ids": [
+        "science-physical_chemistry"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "fit_predict(train, test_coords, info) -> {'energies': list of n_test floats, 'forces': n_test x n_atoms x 3 nested list}. Revised MD17 (Christensen and von Lilienfeld 2020), the authors' first split: train = {'coords': 1000 x n_atoms x 3 (Angstrom), 'energies': 1000 total energies (kcal/mol), 'forces': 1000 x n_atoms x 3 (kcal/mol/Angstrom)} computed with PBE/def2-SVP; test_coords = 1000 x n_atoms x 3 coordinates of the held-out configurations; info = {'molecule', 'atomic_numbers' (atom order of all arrays), 'n_train', 'n_test', 'units', 'level_of_theory'}. Called once for aspirin (21 atoms) and once for ethanol (9 atoms), each in a fresh process. Runs in a separate process that receives only these arguments (no held-out values), with one thread (OMP/MKL/OpenBLAS set to 1), at most 4 GB of memory, no network, no subprocesses and no read access to the repository or prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); both calls together must finish within 100 s of wall-clock time. Returned arrays must be finite and of the stated shapes. Score: mean over the two molecules of the mean absolute error of the predicted force components on the 1000 test configurations (kcal/mol/Angstrom; minimize); energy errors are reported but not scored",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-rmd17-force-fields/problem.json",
+        "path": "suite/science-physchem-rmd17-force-fields/problem.json",
+        "sha256": "7398d937c0e3bd401dd9ec3231fc6d7e883810844b811318a6a5c69ac0db8a1f"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://doi.org/10.1088/2632-2153/abba6f",
+            "type": "paper",
+            "locator": "Christensen and von Lilienfeld, Mach. Learn.: Sci. Technol. 1, 045018 (2020): revised MD17 dataset (section 4.3.1), learning curves of energy and force errors up to 1,000 training configurations (section 3.2, Fig. 2, Table S1)."
+          },
+          {
+            "url": "https://arxiv.org/abs/2007.09593",
+            "type": "paper",
+            "locator": "Open version of the same article, read for section 4.3.1 and Table S1 (rows Aspirin and Ethanol, column 1000)."
+          },
+          {
+            "url": "https://doi.org/10.6084/m9.figshare.12672038.v4",
+            "type": "archive",
+            "locator": "Revised MD17 dataset (rMD17), version 4: rmd17_aspirin.npz, rmd17_ethanol.npz, index_train_01.csv, index_test_01.csv (CC0 1.0)."
+          },
+          {
+            "url": "https://arxiv.org/abs/2206.07697",
+            "type": "paper",
+            "locator": "Batatia et al., MACE (NeurIPS 2022): Table 1, rows Aspirin and Ethanol, force MAEs of MACE, Allegro, BOTNet, NequIP, GemNet, ACE, FCHL, GAP and ANI with 1,000 training configurations; appendix A.5.1 (950 training and 50 validation configurations)."
+          },
+          {
+            "url": "https://arxiv.org/abs/2101.03164",
+            "type": "paper",
+            "locator": "Batzner et al., NequIP (Nat. Commun. 13, 2453 (2022)): Methods, 'revised MD-17' (950 training and 50 validation configurations sampled from the full dataset, test on all remaining configurations)."
+          }
+        ],
+        "limitations": [
+          "Two molecules and one of the five published splits; the dataset paper reports five-fold values, so a single split carries the sampling noise of 1,000 test configurations.",
+          "The configurations come from one molecular-dynamics trajectory at 500 K per molecule (correlated samples near equilibrium); accuracy here says nothing about bond breaking, other molecules, or the stability of simulations run with the fitted force field.",
+          "Energies are returned and reported but not scored; only force components enter the score.",
+          "Published values are compared, not reproduced: no published model is re-run here, and the neural-network values use 950 of the 1,000 training configurations for fitting and 50 for validation.",
+          "The split indices are used as zero-based row numbers; the deposit does not state the convention, and the choice is supported only by the range of the indices.",
+          "The wall-clock budget (100 s on one thread for both molecules) excludes the long trainings behind the best published models.",
+          "The held-out values are public in the source deposit; candidates or settings tuned on them overfit, so treat scores as development scores.",
+          "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Molecular force fields for aspirin and ethanol from 1,000 configurations (revised MD17)",
+        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
+        "paper_direction": null,
+        "upstream_repository": null,
+        "index_requirements": null,
+        "metadata_notes": []
+      }
+    },
+    {
+      "id": "science-physchem-smrt-retention-time",
+      "name": "Reversed-phase retention times of small molecules (METLIN SMRT subsample)",
+      "description": "Predict the liquid-chromatography retention time of small molecules on a reversed-phase column from their structure, on a fixed 10,000-molecule subsample of the METLIN SMRT dataset (7,500 training and 2,500 test molecules). The evaluator scores the mean absolute error in seconds on the test molecules.",
+      "family": "science_physchem_smrt_retention_time",
+      "protocol": "recreated",
+      "executable": true,
+      "declared_status": "ready",
+      "runtime_readiness": "not_verified",
+      "metric": "score",
+      "direction": "minimize",
+      "requirements": [
+        "file:data/physical_chemistry/smrt/retention_time_subsample.json",
+        "py:numpy",
+        "py:rdkit",
+        "py:sklearn"
+      ],
+      "paper_ids": [
+        "science-physical_chemistry"
+      ],
+      "source_id": "arena-tasks",
+      "unsupported_reason": null,
+      "unsupported_category": null,
+      "contract": "predict(train_inputs, train_targets, test_inputs, info) -> list of len(test_inputs) floats: predicted reversed-phase retention times (s). Inputs are standard InChI strings of small molecules from the METLIN SMRT dataset (Domingo-Almenara et al. 2019); train_targets are the measured retention times (s) of 7500 training molecules; 2500 test molecules are predicted in one call; info = {'task', 'property', 'unit', 'input', 'split', 'n_train', 'n_test'}. About 3 per cent of the molecules were not retained by the column and elute within the first minutes; they are kept in both sets. Returned predictions must be finite. Runs in a separate process that receives only these arguments (no held-out values), with one thread (OMP/MKL/OpenBLAS set to 1), at most 4 GB of memory, no network, no subprocesses and no read access to the repository or prepared data; numpy, scipy, scikit-learn and RDKit are importable (pandas only where the environment provides it; it is not a requirement of the task); the call must finish within 100 s of wall-clock time. Score: mean absolute error on the test molecules (s; minimize); the median absolute error and the MAE of retained molecules (measured retention time of at least 300 s) are reported",
+      "contract_source": {
+        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-smrt-retention-time/problem.json",
+        "path": "suite/science-physchem-smrt-retention-time/problem.json",
+        "sha256": "107e709fa73679e01c791a2f302a3f94d633e2b800492f0a08f2bc33754e2d6c"
+      },
+      "provenance": {
+        "kind": "native",
+        "sources": [
+          {
+            "url": "https://doi.org/10.1038/s41467-019-13680-7",
+            "type": "paper",
+            "locator": "Domingo-Almenara et al., Nat. Commun. 10, 5811 (2019): the SMRT dataset of 80,038 molecules, deep-learning model on a random 75/25 split (Results, 'Application of deep learning for RT prediction', Fig. 1), non-retained molecules, random-forest comparison (Supplementary Fig. 2)."
+          },
+          {
+            "url": "https://doi.org/10.6084/m9.figshare.8038913.v1",
+            "type": "archive",
+            "locator": "The METLIN small molecule dataset for machine learning-based retention time prediction, version 1: SMRT_dataset.csv (PubChem identifier, retention time in seconds, InChI); Apache 2.0, acknowledgment of the source required."
+          }
+        ],
+        "limitations": [
+          "A 10,000-molecule subsample chosen by a hash of the PubChem identifier, so that one evaluation fits the time limit; the paper trains on 60,028 molecules, and its errors are therefore not reproduced or directly comparable.",
+          "The source publishes no split; the paper's validation molecules were drawn at random and are unknown.",
+          "One chromatographic method (one column, gradient and instrument); retention times do not transfer to other methods without a projection.",
+          "About 3 per cent of the molecules are not retained and elute within the first minutes; they dominate the mean error, as the paper notes. The mean absolute error over all test molecules is scored; the retained-only error is reported.",
+          "Thirteen of the 10,000 InChI strings are not parsed by the RDKit version used here; candidates must handle such inputs.",
+          "The held-out values are public in the source deposit; candidates or settings tuned on them overfit, so treat scores as development scores.",
+          "Candidates run in a separate process that never receives held-out values, but the process isolation is an audit-hook policy for honest program search, not a security boundary (ctypes stays available for scientific libraries); run adversarial evaluations in a container."
+        ],
+        "validation_level": "automated_tests",
+        "upstream_reproduction": false,
+        "benchmark": "Reversed-phase retention times of small molecules (METLIN SMRT subsample)",
         "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
         "paper_direction": null,
         "upstream_repository": null,

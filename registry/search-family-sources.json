@@ -7,17 +7,17 @@
     "repository_url": "https://github.com/Doldrums/arena",
     "revision": "main",
     "manifest_path": "registry/task-library-manifest.json",
-    "manifest_sha256": "0e8575cec4b4b57e4681ce263af26c42cd0580cb6c5aad69114c7f5d971128d0",
+    "manifest_sha256": "5b02da6d5e7fce1e531abe5a2ae611a647817f67af58bb91ac15686c99ad902e",
     "catalog_path": "catalog/tasks.json",
     "index_path": "suite/index.json",
-    "catalog_sha256": "f41105b29ee1fd7fab10d4fc3a85f5078cbe3dcbc0e5fc2cf289ec515ce67d66",
-    "index_sha256": "29544d17292efd2ae903c6d063527564808ade5da2c3040c6ae76a075418ce3a"
+    "catalog_sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
+    "index_sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458"
   },
   "files": [
     {
       "path": "catalog/papers.json",
       "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-      "sha256": "4458a41ed577eb6deae1417800d3ad87ac275cbebcce3130098f60ab2947e3b5"
+      "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953"
     },
     {
       "path": "catalog/corpus.json",
@@ -1071,6 +1071,21 @@
         "hyperagents-conference-paper-acceptance-prediction",
         "hyperagents-imo-gradingbench",
         "hyperagents-quadruped-torso-height-reward-design"
+      ]
+    },
+    {
+      "id": "kaggle-competitions",
+      "name": "Kaggle competitions (public-data recreations)",
+      "title": "Kaggle competitions recreated from public, licensed releases of their data, with pinned leaderboards",
+      "declared_family": "Community supplement",
+      "paper_url": "https://github.com/openai/mle-bench/tree/507f92e1138bb6e40dac5c6ee7a6758e6424bf97",
+      "corpus_url": null,
+      "source_kind": "supplement",
+      "declared_task_ids": [
+        "kaggle-bike-sharing-demand",
+        "kaggle-champs-scalar-coupling",
+        "kaggle-forest-cover-type-kernels-only",
+        "kaggle-lmsys-chatbot-arena"
       ]
     },
     {
@@ -3312,6 +3327,22 @@
       ]
     },
     {
+      "id": "science-chemistry_literature",
+      "name": "Chemistry from the primary literature: molecular property and reactivity prediction supplement",
+      "title": "Chemistry from the primary literature: molecular property and reactivity prediction: source-based research tasks",
+      "declared_family": "Science supplement",
+      "paper_url": "https://doi.org/10.1007/s10822-014-9747-x",
+      "corpus_url": null,
+      "source_kind": "supplement",
+      "declared_task_ids": [
+        "science-chemlit-deoxyfluorination-yield-new-alcohols",
+        "science-chemlit-esol-aqueous-solubility",
+        "science-chemlit-freesolv-hydration-free-energy",
+        "science-chemlit-photoswitch-transition-wavelength",
+        "science-chemlit-reaction-barrier-heights"
+      ]
+    },
+    {
       "id": "science-chemistry_research",
       "name": "Molecular and materials design research supplement",
       "title": "Molecular and materials design research: source-based research tasks",
@@ -3351,6 +3382,25 @@
       "declared_task_ids": [
         "science-climate-lorenz96-assimilation",
         "science-climate-lorenz96-subgrid-closure"
+      ]
+    },
+    {
+      "id": "science-competitions",
+      "name": "Open competitions and challenge series supplement",
+      "title": "Open competitions and challenge series: source-based research tasks",
+      "declared_family": "Science supplement",
+      "paper_url": "https://azspcs.com/Contest/Cards",
+      "corpus_url": null,
+      "source_kind": "supplement",
+      "declared_task_ids": [
+        "competition-azspcs-stepping-stones-31",
+        "competition-azspcs-topswops-97",
+        "competition-cgshop-2021-motion-planning-small-free-001",
+        "competition-cgshop-2022-plane-partition-rvisp3499",
+        "competition-m4-weekly",
+        "competition-pace-2018-steiner-tree-095",
+        "competition-sampl6-logp",
+        "competition-sampl7-logp"
       ]
     },
     {
@@ -3555,6 +3605,21 @@
       "declared_task_ids": [
         "science-particle-collider-anomaly-ranking",
         "science-particle-helical-track-reconstruction"
+      ]
+    },
+    {
+      "id": "science-physical_chemistry",
+      "name": "Physical chemistry and catalysis from the primary literature supplement",
+      "title": "Physical chemistry and catalysis from the primary literature: source-based research tasks",
+      "declared_family": "Science supplement",
+      "paper_url": "https://doi.org/10.1088/2632-2153/abba6f",
+      "corpus_url": null,
+      "source_kind": "supplement",
+      "declared_task_ids": [
+        "science-physchem-intermetallic-adsorption-energy",
+        "science-physchem-polymer-glass-transition",
+        "science-physchem-rmd17-force-fields",
+        "science-physchem-smrt-retention-time"
       ]
     },
     {

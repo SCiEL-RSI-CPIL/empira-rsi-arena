@@ -1,7 +1,7 @@
 {
   "schema": "arena.insights/1",
-  "catalog_digest": "d5f320ef9df6ed5e1513dacdcc5b6bc9e2510c379b4c16606ea4c1336c49e16b",
-  "taxonomy_digest": "aa490a545b4cfe346763d2daac0f2e7bda77f70bdc1b4d800963c4ff92260971",
+  "catalog_digest": "75d25b39435b33c8070368d99131e23100abf706d5258da7f2fd057d9204a5e7",
+  "taxonomy_digest": "2c3089b7145d85e40edf04fbe2a4058fc936c69251ee9cbf2d9c384e0b915fec",
   "sources": [
     {
       "id": "arena-tasks",
@@ -10,25 +10,25 @@
       "repository_url": "https://github.com/Doldrums/arena",
       "revision": "main",
       "manifest_path": "registry/task-library-manifest.json",
-      "manifest_sha256": "0e8575cec4b4b57e4681ce263af26c42cd0580cb6c5aad69114c7f5d971128d0",
+      "manifest_sha256": "5b02da6d5e7fce1e531abe5a2ae611a647817f67af58bb91ac15686c99ad902e",
       "catalog_path": "catalog/tasks.json",
       "index_path": "suite/index.json",
-      "catalog_sha256": "f41105b29ee1fd7fab10d4fc3a85f5078cbe3dcbc0e5fc2cf289ec515ce67d66",
-      "index_sha256": "29544d17292efd2ae903c6d063527564808ade5da2c3040c6ae76a075418ce3a"
+      "catalog_sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
+      "index_sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458"
     }
   ],
   "denominator": {
     "unit": "task_package",
-    "task_count": 2403
+    "task_count": 2424
   },
   "summary": {
-    "task_count": 2403,
-    "executable_count": 2403,
+    "task_count": 2424,
+    "executable_count": 2424,
     "unsupported_count": 0,
-    "unique_paper_count": 121,
-    "source_group_count": 121,
+    "unique_paper_count": 125,
+    "source_group_count": 125,
     "corpus_paper_count": 87,
-    "family_count": 489,
+    "family_count": 509,
     "unknown_domain_count": 4,
     "unknown_task_type_count": 0
   },
@@ -38,48 +38,48 @@
       "label": "Mathematics & optimization",
       "description": "Mathematical constructions, inequalities, generic optimizers and numerical algorithms.",
       "why_it_matters": "Candidate objects or algorithms can improve explicit bounds, feasibility, approximation error or search efficiency.",
-      "total": 964,
-      "executable": 964,
+      "total": 966,
+      "executable": 966,
       "unsupported": 0,
       "paper_count": 30,
-      "source_group_count": 47,
-      "family_count": 262,
+      "source_group_count": 48,
+      "family_count": 264,
       "representative_task_ids": [
         "a2dept-root-finding-two-dimensional-systems",
         "alphaevolve-circle-packing-in-perimeter-4-rectangle",
         "alphaevolve-circle-packing-in-unit-square"
       ],
-      "percentage": 40.1
+      "percentage": 39.9
     },
     {
       "id": "operations-research",
       "label": "Operations research",
       "description": "Routing, packing, scheduling, allocation and constraint models with an operational objective.",
       "why_it_matters": "These tasks study how to use limited space, time and resources under explicit constraints.",
-      "total": 584,
-      "executable": 584,
+      "total": 587,
+      "executable": 587,
       "unsupported": 0,
       "paper_count": 18,
-      "source_group_count": 21,
-      "family_count": 39,
+      "source_group_count": 22,
+      "family_count": 42,
       "representative_task_ids": [
         "a2dept-capacitated-electric-vehicle-routing-with-time-windows",
         "a2dept-capacitated-facility-location",
         "a2dept-maximum-independent-set"
       ],
-      "percentage": 24.3
+      "percentage": 24.2
     },
     {
       "id": "machine-learning",
       "label": "Machine learning & language",
       "description": "Learning algorithms, generic prediction, language benchmarks, retrieval and digital-agent behavior.",
       "why_it_matters": "Compare generalization, reasoning, learning procedures and retrieval quality across defined data and benchmark tasks.",
-      "total": 278,
-      "executable": 278,
+      "total": 281,
+      "executable": 281,
       "unsupported": 0,
       "paper_count": 42,
-      "source_group_count": 43,
-      "family_count": 33,
+      "source_group_count": 45,
+      "family_count": 36,
       "representative_task_ids": [
         "adas-arc",
         "adas-asdiv",
@@ -157,25 +157,25 @@
         "coevo-oscillation-1",
         "deliberate-evolution-lsr-synth-physics"
       ],
-      "percentage": 11.0
+      "percentage": 10.9
     },
     {
       "id": "chemistry-materials",
       "label": "Chemistry & materials",
       "description": "Reaction kinetics, chemical transformations, material properties and constitutive models.",
       "why_it_matters": "Infer stress–strain relationships, integrate chemical reaction dynamics and predict reaction outcomes or material properties.",
-      "total": 65,
-      "executable": 65,
+      "total": 77,
+      "executable": 77,
       "unsupported": 0,
       "paper_count": 8,
-      "source_group_count": 12,
-      "family_count": 30,
+      "source_group_count": 16,
+      "family_count": 41,
       "representative_task_ids": [
         "coevo-stress-strain",
-        "deliberate-evolution-lsr-synth-chemistry",
-        "dga2d-ode-solver-robertson"
+        "competition-sampl6-logp",
+        "deliberate-evolution-lsr-synth-chemistry"
       ],
-      "percentage": 2.7
+      "percentage": 3.2
     },
     {
       "id": "biology-health",
@@ -200,16 +200,16 @@
       "label": "Earth & environment",
       "description": "Earth-system and environmental models, observations, prediction and resource-control targets.",
       "why_it_matters": "Modeling environmental observations can test forecasting or process prediction under a defined dataset protocol.",
-      "total": 31,
-      "executable": 31,
+      "total": 32,
+      "executable": 32,
       "unsupported": 0,
       "paper_count": 0,
-      "source_group_count": 4,
-      "family_count": 31,
+      "source_group_count": 5,
+      "family_count": 32,
       "representative_task_ids": [
+        "kaggle-forest-cover-type-kernels-only",
         "science-climate-lorenz96-assimilation",
-        "science-climate-lorenz96-subgrid-closure",
-        "science-earth-arctic-sea-ice-drift"
+        "science-climate-lorenz96-subgrid-closure"
       ],
       "percentage": 1.3
     },
@@ -229,7 +229,7 @@
         "science-economics-finite-auction-design",
         "science-economics-fredmd-industrial-production-forecasting"
       ],
-      "percentage": 1.0
+      "percentage": 0.9
     },
     {
       "id": "unknown",
@@ -254,30 +254,30 @@
       "label": "Mathematical construction",
       "description": "Construct a discrete or continuous object under mathematical constraints.",
       "why_it_matters": "Feasibility and an explicit extremal objective make candidate configurations directly comparable.",
-      "total": 1106,
-      "executable": 1106,
+      "total": 1108,
+      "executable": 1108,
       "unsupported": 0,
       "paper_count": 14,
-      "source_group_count": 38,
-      "family_count": 252,
+      "source_group_count": 39,
+      "family_count": 254,
       "representative_task_ids": [
         "alphaevolve-circle-packing-in-perimeter-4-rectangle",
         "alphaevolve-circle-packing-in-unit-square",
         "alphaevolve-erdos-minimum-overlap"
       ],
-      "percentage": 46.0
+      "percentage": 45.7
     },
     {
       "id": "combinatorial-optimization",
       "label": "Combinatorial optimization",
       "description": "Design a constructive heuristic or search strategy for a discrete allocation problem.",
       "why_it_matters": "Solution quality and feasibility measure how a method navigates a constrained search space.",
-      "total": 578,
-      "executable": 578,
+      "total": 581,
+      "executable": 581,
       "unsupported": 0,
       "paper_count": 16,
-      "source_group_count": 26,
-      "family_count": 48,
+      "source_group_count": 27,
+      "family_count": 51,
       "representative_task_ids": [
         "a2dept-capacitated-electric-vehicle-routing-with-time-windows",
         "a2dept-capacitated-facility-location",
@@ -301,7 +301,7 @@
         "funbo-few-shot-ackley-2d-adaptation",
         "llamea-bo-bbob-f1"
       ],
-      "percentage": 3.1
+      "percentage": 3.0
     },
     {
       "id": "symbolic-regression",
@@ -344,18 +344,18 @@
       "label": "Prediction & model design",
       "description": "Fit, infer, train or design a predictive or generative model, representation or parameter estimate.",
       "why_it_matters": "Prediction error or task return evaluates learned behavior on the declared data or environment.",
-      "total": 146,
-      "executable": 146,
+      "total": 162,
+      "executable": 162,
       "unsupported": 0,
       "paper_count": 8,
-      "source_group_count": 24,
-      "family_count": 86,
+      "source_group_count": 28,
+      "family_count": 101,
       "representative_task_ids": [
         "ael-harness-non-stationary-contextual-bandit",
-        "eurekagent-gpumode-trimul-a100",
-        "eurekagent-jigsaw-toxic-comment"
+        "competition-m4-weekly",
+        "competition-sampl6-logp"
       ],
-      "percentage": 6.1
+      "percentage": 6.7
     },
     {
       "id": "hyperparameter-search",
@@ -391,7 +391,7 @@
         "adas-asdiv",
         "gepa-ifbench"
       ],
-      "percentage": 5.9
+      "percentage": 5.8
     },
     {
       "id": "agent-workflow",
@@ -498,7 +498,7 @@
         "rankevolve-aops",
         "rankevolve-climate-fever"
       ],
-      "percentage": 1.2
+      "percentage": 1.1
     },
     {
       "id": "constraint-modeling",
@@ -571,7 +571,7 @@
     {
       "id": "executable",
       "label": "Executable definitions",
-      "total": 2403,
+      "total": 2424,
       "percentage": 100.0,
       "description": "Packages with source-declared executable evaluators; environments and runtime are not verified by Arena."
     },
@@ -592,21 +592,21 @@
     {
       "id": "recreated_verified",
       "label": "Source-declared verified reconstruction",
-      "total": 1367,
-      "percentage": 56.9,
+      "total": 1376,
+      "percentage": 56.8,
       "description": "Source labels these reconstructions verified. Arena has not independently rerun that verification."
     },
     {
       "id": "recreated",
       "label": "Recreated protocol",
-      "total": 923,
-      "percentage": 38.4,
+      "total": 935,
+      "percentage": 38.6,
       "description": "Recreated evaluators without the source's recreated_verified designation."
     },
     {
       "id": "recorded_contract",
       "label": "Recorded I/O contract",
-      "total": 2403,
+      "total": 2424,
       "percentage": 100.0,
       "description": "Non-null problem.json contract text; may point to evaluator documentation rather than a complete machine-readable signature."
     },
@@ -2857,6 +2857,126 @@
           "coevo",
           "deliberate-evolution",
           "drsr"
+        ],
+        "metric": "score"
+      }
+    },
+    "competition-azspcs-stepping-stones-31": {
+      "domain_id": "mathematics",
+      "task_type_id": "mathematical-construction",
+      "rule_id": "family-competition-azspcs-stepping-stones",
+      "rationale": "The candidate constructs a grid with n ones in which every further number equals the sum of its neighbours placed earlier; the evaluator recomputes every neighbour sum and scores the largest number placed. Reviewed source family competition_azspcs_stepping_stones, area mathematics.",
+      "evidence": {
+        "task_name": "Stepping Stones with 31 ones (Al Zimmermann's Programming Contests)",
+        "description": "The Stepping Stones puzzle of Thomas Ladouceur and Jeremy Rebenstock on an unbounded square grid: place 31 ones in any cells, then place the numbers 2, 3, ..., m in order so that, when k is placed, its eight neighbouring cells sum to k. The score is m, the largest number placed. The largest possible m is the sequence OEIS A337663, whose exact values are known only for a few small numbers of ones; 31 is the largest of the 25 sizes of Al Zimmermann's Stepping Stones contest (2022).",
+        "family": "competition_azspcs_stepping_stones",
+        "paper_ids": [
+          "science-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "competition-azspcs-topswops-97": {
+      "domain_id": "mathematics",
+      "task_type_id": "mathematical-construction",
+      "rule_id": "family-competition-azspcs-topswops",
+      "rationale": "The candidate constructs a deck of n cards; the evaluator plays the Topswops rule by exact simulation and scores the number of prefix reversals until card 1 is on top. Reviewed source family competition_azspcs_topswops, area mathematics.",
+      "evidence": {
+        "task_name": "Topswops with 97 cards (Al Zimmermann's Programming Contests)",
+        "description": "Order a deck of the cards 1 to 97 so that the Topswops process runs as long as possible: while the top card k is not 1, reverse the order of the top k cards. The score is the number of reversals performed before card 1 reaches the top. The problem was proposed by John Conway in 1973; 97 is the largest of the 25 deck sizes of Al Zimmermann's Topswops contest (2010-2011).",
+        "family": "competition_azspcs_topswops",
+        "paper_ids": [
+          "science-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "competition-cgshop-2021-motion-planning-small-free-001": {
+      "domain_id": "operations-research",
+      "task_type_id": "combinatorial-optimization",
+      "rule_id": "family-competition-cgshop-motion-planning",
+      "rationale": "The candidate plans the simultaneous moves of the robots of a pinned CG:SHOP 2021 instance from their start cells to their target cells; the evaluator simulates the challenge's motion rules exactly and scores the total distance travelled. Reviewed source family competition_cgshop_motion_planning, area optimization.",
+      "evidence": {
+        "task_name": "Coordinated motion planning, total distance: CG:SHOP 2021 instance small_free_001_10x10_40_40",
+        "description": "Coordinated Motion Planning, the problem of the CG:SHOP 2021 challenge, on the challenge instance small_free_001_10x10_40_40: 40 unit-square robots on the integer grid, each with a start cell and a target cell inside a 10 x 10 box, and no obstacles. In every time step each robot stays or moves to an adjacent cell (north, south, east or west); robots may never overlap, also during the motion, so a robot may enter a cell only if it is empty or its robot leaves it in the same direction in the same step. Find a plan that brings every robot to its target and minimizes the total distance travelled, the number of single-robot moves (the challenge's second objective; its first is the makespan).",
+        "family": "competition_cgshop_motion_planning",
+        "paper_ids": [
+          "science-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "competition-cgshop-2022-plane-partition-rvisp3499": {
+      "domain_id": "operations-research",
+      "task_type_id": "combinatorial-optimization",
+      "rule_id": "family-competition-cgshop-plane-partition",
+      "rationale": "The candidate colours the edges of a pinned geometric graph of the CG:SHOP 2022 challenge so that no two edges of one colour intersect; the evaluator tests every pair inside each colour class in exact integer arithmetic and scores the number of colours. Reviewed source family competition_cgshop_plane_partition, area optimization.",
+      "evidence": {
+        "task_name": "Minimum partition into plane subgraphs: CG:SHOP 2022 instance rvisp3499",
+        "description": "Minimum Partition into Plane Subgraphs, the problem of the CG:SHOP 2022 challenge, on the challenge instance rvisp3499: a straight-line graph with 207 vertices at integer coordinates and 3499 edges. Colour the edges with as few colours as possible so that no two edges of the same colour intersect, where two edges intersect when they share a point that is not a common endpoint. Each colour class is then a plane subgraph; equivalently, the intersection graph of the segments is coloured.",
+        "family": "competition_cgshop_plane_partition",
+        "paper_ids": [
+          "science-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "competition-m4-weekly": {
+      "domain_id": "machine-learning",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-competition-m4-forecast",
+      "rationale": "The candidate forecasts the next 13 observations of the 359 weekly series of the M4 competition from their training parts in a separate process; the evaluator scores the competition's overall weighted average of sMAPE and MASE relative to the naive forecast, on test values the candidate never receives. Reviewed source family competition_m4_forecast, area machine_learning.",
+      "evidence": {
+        "task_name": "M4 forecasting competition: the 359 weekly series",
+        "description": "Forecast the next 13 observations of each of the 359 weekly time series of the M4 forecasting competition from its history (80 to 2597 observations, all positive). The score is the competition's overall weighted average OWA: the mean of the symmetric mean absolute percentage error (sMAPE) and of the mean absolute scaled error (MASE), each divided by its value for the competition's Naive2 benchmark, which for these series is the forecast that repeats the last observation. Lower is better; the naive forecast scores 1. The 13 future values of every series are not given to the forecaster.",
+        "family": "competition_m4_forecast",
+        "paper_ids": [
+          "science-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "competition-pace-2018-steiner-tree-095": {
+      "domain_id": "operations-research",
+      "task_type_id": "combinatorial-optimization",
+      "rule_id": "family-competition-pace-steiner-tree",
+      "rationale": "The candidate returns a tree of a pinned PACE 2018 graph that contains every terminal; the evaluator checks edge membership, acyclicity and connectivity and scores the weight of the tree. Reviewed source family competition_pace_steiner_tree, area optimization.",
+      "evidence": {
+        "task_name": "Steiner tree: PACE 2018 heuristic track, instance 095",
+        "description": "The Steiner tree problem in graphs as posed by the PACE 2018 challenge, on instance 095 of its heuristic track: an undirected graph with 512 vertices and 2304 edges of weight 1, of which 256 vertices are terminals. Find a tree, a subgraph of the graph, that contains all terminals and has the smallest total edge weight.",
+        "family": "competition_pace_steiner_tree",
+        "paper_ids": [
+          "science-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "competition-sampl6-logp": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-competition-sampl-logp",
+      "rationale": "The candidate predicts the octanol-water log P of the molecules of a SAMPL blind challenge from their SMILES in a separate process; the evaluator scores the root-mean-square error against measured values the candidate never receives. Reviewed source family competition_sampl_logp, area chemistry.",
+      "evidence": {
+        "task_name": "Octanol-water log P prediction: SAMPL6 Part II log P blind challenge",
+        "description": "Predict the octanol-water partition coefficient log P of the 11 molecules of the SAMPL6 Part II log P blind prediction challenge from their SMILES strings. The molecules resemble fragments of protein kinase inhibitors; two are given as hydrochloride salts. The score is the root-mean-square error against the measured values, the statistic by which the challenge ranked submissions; lower is better. The measured values are not given to the predictor.",
+        "family": "competition_sampl_logp",
+        "paper_ids": [
+          "science-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "competition-sampl7-logp": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-competition-sampl-logp",
+      "rationale": "The candidate predicts the octanol-water log P of the molecules of a SAMPL blind challenge from their SMILES in a separate process; the evaluator scores the root-mean-square error against measured values the candidate never receives. Reviewed source family competition_sampl_logp, area chemistry.",
+      "evidence": {
+        "task_name": "Octanol-water log P prediction: SAMPL7 log P blind challenge",
+        "description": "Predict the octanol-water partition coefficient log P of the 22 molecules of the SAMPL7 log P blind prediction challenge from their SMILES strings. The SMILES are those of the challenge's molecule file (one neutral microstate per molecule, as given to participants); three molecules are single enantiomers. The score is the root-mean-square error against the measured values, the statistic by which the challenge ranked submissions; lower is better. The measured values are not given to the predictor.",
+        "family": "competition_sampl_logp",
+        "paper_ids": [
+          "science-competitions"
         ],
         "metric": "score"
       }
@@ -12082,6 +12202,66 @@
         "family": "jssp",
         "paper_ids": [
           "open-problems-2026-11"
+        ],
+        "metric": "score"
+      }
+    },
+    "kaggle-bike-sharing-demand": {
+      "domain_id": "machine-learning",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-kaggle-bike-sharing-demand",
+      "rationale": "The candidate's fit_predict learns from the hourly rental counts of the first 19 days of each month and predicts the counts of the remaining days from weather and calendar variables in a sandboxed process within 60 s on one thread; the evaluator scores the root mean squared logarithmic error. Reviewed source family kaggle_bike_sharing_demand, area machine_learning.",
+      "evidence": {
+        "task_name": "Bike Sharing Demand",
+        "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from the hourly bike rental counts of the first 19 days of every month of 2011 and 2012 in Washington, D.C. (with calendar and weather columns) and predicts the rental count of every hour from the 20th to the end of each month, within a 60 s wall-clock budget on one CPU thread; scored by the root mean squared logarithmic error (lower is better).",
+        "family": "kaggle_bike_sharing_demand",
+        "paper_ids": [
+          "kaggle-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "kaggle-champs-scalar-coupling": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-kaggle-champs-scalar-coupling",
+      "rationale": "The candidate's fit_predict learns from the scalar coupling constants of 76,502 molecules given with their geometries and predicts those of 8,501 held-out molecules in a sandboxed process within 60 s on one thread; the evaluator scores the mean over the coupling types of the logarithm of the mean absolute error. Reviewed source family kaggle_champs_scalar_coupling, area chemistry.",
+      "evidence": {
+        "task_name": "Predicting Molecular Properties (CHAMPS scalar coupling)",
+        "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from the NMR scalar coupling constants of 76,502 small organic molecules (atom pairs with their coupling type and the molecule's 3-D geometry) and predicts the coupling constant of every listed atom pair in 8,501 other molecules, within a 60 s wall-clock budget on one CPU thread; scored by the mean over the eight coupling types of the logarithm of the mean absolute error (lower is better).",
+        "family": "kaggle_champs_scalar_coupling",
+        "paper_ids": [
+          "kaggle-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "kaggle-forest-cover-type-kernels-only": {
+      "domain_id": "earth-environment",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-kaggle-forest-cover-type",
+      "rationale": "The candidate's fit_predict learns from 15,120 labelled map cells and predicts the forest cover type of 565,892 further cells from 54 cartographic variables in a sandboxed process within 60 s on one thread; the evaluator scores the classification accuracy. Reviewed source family kaggle_forest_cover_type, area earth_and_environment.",
+      "evidence": {
+        "task_name": "Forest Cover Type (Kernels Only)",
+        "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from 15,120 forest cells of the Roosevelt National Forest (elevation, aspect, slope, distances to water, roads and fire points, hillshade, wilderness area and soil type, with the cover type) and predicts the cover type (1 to 7) of 565,892 other cells, within a 60 s wall-clock budget on one CPU thread; scored by classification accuracy (higher is better).",
+        "family": "kaggle_forest_cover_type",
+        "paper_ids": [
+          "kaggle-competitions"
+        ],
+        "metric": "score"
+      }
+    },
+    "kaggle-lmsys-chatbot-arena": {
+      "domain_id": "machine-learning",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-kaggle-lmsys-chatbot-arena",
+      "rationale": "The candidate's fit_predict learns from 51,729 Chatbot Arena battles and predicts, for 5,748 held-out battles, the probabilities that the user preferred the first model, the second or neither, in a sandboxed process within 60 s on one thread without pretrained models; the evaluator scores the multi-class log loss. Reviewed source family kaggle_lmsys_chatbot_arena, area machine_learning.",
+      "evidence": {
+        "task_name": "LMSYS Chatbot Arena human preference predictions",
+        "description": "Write a Python fit_predict(train, test_inputs, time_budget_s) function that learns from 51,729 Chatbot Arena battles (a prompt, the responses of two language models and which response the user preferred) and predicts, for 5,748 other battles, the probabilities that the user preferred response A, preferred response B or declared a tie, within a 60 s wall-clock budget on one CPU thread; scored by the multi-class log loss (lower is better).",
+        "family": "kaggle_lmsys_chatbot_arena",
+        "paper_ids": [
+          "kaggle-competitions"
         ],
         "metric": "score"
       }
@@ -21903,6 +22083,81 @@
         "metric": "score"
       }
     },
+    "science-chemlit-deoxyfluorination-yield-new-alcohols": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-science-chemlit-deoxyfluorination",
+      "rationale": "The candidate fits a model on the 640 screening reactions of a deoxyfluorination study and predicts the yields of the 100 reactions of five alcohols the article held out, in a separate process; the evaluator scores the root-mean-square error against values the candidate never receives. Reviewed source family science_chemlit_deoxyfluorination, area chemistry.",
+      "evidence": {
+        "task_name": "Deoxyfluorination yields for alcohols outside the screen",
+        "description": "Predict the yields of the deoxyfluorination of alcohols with sulfonyl fluorides for five alcohols that are not in the training data, from the 640 screening reactions of Nielsen et al. (32 alcohols, 4 bases, 5 sulfonyl fluorides). The evaluator scores the root-mean-square error of the predicted yields (percent) over the 100 reactions of the held-out alcohols.",
+        "family": "science_chemlit_deoxyfluorination",
+        "paper_ids": [
+          "science-chemistry_literature"
+        ],
+        "metric": "score"
+      }
+    },
+    "science-chemlit-esol-aqueous-solubility": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-science-chemlit-esol",
+      "rationale": "The candidate fits a model on four folds of Delaney's aqueous solubility set and predicts the fifth from SMILES in a separate process, for each of five fixed folds; the evaluator scores the root-mean-square error of the pooled out-of-fold predictions against values the candidate never receives. Reviewed source family science_chemlit_esol, area chemistry.",
+      "evidence": {
+        "task_name": "Aqueous solubility from molecular structure (Delaney's ESOL set)",
+        "description": "Predict the measured aqueous solubility (log10 of mol/L) of organic compounds from their structure, on the 1128 compounds of Delaney's ESOL study with a fixed five-fold cross-validation. The evaluator scores the root-mean-square error of the out-of-fold predictions over all compounds.",
+        "family": "science_chemlit_esol",
+        "paper_ids": [
+          "science-chemistry_literature"
+        ],
+        "metric": "score"
+      }
+    },
+    "science-chemlit-freesolv-hydration-free-energy": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-science-chemlit-freesolv",
+      "rationale": "The candidate fits a model on four folds of the FreeSolv hydration free energies and predicts the fifth from SMILES in a separate process, for each of five fixed folds; the evaluator scores the root-mean-square error of the pooled out-of-fold predictions against values the candidate never receives. Reviewed source family science_chemlit_freesolv, area chemistry.",
+      "evidence": {
+        "task_name": "Hydration free energies of small molecules (FreeSolv)",
+        "description": "Predict the experimental hydration free energy (kcal/mol) of small neutral molecules from their structure, on the 642 compounds of the FreeSolv database with a fixed five-fold cross-validation. The evaluator scores the root-mean-square error of the out-of-fold predictions over all compounds.",
+        "family": "science_chemlit_freesolv",
+        "paper_ids": [
+          "science-chemistry_literature"
+        ],
+        "metric": "score"
+      }
+    },
+    "science-chemlit-photoswitch-transition-wavelength": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-science-chemlit-photoswitch",
+      "rationale": "The candidate fits a model on four folds of measured transition wavelengths of azo photoswitches and predicts the fifth from SMILES in a separate process, for each of five fixed folds grouped by molecule; the evaluator scores the mean absolute error of the pooled out-of-fold predictions against values the candidate never receives. Reviewed source family science_chemlit_photoswitch, area chemistry.",
+      "evidence": {
+        "task_name": "Absorption wavelengths of molecular photoswitches",
+        "description": "Predict the experimental wavelength (nm) of the pi-pi* absorption band of the E isomer of azo photoswitch molecules from their structure, on the 392 measurements of the photoswitch dataset of Griffiths et al. with a fixed five-fold cross-validation. The evaluator scores the mean absolute error of the out-of-fold predictions over all measurements.",
+        "family": "science_chemlit_photoswitch",
+        "paper_ids": [
+          "science-chemistry_literature"
+        ],
+        "metric": "score"
+      }
+    },
+    "science-chemlit-reaction-barrier-heights": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-science-chemlit-barrier-heights",
+      "rationale": "The candidate predicts activation energies of gas-phase elementary reactions from atom-mapped reactant and product SMILES, on five fixed folds grouped by reactant, in a separate process; the evaluator scores the mean absolute error of the pooled out-of-fold predictions against values the candidate never receives. Reviewed source family science_chemlit_barrier_heights, area chemistry.",
+      "evidence": {
+        "task_name": "Activation energies of gas-phase elementary reactions",
+        "description": "Predict the activation energy (kcal/mol) of gas-phase elementary organic reactions from the atom-mapped reactant and product, on the 11961 reactions computed by Grambow, Pattanaik and Green at the wB97X-D3/def2-TZVP level, with a fixed five-fold cross-validation in which the reactants of the held-out reactions never occur in training. The evaluator scores the mean absolute error of the out-of-fold predictions over all reactions.",
+        "family": "science_chemlit_barrier_heights",
+        "paper_ids": [
+          "science-chemistry_literature"
+        ],
+        "metric": "score"
+      }
+    },
     "science-chordal-clique-partition-instances": {
       "domain_id": "mathematics",
       "task_type_id": "combinatorial-optimization",
@@ -25441,6 +25696,66 @@
         "family": "science_prize_a_permutation_progression",
         "paper_ids": [
           "science-prize_a"
+        ],
+        "metric": "score"
+      }
+    },
+    "science-physchem-intermetallic-adsorption-energy": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-science-physchem-adsorption-energy",
+      "rationale": "The candidate fits a model on DFT adsorption energies of H and of O and OH on metal and intermetallic surfaces and predicts held-out surfaces from site and composition descriptors in a separate process; the evaluator scores the mean of the two test mean absolute errors against values the candidate never receives. Reviewed source family science_physchem_adsorption_energy, area chemistry.",
+      "evidence": {
+        "task_name": "Adsorption energies of H, O and OH on metal and intermetallic surfaces",
+        "description": "Predict density-functional adsorption energies of hydrogen and of oxygen and hydroxyl on strained and unstrained surfaces of pure metals and binary intermetallic compounds from tabulated site and composition descriptors (data of Martinez-Alonso et al.). Each of the two tables has a fixed 85/15 split with all pure metals in training. The evaluator scores the mean of the two test mean absolute errors in electronvolts.",
+        "family": "science_physchem_adsorption_energy",
+        "paper_ids": [
+          "science-physical_chemistry"
+        ],
+        "metric": "score"
+      }
+    },
+    "science-physchem-polymer-glass-transition": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-science-physchem-polymer-glass-transition",
+      "rationale": "The candidate fits a model on the training polymers of a published split and predicts the glass-transition temperature of the 67 held-out homopolymers and copolymers from repeat units and composition in a separate process; the evaluator scores the root-mean-square error against values the candidate never receives. Reviewed source family science_physchem_polymer_glass_transition, area materials_science.",
+      "evidence": {
+        "task_name": "Glass-transition temperatures of homopolymers and binary copolymers",
+        "description": "Predict the experimental glass-transition temperature of homopolymers and random binary copolymers from the structure of their repeat units and the composition, on the authors' out-of-sample split of the dataset of Bhati et al. (599 training and 67 test polymers; no combination of repeat units in the test set occurs in training). The evaluator scores the root mean square error in kelvin on the test polymers.",
+        "family": "science_physchem_polymer_glass_transition",
+        "paper_ids": [
+          "science-physical_chemistry"
+        ],
+        "metric": "score"
+      }
+    },
+    "science-physchem-rmd17-force-fields": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-science-physchem-rmd17-force-field",
+      "rationale": "The candidate fits a force field on 1,000 configurations of aspirin and of ethanol from the revised MD17 set and predicts energies and forces of 1,000 held-out configurations in a separate process; the evaluator scores the mean absolute error of the force components against values the candidate never receives. Reviewed source family science_physchem_rmd17_force_field, area chemistry.",
+      "evidence": {
+        "task_name": "Molecular force fields for aspirin and ethanol from 1,000 configurations (revised MD17)",
+        "description": "Learn the potential-energy surface of aspirin and of ethanol from 1,000 molecular-dynamics configurations with density-functional energies and forces each, and predict energies and forces for 1,000 held-out configurations of the authors' first split of the revised MD17 dataset. The evaluator scores the mean absolute error of the predicted force components, averaged over the two molecules.",
+        "family": "science_physchem_rmd17_force_field",
+        "paper_ids": [
+          "science-physical_chemistry"
+        ],
+        "metric": "score"
+      }
+    },
+    "science-physchem-smrt-retention-time": {
+      "domain_id": "chemistry-materials",
+      "task_type_id": "prediction-modeling",
+      "rule_id": "family-science-physchem-smrt-retention-time",
+      "rationale": "The candidate fits a model on 7,500 molecules of a fixed subsample of the METLIN SMRT set and predicts the reversed-phase retention time of 2,500 held-out molecules from their InChI in a separate process; the evaluator scores the mean absolute error against values the candidate never receives. Reviewed source family science_physchem_smrt_retention_time, area chemistry.",
+      "evidence": {
+        "task_name": "Reversed-phase retention times of small molecules (METLIN SMRT subsample)",
+        "description": "Predict the liquid-chromatography retention time of small molecules on a reversed-phase column from their structure, on a fixed 10,000-molecule subsample of the METLIN SMRT dataset (7,500 training and 2,500 test molecules). The evaluator scores the mean absolute error in seconds on the test molecules.",
+        "family": "science_physchem_smrt_retention_time",
+        "paper_ids": [
+          "science-physical_chemistry"
         ],
         "metric": "score"
       }
@@ -36939,6 +37254,13 @@
     "family-cap-set-priority": 1,
     "family-circle-packing-rectangle": 1,
     "family-circle-packing-square": 2,
+    "family-competition-azspcs-stepping-stones": 1,
+    "family-competition-azspcs-topswops": 1,
+    "family-competition-cgshop-motion-planning": 1,
+    "family-competition-cgshop-plane-partition": 1,
+    "family-competition-m4-forecast": 1,
+    "family-competition-pace-steiner-tree": 1,
+    "family-competition-sampl-logp": 2,
     "family-container-loading": 1,
     "family-contextual-bandit": 1,
     "family-cvrp": 139,
@@ -36974,6 +37296,10 @@
     "family-hexagon-packing": 2,
     "family-job-shop": 3,
     "family-jssp": 60,
+    "family-kaggle-bike-sharing-demand": 1,
+    "family-kaggle-champs-scalar-coupling": 1,
+    "family-kaggle-forest-cover-type": 1,
+    "family-kaggle-lmsys-chatbot-arena": 1,
     "family-kernel-builder": 1,
     "family-kissing-number": 1,
     "family-knapsack-constructive": 1,
@@ -37030,6 +37356,11 @@
     "family-science-chemistry-mmff-conformers": 1,
     "family-science-chemistry-morse-clusters": 1,
     "family-science-chemistry-suzuki-miyaura-yield": 1,
+    "family-science-chemlit-barrier-heights": 1,
+    "family-science-chemlit-deoxyfluorination": 1,
+    "family-science-chemlit-esol": 1,
+    "family-science-chemlit-freesolv": 1,
+    "family-science-chemlit-photoswitch": 1,
     "family-science-cosmology-distance-quadrature": 1,
     "family-science-cosmology-growth-index": 1,
     "family-science-earth-e01": 1,
@@ -37096,6 +37427,10 @@
     "family-science-materials-spice-active-potential": 1,
     "family-science-materials-sutton-chen-clusters": 1,
     "family-science-pantheon": 1,
+    "family-science-physchem-adsorption-energy": 1,
+    "family-science-physchem-polymer-glass-transition": 1,
+    "family-science-physchem-rmd17-force-field": 1,
+    "family-science-physchem-smrt-retention-time": 1,
     "family-science-physics-ariel-atmospheric-posterior": 1,
     "family-science-physics-calochallenge-photon-showers": 1,
     "family-science-physics-experimental-surface-code": 1,

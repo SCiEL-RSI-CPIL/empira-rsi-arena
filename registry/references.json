@@ -8,24 +8,24 @@
     "repository_url": "https://github.com/Doldrums/arena",
     "revision": "main",
     "manifest_path": "registry/task-library-manifest.json",
-    "manifest_sha256": "0e8575cec4b4b57e4681ce263af26c42cd0580cb6c5aad69114c7f5d971128d0",
+    "manifest_sha256": "5b02da6d5e7fce1e531abe5a2ae611a647817f67af58bb91ac15686c99ad902e",
     "catalog_path": "catalog/tasks.json",
     "index_path": "suite/index.json",
-    "catalog_sha256": "f41105b29ee1fd7fab10d4fc3a85f5078cbe3dcbc0e5fc2cf289ec515ce67d66",
-    "index_sha256": "29544d17292efd2ae903c6d063527564808ade5da2c3040c6ae76a075418ce3a"
+    "catalog_sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
+    "index_sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458"
   },
   "summary": {
-    "task_count": 2403,
-    "tasks_with_references": 2256,
-    "tasks_with_published_reference": 1563,
-    "tasks_with_best_known_record": 1295,
-    "tasks_with_catalog_state_of_the_art": 168,
-    "tasks_with_recorded_baseline": 2021,
+    "task_count": 2424,
+    "tasks_with_references": 2277,
+    "tasks_with_published_reference": 1573,
+    "tasks_with_best_known_record": 1303,
+    "tasks_with_catalog_state_of_the_art": 170,
+    "tasks_with_recorded_baseline": 2042,
     "tasks_without_numeric_reference": 147,
-    "tasks_without_published_reference": 840,
+    "tasks_without_published_reference": 851,
     "tasks_with_recorded_reproduction": 34,
     "arena_reproduced_references": 0,
-    "valid_recorded_baselines": 1952,
+    "valid_recorded_baselines": 1973,
     "validity_unknown_baselines": 69,
     "verified_current_sota": 0,
     "current_sota_status": "not_assessed",
@@ -37,7 +37,7 @@
       "declared_generated_instances": 27,
       "declared_public_cases": 10,
       "named_initial_value_problem": 9,
-      "not_recorded": 2118,
+      "not_recorded": 2139,
       "test_id_rows": 4
     }
   },
@@ -13824,6 +13824,1095 @@
             "The pinned task evaluator exposes this raw metric. Compare only after matching the complete protocol and execution conditions.",
             "Smoke receipts do not include complete environment, exact evaluated item IDs, repeat trials or uncertainty estimates."
           ]
+        }
+      ]
+    },
+    {
+      "task_id": "competition-azspcs-stepping-stones-31",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "maximize",
+      "protocol": "recreated_verified",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {
+          "n": 31
+        },
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/competition-azspcs-stepping-stones-31/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-stepping-stones-31/problem.json",
+          "sha256": "00ea0f2945bc7f39da061635ab7e0d5ec52ef93404358bae94210edb62e19d50",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/competition-azspcs-stepping-stones-31/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-stepping-stones-31/evaluator.py",
+          "sha256": "947281bdb2cbae5ac4765b5dcca9462bdc12a97deeb18f075e883d122b8c3407",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "competition-azspcs-stepping-stones-31:best-known",
+          "label": "Best result in the competition's published standings or solution collection",
+          "kind": "published_reference",
+          "value": 277,
+          "metric": "score",
+          "metric_label": "M, the largest number",
+          "score_space": "raw_task_metric",
+          "direction": "maximize",
+          "status": "source_reference",
+          "scope": "The record this package states for its exact instance, as read when the package was built; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/competition-azspcs-stepping-stones-31/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-stepping-stones-31/problem.json",
+            "sha256": "00ea0f2945bc7f39da061635ab7e0d5ec52ef93404358bae94210edb62e19d50",
+            "locator": "#/parameters/best_known"
+          },
+          "primary_sources": [
+            {
+              "title": "Al Zimmermann's Programming Contests: Stepping Stones, Final Report",
+              "url": "https://azspcs.com/Contest/SteppingStones/FinalReport",
+              "authors": "Al Zimmermann (organiser)",
+              "year": 2022,
+              "locator": "table of best solutions, row 'n = 31' (score 276); table of improvements received after the contest, row 'n = 31' (David Spencer, 277, 5 Nov 2022, grid printed)"
+            },
+            {
+              "title": "OEIS A337663: Solution to stepping stone puzzle if we start with n 1's",
+              "url": "https://oeis.org/A337663",
+              "authors": "OEIS Foundation",
+              "year": 2026,
+              "locator": "data (n = 1..6) and comments on the contest's lower bounds"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "competition",
+            "listed_value": 277,
+            "package_note": "Independent exact check of every neighbour sum; the raw score of one n is scored, not the contest's sum of relative scores over n = 7..31. The best solution published by the organisers was scored with this evaluator and reproduces the published value exactly (validation/human-results/competitions.json). All 83 grids printed in the contest's final report replay to their published scores (tests/test_science_competitions.py, when the report is in the cache). Unit tests check the statement's worked example (n = 2, m = 16) and reject wrong sums, gaps, repeats and wrong numbers of ones.",
+            "as_of": "2026-12-12"
+          },
+          "notes": [
+            "The pinned evaluator compares each candidate with this value in the same score (beats_best_known); the improvement tolerance, where one applies, is in the package notes.",
+            "Compare only on this exact instance and evaluator; a record is not a ranking across instances.",
+            "The best result the organisers publish for this exact instance or data set, obtained under the competition's own rules and resources. Where they publish the solution, its replay with this evaluator is stated in the package note; the value is not proven optimal."
+          ]
+        },
+        {
+          "id": "competition-azspcs-stepping-stones-31:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 24.0,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "maximize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:37.296054+00:00",
+          "reported_combined_score": 24.0,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/0"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "9a80d683dcb29301e0fd0224039ed2f9e3383de0ef734ec64c78a4b95523140b",
+            "evaluator_sha256": "947281bdb2cbae5ac4765b5dcca9462bdc12a97deeb18f075e883d122b8c3407",
+            "candidate_source": {
+              "path": "suite/competition-azspcs-stepping-stones-31/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-stepping-stones-31/initial_program.py",
+              "sha256": "9a80d683dcb29301e0fd0224039ed2f9e3383de0ef734ec64c78a4b95523140b",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/competition-azspcs-stepping-stones-31/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-stepping-stones-31/evaluator.py",
+              "sha256": "947281bdb2cbae5ac4765b5dcca9462bdc12a97deeb18f075e883d122b8c3407",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "competition-azspcs-topswops-97",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "maximize",
+      "protocol": "recreated_verified",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {
+          "n": 97
+        },
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/competition-azspcs-topswops-97/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-topswops-97/problem.json",
+          "sha256": "9bad4863617ba9734b791b09bb65a47ad52e49e0bdcb08b9300edb70b75a372f",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/competition-azspcs-topswops-97/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-topswops-97/evaluator.py",
+          "sha256": "8286b3c9485dab04aeae1e4a2bc72e7d0059a06246312aa61ea3a3799b38119a",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "competition-azspcs-topswops-97:best-known",
+          "label": "Best result in the competition's published standings or solution collection",
+          "kind": "published_reference",
+          "value": 15008,
+          "metric": "score",
+          "metric_label": "The number of reversals until card 1 is on top",
+          "score_space": "raw_task_metric",
+          "direction": "maximize",
+          "status": "source_reference",
+          "scope": "The record this package states for its exact instance, as read when the package was built; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/competition-azspcs-topswops-97/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-topswops-97/problem.json",
+            "sha256": "9bad4863617ba9734b791b09bb65a47ad52e49e0bdcb08b9300edb70b75a372f",
+            "locator": "#/parameters/best_known"
+          },
+          "primary_sources": [
+            {
+              "title": "Al Zimmermann's Programming Contests: Topswops, Final Report",
+              "url": "https://azspcs.com/Contest/Cards/FinalReport",
+              "authors": "Al Zimmermann (organiser)",
+              "year": 2011,
+              "locator": "table of best solutions, row '97 cards' (score 15008); table of solvers, row '97 cards' (Jarek Wroblewski, 13 Jan 2011); table of improvements received after the contest (no row for 97 cards)"
+            },
+            {
+              "title": "OEIS A000375: Topswops (1)",
+              "url": "https://oeis.org/A000375",
+              "authors": "OEIS Foundation",
+              "year": 2026,
+              "locator": "data and comments: exact values up to n = 21, lower bounds for n = 22, 23"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "competition",
+            "listed_value": 15008,
+            "package_note": "Independent exact simulation of the contest's rule; the raw score of one deck size is scored, not the contest's sum of relative scores over 25 deck sizes. The best solution published by the organisers was scored with this evaluator and reproduces the published value exactly (validation/human-results/competitions.json). All 38 decks printed in the contest's final report (the best decks of the 25 deck sizes and the improvements submitted after the contest) replay to their published scores (tests/test_science_competitions.py, when the report is in the cache). Unit tests check the statement's worked example (10 reversals), exhaustive maxima for n <= 8 against OEIS A000375 and invalid decks.",
+            "as_of": "2026-12-12"
+          },
+          "notes": [
+            "The pinned evaluator compares each candidate with this value in the same score (beats_best_known); the improvement tolerance, where one applies, is in the package notes.",
+            "Compare only on this exact instance and evaluator; a record is not a ranking across instances.",
+            "The best result the organisers publish for this exact instance or data set, obtained under the competition's own rules and resources. Where they publish the solution, its replay with this evaluator is stated in the package note; the value is not proven optimal."
+          ]
+        },
+        {
+          "id": "competition-azspcs-topswops-97:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 756.0,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "maximize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:37.398235+00:00",
+          "reported_combined_score": 756.0,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/1"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "00d5e993b8d52849ebb79cc1868a7820fb7ed9058c4a4303a30b90039ff1a4af",
+            "evaluator_sha256": "8286b3c9485dab04aeae1e4a2bc72e7d0059a06246312aa61ea3a3799b38119a",
+            "candidate_source": {
+              "path": "suite/competition-azspcs-topswops-97/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-topswops-97/initial_program.py",
+              "sha256": "00d5e993b8d52849ebb79cc1868a7820fb7ed9058c4a4303a30b90039ff1a4af",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/competition-azspcs-topswops-97/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-azspcs-topswops-97/evaluator.py",
+              "sha256": "8286b3c9485dab04aeae1e4a2bc72e7d0059a06246312aa61ea3a3799b38119a",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "competition-cgshop-2021-motion-planning-small-free-001",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated_verified",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/competition-cgshop-2021-motion-planning-small-free-001/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2021-motion-planning-small-free-001/problem.json",
+          "sha256": "fbd6ddcee22898d22044276b88bb5dbaad4622a898050649c4f0c7a6ca7cadda",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/competition-cgshop-2021-motion-planning-small-free-001/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2021-motion-planning-small-free-001/evaluator.py",
+          "sha256": "20c2e69381db9359f6e78e5a20db160a9c3399cfedcdc24f7ff7a2f78f78ba8d",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "competition-cgshop-2021-motion-planning-small-free-001:best-known",
+          "label": "Best result in the competition's published standings or solution collection",
+          "kind": "published_reference",
+          "value": 268,
+          "metric": "score",
+          "metric_label": "The total distance, the number of single-robot moves over all steps",
+          "score_space": "raw_task_metric",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "The record this package states for its exact instance, as read when the package was built; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/competition-cgshop-2021-motion-planning-small-free-001/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2021-motion-planning-small-free-001/problem.json",
+            "sha256": "fbd6ddcee22898d22044276b88bb5dbaad4622a898050649c4f0c7a6ca7cadda",
+            "locator": "#/parameters/best_known"
+          },
+          "primary_sources": [
+            {
+              "title": "CG:SHOP Instances Collection: solutions of instance small_free_001_10x10_40_40 (coordinated motion planning)",
+              "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_makespan_mapf/instances/small_free_001_10x10_40_40/solutions?limit=200&sort=energy",
+              "authors": "CG:SHOP organisers, TU Braunschweig",
+              "year": 2021,
+              "locator": "first entry of the listing: energy 268, makespan 61, solution 81ff7883..."
+            },
+            {
+              "title": "CG:SHOP 2021: Coordinated Motion Planning (announcement and instance format)",
+              "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2021/",
+              "authors": "S. Fekete, P. Keldenich, D. Krupke, J. Mitchell",
+              "year": 2021,
+              "locator": "tabs Announcement (objectives) and Instance Format (motion rules)"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "competition",
+            "listed_value": 268,
+            "proven_bound": 266,
+            "package_note": "Independent exact simulation of the challenge's motion rules; the score is the challenge's second objective (total distance) on one instance, not the challenge's relative score over 203 instances. The best solution published by the organisers was scored with this evaluator and reproduces the published value exactly (validation/human-results/competitions.json). The instance comes from the organisers' CG:SHOP Instances Collection (fetched and pinned by scripts/prepare_competitions.py, not redistributed). Unit tests check hand-made plans, including a move into a cell that is vacated in the same direction, and reject swaps, collisions, obstacle entries and unfinished plans.",
+            "as_of": "2026-12-12"
+          },
+          "notes": [
+            "The pinned evaluator compares each candidate with this value in the same score (beats_best_known); the improvement tolerance, where one applies, is in the package notes.",
+            "Compare only on this exact instance and evaluator; a record is not a ranking across instances.",
+            "The best result the organisers publish for this exact instance or data set, obtained under the competition's own rules and resources. Where they publish the solution, its replay with this evaluator is stated in the package note; the value is not proven optimal."
+          ]
+        },
+        {
+          "id": "competition-cgshop-2021-motion-planning-small-free-001:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 2264.0,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:37.247702+00:00",
+          "reported_combined_score": -2264.0,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/2"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "b590f1e3f154ba956bc05e312726193b504f9e00ec1616a82a16ae458d66da9b",
+            "evaluator_sha256": "20c2e69381db9359f6e78e5a20db160a9c3399cfedcdc24f7ff7a2f78f78ba8d",
+            "candidate_source": {
+              "path": "suite/competition-cgshop-2021-motion-planning-small-free-001/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2021-motion-planning-small-free-001/initial_program.py",
+              "sha256": "b590f1e3f154ba956bc05e312726193b504f9e00ec1616a82a16ae458d66da9b",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/competition-cgshop-2021-motion-planning-small-free-001/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2021-motion-planning-small-free-001/evaluator.py",
+              "sha256": "20c2e69381db9359f6e78e5a20db160a9c3399cfedcdc24f7ff7a2f78f78ba8d",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "competition-cgshop-2022-plane-partition-rvisp3499",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated_verified",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/competition-cgshop-2022-plane-partition-rvisp3499/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2022-plane-partition-rvisp3499/problem.json",
+          "sha256": "9362b460ca4e17e240f0787a3c178a1625f4f69edf90b03f17fa5e53596084af",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/competition-cgshop-2022-plane-partition-rvisp3499/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2022-plane-partition-rvisp3499/evaluator.py",
+          "sha256": "a8906e52e42c85893a60cec06a8ce4a2300cdb8d5460957cb41075bc8af6ae4a",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "competition-cgshop-2022-plane-partition-rvisp3499:best-known",
+          "label": "Best result in the competition's published standings or solution collection",
+          "kind": "published_reference",
+          "value": 32,
+          "metric": "score",
+          "metric_label": "The number of distinct colours used",
+          "score_space": "raw_task_metric",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "The record this package states for its exact instance, as read when the package was built; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/competition-cgshop-2022-plane-partition-rvisp3499/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2022-plane-partition-rvisp3499/problem.json",
+            "sha256": "9362b460ca4e17e240f0787a3c178a1625f4f69edf90b03f17fa5e53596084af",
+            "locator": "#/parameters/best_known"
+          },
+          "primary_sources": [
+            {
+              "title": "CG:SHOP Instances Collection: solutions of instance rvisp3499 (Minimum Plane Subgraph Partition)",
+              "url": "https://cgshop.ibr.cs.tu-bs.de/bip-api/min_plane_subgraph_partition/instances/rvisp3499/solutions?limit=200&sort=value",
+              "authors": "CG:SHOP organisers, TU Braunschweig",
+              "year": 2022,
+              "locator": "first entry of the listing: objective 32, solution 65f59aee2c9443072b5b08b3c616ac40"
+            },
+            {
+              "title": "CG:SHOP 2022: Minimum Partition into Plane Subgraphs (announcement, rules, instance format, ranking)",
+              "url": "https://cgshop.ibr.cs.tu-bs.de/competition/cg-shop-2022/",
+              "authors": "S. Fekete, P. Keldenich, D. Krupke, S. Schirra",
+              "year": 2022,
+              "locator": "tabs Rules, Instance Format and Ranking"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "competition",
+            "listed_value": 32,
+            "proven_bound": 29,
+            "package_note": "Independent exact checker of the challenge's intersection rule (64-bit integer orientation tests; coordinates are below 2^30 in absolute value). The best solution published by the organisers was scored with this evaluator and reproduces the published value exactly (validation/human-results/competitions.json). The instance comes from the organisers' CG:SHOP Instances Collection and is fetched by scripts/prepare_competitions.py and pinned by SHA-256 (no licence is stated, so it is not redistributed). Unit tests compare the intersection test with exact rational arithmetic on random and degenerate segment pairs and reject colourings with a crossing.",
+            "as_of": "2026-12-12"
+          },
+          "notes": [
+            "The pinned evaluator compares each candidate with this value in the same score (beats_best_known); the improvement tolerance, where one applies, is in the package notes.",
+            "Compare only on this exact instance and evaluator; a record is not a ranking across instances.",
+            "The best result the organisers publish for this exact instance or data set, obtained under the competition's own rules and resources. Where they publish the solution, its replay with this evaluator is stated in the package note; the value is not proven optimal."
+          ]
+        },
+        {
+          "id": "competition-cgshop-2022-plane-partition-rvisp3499:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 47.0,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:40.354241+00:00",
+          "reported_combined_score": -47.0,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/3"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "d042c0609332aa1a142054f923af76ac23e813c396b51c8c457e08396692aac9",
+            "evaluator_sha256": "a8906e52e42c85893a60cec06a8ce4a2300cdb8d5460957cb41075bc8af6ae4a",
+            "candidate_source": {
+              "path": "suite/competition-cgshop-2022-plane-partition-rvisp3499/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2022-plane-partition-rvisp3499/initial_program.py",
+              "sha256": "d042c0609332aa1a142054f923af76ac23e813c396b51c8c457e08396692aac9",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/competition-cgshop-2022-plane-partition-rvisp3499/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-cgshop-2022-plane-partition-rvisp3499/evaluator.py",
+              "sha256": "a8906e52e42c85893a60cec06a8ce4a2300cdb8d5460957cb41075bc8af6ae4a",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "competition-m4-weekly",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated_verified",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/competition-m4-weekly/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-m4-weekly/problem.json",
+          "sha256": "d8a3b403482d0e7f6c3cbce080644dc46c457aa3b16b9c0ca1686fdd1fae8d15",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/competition-m4-weekly/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-m4-weekly/evaluator.py",
+          "sha256": "db0c2cb5c88b14f86e116e5487fdf09f5e33a365abaf235df8731f6753eeb0d8",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "competition-m4-weekly:best-known",
+          "label": "Best result in the competition's published standings or solution collection",
+          "kind": "published_reference",
+          "value": 0.7385331263562365,
+          "metric": "score",
+          "metric_label": "The overall weighted average OWA = (sMAPE / sMAPE_naive + MASE / MASE_naive) / 2 against the test part of the series, which the candidate never receives",
+          "score_space": "raw_task_metric",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "The record this package states for its exact instance, as read when the package was built; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/competition-m4-weekly/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-m4-weekly/problem.json",
+            "sha256": "d8a3b403482d0e7f6c3cbce080644dc46c457aa3b16b9c0ca1686fdd1fae8d15",
+            "locator": "#/parameters/best_known"
+          },
+          "primary_sources": [
+            {
+              "title": "M4 competition: Evaluation and Ranks (workbook of the organisers)",
+              "url": "https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Evaluation%20and%20Ranks.xlsx",
+              "authors": "S. Makridakis, E. Spiliotis, V. Assimakopoulos (M4 team)",
+              "year": 2018,
+              "locator": "sheet 'Point Forecasts-Frequency', column Weekly, rows 235 and Naive2; sheet 'Methods', row 235"
+            },
+            {
+              "title": "M4 competition: point forecasts of submission 235",
+              "url": "https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Point%20Forecasts/submission-235.rar",
+              "authors": "S. Darin, E. Stellwagen",
+              "year": 2018,
+              "locator": "rows W1 to W359 of submission-235.csv"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "competition",
+            "listed_value": 0.7385331263562365,
+            "package_note": "Independent implementation of the competition's sMAPE, MASE and OWA for series of frequency 1 (the weekly series), where the competition's Naive2 benchmark is the last observation. The candidate is called in a child process (chem_sandbox) that receives only the public inputs; it cannot read the prepared data directory or the repository, start processes or open sockets, and runs on one thread. The best solution published by the organisers was scored with this evaluator and reproduces the published value exactly (validation/human-results/competitions.json). The organisers' Naive2 forecasts score sMAPE 9.161 and MASE 2.777 and the forecasts of the best weekly submission 6.582 and 2.107, the values of the organisers' evaluation workbook to its three decimals (tests/test_science_competitions.py, when the files are in the cache). The data are fetched and pinned by scripts/prepare_competitions.py and are not redistributed.",
+            "as_of": "2026-12-12"
+          },
+          "notes": [
+            "The pinned evaluator compares each candidate with this value in the same score (beats_best_known); the improvement tolerance, where one applies, is in the package notes.",
+            "Compare only on this exact instance and evaluator; a record is not a ranking across instances.",
+            "The best result the organisers publish for this exact instance or data set, obtained under the competition's own rules and resources. Where they publish the solution, its replay with this evaluator is stated in the package note; the value is not proven optimal."
+          ]
+        },
+        {
+          "id": "competition-m4-weekly:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 1.0,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:38.386261+00:00",
+          "reported_combined_score": -1.0,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/4"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "8fbdedf35683418d5fbc7833e58ea4be66fbc56fce69e354ac880ea191a907ed",
+            "evaluator_sha256": "db0c2cb5c88b14f86e116e5487fdf09f5e33a365abaf235df8731f6753eeb0d8",
+            "candidate_source": {
+              "path": "suite/competition-m4-weekly/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-m4-weekly/initial_program.py",
+              "sha256": "8fbdedf35683418d5fbc7833e58ea4be66fbc56fce69e354ac880ea191a907ed",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/competition-m4-weekly/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-m4-weekly/evaluator.py",
+              "sha256": "db0c2cb5c88b14f86e116e5487fdf09f5e33a365abaf235df8731f6753eeb0d8",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "competition-pace-2018-steiner-tree-095",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/competition-pace-2018-steiner-tree-095/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-pace-2018-steiner-tree-095/problem.json",
+          "sha256": "872d54ee7de9a10690a67aa50eafc4d368db47909fbdaae1b91b9472031ca72a",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/competition-pace-2018-steiner-tree-095/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-pace-2018-steiner-tree-095/evaluator.py",
+          "sha256": "945a46fd27bcc50dc621dee8e07429dc6b32e67427fa0b7fd3b28a2aae80625e",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "competition-pace-2018-steiner-tree-095:best-known",
+          "label": "Best result in the competition's published standings or solution collection",
+          "kind": "published_reference",
+          "value": 292,
+          "metric": "score",
+          "metric_label": "The sum of the weights of the returned edges, an exact integer",
+          "score_space": "raw_task_metric",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "The record this package states for its exact instance, as read when the package was built; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/competition-pace-2018-steiner-tree-095/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-pace-2018-steiner-tree-095/problem.json",
+            "sha256": "872d54ee7de9a10690a67aa50eafc4d368db47909fbdaae1b91b9472031ca72a",
+            "locator": "#/parameters/best_known"
+          },
+          "primary_sources": [
+            {
+              "title": "Steiner Tree - PACE 2018 Instances (track3.csv)",
+              "url": "https://github.com/PACE-challenge/SteinerTree-PACE-2018-instances/blob/4df73cea9c311faea7d03e6d6bffa8733c34a1aa/track3.csv",
+              "authors": "E. Bonnet, F. Sikora (PACE 2018 programme committee)",
+              "year": 2018,
+              "locator": "row instance095.gr: lower 287, upper 292"
+            },
+            {
+              "title": "SteinLib Testdata Library, test set PUC",
+              "url": "https://steinlib.zib.de/showset.php?PUC",
+              "authors": "Konrad-Zuse-Zentrum fuer Informationstechnik Berlin (page maintained by T. Koch)",
+              "year": 2015,
+              "locator": "row hc9u: 512, 2304, 256, 292 (italics)"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "competition",
+            "listed_value": 292,
+            "proven_bound": 287,
+            "package_note": "Independent exact checker (edge membership, acyclicity and connectivity by union-find, integer weight) for the challenge's .gr format; one instance is scored by its weight, not by the challenge's mean ratio over the hidden instances. The organisers publish bounds but no solution for this instance, so the checker is verified on the statement's example graph, on brute-force optima of small random graphs and on invalid outputs (tests/test_science_competitions.py), and the recorded bounds are compared with the organisers' table and with SteinLib (validation/human-results/competitions.json). The instance is in the public domain (CC0) and is fetched and pinned by scripts/prepare_competitions.py.",
+            "as_of": "2026-12-12"
+          },
+          "notes": [
+            "The pinned evaluator compares each candidate with this value in the same score (beats_best_known); the improvement tolerance, where one applies, is in the package notes.",
+            "Compare only on this exact instance and evaluator; a record is not a ranking across instances.",
+            "The best result the organisers publish for this exact instance or data set, obtained under the competition's own rules and resources. Where they publish the solution, its replay with this evaluator is stated in the package note; the value is not proven optimal."
+          ]
+        },
+        {
+          "id": "competition-pace-2018-steiner-tree-095:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 383.0,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:38.251046+00:00",
+          "reported_combined_score": -383.0,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/5"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "9e1c5a63882d9d7a202a2b8b587ff21a1319b664c2358ecabad87fa791047316",
+            "evaluator_sha256": "945a46fd27bcc50dc621dee8e07429dc6b32e67427fa0b7fd3b28a2aae80625e",
+            "candidate_source": {
+              "path": "suite/competition-pace-2018-steiner-tree-095/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-pace-2018-steiner-tree-095/initial_program.py",
+              "sha256": "9e1c5a63882d9d7a202a2b8b587ff21a1319b664c2358ecabad87fa791047316",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/competition-pace-2018-steiner-tree-095/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-pace-2018-steiner-tree-095/evaluator.py",
+              "sha256": "945a46fd27bcc50dc621dee8e07429dc6b32e67427fa0b7fd3b28a2aae80625e",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "competition-sampl6-logp",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated_verified",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/competition-sampl6-logp/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl6-logp/problem.json",
+          "sha256": "8b8ecd646e353391535f34bd4cc662ff1e1ab2a99cf8ebc836b0c76b03aadaee",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/competition-sampl6-logp/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl6-logp/evaluator.py",
+          "sha256": "a081b823732ec333588d7a858a38139f1413463a0ca6c019e06008e691e095b2",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "competition-sampl6-logp:best-known",
+          "label": "Best result in the competition's published standings or solution collection",
+          "kind": "published_reference",
+          "value": 0.3844476557348217,
+          "metric": "score",
+          "metric_label": "The root-mean-square error against the measured log P values, which the candidate never receives",
+          "score_space": "raw_task_metric",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "The record this package states for its exact instance, as read when the package was built; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/competition-sampl6-logp/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl6-logp/problem.json",
+            "sha256": "8b8ecd646e353391535f34bd4cc662ff1e1ab2a99cf8ebc836b0c76b03aadaee",
+            "locator": "#/parameters/best_known"
+          },
+          "primary_sources": [
+            {
+              "title": "SAMPL6 Part II log P challenge: statistics table of the ranked submissions",
+              "url": "https://github.com/samplchallenges/SAMPL6/blob/c661d3985af7fa0ba8c64a1774cfb2363cd31bda/physical_properties/logP/analysis_with_reassigned_categories/analysis_outputs/StatisticsTables/statistics.csv",
+              "authors": "SAMPL challenge organisers (Mobley Lab, UC Irvine)",
+              "year": 2019,
+              "locator": "row with the lowest RMSE"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "competition",
+            "listed_value": 0.3844476557348217,
+            "package_note": "Independent implementation of the challenge's RMSE. The candidate is called in a child process (chem_sandbox) that receives only the public inputs; it cannot read the prepared data directory or the repository, start processes or open sockets, and runs on one thread. The best solution published by the organisers was scored with this evaluator and reproduces the published value exactly (validation/human-results/competitions.json). The RMSE values of the submissions in the organisers' statistics table are recomputed from the organisers' collection of submitted predictions and agree to 1e-12 (all 91 for SAMPL6; 16 of 17 for SAMPL7, where one file name differs between the two tables; tests/test_science_competitions.py, when the tables are in the cache). The molecule file and the measurements come from the challenge repository (MIT licence), fetched and pinned by scripts/prepare_competitions.py.",
+            "as_of": "2026-12-12"
+          },
+          "notes": [
+            "The pinned evaluator compares each candidate with this value in the same score (beats_best_known); the improvement tolerance, where one applies, is in the package notes.",
+            "Compare only on this exact instance and evaluator; a record is not a ranking across instances.",
+            "The best result the organisers publish for this exact instance or data set, obtained under the competition's own rules and resources. Where they publish the solution, its replay with this evaluator is stated in the package note; the value is not proven optimal."
+          ]
+        },
+        {
+          "id": "competition-sampl6-logp:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 0.5180765830366296,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:39.193577+00:00",
+          "reported_combined_score": -0.5180765830366296,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/6"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "857420d8b15743a9fc4086ffe5efd484bf0162e536a936849bb6abbf029339a6",
+            "evaluator_sha256": "a081b823732ec333588d7a858a38139f1413463a0ca6c019e06008e691e095b2",
+            "candidate_source": {
+              "path": "suite/competition-sampl6-logp/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl6-logp/initial_program.py",
+              "sha256": "857420d8b15743a9fc4086ffe5efd484bf0162e536a936849bb6abbf029339a6",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/competition-sampl6-logp/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl6-logp/evaluator.py",
+              "sha256": "a081b823732ec333588d7a858a38139f1413463a0ca6c019e06008e691e095b2",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "competition-sampl7-logp",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated_verified",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/competition-sampl7-logp/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl7-logp/problem.json",
+          "sha256": "878a156c8b499106f76f4cbeb989849965608ae8b5031b6b3d29327947fe5053",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/competition-sampl7-logp/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl7-logp/evaluator.py",
+          "sha256": "0a6650c0314ec39ecb3197a3dc24ff498541021f36fdfb621900cd61e053a3fa",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "competition-sampl7-logp:best-known",
+          "label": "Best result in the competition's published standings or solution collection",
+          "kind": "published_reference",
+          "value": 0.4925536426716291,
+          "metric": "score",
+          "metric_label": "The root-mean-square error against the measured log P values, which the candidate never receives",
+          "score_space": "raw_task_metric",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "The record this package states for its exact instance, as read when the package was built; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/competition-sampl7-logp/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl7-logp/problem.json",
+            "sha256": "878a156c8b499106f76f4cbeb989849965608ae8b5031b6b3d29327947fe5053",
+            "locator": "#/parameters/best_known"
+          },
+          "primary_sources": [
+            {
+              "title": "SAMPL7 log P challenge: statistics table of the ranked submissions",
+              "url": "https://github.com/samplchallenges/SAMPL7/blob/56c855eb7b95c1aef968285c4f2e9fdc54352182/physical_property/logP/analysis/analysis_outputs_ranked_submissions/StatisticsTables/statistics.csv",
+              "authors": "SAMPL challenge organisers (Mobley Lab, UC Irvine)",
+              "year": 2021,
+              "locator": "row with the lowest RMSE"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "competition",
+            "listed_value": 0.4925536426716291,
+            "package_note": "Independent implementation of the challenge's RMSE. The candidate is called in a child process (chem_sandbox) that receives only the public inputs; it cannot read the prepared data directory or the repository, start processes or open sockets, and runs on one thread. The best solution published by the organisers was scored with this evaluator and reproduces the published value exactly (validation/human-results/competitions.json). The RMSE values of the submissions in the organisers' statistics table are recomputed from the organisers' collection of submitted predictions and agree to 1e-12 (all 91 for SAMPL6; 16 of 17 for SAMPL7, where one file name differs between the two tables; tests/test_science_competitions.py, when the tables are in the cache). The molecule file and the measurements come from the challenge repository (MIT licence), fetched and pinned by scripts/prepare_competitions.py.",
+            "as_of": "2026-12-12"
+          },
+          "notes": [
+            "The pinned evaluator compares each candidate with this value in the same score (beats_best_known); the improvement tolerance, where one applies, is in the package notes.",
+            "Compare only on this exact instance and evaluator; a record is not a ranking across instances.",
+            "The best result the organisers publish for this exact instance or data set, obtained under the competition's own rules and resources. Where they publish the solution, its replay with this evaluator is stated in the package note; the value is not proven optimal."
+          ]
+        },
+        {
+          "id": "competition-sampl7-logp:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 0.8518192854121114,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:39.329944+00:00",
+          "reported_combined_score": -0.8518192854121114,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/7"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "857420d8b15743a9fc4086ffe5efd484bf0162e536a936849bb6abbf029339a6",
+            "evaluator_sha256": "0a6650c0314ec39ecb3197a3dc24ff498541021f36fdfb621900cd61e053a3fa",
+            "candidate_source": {
+              "path": "suite/competition-sampl7-logp/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl7-logp/initial_program.py",
+              "sha256": "857420d8b15743a9fc4086ffe5efd484bf0162e536a936849bb6abbf029339a6",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/competition-sampl7-logp/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/competition-sampl7-logp/evaluator.py",
+              "sha256": "0a6650c0314ec39ecb3197a3dc24ff498541021f36fdfb621900cd61e053a3fa",
+              "locator": "evaluate / task metric definition"
+            }
+          }
         }
       ]
     },
@@ -96830,6 +97919,346 @@
       ]
     },
     {
+      "task_id": "kaggle-bike-sharing-demand",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/kaggle-bike-sharing-demand/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-bike-sharing-demand/problem.json",
+          "sha256": "cf93f3e4f634e19b7f41310be010e31c3dcb3753726b221fa1f8790823f586fc",
+          "locator": "#/parameters"
+        },
+        "notes": [
+          "The catalog record states a published value that was not obtained under this task's protocol (another split, budget or test set, or a value no publication states); it is a comparison value in the package text, not a reference anchor."
+        ],
+        "evaluator_source": {
+          "path": "suite/kaggle-bike-sharing-demand/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-bike-sharing-demand/evaluator.py",
+          "sha256": "a9bcff821a48d58374a5f0ae806cf9426a8b5e0da13a0ebaf5cd36fab9301b88",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "kaggle-bike-sharing-demand:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 0.4368697603792568,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:43.294516+00:00",
+          "reported_combined_score": -0.4368697603792568,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/8"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "eadeade0fe2ba89a528cd19f6c131d252cab99b78e11b4a743bb045bbc7d1c42",
+            "evaluator_sha256": "a9bcff821a48d58374a5f0ae806cf9426a8b5e0da13a0ebaf5cd36fab9301b88",
+            "candidate_source": {
+              "path": "suite/kaggle-bike-sharing-demand/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-bike-sharing-demand/initial_program.py",
+              "sha256": "eadeade0fe2ba89a528cd19f6c131d252cab99b78e11b4a743bb045bbc7d1c42",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/kaggle-bike-sharing-demand/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-bike-sharing-demand/evaluator.py",
+              "sha256": "a9bcff821a48d58374a5f0ae806cf9426a8b5e0da13a0ebaf5cd36fab9301b88",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "kaggle-champs-scalar-coupling",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/kaggle-champs-scalar-coupling/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-champs-scalar-coupling/problem.json",
+          "sha256": "8fe6ab1d5a9243b9bbd2980c066c2c76e2a6702095f69f19b51028e8950e9eeb",
+          "locator": "#/parameters"
+        },
+        "notes": [
+          "The catalog record states a published value that was not obtained under this task's protocol (another split, budget or test set, or a value no publication states); it is a comparison value in the package text, not a reference anchor."
+        ],
+        "evaluator_source": {
+          "path": "suite/kaggle-champs-scalar-coupling/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-champs-scalar-coupling/evaluator.py",
+          "sha256": "0c54f0ebef7d8b9981219596643cdb9eb48bb278717c770f157049f5beea9603",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "kaggle-champs-scalar-coupling:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 0.7701495860630224,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:45.140460+00:00",
+          "reported_combined_score": -0.7701495860630224,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/9"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "a80c96e2f0f9f5fae88bf8ef81f28a97906822b26b747d469e4b53fd4195b672",
+            "evaluator_sha256": "0c54f0ebef7d8b9981219596643cdb9eb48bb278717c770f157049f5beea9603",
+            "candidate_source": {
+              "path": "suite/kaggle-champs-scalar-coupling/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-champs-scalar-coupling/initial_program.py",
+              "sha256": "a80c96e2f0f9f5fae88bf8ef81f28a97906822b26b747d469e4b53fd4195b672",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/kaggle-champs-scalar-coupling/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-champs-scalar-coupling/evaluator.py",
+              "sha256": "0c54f0ebef7d8b9981219596643cdb9eb48bb278717c770f157049f5beea9603",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "kaggle-forest-cover-type-kernels-only",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "maximize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/kaggle-forest-cover-type-kernels-only/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-forest-cover-type-kernels-only/problem.json",
+          "sha256": "1b18c5321558f167444457d311e3f70fd7efeade8d6c825351fcad7bd98dbad7",
+          "locator": "#/parameters"
+        },
+        "notes": [
+          "The catalog record states a published value that was not obtained under this task's protocol (another split, budget or test set, or a value no publication states); it is a comparison value in the package text, not a reference anchor."
+        ],
+        "evaluator_source": {
+          "path": "suite/kaggle-forest-cover-type-kernels-only/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-forest-cover-type-kernels-only/evaluator.py",
+          "sha256": "e565311a2ce4db2bd43410a1d772f65b31810fbb679736a5b14810e3b88ab238",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "kaggle-forest-cover-type-kernels-only:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 0.7549956528807616,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "maximize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:49.919141+00:00",
+          "reported_combined_score": 0.7549956528807616,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/10"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "99a6775f51b1280e39f72be5d8ef606c523f488a1d9c35e89a087e059950e3a8",
+            "evaluator_sha256": "e565311a2ce4db2bd43410a1d772f65b31810fbb679736a5b14810e3b88ab238",
+            "candidate_source": {
+              "path": "suite/kaggle-forest-cover-type-kernels-only/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-forest-cover-type-kernels-only/initial_program.py",
+              "sha256": "99a6775f51b1280e39f72be5d8ef606c523f488a1d9c35e89a087e059950e3a8",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/kaggle-forest-cover-type-kernels-only/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-forest-cover-type-kernels-only/evaluator.py",
+              "sha256": "e565311a2ce4db2bd43410a1d772f65b31810fbb679736a5b14810e3b88ab238",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "kaggle-lmsys-chatbot-arena",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/kaggle-lmsys-chatbot-arena/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-lmsys-chatbot-arena/problem.json",
+          "sha256": "6188880cf1dae940c97371a2fbfe31f1abb4f30cf2b11872c1f1ef1473f64c27",
+          "locator": "#/parameters"
+        },
+        "notes": [
+          "The catalog record states a published value that was not obtained under this task's protocol (another split, budget or test set, or a value no publication states); it is a comparison value in the package text, not a reference anchor."
+        ],
+        "evaluator_source": {
+          "path": "suite/kaggle-lmsys-chatbot-arena/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-lmsys-chatbot-arena/evaluator.py",
+          "sha256": "e46f9b776b4322bf316f6a9cbf9ce84f4240d7eb59fe645f990cbc7a4ec1085e",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "kaggle-lmsys-chatbot-arena:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 1.0600676345544051,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:52.307053+00:00",
+          "reported_combined_score": -1.0600676345544051,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/11"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "4a541cb90693060a1654b8393d6237f93de23abb45b706ee6818cd98f606806a",
+            "evaluator_sha256": "e46f9b776b4322bf316f6a9cbf9ce84f4240d7eb59fe645f990cbc7a4ec1085e",
+            "candidate_source": {
+              "path": "suite/kaggle-lmsys-chatbot-arena/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-lmsys-chatbot-arena/initial_program.py",
+              "sha256": "4a541cb90693060a1654b8393d6237f93de23abb45b706ee6818cd98f606806a",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/kaggle-lmsys-chatbot-arena/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/kaggle-lmsys-chatbot-arena/evaluator.py",
+              "sha256": "e46f9b776b4322bf316f6a9cbf9ce84f4240d7eb59fe645f990cbc7a4ec1085e",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
       "task_id": "kaggle-santa-2025-christmas-tree-packing",
       "status": "source_reference",
       "metric": "score",
@@ -145625,6 +147054,478 @@
       ]
     },
     {
+      "task_id": "science-chemlit-deoxyfluorination-yield-new-alcohols",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/science-chemlit-deoxyfluorination-yield-new-alcohols/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-deoxyfluorination-yield-new-alcohols/problem.json",
+          "sha256": "7ac1f7b959d35bc7fc85b65648b248b958d6967bc19275215c64d82b605732fd",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/science-chemlit-deoxyfluorination-yield-new-alcohols/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-deoxyfluorination-yield-new-alcohols/evaluator.py",
+          "sha256": "c4bf97a2eedcea20887ee67abdd08a7b257d7eda4ee57b527d28ea51c9885a1d",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "science-chemlit-deoxyfluorination-yield-new-alcohols:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 29.468425085160696,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:37:51.249327+00:00",
+          "reported_combined_score": -29.468425085160696,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/12"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "0321118e9ffd760c1e384a00e710b0cb75c406face97b920a586f4ab7dfe16c8",
+            "evaluator_sha256": "c4bf97a2eedcea20887ee67abdd08a7b257d7eda4ee57b527d28ea51c9885a1d",
+            "candidate_source": {
+              "path": "suite/science-chemlit-deoxyfluorination-yield-new-alcohols/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-deoxyfluorination-yield-new-alcohols/initial_program.py",
+              "sha256": "0321118e9ffd760c1e384a00e710b0cb75c406face97b920a586f4ab7dfe16c8",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/science-chemlit-deoxyfluorination-yield-new-alcohols/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-deoxyfluorination-yield-new-alcohols/evaluator.py",
+              "sha256": "c4bf97a2eedcea20887ee67abdd08a7b257d7eda4ee57b527d28ea51c9885a1d",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "science-chemlit-esol-aqueous-solubility",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/science-chemlit-esol-aqueous-solubility/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-esol-aqueous-solubility/problem.json",
+          "sha256": "9d3608247fcd1fc37fbad0ec050905af0162412f3fbfa916202d1c000ca5c823",
+          "locator": "#/parameters"
+        },
+        "notes": [
+          "The catalog record states a published value that was not obtained under this task's protocol (another split, budget or test set, or a value no publication states); it is a comparison value in the package text, not a reference anchor."
+        ],
+        "evaluator_source": {
+          "path": "suite/science-chemlit-esol-aqueous-solubility/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-esol-aqueous-solubility/evaluator.py",
+          "sha256": "a18877c7effdd6646ce171b7d30200fa2acf25ba468c28d80f6287dc03364fda",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "science-chemlit-esol-aqueous-solubility:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 0.9213585137663233,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:38:21.885106+00:00",
+          "reported_combined_score": -0.9213585137663233,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/13"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+            "evaluator_sha256": "a18877c7effdd6646ce171b7d30200fa2acf25ba468c28d80f6287dc03364fda",
+            "candidate_source": {
+              "path": "suite/science-chemlit-esol-aqueous-solubility/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-esol-aqueous-solubility/initial_program.py",
+              "sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/science-chemlit-esol-aqueous-solubility/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-esol-aqueous-solubility/evaluator.py",
+              "sha256": "a18877c7effdd6646ce171b7d30200fa2acf25ba468c28d80f6287dc03364fda",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "science-chemlit-freesolv-hydration-free-energy",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated_verified",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/science-chemlit-freesolv-hydration-free-energy/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-freesolv-hydration-free-energy/problem.json",
+          "sha256": "763bfc25df033c52d88e38909250ae002297bbde2aa96e7eb3d21a61ae936637",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/science-chemlit-freesolv-hydration-free-energy/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-freesolv-hydration-free-energy/evaluator.py",
+          "sha256": "d7426a70e65a36a31665cba0bb21c66b21cb3413f441f79eda448cd61c4b8575",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "science-chemlit-freesolv-hydration-free-energy:state-of-the-art",
+          "label": "Published value under this task's protocol",
+          "kind": "published_reference",
+          "value": 1.5416,
+          "metric": "score",
+          "metric_label": "Task score as the package contract defines it",
+          "score_space": "raw_task_metric",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "The reviewed reference value of this task's catalog record, with its justification in the record's statement; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/science-chemlit-freesolv-hydration-free-energy/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-freesolv-hydration-free-energy/problem.json",
+            "sha256": "763bfc25df033c52d88e38909250ae002297bbde2aa96e7eb3d21a61ae936637",
+            "locator": "#/state_of_the_art/value"
+          },
+          "primary_sources": [
+            {
+              "title": "Approaches for calculating solvation free energies and enthalpies demonstrated with an update of the FreeSolv database",
+              "url": "https://doi.org/10.1021/acs.jced.7b00104"
+            },
+            {
+              "title": "FreeSolv: a database of experimental and calculated hydration free energies, with input files",
+              "url": "https://doi.org/10.1007/s10822-014-9747-x"
+            },
+            {
+              "title": "MoleculeNet: a benchmark for molecular machine learning",
+              "url": "https://arxiv.org/abs/1703.00564"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "catalog_record",
+            "listed_value": 1.5416,
+            "state_kind": "published_value",
+            "as_of": "2026-12-12",
+            "protocol_identical": true
+          },
+          "notes": [
+            "Published for the same data, split and metric as this task. It is one published result, not a best-known value; later work may report better ones.",
+            "No recorded seed score is better than this value in the task's direction; the registry tests check that.",
+            "Compare only on this exact task and evaluator."
+          ]
+        },
+        {
+          "id": "science-chemlit-freesolv-hydration-free-energy:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 2.1083383411952887,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:38:08.682203+00:00",
+          "reported_combined_score": -2.1083383411952887,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/14"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+            "evaluator_sha256": "d7426a70e65a36a31665cba0bb21c66b21cb3413f441f79eda448cd61c4b8575",
+            "candidate_source": {
+              "path": "suite/science-chemlit-freesolv-hydration-free-energy/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-freesolv-hydration-free-energy/initial_program.py",
+              "sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/science-chemlit-freesolv-hydration-free-energy/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-freesolv-hydration-free-energy/evaluator.py",
+              "sha256": "d7426a70e65a36a31665cba0bb21c66b21cb3413f441f79eda448cd61c4b8575",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "science-chemlit-photoswitch-transition-wavelength",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/science-chemlit-photoswitch-transition-wavelength/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-photoswitch-transition-wavelength/problem.json",
+          "sha256": "97eff05b57543bb93eb1719fb0ef90c69e7f08701b48dcfb298bc6c6731a74d7",
+          "locator": "#/parameters"
+        },
+        "notes": [
+          "The catalog record states a published value that was not obtained under this task's protocol (another split, budget or test set, or a value no publication states); it is a comparison value in the package text, not a reference anchor."
+        ],
+        "evaluator_source": {
+          "path": "suite/science-chemlit-photoswitch-transition-wavelength/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-photoswitch-transition-wavelength/evaluator.py",
+          "sha256": "8ea912e079efd3e06b382048f2b306158f938726c765a71a02597f86a7a8fa26",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "science-chemlit-photoswitch-transition-wavelength:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 15.067090864917397,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:38:05.434140+00:00",
+          "reported_combined_score": -15.067090864917397,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/15"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+            "evaluator_sha256": "8ea912e079efd3e06b382048f2b306158f938726c765a71a02597f86a7a8fa26",
+            "candidate_source": {
+              "path": "suite/science-chemlit-photoswitch-transition-wavelength/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-photoswitch-transition-wavelength/initial_program.py",
+              "sha256": "8a113cd9ad661a513c4b8e8314d2e9bb748419259163508f4e92b8ccc926b457",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/science-chemlit-photoswitch-transition-wavelength/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-photoswitch-transition-wavelength/evaluator.py",
+              "sha256": "8ea912e079efd3e06b382048f2b306158f938726c765a71a02597f86a7a8fa26",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "science-chemlit-reaction-barrier-heights",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/science-chemlit-reaction-barrier-heights/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-reaction-barrier-heights/problem.json",
+          "sha256": "241fd445d2982606d34abc3a48b2223042ac3daed0c866e4544d32ed40c66127",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/science-chemlit-reaction-barrier-heights/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-reaction-barrier-heights/evaluator.py",
+          "sha256": "451e03b3809963ead1436a965bbe596c89ac7bc81ecad18f01bc2e851cee7cb8",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "science-chemlit-reaction-barrier-heights:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 11.658608029875259,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:38:46.259471+00:00",
+          "reported_combined_score": -11.658608029875259,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/16"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "c1707227a008ddef35b2dded75563743297db647925b45c13a04b08c36f537b0",
+            "evaluator_sha256": "451e03b3809963ead1436a965bbe596c89ac7bc81ecad18f01bc2e851cee7cb8",
+            "candidate_source": {
+              "path": "suite/science-chemlit-reaction-barrier-heights/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-reaction-barrier-heights/initial_program.py",
+              "sha256": "c1707227a008ddef35b2dded75563743297db647925b45c13a04b08c36f537b0",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/science-chemlit-reaction-barrier-heights/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-chemlit-reaction-barrier-heights/evaluator.py",
+              "sha256": "451e03b3809963ead1436a965bbe596c89ac7bc81ecad18f01bc2e851cee7cb8",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
       "task_id": "science-chordal-clique-partition-instances",
       "status": "source_reference",
       "metric": "score",
@@ -171205,6 +173106,395 @@
               "path": "suite/science-permutation-monotone-progression-128/evaluator.py",
               "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-permutation-monotone-progression-128/evaluator.py",
               "sha256": "73c40ed7d9848d744e8b5e2013a1046f94ecce7bcc092098d44a594d97b2b602",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "science-physchem-intermetallic-adsorption-energy",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/science-physchem-intermetallic-adsorption-energy/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-intermetallic-adsorption-energy/problem.json",
+          "sha256": "0ede8c9ec217c5f9780675545b30ced795429c27b29946961b6aa3dc3c19b73b",
+          "locator": "#/parameters"
+        },
+        "notes": [
+          "The catalog record states a published value that was not obtained under this task's protocol (another split, budget or test set, or a value no publication states); it is a comparison value in the package text, not a reference anchor."
+        ],
+        "evaluator_source": {
+          "path": "suite/science-physchem-intermetallic-adsorption-energy/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-intermetallic-adsorption-energy/evaluator.py",
+          "sha256": "f43f15c8b2e125638c481c1472ffb44937cb1033f2474d449abaa1c30c0f0796",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "science-physchem-intermetallic-adsorption-energy:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 0.22441296232848645,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:38:12.695593+00:00",
+          "reported_combined_score": -0.22441296232848645,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/17"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "6a0d672b21e61655c289c090783919baced36346eaff69c9489d2f9f1f75dbe5",
+            "evaluator_sha256": "f43f15c8b2e125638c481c1472ffb44937cb1033f2474d449abaa1c30c0f0796",
+            "candidate_source": {
+              "path": "suite/science-physchem-intermetallic-adsorption-energy/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-intermetallic-adsorption-energy/initial_program.py",
+              "sha256": "6a0d672b21e61655c289c090783919baced36346eaff69c9489d2f9f1f75dbe5",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/science-physchem-intermetallic-adsorption-energy/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-intermetallic-adsorption-energy/evaluator.py",
+              "sha256": "f43f15c8b2e125638c481c1472ffb44937cb1033f2474d449abaa1c30c0f0796",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "science-physchem-polymer-glass-transition",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated_verified",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/science-physchem-polymer-glass-transition/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-polymer-glass-transition/problem.json",
+          "sha256": "8aeddf13b10db88c945baf9c8f2076a38a3e58f09817223a19f9789f353265c7",
+          "locator": "#/parameters"
+        },
+        "notes": [],
+        "evaluator_source": {
+          "path": "suite/science-physchem-polymer-glass-transition/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-polymer-glass-transition/evaluator.py",
+          "sha256": "8548a8875c73d870a108db53b5106fe946dd624d6ce63805369c66bc0c27d0a8",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "science-physchem-polymer-glass-transition:state-of-the-art",
+          "label": "Published value under this task's protocol",
+          "kind": "published_reference",
+          "value": 14.26,
+          "metric": "score",
+          "metric_label": "Task score as the package contract defines it",
+          "score_space": "raw_task_metric",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "The reviewed reference value of this task's catalog record, with its justification in the record's statement; not a claim about today's world best.",
+          "comparison": "same_task_protocol_reference",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": null,
+          "source": {
+            "path": "suite/science-physchem-polymer-glass-transition/problem.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-polymer-glass-transition/problem.json",
+            "sha256": "8aeddf13b10db88c945baf9c8f2076a38a3e58f09817223a19f9789f353265c7",
+            "locator": "#/state_of_the_art/value"
+          },
+          "primary_sources": [
+            {
+              "title": "Glass Transition Prediction of Binary Copolymers Across Large Chemical Spaces Using Machine Learning and Physics-Based Modeling",
+              "url": "https://doi.org/10.3390/polym18141727",
+              "locator": "section 3.1; supplementary Table S1 (https://www.mdpi.com/article/10.3390/polym18141727/s1)"
+            },
+            {
+              "title": "Dataset of the same article (Zenodo)",
+              "url": "https://doi.org/10.5281/zenodo.19242815",
+              "locator": "experimental_tg_prediction.csv, columns Actual, Predict, Train_Test_Label"
+            }
+          ],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "record": {
+            "maintained_as": "catalog_record",
+            "listed_value": 14.26,
+            "state_kind": "published_value",
+            "as_of": "2026-12-12",
+            "protocol_identical": true
+          },
+          "notes": [
+            "Published for the same data, split and metric as this task. It is one published result, not a best-known value; later work may report better ones.",
+            "No recorded seed score is better than this value in the task's direction; the registry tests check that.",
+            "Compare only on this exact task and evaluator."
+          ]
+        },
+        {
+          "id": "science-physchem-polymer-glass-transition:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 26.77499758211731,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:38:16.900089+00:00",
+          "reported_combined_score": -26.77499758211731,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/18"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "8b06e5c750a9f1ef43aa0e0b8212e2fa74aab1da671a1402026afca1500d15c0",
+            "evaluator_sha256": "8548a8875c73d870a108db53b5106fe946dd624d6ce63805369c66bc0c27d0a8",
+            "candidate_source": {
+              "path": "suite/science-physchem-polymer-glass-transition/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-polymer-glass-transition/initial_program.py",
+              "sha256": "8b06e5c750a9f1ef43aa0e0b8212e2fa74aab1da671a1402026afca1500d15c0",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/science-physchem-polymer-glass-transition/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-polymer-glass-transition/evaluator.py",
+              "sha256": "8548a8875c73d870a108db53b5106fe946dd624d6ce63805369c66bc0c27d0a8",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "science-physchem-rmd17-force-fields",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/science-physchem-rmd17-force-fields/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-rmd17-force-fields/problem.json",
+          "sha256": "7398d937c0e3bd401dd9ec3231fc6d7e883810844b811318a6a5c69ac0db8a1f",
+          "locator": "#/parameters"
+        },
+        "notes": [
+          "The catalog record states a published value that was not obtained under this task's protocol (another split, budget or test set, or a value no publication states); it is a comparison value in the package text, not a reference anchor."
+        ],
+        "evaluator_source": {
+          "path": "suite/science-physchem-rmd17-force-fields/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-rmd17-force-fields/evaluator.py",
+          "sha256": "f85f5202b5d607fab2b530c221709963abc1d9191da446805f23133c8c34b1ae",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "science-physchem-rmd17-force-fields:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 3.9184549316606088,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:38:19.463530+00:00",
+          "reported_combined_score": -3.9184549316606088,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/19"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "fa03291d8de0bb2283f887d190b6837c61c41e384451c6b024ffa5819bce9534",
+            "evaluator_sha256": "f85f5202b5d607fab2b530c221709963abc1d9191da446805f23133c8c34b1ae",
+            "candidate_source": {
+              "path": "suite/science-physchem-rmd17-force-fields/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-rmd17-force-fields/initial_program.py",
+              "sha256": "fa03291d8de0bb2283f887d190b6837c61c41e384451c6b024ffa5819bce9534",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/science-physchem-rmd17-force-fields/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-rmd17-force-fields/evaluator.py",
+              "sha256": "f85f5202b5d607fab2b530c221709963abc1d9191da446805f23133c8c34b1ae",
+              "locator": "evaluate / task metric definition"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "science-physchem-smrt-retention-time",
+      "status": "source_reference",
+      "metric": "score",
+      "direction": "minimize",
+      "protocol": "recreated",
+      "evaluation": {
+        "case_count": null,
+        "case_count_kind": "not_recorded",
+        "parameters": {},
+        "seed": null,
+        "dataset": null,
+        "source": {
+          "path": "suite/science-physchem-smrt-retention-time/problem.json",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-smrt-retention-time/problem.json",
+          "sha256": "107e709fa73679e01c791a2f302a3f94d633e2b800492f0a08f2bc33754e2d6c",
+          "locator": "#/parameters"
+        },
+        "notes": [
+          "The catalog record states a published value that was not obtained under this task's protocol (another split, budget or test set, or a value no publication states); it is a comparison value in the package text, not a reference anchor."
+        ],
+        "evaluator_source": {
+          "path": "suite/science-physchem-smrt-retention-time/evaluator.py",
+          "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-smrt-retention-time/evaluator.py",
+          "sha256": "5043145f28d6547d3dfd6596b1ca7f63faa96a1f1b77761a2547a844e442b9e3",
+          "locator": "evaluate / task metric definition"
+        }
+      },
+      "anchors": [
+        {
+          "id": "science-physchem-smrt-retention-time:seed",
+          "label": "Recorded seed smoke baseline",
+          "kind": "recorded_seed_baseline",
+          "value": 90.36839435546875,
+          "metric": "score",
+          "metric_label": "Recorded suite evaluator score",
+          "score_space": "reported_score_or_selected_fitness",
+          "direction": "minimize",
+          "status": "source_reference",
+          "scope": "Historical seed-program smoke test in the source repository; not an Arena participant result or a paper benchmark result.",
+          "comparison": "historical_smoke_only",
+          "automatic_comparison": false,
+          "reproduction": "not_recorded",
+          "current_sota": "not_assessed",
+          "validity": true,
+          "recorded_status": "ok",
+          "recorded_at": "2026-12-11T23:38:27.879423+00:00",
+          "reported_combined_score": -90.36839435546875,
+          "source": {
+            "path": "validation/literature-competition-report.json",
+            "url": "https://github.com/Doldrums/arena/blob/main/tasks/validation/literature-competition-report.json",
+            "sha256": "5bf6870b4da0960b4f47ecc71b8f1da9a691c5cab7a2d14fe7bae7b7ed71eea0",
+            "locator": "#/tasks/20"
+          },
+          "primary_sources": [],
+          "evaluation": {
+            "case_count": null,
+            "case_count_kind": "not_recorded"
+          },
+          "notes": [
+            "The expansion report records source execution, not a fixture-only test. Candidate, evaluator and recorded tracked-code hashes match the pinned files.",
+            "Downloaded data hashes and execution outcomes are upstream declarations; this metadata build does not fetch data or rerun candidates.",
+            "The report concerns this local task adaptation, not the source paper's full benchmark or an Arena participant run."
+          ],
+          "execution_identity": {
+            "source_execution": true,
+            "fixture_only": false,
+            "candidate_sha256": "cee62ee7876ff703332dd83aee1a70e320f4d3e8a54898b7703cd276af79def9",
+            "evaluator_sha256": "5043145f28d6547d3dfd6596b1ca7f63faa96a1f1b77761a2547a844e442b9e3",
+            "candidate_source": {
+              "path": "suite/science-physchem-smrt-retention-time/initial_program.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-smrt-retention-time/initial_program.py",
+              "sha256": "cee62ee7876ff703332dd83aee1a70e320f4d3e8a54898b7703cd276af79def9",
+              "locator": "recorded seed candidate"
+            },
+            "evaluator_source": {
+              "path": "suite/science-physchem-smrt-retention-time/evaluator.py",
+              "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physchem-smrt-retention-time/evaluator.py",
+              "sha256": "5043145f28d6547d3dfd6596b1ca7f63faa96a1f1b77761a2547a844e442b9e3",
               "locator": "evaluate / task metric definition"
             }
           }
