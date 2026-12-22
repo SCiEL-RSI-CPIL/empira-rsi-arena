@@ -30,7 +30,7 @@ class OpenProblemSeedTests(unittest.TestCase):
         self.assertEqual(self.report["mode"], "open_problems_validation")
         self.assertEqual(len(self.report["tasks"]), len(self.rows))
         self.assertEqual(set(self.rows), set(self.packages))
-        self.assertEqual(len(self.rows), 1301)
+        self.assertEqual(len(self.rows), 1296)
         counted = Counter(row["status"] for row in self.rows.values())
         for status in ("ok", "seed_invalid", "not_run"):
             self.assertEqual(self.report["summary"][status], counted[status])
@@ -93,7 +93,7 @@ class OpenProblemSeedTests(unittest.TestCase):
 
     def test_miplib_rows_state_the_objective_sense_of_the_pinned_instance(self):
         rows = [row for row in self.rows.values() if row["family"] == "miplib"]
-        self.assertEqual(len(rows), 212)
+        self.assertEqual(len(rows), 207)
         for row in rows:
             facts = row["instance_facts"]
             self.assertIn(facts["objective_sense"], ("minimize", "maximize"))

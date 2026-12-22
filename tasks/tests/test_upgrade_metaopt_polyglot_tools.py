@@ -31,7 +31,7 @@ from autoresearch_suite import polyglot_data, polyglot_image, polyglot_runner, r
 from autoresearch_suite.runtime import CandidateError  # noqa: E402
 from suite_test_support import seed_source  # noqa: E402
 
-LASR, EOB, POLYGLOT = "lasr-big-bench-llm-scaling-law-discovery", "eob-eob-bbob-benchmark-synthesis", "dgm-aider-polyglot"
+LASR, POLYGLOT = "lasr-big-bench-llm-scaling-law-discovery", "dgm-aider-polyglot"
 TELEMETRY, AUTODA, HOVER = "evox-telemetry-repair", "l-autoda-cifar-10-decision-based-adversarial-attack", "mipro-hover"
 SANDBOXED = (LASR, POLYGLOT, TELEMETRY, AUTODA, HOVER)
 ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-"
@@ -104,8 +104,6 @@ class LayoutTests(Case):
             text = (ROOT / "suite" / task / "evaluator.py").read_text()
             self.assertIn("sandboxed.run(program_path, task", text, task)
             self.assertNotIn("runtime.run(", text, task)
-        # The benchmark-synthesis scorer calls the candidate about 10,000 times in its own process, by design.
-        self.assertIn("runtime.run(program_path, task", (ROOT / "suite" / EOB / "evaluator.py").read_text())
 
     def test_prepared_data_and_caches_are_outside_the_library(self):
         for directory, name in ((lasr.data_dir(), "metaopt"), (polyglot_data.data_dir(), "polyglot"), (common.data_dir(), "llm_tools")):

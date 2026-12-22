@@ -361,8 +361,11 @@ def validate(root):
                 problems.append(f"{tid}: upstream requires a pinned git repository/commit or pinned archive_source")
             if not commands and not adapter:
                 problems.append(f"{tid}: upstream entry point not specified")
+    gaps = {paper["id"]: paper.get("coverage_gap") for paper in papers}
     for pid, count in coverage.items():
-        if not count:
+        if gaps.get(pid) is not None and (not text(gaps[pid]) or count):
+            problems.append(f"{pid}: coverage_gap must be a nonempty reason and only on a paper without tasks")
+        if not count and not text(gaps.get(pid)):
             problems.append(f"{pid}: no task or explicit coverage gap")
     catalog_path = root / "catalog" / "tasks.json"
     if catalog_path.exists():

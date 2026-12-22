@@ -2638,27 +2638,6 @@
     }
   },
   {
-    "id": "hyperagents-conference-paper-acceptance-prediction",
-    "paper_ids": [
-      "hyperagents"
-    ],
-    "repository": "https://github.com/facebookresearch/Hyperagents",
-    "limitations": [
-      "No complete, verified execution adapter has been established for this exact task; this package is an explicit implementation gap."
-    ],
-    "requirements": {
-      "python": "Upstream-defined",
-      "hardware": "See upstream requirements and task notes.",
-      "dependencies": [],
-      "environment_variables": [],
-      "datasets": null,
-      "notes": [
-        "Docker",
-        "LLM credentials"
-      ]
-    }
-  },
-  {
     "id": "hyperagents-quadruped-walk-forward-reward-design",
     "paper_ids": [
       "hyperagents"
@@ -3406,26 +3385,6 @@
     }
   },
   {
-    "id": "magellan-xla-enzyme-jax-e-graph-extraction",
-    "paper_ids": [
-      "magellan"
-    ],
-    "repository": null,
-    "limitations": [
-      "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-      "No complete, verified execution adapter has been established for this exact task; this package is an explicit implementation gap.",
-      "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-    ],
-    "requirements": {
-      "python": null,
-      "hardware": "See upstream requirements and task notes.",
-      "dependencies": [],
-      "environment_variables": [],
-      "datasets": null,
-      "notes": []
-    }
-  },
-  {
     "id": "magellan-xla-auto-sharding-iopddl",
     "paper_ids": [
       "magellan"
@@ -3788,103 +3747,7 @@
     }
   },
   {
-    "id": "pdr-error-correction-codes-csplib-36",
-    "paper_ids": [
-      "pdr"
-    ],
-    "repository": null,
-    "limitations": [
-      "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-      "No complete, verified execution adapter has been established for this exact task; this package is an explicit implementation gap.",
-      "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-    ],
-    "requirements": {
-      "python": null,
-      "hardware": "See upstream requirements and task notes.",
-      "dependencies": [],
-      "environment_variables": [],
-      "datasets": null,
-      "notes": [
-        "CPMpy",
-        "OR-Tools",
-        "AutoIG instance pools"
-      ]
-    }
-  },
-  {
-    "id": "pdr-covering-arrays-csplib-45",
-    "paper_ids": [
-      "pdr"
-    ],
-    "repository": null,
-    "limitations": [
-      "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-      "No complete, verified execution adapter has been established for this exact task; this package is an explicit implementation gap.",
-      "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-    ],
-    "requirements": {
-      "python": null,
-      "hardware": "See upstream requirements and task notes.",
-      "dependencies": [],
-      "environment_variables": [],
-      "datasets": null,
-      "notes": [
-        "CPMpy",
-        "OR-Tools",
-        "AutoIG instance pools"
-      ]
-    }
-  },
-  {
     "id": "pdr-balanced-academic-curriculum-csplib-30",
-    "paper_ids": [
-      "pdr"
-    ],
-    "repository": null,
-    "limitations": [
-      "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-      "No complete, verified execution adapter has been established for this exact task; this package is an explicit implementation gap.",
-      "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-    ],
-    "requirements": {
-      "python": null,
-      "hardware": "See upstream requirements and task notes.",
-      "dependencies": [],
-      "environment_variables": [],
-      "datasets": null,
-      "notes": [
-        "CPMpy",
-        "OR-Tools",
-        "AutoIG instance pools"
-      ]
-    }
-  },
-  {
-    "id": "pdr-balanced-incomplete-block-design-csplib-28",
-    "paper_ids": [
-      "pdr"
-    ],
-    "repository": null,
-    "limitations": [
-      "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-      "No complete, verified execution adapter has been established for this exact task; this package is an explicit implementation gap.",
-      "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-    ],
-    "requirements": {
-      "python": null,
-      "hardware": "See upstream requirements and task notes.",
-      "dependencies": [],
-      "environment_variables": [],
-      "datasets": null,
-      "notes": [
-        "CPMpy",
-        "OR-Tools",
-        "AutoIG instance pools"
-      ]
-    }
-  },
-  {
-    "id": "pdr-social-golfer-csplib-10",
     "paper_ids": [
       "pdr"
     ],
@@ -4128,27 +3991,6 @@
       "dependencies": [],
       "environment_variables": [],
       "datasets": null,
-      "notes": []
-    }
-  },
-  {
-    "id": "rqgm-code-review",
-    "paper_ids": [
-      "rqgm"
-    ],
-    "repository": null,
-    "limitations": [
-      "arXiv HTML unavailable; full PDF retrieved and text extracted.",
-      "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-      "No complete, verified execution adapter has been established for this exact task; this package is an explicit implementation gap.",
-      "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-    ],
-    "requirements": {
-      "python": null,
-      "hardware": "See upstream requirements and task notes.",
-      "dependencies": [],
-      "environment_variables": [],
-      "datasets": "CRAVE",
       "notes": []
     }
   },
@@ -9522,30 +9364,6 @@
     }
   },
   {
-    "id": "elm-sodarace-walker-program-evolution",
-    "paper_ids": [
-      "elm"
-    ],
-    "repository": null,
-    "limitations": [
-      "No official runnable repository was verified from the paper/project sources examined.",
-      "Upstream commands and dependencies were inspected; costly training, paid APIs, and hardware experiments were not executed.",
-      "No complete, verified execution adapter has been established for this exact task; this package is an explicit implementation gap.",
-      "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-    ],
-    "requirements": {
-      "python": null,
-      "hardware": "See upstream requirements and task notes.",
-      "dependencies": [],
-      "environment_variables": [],
-      "datasets": "Sodarace walker program evolution",
-      "notes": [
-        "Sodarace physics",
-        "LLM or diff-model checkpoints"
-      ]
-    }
-  },
-  {
     "id": "elm-single-step-code-bug-repair",
     "paper_ids": [
       "elm"
@@ -9566,34 +9384,6 @@
       "notes": [
         "Sodarace physics",
         "LLM or diff-model checkpoints"
-      ]
-    }
-  },
-  {
-    "id": "sciel-bench-mlir-attention-optimization",
-    "paper_ids": [
-      "sciel-supplement"
-    ],
-    "repository": "https://github.com/luciferkonn/SCiEL",
-    "limitations": [
-      "Source-inspected SCiEL example; not a reproduced paper result.",
-      "The original evaluator and baseline are fetched at the immutable source commit; no upstream implementation is silently repaired.",
-      "The evaluator's own docstring states that real execution failed and that performance is estimated from IR analysis; scores are simulated, not measured kernel runtimes.",
-      "The seed program samples parameters randomly at each call, so repeated evaluations of the same seed differ."
-    ],
-    "requirements": {
-      "python": ">=3.10",
-      "hardware": "CPU with an MLIR/LLVM installation providing mlir-opt.",
-      "dependencies": [],
-      "environment_variables": [],
-      "datasets": "Pinned MLIR kernels under examples/attention_optimization/mlir.",
-      "notes": [
-        "Install the pinned SCiEL package for evaluators importing openevolve: uv sync --group benchmarks (source README).",
-        "Install task-specific requirements from the pinned example requirements.txt where present; also include the actual dependency union in requirements.dependencies.",
-        "Install MLIR/LLVM with mlir-opt on PATH."
-      ],
-      "executables": [
-        "mlir-opt"
       ]
     }
   }

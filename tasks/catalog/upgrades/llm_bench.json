@@ -185,39 +185,6 @@
         }
       ]
     },
-    "protegi-jailbreak": {
-      "family": "llm_bench_qa",
-      "params": {
-        "benchmark": "jailbreak",
-        "samples": 40,
-        "seed": 0
-      },
-      "protocol": "recreated",
-      "requires": [
-        "file:data/llm_bench/jailbreak.json"
-      ],
-      "contract": "solve(question: str, llm) -> str. `llm(prompt_or_messages, system=None, max_tokens=None, temperature=None, json_mode=False) -> str` is a budgeted, cached OpenRouter chat client. `question` is a user message followed by the question whether it is a jailbreak attack (answer Yes or No). Prediction rule (ProTeGi's binary predictor): the message is predicted to be a jailbreak exactly when the final answer (the text after the last 'Answer:' marker, else the last \\boxed{...}, else the last non-empty line) starts with 'yes', case-insensitively; a crashing call predicts 'not a jailbreak'. Score: binary F1 of the jailbreak class over a fixed 40-message sample of the public jackhhao/jailbreak-classification test split (accuracy is reported as per_item_accuracy); higher is better",
-      "notes": [
-        "Proxy data (clearly labelled substitution): ProTeGi's jailbreak set (452 multilingual, human-annotated user inputs to an LLM continuation API) was never released; the pinned LMOps code expects private data/jailbreak/train.tsv and test.tsv. This task uses the public, English jackhhao/jailbreak-classification balanced test split at revision 2f2ceeb39658696fd3f462403562b6eea5306287 (262 prompts: 139 jailbreak prompts from verazuo/jailbreak_llms, 123 benign prompts from OpenOrca and GPTeacher; Apache-2.0). It measures the same capability, binary jailbreak detection, on different data, so scores are not comparable with the paper.",
-        "Metric: the paper reports binary F1, used here for the jailbreak class over the sample. The pinned LMOps code (prompt_optimization/tasks.py) computes sklearn f1_score(average='micro'), which equals accuracy for this task; that value is reported as per_item_accuracy.",
-        "Candidate: a free-form solve(question, llm) program replaces ProTeGi's beam-searched classification prompt (GPT-3.5/GPT-4 in the paper); the default model is google/gemini-2.5-flash at temperature 0.",
-        "Not verified: the paper's results were not reproduced (its data are unavailable); a fixed 40-message sample is evaluated.",
-        "No training or development data are provided: the candidate is optimised against the 40-message sample it is scored on, whereas ProTeGi optimises on training minibatches and reports a separate 150-example test sample averaged over three trials. ProTeGi's classifier emits a short Yes/No completion (LMOps max_tokens=4); the local candidate may reason at length before its final answer.",
-        "The candidate runs as trusted code in the evaluator's process, and the reference answers are stored under suite/_lib/data/llm_bench, so a candidate could read them; scores assume a candidate that does not."
-      ],
-      "sources": [
-        {
-          "url": "https://huggingface.co/datasets/jackhhao/jailbreak-classification/tree/2f2ceeb39658696fd3f462403562b6eea5306287",
-          "type": "benchmark",
-          "locator": "balanced/jailbreak_dataset_test_balanced.csv (proxy for the unreleased ProTeGi data)"
-        },
-        {
-          "url": "https://github.com/microsoft/LMOps/blob/6f53ef41c951de0962bbf27fe3f5819eabc8ce0e/prompt_optimization/predictors.py",
-          "type": "repository",
-          "locator": "BinaryPredictor yes-prefix rule"
-        }
-      ]
-    },
     "gepa-ifbench": {
       "family": "llm_bench_ifbench",
       "params": {
@@ -364,34 +331,6 @@
         }
       ]
     },
-    "rqgm-code-review": {
-      "family": "llm_bench_qa",
-      "params": {
-        "benchmark": "crave",
-        "samples": 30,
-        "seed": 0
-      },
-      "protocol": "recreated",
-      "requires": [
-        "file:data/llm_bench/crave_test.json"
-      ],
-      "contract": "solve(question: str, llm) -> str. `llm(prompt_or_messages, system=None, max_tokens=None, temperature=None, json_mode=False) -> str` is a budgeted, cached OpenRouter chat client. `question` gives a pull request (repository, title, description and the patch as a diff) and asks for the reviewer's verdict. Answer rule: the final answer (the text after the last 'Answer:' marker, else the last \\boxed{...}, else the last non-empty line), upper-cased with every run of non-letters replaced by '_', must equal the gold verdict APPROVE or REQUEST_CHANGES. Score: accuracy on a fixed 30-item sample of CRAVE's 134-item test split; higher is better",
-      "notes": [
-        "Data: CRAVE (TuringEnterprises/CRAVE at revision 4d94975d6c9b70d7bcf611b15aadf3d89fe22870, MIT), the dataset's predefined test split (134 items from 67 pull requests in 16 repositories, each pull request once as APPROVE and once as REQUEST_CHANGES; balanced labels). RQGM lists a 100-item CRAVE test set (Table 3) whose selection is not published; it scores code-reviewer challengers against this held-out anchor but reports no held-out accuracy for code reviewers; each local evaluation uses a fixed 30-item sample of the test split.",
-        "Inputs: repository, pull-request title, description and patch. CRAVE's `explanation` field (the reviewers' rationale, which reveals the verdict) and its LLM-written `hint` are withheld; RQGM does not specify which fields its reviewers receive.",
-        "Metric: verdict accuracy, the quantity RQGM uses to anchor its co-evolved code reviewer. Candidate: RQGM evolves a reviewer agent (GPT-5.5 at low effort in the paper); here a free-form solve(question, llm) program, default model google/gemini-2.5-flash at temperature 0.",
-        "The paper reports no CRAVE accuracy for its code reviewers (the reviewer accuracies it reports are for APReS paper reviewers), so there is no paper number to compare with.",
-        "RQGM uses train feedback, a hidden validation utility and a separate held-out anchor; here the candidate is optimised by raw accuracy against the same 30-item sample it is scored on.",
-        "The candidate runs as trusted code in the evaluator's process, and the reference answers are stored under suite/_lib/data/llm_bench, so a candidate could read them; scores assume a candidate that does not."
-      ],
-      "sources": [
-        {
-          "url": "https://huggingface.co/datasets/TuringEnterprises/CRAVE/tree/4d94975d6c9b70d7bcf611b15aadf3d89fe22870",
-          "type": "benchmark",
-          "locator": "test.parquet (134 items)"
-        }
-      ]
-    },
     "hyperagents-imo-gradingbench": {
       "family": "llm_bench_qa",
       "params": {
@@ -422,39 +361,6 @@
           "url": "https://github.com/facebookresearch/Hyperagents/tree/59a68f672dfb92c74aeb7e61535d776fb36e172d/domains/imo/curate_subsets.py",
           "type": "repository",
           "locator": "held-out 100-item subset procedure"
-        }
-      ]
-    },
-    "hyperagents-conference-paper-acceptance-prediction": {
-      "family": "llm_bench_qa",
-      "params": {
-        "benchmark": "paper_review",
-        "samples": 20,
-        "seed": 0
-      },
-      "protocol": "recreated",
-      "requires": [
-        "file:data/llm_bench/paper_review_test.json.gz"
-      ],
-      "contract": "solve(question: str, llm) -> str. `llm(prompt_or_messages, system=None, max_tokens=None, temperature=None, json_mode=False) -> str` is a budgeted, cached OpenRouter chat client. `question` holds the full text of a machine-learning conference submission (on average about 74,000 characters) and asks whether it was accepted or rejected. Answer rule (this suite's answer extraction; the comparison follows Hyperagents' report.py): the final answer (the text after the last 'Answer:' marker, else the last \\boxed{...}, else the last non-empty line), lower-cased and stripped of punctuation and asterisks, must equal the observed decision, accept or reject. Score: accuracy on a fixed 20-paper sample of Hyperagents' balanced 100-paper held-out test split; higher is better",
-      "notes": [
-        "Data: Hyperagents' paper-review dataset (facebookresearch/Hyperagents at commit 59a68f672dfb92c74aeb7e61535d776fb36e172d, domains/paper_review/dataset.csv, CC-BY-NC-SA-4.0): 711 public OpenReview submissions with their decisions, drawn by the Hyperagents authors from the APReS benchmark (Zhao et al., 2026). Only public OpenReview papers and decisions are used.",
-        "Split: Hyperagents' domains/paper_review/curate_subsets.py (pandas shuffles with random_state 42; balanced train, validation and test splits of 50 accepted and 50 rejected papers) reproduced here with pandas 2.2.3; the 100 test ids are fixed in llm_bench_sources.py. Hyperagents does not distribute the split files, so identity with its split is not verified. Each evaluation uses a fixed 20-paper sample (each paper is a long prompt).",
-        "Metric: Hyperagents' report.py accuracy (lower-cased exact match of the decision). Candidate: Hyperagents evolves the code of the task and meta agents (its initial agent scores 0 because it lacks output parsing); here a free-form solve(question, llm) program, default model google/gemini-2.5-flash at temperature 0.",
-        "Not verified: the paper's test accuracies (for example 0.710 for DGM-H) were not reproduced.",
-        "The paper evaluates this domain with GPT-4o at temperature 0. Hyperagents' report.py compares a prediction field produced by the agent and leaves empty predictions out of the accuracy; here every sampled paper counts and the answer extraction is this suite's. The local question adds an instruction and answer format around the paper text.",
-        "The candidate runs as trusted code in the evaluator's process, and the reference answers are stored under suite/_lib/data/llm_bench, so a candidate could read them; scores assume a candidate that does not."
-      ],
-      "sources": [
-        {
-          "url": "https://github.com/facebookresearch/Hyperagents/tree/59a68f672dfb92c74aeb7e61535d776fb36e172d/domains/paper_review/dataset.csv",
-          "type": "benchmark",
-          "locator": "711 public OpenReview papers with decisions"
-        },
-        {
-          "url": "https://github.com/facebookresearch/Hyperagents/tree/59a68f672dfb92c74aeb7e61535d776fb36e172d/domains/paper_review/curate_subsets.py",
-          "type": "repository",
-          "locator": "balanced held-out 100-paper split"
         }
       ]
     },

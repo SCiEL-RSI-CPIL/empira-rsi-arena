@@ -33,9 +33,8 @@ from autoresearch_suite import sim_control_pusht as pusht  # noqa: E402
 from autoresearch_suite.runtime import CandidateError  # noqa: E402
 
 TASKS = ("limen-easy-pickup", "limen-medium-place-near", "limen-hard-rule-chain",
-         "the-station-zapbench-neural-activity-prediction", "elm-sodarace-walker-program-evolution",
-         "enpire-gym-pusht-simulation", "eureka-ballbalance")
-SODARACE, PUSHT = TASKS[4], TASKS[5]
+         "the-station-zapbench-neural-activity-prediction", "enpire-gym-pusht-simulation")
+PUSHT = TASKS[4]
 HAVE_LIMEN = all(importlib.util.find_spec(n) for n in ("jax", "flax", "distrax", "xminigrid")) and \
     (limen.limen_dir() / "limen" / "evaluator.py").is_file()
 HAVE_TEST_SPLIT = bool(importlib.util.find_spec("jax")) and all((zd.zap_dir() / name).is_file() for name in zd.FILES["test"])
@@ -133,20 +132,10 @@ class WrapperTests(unittest.TestCase):
     def test_the_probe_would_run_if_the_candidate_were_imported(self):
         marker = Path(tempfile.mkdtemp()) / "marker"
         self.addCleanup(lambda: (runtime.__dict__.pop("TAMPERED", None), policy.__dict__.pop("score", None)))
-        candidate = write(seed_source(SODARACE) + PROBE.format(marker=str(marker), module="jax_station_policy"))
+        candidate = write(seed_source(PUSHT) + PROBE.format(marker=str(marker), module="jax_station_policy"))
         with self.assertRaisesRegex(RuntimeError, "the probe ran"):
             runtime.load_program(candidate)
         self.assertTrue(marker.exists() and getattr(runtime, "TAMPERED", False))
-
-    @needs("Box2D")
-    def test_a_candidate_that_tampers_at_import_gains_nothing(self):
-        tamper = ("try:\n    from autoresearch_suite import sim_control_sodarace\n"
-                  "    sim_control_sodarace.score_walker = lambda walker, P: (1e9, {})\nexcept Exception:\n    pass\n")
-        evaluate = wrapper(self, SODARACE).evaluate
-        honest, hostile = evaluate(str(write(seed_source(SODARACE)))), evaluate(str(write(tamper + seed_source(SODARACE))))
-        self.assertEqual((honest["valid"], hostile["valid"]), (True, True))
-        self.assertEqual(hostile["score"], honest["score"])
-        self.assertLess(hostile["score"], 1.0)
 
 
 def re_module(text):
@@ -360,26 +349,6 @@ class OutputTypeTests(unittest.TestCase):
 
 
 class ScoringArithmeticTests(unittest.TestCase):
-    @needs("Box2D")
-    def test_sodarace_score_is_the_displacement_of_the_centre_of_mass(self):
-        from Box2D import Box2D as b2
-        from autoresearch_suite import sim_control_sodarace as S
-        from autoresearch_suite import sim_control_sodarace_sim as sim
-        walker = S.build_walker(seed_source(SODARACE))
-        value, details = S.score_walker(walker, {})
-        simulator = sim.SodaraceSimulator(S.validate(walker))
-
-        def centre():
-            nodes = [body for body in simulator.world.world.bodies if body.type == b2.b2_dynamicBody]
-            return sum(body.mass * body.position[0] for body in nodes) / sum(body.mass for body in nodes)
-
-        start = centre()
-        steps = sum(simulator.world.update_world(350) for _ in range(80))
-        self.assertEqual((steps, details["physics_steps"]), (1680, 1680))  # 80 updates of 21 steps of 1/60 s = 28 s
-        self.assertAlmostEqual(value, abs(centre() - start), places=9)
-        self.assertAlmostEqual(details["signed_displacement"], centre() - start, places=5)
-        self.assertEqual(S.score_walker(walker, {})[0], value)
-
     @unittest.skipUnless(HAVE_PUSHT, "Push-T runtime missing (python3 scripts/prepare_sim_control.py --setup-environment)")
     def test_pusht_success_is_coverage_above_95_percent(self):
         value, details = pusht.score(sandboxed.source_program(ROOT / "suite" / PUSHT / "initial_program.py"), {"episodes": 5, "first_seed": 0})
