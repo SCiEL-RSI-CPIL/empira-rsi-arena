@@ -20,7 +20,7 @@ from arnew import miplib  # noqa: E402
 runtime = common.runtime
 DIRECTION = "minimize"
 TIMEOUT = 900
-P = {'instance': 'nucorsav', 'best_known': None}
+P = {'instance': 'nucorsav', 'best_known': 73.74164226007824}
 
 
 def task(module):

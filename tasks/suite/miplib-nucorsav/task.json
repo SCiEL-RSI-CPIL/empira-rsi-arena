@@ -51,7 +51,7 @@
     "science_family": "miplib",
     "parameters": {
       "instance": "nucorsav",
-      "best_known": null
+      "best_known": 73.74164226007824
     },
     "interface": "solve(model) -> numpy array of num_cols values, one per column. model has name, mps_path (the uncompressed MPS file), num_cols, num_rows, A (scipy CSR matrix of the rows), col_cost, col_lower, col_upper, row_lower, row_upper, integrality (bool array), offset, maximise and indicators (a list of (row, column, value): such a row has to hold only when that column equals the value; empty for most instances). Score: col_cost @ x + offset in minimisation form (negated when maximise is true), minimized; an infeasible vector is invalid.",
     "label_spec": {
@@ -60,7 +60,7 @@
       "domain": "combinatorial_optimisation",
       "data": "public_benchmark",
       "verification": "exact",
-      "reference": "none",
+      "reference": "published_value",
       "area": "optimization",
       "areas": [
         "optimization"
@@ -105,19 +105,23 @@
     "evidence": "tests/test_audit_open_problems.py",
     "tests": "tests/test_audit_open_problems.py",
     "upstream_reproduction": false,
-    "record_level": "no_record_claimed",
+    "record_level": "record_reproduced",
     "unsure": false,
     "record_validation": {
-      "record": null,
+      "record": 73.74164226007824,
       "checks": [
-        "listed objective on the open-instances page: 'NA' (no feasible solution known)"
+        "published solution evaluated by our verifier = 73.74164226007824 (feasible under the task's 1e-6 check)",
+        "solution file header =obj= 73.741642260078234; instance page lists 73.74164226007822*",
+        "the instance page's 'Exact' column shows 73.61314 for the same solution; the task's verifier computes col_cost @ x + offset and gets the header value",
+        "the 2026-11-02 snapshot of the instance page said 'No solution available'; the solution appeared on the page later"
       ],
       "sources": [
-        "sources/miplib_tag_open.html",
-        "sources/miplib_details/nucorsav.html"
+        "https://miplib.zib.de/instance_details_nucorsav.html (fetched 2026-12-09, sha256 6dd7cf656a8216732a9b20a067be3a322d95f8ee781ce47d6c38f4b61726f3a7)",
+        "https://miplib.zib.de/downloads/solutions/nucorsav/1/nucorsav.sol.gz (fetched 2026-12-10, sha256 3e7c54457e7e8c8fd4c487d90a75a1cb8ef97881719484bdfa0dbdf862cfe8be)",
+        "data/miplib/nucorsav.mps.gz"
       ],
       "notes": [],
-      "validated": "2026-11-11"
+      "validated": "2026-12-10"
     }
   },
   "labels": {
@@ -127,7 +131,7 @@
     "domain": "combinatorial_optimisation",
     "data": "public_benchmark",
     "verification": "exact",
-    "reference": "none",
+    "reference": "published_value",
     "resources": [
       "cpu"
     ],

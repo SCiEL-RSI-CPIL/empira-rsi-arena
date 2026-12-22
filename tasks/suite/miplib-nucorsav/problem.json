@@ -8,7 +8,7 @@
   "contract": "solve(model) -> numpy array of num_cols values, one per column. model has name, mps_path (the uncompressed MPS file), num_cols, num_rows, A (scipy CSR matrix of the rows), col_cost, col_lower, col_upper, row_lower, row_upper, integrality (bool array), offset, maximise and indicators (a list of (row, column, value): such a row has to hold only when that column equals the value; empty for most instances). Score: col_cost @ x + offset in minimisation form (negated when maximise is true), minimized; an infeasible vector is invalid.",
   "parameters": {
     "instance": "nucorsav",
-    "best_known": null
+    "best_known": 73.74164226007824
   },
   "requires": [
     "py:numpy",
@@ -18,7 +18,7 @@
   ],
   "timeout": 900,
   "notes": [
-    "No feasible solution known (page lists NA).",
+    "Best known solution 73.74164226007824 (not proven optimal; submitted to MIPLIB by Vitor Sessak, dated 2026-09-29, listed after the 2026-11-02 pin; replayed by this task's verifier on 2026-12-10).",
     "https://miplib.zib.de/WebData/instances/nucorsav.mps.gz (size varies; some files are large)",
     "Scheduling on a continuous steel caster, submitted by Alexandra M. Newman.",
     "The objective listed on the open-instances page may have been improved since 2026-11-11 (the list did not change between 2026-11-02 and 2026-11-11).",
@@ -32,7 +32,7 @@
     "domain": "combinatorial_optimisation",
     "data": "public_benchmark",
     "verification": "exact",
-    "reference": "none",
+    "reference": "published_value",
     "resources": [
       "cpu"
     ],
@@ -70,7 +70,7 @@
     "The objective listed on the open-instances page may have been improved since 2026-11-11 (the list did not change between 2026-11-02 and 2026-11-11).",
     "Candidates may call HiGHS through highspy; a stronger solver is a method, not a discovery by the workflow.",
     "The starting program finds no feasible solution of this instance (HiGHS with a 30 s limit, run of 2026-11-11), so a search starts from an invalid candidate.",
-    "The task states no record. See VALIDITY.md."
+    "The record was reproduced by this task's verifier from a published solution (or an optimiser run). See VALIDITY.md."
   ],
   "evaluator": "evaluator.py",
   "initial_program": "initial_program.py",
