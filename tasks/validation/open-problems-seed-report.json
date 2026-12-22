@@ -15,7 +15,7 @@
   "summary": {
     "ok": 1060,
     "seed_invalid": 0,
-    "not_run": 241,
+    "not_run": 236,
     "identical_to_recorded": 876,
     "equal_to_1e-9": 95,
     "differs_from_recorded": 89,
@@ -24158,25 +24158,6 @@
       }
     },
     {
-      "id": "miplib-datt256",
-      "protocol": "recreated",
-      "family": "miplib",
-      "instance_facts": {
-        "determined_by": "OBJSENSE section in the header of the pinned MPS file (minimise when absent)",
-        "instance_file": "datt256.mps.gz",
-        "instance_sha256": "f2bdb0696291dee491979ae76a98862a1a5c17b305ed9e857485931809571aa1",
-        "objective_sense": "minimize"
-      },
-      "status": "not_run",
-      "score": null,
-      "valid": null,
-      "reason": "not run yet: the instance is read from prepared data and its seed needs more than the 100-second process limit of the machine used, or its data was not staged; queued for a compute job",
-      "recorded_in_source": {
-        "score": null,
-        "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
-      }
-    },
-    {
       "id": "miplib-dc1l",
       "protocol": "recreated_verified",
       "family": "miplib",
@@ -24458,25 +24439,6 @@
       "reason": "not run yet: the instance is read from prepared data and its seed needs more than the 100-second process limit of the machine used, or its data was not staged; queued for a compute job",
       "recorded_in_source": {
         "score": 698361.4380000001,
-        "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
-      }
-    },
-    {
-      "id": "miplib-fhnw-binpack4-58",
-      "protocol": "recreated",
-      "family": "miplib",
-      "instance_facts": {
-        "determined_by": "OBJSENSE section in the header of the pinned MPS file (minimise when absent)",
-        "instance_file": "fhnw-binpack4-58.mps.gz",
-        "instance_sha256": "8a6f2581d61e56c38ddaa2fe625e2df1a67871e6d39dc661a148d07994bbeae3",
-        "objective_sense": "minimize"
-      },
-      "status": "not_run",
-      "score": null,
-      "valid": null,
-      "reason": "not run yet: the instance is read from prepared data and its seed needs more than the 100-second process limit of the machine used, or its data was not staged; queued for a compute job",
-      "recorded_in_source": {
-        "score": null,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       }
     },
@@ -25602,25 +25564,6 @@
       }
     },
     {
-      "id": "miplib-neos-3355323-arnon",
-      "protocol": "recreated",
-      "family": "miplib",
-      "instance_facts": {
-        "determined_by": "OBJSENSE section in the header of the pinned MPS file (minimise when absent)",
-        "instance_file": "neos-3355323-arnon.mps.gz",
-        "instance_sha256": "79c32f6dfc7a1784ece68d4024eae739784b9c69adfc94ef7222a35cdacda5d7",
-        "objective_sense": "minimize"
-      },
-      "status": "not_run",
-      "score": null,
-      "valid": null,
-      "reason": "not run yet: the instance is read from prepared data and its seed needs more than the 100-second process limit of the machine used, or its data was not staged; queued for a compute job",
-      "recorded_in_source": {
-        "score": null,
-        "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
-      }
-    },
-    {
       "id": "miplib-neos-3594536-henty",
       "protocol": "recreated_verified",
       "family": "miplib",
@@ -25636,25 +25579,6 @@
       "reason": "not run yet: the instance is read from prepared data and its seed needs more than the 100-second process limit of the machine used, or its data was not staged; queued for a compute job",
       "recorded_in_source": {
         "score": 411144.0,
-        "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
-      }
-    },
-    {
-      "id": "miplib-neos-3603137-hoteo",
-      "protocol": "recreated",
-      "family": "miplib",
-      "instance_facts": {
-        "determined_by": "OBJSENSE section in the header of the pinned MPS file (minimise when absent)",
-        "instance_file": "neos-3603137-hoteo.mps.gz",
-        "instance_sha256": "6d60ec875102722f4b2474a295fd5a23493ace4647b50ad12ed8ed13074d5d49",
-        "objective_sense": "minimize"
-      },
-      "status": "not_run",
-      "score": null,
-      "valid": null,
-      "reason": "not run yet: the instance is read from prepared data and its seed needs more than the 100-second process limit of the machine used, or its data was not staged; queued for a compute job",
-      "recorded_in_source": {
-        "score": null,
         "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
       }
     },
@@ -27471,25 +27395,6 @@
         "determined_by": "OBJSENSE section in the header of the pinned MPS file (minimise when absent)",
         "instance_file": "supportcase23.mps.gz",
         "instance_sha256": "1c6dfe37451b0d6172833703099c50d772573c48753a146292c420b8ec4ec922",
-        "objective_sense": "minimize"
-      },
-      "status": "not_run",
-      "score": null,
-      "valid": null,
-      "reason": "not run yet: the instance is read from prepared data and its seed needs more than the 100-second process limit of the machine used, or its data was not staged; queued for a compute job",
-      "recorded_in_source": {
-        "score": null,
-        "receipt": "new-open-problems/scripts/seed_results_*.json of the source repository"
-      }
-    },
-    {
-      "id": "miplib-supportcase30",
-      "protocol": "recreated",
-      "family": "miplib",
-      "instance_facts": {
-        "determined_by": "OBJSENSE section in the header of the pinned MPS file (minimise when absent)",
-        "instance_file": "supportcase30.mps.gz",
-        "instance_sha256": "a1f7a043032f386646820ef81680d69fe12407c8cf1fac856e217dc0f2a50e63",
         "objective_sense": "minimize"
       },
       "status": "not_run",

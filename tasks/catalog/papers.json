@@ -142,7 +142,8 @@
     ],
     "limitations": [],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its Terminal-Bench 2 task was withdrawn: the task containers need live network access by design (network_required)."
   },
   {
     "id": "avo",
@@ -392,7 +393,8 @@
       "No official implementation repository link identified in the inspected source. Paper specification is recorded; runnable reproduction is not verified."
     ],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its trading task was withdrawn: the NUMIN market data service is out of service (unreleased_data_or_code)."
   },
   {
     "id": "autorise",
@@ -426,7 +428,8 @@
       "Linked TeleAI-Safety repository is a benchmark repository; do not claim it contains the AutoRISE framework."
     ],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its two tasks were withdrawn: the benchmark prompts and code are unreleased (unreleased_data_or_code)."
   },
   {
     "id": "base",
@@ -1038,7 +1041,8 @@
       "No official implementation repository link identified in the inspected source. Paper specification is recorded; runnable reproduction is not verified."
     ],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its eight tasks were withdrawn: the code and performance tests are internal to Salesforce (proprietary_or_internal)."
   },
   {
     "id": "constitutional-evolution",
@@ -1058,7 +1062,8 @@
       "No official implementation repository link identified in the inspected source. Paper specification is recorded; runnable reproduction is not verified."
     ],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its task was withdrawn: the multi-agent society environment and its score are not released (unreleased_data_or_code)."
   },
   {
     "id": "dga2d",
@@ -1301,10 +1306,9 @@
       "Paper-provided anonymous code URL https://anonymous.4open.science/r/EoB could not be read: web tool inaccessible; direct HTTPS connection reset. No downloadable artifact verified.",
       "Official EoB release pinned; the search needs a DeepSeek-compatible API key in config.py and PyTorch; the LSI/ADC scoring of evolved functions runs inside the search loop."
     ],
-    "task_ids": [
-      "eob-eob-bbob-benchmark-synthesis"
-    ],
-    "source_artifacts": []
+    "task_ids": [],
+    "source_artifacts": [],
+    "coverage_gap": "Its three tasks were withdrawn: two depend on unlicensed data (licence_or_access) and the source reports no value in the remaining task's metric (no_reference)."
   },
   {
     "id": "eurekagent",
@@ -1439,7 +1443,8 @@
     ],
     "limitations": [],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its three tasks were withdrawn: two need live browsing (network_required) and one uses a gated dataset (licence_or_access)."
   },
   {
     "id": "evox",
@@ -1546,7 +1551,6 @@
       "evox-ahc024-map-compression",
       "evox-ahc025-weight-balancing",
       "evox-ahc026-box-stacking",
-      "evox-ahc027-cleaning-route",
       "evox-ahc039-fishing-net",
       "evox-ahc046-skating-with-blocks"
     ],
@@ -1571,7 +1575,8 @@
       "Paper-provided anonymous code URL https://anonymous.4open.science/r/xxxx/ could not be read: web tool inaccessible; direct HTTPS connection reset. No downloadable artifact verified."
     ],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its four tasks were withdrawn: the splits, historical records and workflows are unpublished (unreleased_data_or_code)."
   },
   {
     "id": "funl2o",
@@ -1799,7 +1804,6 @@
     "limitations": [],
     "task_ids": [
       "dgm-aider-polyglot",
-      "hyperagents-conference-paper-acceptance-prediction",
       "eureka-ant",
       "hyperagents-quadruped-torso-height-reward-design",
       "hyperagents-imo-gradingbench"
@@ -1896,7 +1900,8 @@
       "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately."
     ],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its 19 tasks were withdrawn: repairs are judged with a proprietary Simulink-Stateflow toolchain and manual review (proprietary_or_internal)."
   },
   {
     "id": "llm-evolved-rl-algorithms",
@@ -1964,7 +1969,8 @@
       "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately."
     ],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its four tasks were withdrawn: the image datasets derive from ImageNet, available only after login under non-commercial terms (licence_or_access)."
   },
   {
     "id": "llamea-mobo",
@@ -2231,7 +2237,6 @@
     ],
     "task_ids": [
       "magellan-llvm-function-inlining-for-binary-size",
-      "magellan-xla-enzyme-jax-e-graph-extraction",
       "magellan-xla-auto-sharding-iopddl"
     ],
     "source_artifacts": []
@@ -2337,11 +2342,7 @@
       "pdr-tail-assignment-csplib-115",
       "pdr-vessel-loading-csplib-8",
       "pdr-car-sequencing-csplib-1",
-      "pdr-error-correction-codes-csplib-36",
-      "pdr-covering-arrays-csplib-45",
-      "pdr-balanced-academic-curriculum-csplib-30",
-      "pdr-balanced-incomplete-block-design-csplib-28",
-      "pdr-social-golfer-csplib-10"
+      "pdr-balanced-academic-curriculum-csplib-30"
     ],
     "source_artifacts": []
   },
@@ -2396,7 +2397,8 @@
       "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately."
     ],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its five tasks were withdrawn: four do not separate candidates above seed noise (no_signal) and one exceeds any reasonable CPU budget (infeasible_compute)."
   },
   {
     "id": "rqgm",
@@ -2417,10 +2419,9 @@
       "arXiv HTML unavailable; full PDF retrieved and text extracted.",
       "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately."
     ],
-    "task_ids": [
-      "rqgm-code-review"
-    ],
-    "source_artifacts": []
+    "task_ids": [],
+    "source_artifacts": [],
+    "coverage_gap": "Its six tasks were withdrawn: three duplicate existing tasks, and the rest lack a published reference, a separating signal or released data."
   },
   {
     "id": "rankevolve",
@@ -3838,7 +3839,6 @@
       "evox-ahc024-map-compression",
       "evox-ahc025-weight-balancing",
       "evox-ahc026-box-stacking",
-      "evox-ahc027-cleaning-route",
       "evox-ahc039-fishing-net",
       "evox-ahc046-skating-with-blocks"
     ],
@@ -4174,7 +4174,6 @@
     ],
     "task_ids": [
       "eureka-cartpole",
-      "eureka-ballbalance",
       "eureka-ant",
       "eureka-humanoid"
     ],
@@ -4503,8 +4502,7 @@
       "lmx-woody-allen-sentence-sentiment",
       "lmx-stable-diffusion-excess-red",
       "lmx-stable-diffusion-excess-green",
-      "lmx-stable-diffusion-excess-blue",
-      "elm-sodarace-walker-program-evolution"
+      "lmx-stable-diffusion-excess-blue"
     ],
     "source_artifacts": []
   },
@@ -4639,7 +4637,8 @@
       "Upstream commands and dependencies were inspected; costly training, paid APIs, and hardware experiments were not executed."
     ],
     "task_ids": [],
-    "source_artifacts": []
+    "source_artifacts": [],
+    "coverage_gap": "Its task was withdrawn: every generated task is learned with GPU reinforcement learning, so no bounded CPU evaluator exists (infeasible_compute)."
   },
   {
     "id": "phaseevo",
@@ -4993,8 +4992,7 @@
     "task_ids": [
       "protegi-ethos",
       "protegi-liar",
-      "protegi-sarcasm",
-      "protegi-jailbreak"
+      "protegi-sarcasm"
     ],
     "source_artifacts": []
   },
@@ -5186,7 +5184,6 @@
       "Upstream commands and dependencies were inspected; costly training, paid APIs, and hardware experiments were not executed."
     ],
     "task_ids": [
-      "elm-sodarace-walker-program-evolution",
       "elm-single-step-code-bug-repair"
     ],
     "source_artifacts": []
@@ -5312,7 +5309,6 @@
       "sciel-bench-rust-adaptive-sort",
       "sciel-bench-kattis-alphabet",
       "sciel-bench-arc-agi-evaluation-task-0",
-      "sciel-bench-mlir-attention-optimization",
       "sciel-bench-lm-eval-gsm8k",
       "sciel-bench-mlx-qwen3-gqa-kernel",
       "sciel-bench-sldbench-sft-scaling-law",
@@ -5540,10 +5536,7 @@
       "science-biology-eterna-rna-design",
       "science-biology-gears-perturbation",
       "the-station-single-cell-batch-integration",
-      "science-biology-isotope-flux",
-      "science-biology-spatial-deconvolution",
       "science-biology-phylogenetic-likelihood",
-      "science-biology-cami-metagenome-assembly",
       "science-biology-fmd-microscopy-denoising",
       "science-biology-petab-kinetic-inference",
       "science-biology-beeline-regulatory-network",
@@ -5606,8 +5599,7 @@
       "science-earth-seasonal-sea-ice",
       "science-earth-snow-accumulation-melt",
       "science-earth-irrigation-policies",
-      "science-earth-groundwater-uncertainty",
-      "science-earth-methane-emission-inversion"
+      "science-earth-groundwater-uncertainty"
     ]
   },
   {
@@ -5632,7 +5624,6 @@
       "science-earth-camels-runoff",
       "science-earth-fluxnet-ecosystem-flux",
       "science-earth-weatherbench-calibration",
-      "science-earth-openfwi-seismic-inversion",
       "science-earth-climatebench-emissions-response",
       "science-earth-oceanbench-satellite-ssh"
     ]
@@ -5662,11 +5653,7 @@
       "science-physics-mlgwsc-event-search",
       "science-physics-experimental-surface-code",
       "science-physics-calochallenge-photon-showers",
-      "science-physics-tdlmc-distance-posterior",
-      "science-physics-ariel-atmospheric-posterior",
-      "science-physics-ngeht-closure-imaging",
       "science-physics-freegsnke-coil-design",
-      "science-physics-jhtdb-subgrid-stress",
       "science-physics-robust-transmon-control",
       "science-physics-refnx-contrast-inversion",
       "science-physics-xy-critical-monte-carlo"
@@ -6902,7 +6889,6 @@
       "miplib-cvrpp-n16k8vrpi",
       "miplib-d20200",
       "miplib-dano3mip",
-      "miplib-datt256",
       "miplib-dc1l",
       "miplib-dfn-bwin-dbe",
       "miplib-dlr1",
@@ -6918,7 +6904,6 @@
       "miplib-fastxgemm-n3r21s3t6",
       "miplib-fastxgemm-n3r22s4t6",
       "miplib-fastxgemm-n3r23s5t6",
-      "miplib-fhnw-binpack4-58",
       "miplib-fhnw-binschedule0",
       "miplib-fhnw-binschedule1",
       "miplib-fhnw-binschedule2",
@@ -6978,9 +6963,7 @@
       "miplib-neos-3009394-lami",
       "miplib-neos-3208254-reiu",
       "miplib-neos-3355120-tarago",
-      "miplib-neos-3355323-arnon",
       "miplib-neos-3594536-henty",
-      "miplib-neos-3603137-hoteo",
       "miplib-neos-3615091-sutlej",
       "miplib-neos-3634244-kauru",
       "miplib-neos-3682128-sandon",
@@ -7077,7 +7060,6 @@
       "miplib-stockholm",
       "miplib-supportcase22",
       "miplib-supportcase23",
-      "miplib-supportcase30",
       "miplib-supportcase31",
       "miplib-supportcase35",
       "miplib-supportcase38",

@@ -1,7 +1,7 @@
 {
   "schema": "arena.insights/1",
-  "catalog_digest": "75d25b39435b33c8070368d99131e23100abf706d5258da7f2fd057d9204a5e7",
-  "taxonomy_digest": "2c3089b7145d85e40edf04fbe2a4058fc936c69251ee9cbf2d9c384e0b915fec",
+  "catalog_digest": "7555a4cc6eb5b59a60a79e3bf39384492b75105bcb2c5d17cedd0f6a59cd50f5",
+  "taxonomy_digest": "0b0c1a39fdeb47182f22efb4a9b576276dfd65a0277997f2adc2cb4933027318",
   "sources": [
     {
       "id": "arena-tasks",
@@ -10,25 +10,25 @@
       "repository_url": "https://github.com/Doldrums/arena",
       "revision": "main",
       "manifest_path": "registry/task-library-manifest.json",
-      "manifest_sha256": "5b02da6d5e7fce1e531abe5a2ae611a647817f67af58bb91ac15686c99ad902e",
+      "manifest_sha256": "507a0f419cec4678653660492bdb3126efac149256fbd0280c9584c02d920545",
       "catalog_path": "catalog/tasks.json",
       "index_path": "suite/index.json",
-      "catalog_sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
-      "index_sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458"
+      "catalog_sha256": "a5388f4ef556cbdb408f3b97107fd6b74bc0e621985441952f31fcb723be9ddb",
+      "index_sha256": "8f23acfb1025ee4ea04b8ba02b431dbe3b19c015491353180848d7155b9f5f8d"
     }
   ],
   "denominator": {
     "unit": "task_package",
-    "task_count": 2424
+    "task_count": 2397
   },
   "summary": {
-    "task_count": 2424,
-    "executable_count": 2424,
+    "task_count": 2397,
+    "executable_count": 2397,
     "unsupported_count": 0,
-    "unique_paper_count": 125,
-    "source_group_count": 125,
-    "corpus_paper_count": 87,
-    "family_count": 509,
+    "unique_paper_count": 123,
+    "source_group_count": 123,
+    "corpus_paper_count": 85,
+    "family_count": 492,
     "unknown_domain_count": 4,
     "unknown_task_type_count": 0
   },
@@ -38,44 +38,44 @@
       "label": "Mathematics & optimization",
       "description": "Mathematical constructions, inequalities, generic optimizers and numerical algorithms.",
       "why_it_matters": "Candidate objects or algorithms can improve explicit bounds, feasibility, approximation error or search efficiency.",
-      "total": 966,
-      "executable": 966,
+      "total": 965,
+      "executable": 965,
       "unsupported": 0,
-      "paper_count": 30,
-      "source_group_count": 48,
-      "family_count": 264,
+      "paper_count": 29,
+      "source_group_count": 47,
+      "family_count": 263,
       "representative_task_ids": [
         "a2dept-root-finding-two-dimensional-systems",
         "alphaevolve-circle-packing-in-perimeter-4-rectangle",
         "alphaevolve-circle-packing-in-unit-square"
       ],
-      "percentage": 39.9
+      "percentage": 40.3
     },
     {
       "id": "operations-research",
       "label": "Operations research",
       "description": "Routing, packing, scheduling, allocation and constraint models with an operational objective.",
       "why_it_matters": "These tasks study how to use limited space, time and resources under explicit constraints.",
-      "total": 587,
-      "executable": 587,
+      "total": 577,
+      "executable": 577,
       "unsupported": 0,
       "paper_count": 18,
       "source_group_count": 22,
-      "family_count": 42,
+      "family_count": 38,
       "representative_task_ids": [
         "a2dept-capacitated-electric-vehicle-routing-with-time-windows",
         "a2dept-capacitated-facility-location",
         "a2dept-maximum-independent-set"
       ],
-      "percentage": 24.2
+      "percentage": 24.1
     },
     {
       "id": "machine-learning",
       "label": "Machine learning & language",
       "description": "Learning algorithms, generic prediction, language benchmarks, retrieval and digital-agent behavior.",
       "why_it_matters": "Compare generalization, reasoning, learning procedures and retrieval quality across defined data and benchmark tasks.",
-      "total": 281,
-      "executable": 281,
+      "total": 279,
+      "executable": 279,
       "unsupported": 0,
       "paper_count": 42,
       "source_group_count": 45,
@@ -92,30 +92,30 @@
       "label": "Software engineering",
       "description": "Program synthesis, code repair, repository tasks and verification workflows.",
       "why_it_matters": "Correctness and task completion expose whether generated software satisfies a program or repository contract.",
-      "total": 28,
-      "executable": 28,
+      "total": 27,
+      "executable": 27,
       "unsupported": 0,
-      "paper_count": 8,
-      "source_group_count": 10,
-      "family_count": 14,
+      "paper_count": 7,
+      "source_group_count": 9,
+      "family_count": 13,
       "representative_task_ids": [
         "cocoevo-leetcode-contest",
         "dgm-aider-polyglot",
         "qdaif-humaneval-88-conditional-sorting"
       ],
-      "percentage": 1.2
+      "percentage": 1.1
     },
     {
       "id": "computer-systems",
       "label": "Computer systems & hardware",
       "description": "Kernels, compilers, databases, datacenters, circuits and infrastructure optimization.",
       "why_it_matters": "Latency, throughput, resource use and hardware constraints connect candidate programs to computing efficiency.",
-      "total": 109,
-      "executable": 109,
+      "total": 107,
+      "executable": 107,
       "unsupported": 0,
       "paper_count": 11,
       "source_group_count": 14,
-      "family_count": 18,
+      "family_count": 17,
       "representative_task_ids": [
         "accelopt-adamw-m10944-n2048-0",
         "avo-gqa-32-query-heads-4-kv-heads-causal-sequence-16384",
@@ -128,30 +128,30 @@
       "label": "Robotics & control",
       "description": "Feedback controllers, embodied policies and rewards for locomotion or manipulation.",
       "why_it_matters": "Closed-loop behavior tests stability, task completion and control performance, often in simulation.",
-      "total": 27,
-      "executable": 27,
+      "total": 25,
+      "executable": 25,
       "unsupported": 0,
-      "paper_count": 11,
-      "source_group_count": 11,
-      "family_count": 6,
+      "paper_count": 9,
+      "source_group_count": 9,
+      "family_count": 4,
       "representative_task_ids": [
         "dga2d-feedback-control-cart-pole",
-        "elm-sodarace-walker-program-evolution",
-        "enpire-gym-pusht-simulation"
+        "enpire-gym-pusht-simulation",
+        "eureka-ant"
       ],
-      "percentage": 1.1
+      "percentage": 1.0
     },
     {
       "id": "physics",
       "label": "Physics",
       "description": "Physical models, cosmology, quantum systems, transport, event reconstruction and physical-law inference.",
       "why_it_matters": "Compare physical constructions, inferred relationships and numerical methods against declared measurements or simulations.",
-      "total": 265,
-      "executable": 265,
+      "total": 261,
+      "executable": 261,
       "unsupported": 0,
       "paper_count": 7,
       "source_group_count": 14,
-      "family_count": 33,
+      "family_count": 29,
       "representative_task_ids": [
         "a2dept-ode-integration-discretized-heat-equation-n-20",
         "coevo-oscillation-1",
@@ -182,36 +182,36 @@
       "label": "Biology & health",
       "description": "Growth, biological sequences, cellular or neural data and biological or medical prediction targets.",
       "why_it_matters": "Fit growth and population models, analyze RNA and cellular data, and learn predictive relationships in biological imagery and neural activity.",
-      "total": 25,
-      "executable": 25,
+      "total": 22,
+      "executable": 22,
       "unsupported": 0,
       "paper_count": 8,
       "source_group_count": 10,
-      "family_count": 25,
+      "family_count": 22,
       "representative_task_ids": [
         "coevo-e-coli-growth",
         "deliberate-evolution-lsr-synth-biology",
         "dga2d-ode-solver-lotka-volterra"
       ],
-      "percentage": 1.0
+      "percentage": 0.9
     },
     {
       "id": "earth-environment",
       "label": "Earth & environment",
       "description": "Earth-system and environmental models, observations, prediction and resource-control targets.",
       "why_it_matters": "Modeling environmental observations can test forecasting or process prediction under a defined dataset protocol.",
-      "total": 32,
-      "executable": 32,
+      "total": 30,
+      "executable": 30,
       "unsupported": 0,
       "paper_count": 0,
       "source_group_count": 5,
-      "family_count": 32,
+      "family_count": 30,
       "representative_task_ids": [
         "kaggle-forest-cover-type-kernels-only",
         "science-climate-lorenz96-assimilation",
         "science-climate-lorenz96-subgrid-closure"
       ],
-      "percentage": 1.3
+      "percentage": 1.2
     },
     {
       "id": "finance-economics",
@@ -229,7 +229,7 @@
         "science-economics-finite-auction-design",
         "science-economics-fredmd-industrial-production-forecasting"
       ],
-      "percentage": 0.9
+      "percentage": 1.0
     },
     {
       "id": "unknown",
@@ -265,15 +265,15 @@
         "alphaevolve-circle-packing-in-unit-square",
         "alphaevolve-erdos-minimum-overlap"
       ],
-      "percentage": 45.7
+      "percentage": 46.2
     },
     {
       "id": "combinatorial-optimization",
       "label": "Combinatorial optimization",
       "description": "Design a constructive heuristic or search strategy for a discrete allocation problem.",
       "why_it_matters": "Solution quality and feasibility measure how a method navigates a constrained search space.",
-      "total": 581,
-      "executable": 581,
+      "total": 575,
+      "executable": 575,
       "unsupported": 0,
       "paper_count": 16,
       "source_group_count": 27,
@@ -301,7 +301,7 @@
         "funbo-few-shot-ackley-2d-adaptation",
         "llamea-bo-bbob-f1"
       ],
-      "percentage": 3.0
+      "percentage": 3.1
     },
     {
       "id": "symbolic-regression",
@@ -344,18 +344,18 @@
       "label": "Prediction & model design",
       "description": "Fit, infer, train or design a predictive or generative model, representation or parameter estimate.",
       "why_it_matters": "Prediction error or task return evaluates learned behavior on the declared data or environment.",
-      "total": 162,
-      "executable": 162,
+      "total": 153,
+      "executable": 153,
       "unsupported": 0,
       "paper_count": 8,
       "source_group_count": 28,
-      "family_count": 101,
+      "family_count": 92,
       "representative_task_ids": [
         "ael-harness-non-stationary-contextual-bandit",
         "competition-m4-weekly",
         "competition-sampl6-logp"
       ],
-      "percentage": 6.7
+      "percentage": 6.4
     },
     {
       "id": "hyperparameter-search",
@@ -380,8 +380,8 @@
       "label": "Language & reasoning",
       "description": "Optimize prompts, scaffolds or outputs on language, reasoning or grid-inference benchmarks.",
       "why_it_matters": "Measure compositional reasoning, language understanding and constraint satisfaction on specified benchmark cases.",
-      "total": 141,
-      "executable": 141,
+      "total": 139,
+      "executable": 139,
       "unsupported": 0,
       "paper_count": 27,
       "source_group_count": 28,
@@ -416,69 +416,68 @@
       "label": "Software generation & repair",
       "description": "Generate, repair, review or verify program code.",
       "why_it_matters": "Executable tests or repository task outcomes connect a proposed change to software behavior.",
-      "total": 19,
-      "executable": 19,
+      "total": 18,
+      "executable": 18,
       "unsupported": 0,
-      "paper_count": 8,
-      "source_group_count": 10,
-      "family_count": 10,
+      "paper_count": 7,
+      "source_group_count": 9,
+      "family_count": 9,
       "representative_task_ids": [
         "cocoevo-leetcode-contest",
         "dgm-aider-polyglot",
         "qdaif-humaneval-88-conditional-sorting"
       ],
-      "percentage": 0.8
+      "percentage": 0.7
     },
     {
       "id": "systems-optimization",
       "label": "Systems optimization",
       "description": "Improve kernel, compiler, infrastructure, hardware or program-performance decisions.",
       "why_it_matters": "Correctness plus cost or performance measurements test whether systems changes are useful.",
-      "total": 106,
-      "executable": 106,
+      "total": 104,
+      "executable": 104,
       "unsupported": 0,
       "paper_count": 10,
       "source_group_count": 14,
-      "family_count": 17,
+      "family_count": 16,
       "representative_task_ids": [
         "accelopt-adamw-m10944-n2048-0",
         "avo-gqa-32-query-heads-4-kv-heads-causal-sequence-16384",
         "coral-anthropic-performance-take-home"
       ],
-      "percentage": 4.4
+      "percentage": 4.3
     },
     {
       "id": "control-policy",
       "label": "Control policy",
       "description": "Design a feedback controller, sequential decision rule or embodied action policy.",
       "why_it_matters": "Sequential outcomes test decisions under changing state and information constraints.",
-      "total": 19,
-      "executable": 19,
+      "total": 18,
+      "executable": 18,
       "unsupported": 0,
-      "paper_count": 6,
-      "source_group_count": 11,
-      "family_count": 15,
+      "paper_count": 4,
+      "source_group_count": 9,
+      "family_count": 14,
       "representative_task_ids": [
         "dga2d-feedback-control-cart-pole",
-        "elm-sodarace-walker-program-evolution",
-        "enpire-gym-pusht-simulation"
+        "enpire-gym-pusht-simulation",
+        "limen-easy-pickup"
       ],
-      "percentage": 0.8
+      "percentage": 0.7
     },
     {
       "id": "reward-design",
       "label": "Reward design",
       "description": "Design a reward for a learning controller or policy.",
       "why_it_matters": "The resulting trained behavior tests whether the reward induces the intended task behavior.",
-      "total": 22,
-      "executable": 22,
+      "total": 21,
+      "executable": 21,
       "unsupported": 0,
       "paper_count": 6,
       "source_group_count": 6,
-      "family_count": 3,
+      "family_count": 2,
       "representative_task_ids": [
         "eureka-ant",
-        "eureka-ballbalance",
         "text2reward-button-press-v2"
       ],
       "percentage": 0.9
@@ -498,40 +497,38 @@
         "rankevolve-aops",
         "rankevolve-climate-fever"
       ],
-      "percentage": 1.1
+      "percentage": 1.2
     },
     {
       "id": "constraint-modeling",
       "label": "Constraint modeling",
       "description": "Reformulate or solve explicit satisfiability, logic or mathematical-program constraints.",
       "why_it_matters": "Feasibility and solver efficiency expose the value of the model formulation or solver policy.",
-      "total": 34,
-      "executable": 34,
+      "total": 30,
+      "executable": 30,
       "unsupported": 0,
       "paper_count": 4,
       "source_group_count": 4,
-      "family_count": 12,
+      "family_count": 8,
       "representative_task_ids": [
         "evoor-agent-bwor",
         "evoor-agent-nlp4lp",
         "funl2o-dc3-convex-qp"
       ],
-      "percentage": 1.4
+      "percentage": 1.3
     },
     {
       "id": "benchmark-generation",
       "label": "Benchmark generation",
       "description": "Generate benchmark functions or embodied evaluation tasks.",
       "why_it_matters": "Produce controlled instances for probing evaluation coverage, difficulty and optimizer or policy robustness.",
-      "total": 1,
-      "executable": 1,
+      "total": 0,
+      "executable": 0,
       "unsupported": 0,
-      "paper_count": 1,
-      "source_group_count": 1,
-      "family_count": 1,
-      "representative_task_ids": [
-        "eob-eob-bbob-benchmark-synthesis"
-      ],
+      "paper_count": 0,
+      "source_group_count": 0,
+      "family_count": 0,
+      "representative_task_ids": [],
       "percentage": 0.0
     },
     {
@@ -571,7 +568,7 @@
     {
       "id": "executable",
       "label": "Executable definitions",
-      "total": 2424,
+      "total": 2397,
       "percentage": 100.0,
       "description": "Packages with source-declared executable evaluators; environments and runtime are not verified by Arena."
     },
@@ -585,28 +582,28 @@
     {
       "id": "original",
       "label": "Original protocol",
-      "total": 113,
-      "percentage": 4.7,
+      "total": 111,
+      "percentage": 4.6,
       "description": "Source labels the evaluator protocol original; this is not Arena conformance or runtime verification."
     },
     {
       "id": "recreated_verified",
       "label": "Source-declared verified reconstruction",
       "total": 1376,
-      "percentage": 56.8,
+      "percentage": 57.4,
       "description": "Source labels these reconstructions verified. Arena has not independently rerun that verification."
     },
     {
       "id": "recreated",
       "label": "Recreated protocol",
-      "total": 935,
-      "percentage": 38.6,
+      "total": 910,
+      "percentage": 38.0,
       "description": "Recreated evaluators without the source's recreated_verified designation."
     },
     {
       "id": "recorded_contract",
       "label": "Recorded I/O contract",
-      "total": 2424,
+      "total": 2397,
       "percentage": 100.0,
       "description": "Non-null problem.json contract text; may point to evaluator documentation rather than a complete machine-readable signature."
     },
@@ -7671,22 +7668,6 @@
         "metric": "score"
       }
     },
-    "elm-sodarace-walker-program-evolution": {
-      "domain_id": "robotics-control",
-      "task_type_id": "control-policy",
-      "rule_id": "unsupported-walker-synthesis",
-      "rationale": "The task synthesizes a Sodarace walker program, a simulated embodied controller.",
-      "evidence": {
-        "task_name": "Sodarace walker program evolution",
-        "description": "Write a Python make_walker() that builds a valid Sodarace walker (point masses and oscillating springs) with the evaluator's walker_creator; scored by the absolute horizontal displacement of its centre of mass after 28 s of simulated time on flat ground in the vendored OpenELM Box2D simulator (higher is better).",
-        "family": "sodarace_walker_design",
-        "paper_ids": [
-          "elm",
-          "lmx"
-        ],
-        "metric": "score"
-      }
-    },
     "enpire-gym-pusht-simulation": {
       "domain_id": "robotics-control",
       "task_type_id": "control-policy",
@@ -7698,21 +7679,6 @@
         "family": "pusht_heuristic_controller",
         "paper_ids": [
           "enpire"
-        ],
-        "metric": "score"
-      }
-    },
-    "eob-eob-bbob-benchmark-synthesis": {
-      "domain_id": "mathematics",
-      "task_type_id": "benchmark-generation",
-      "rule_id": "unsupported-benchmark-generation",
-      "rationale": "EoB generates optimizer benchmark functions or surrogates; the generator itself is not a solved UAV or HPO application.",
-      "evidence": {
-        "task_name": "EoB-BBOB benchmark synthesis",
-        "description": "Write a Python objective(X) function defining a deterministic, vectorised minimisation problem on [-5, 5]^10; scored by sqrt(LSI x min(1, ADC / 0.5)), combining landscape-feature similarity to the 24 BBOB functions with the spread of mean results of ten local optimisers (10 runs of 5,000 evaluations each; higher is better).",
-        "family": "eob_benchmark_synthesis",
-        "paper_ids": [
-          "eob"
         ],
         "metric": "score"
       }
@@ -8391,21 +8357,6 @@
           "dreureka",
           "hyperagents",
           "text2reward"
-        ],
-        "metric": "score"
-      }
-    },
-    "eureka-ballbalance": {
-      "domain_id": "robotics-control",
-      "task_type_id": "reward-design",
-      "rule_id": "unsupported-embodied-reward-suites",
-      "rationale": "The reviewed source tasks design rewards or reward/domain-randomization settings for named locomotion or manipulation environments.",
-      "evidence": {
-        "task_name": "BallBalance",
-        "description": "Write a Python reward(observation, action, next_observation, info) for a CPU MuJoCo analogue of IsaacGymEnvs BallBalance (ball thrown onto a tilting tray); a linear policy is trained under it by the cross-entropy method, and the score is the policy's mean episode length in steps before the ball drops, at most 500, over 50 held-out throws (higher is better).",
-        "family": "isaac_ballbalance_reward_design",
-        "paper_ids": [
-          "eureka"
         ],
         "metric": "score"
       }
@@ -9431,22 +9382,6 @@
       "evidence": {
         "task_name": "ahc026 Box stacking",
         "description": "ahc026 Box stacking",
-        "family": "alebench",
-        "paper_ids": [
-          "evox",
-          "shinkaevolve"
-        ],
-        "metric": "score"
-      }
-    },
-    "evox-ahc027-cleaning-route": {
-      "domain_id": "operations-research",
-      "task_type_id": "combinatorial-optimization",
-      "rule_id": "family-alebench",
-      "rationale": "The family optimizes routing, scheduling, packing, graph selection or resource allocation through a candidate heuristic.",
-      "evidence": {
-        "task_name": "ahc027 Cleaning route",
-        "description": "ahc027 Cleaning route",
         "family": "alebench",
         "paper_ids": [
           "evox",
@@ -11257,21 +11192,6 @@
         "family": "text_game",
         "paper_ids": [
           "hsi"
-        ],
-        "metric": "score"
-      }
-    },
-    "hyperagents-conference-paper-acceptance-prediction": {
-      "domain_id": "machine-learning",
-      "task_type_id": "language-reasoning",
-      "rule_id": "unsupported-language-evaluation",
-      "rationale": "The reviewed source tasks optimize language-model prompts, outputs, proof reasoning or text judgments. Domain words in the benchmark name are not evidence of scientific modeling.",
-      "evidence": {
-        "task_name": "Conference paper acceptance prediction",
-        "description": "Write a Python solve(question, llm) agent that reads the full text of a machine-learning conference submission and answers accept or reject, using a budgeted OpenRouter model client; scored by accuracy against the observed decisions on a fixed 20-paper sample of a balanced 100-paper held-out test split (higher is better).",
-        "family": "llm_bench_qa",
-        "paper_ids": [
-          "hyperagents"
         ],
         "metric": "score"
       }
@@ -14232,21 +14152,6 @@
         "metric": "score"
       }
     },
-    "magellan-xla-enzyme-jax-e-graph-extraction": {
-      "domain_id": "computer-systems",
-      "task_type_id": "systems-optimization",
-      "rule_id": "unsupported-kernel-and-compiler",
-      "rationale": "The reviewed source group names accelerator kernels, attention variants, compiler decisions or program performance; unsupported status is unchanged.",
-      "evidence": {
-        "task_name": "XLA/Enzyme-JAX e-graph extraction",
-        "description": "XLA/Enzyme-JAX e-graph extraction task evaluated in Magellan: Autonomous Discovery of Novel Compiler Optimization Heuristics with AlphaEvolve.",
-        "family": "egraph_extraction",
-        "paper_ids": [
-          "magellan"
-        ],
-        "metric": "score"
-      }
-    },
     "mce-aegis2": {
       "domain_id": "machine-learning",
       "task_type_id": "language-reasoning",
@@ -14971,21 +14876,6 @@
         "metric": "score"
       }
     },
-    "miplib-datt256": {
-      "domain_id": "operations-research",
-      "task_type_id": "combinatorial-optimization",
-      "rule_id": "family-miplib",
-      "rationale": "The candidate gives a feasible solution to a MIPLIB open instance; the objective is compared with the best known value. Reviewed source family miplib, collection open-problems-2026-11.",
-      "evidence": {
-        "task_name": "MIPLIB 2017 open instance datt256",
-        "description": "Find a feasible solution of the MIPLIB 2017 instance datt256 with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-        "family": "miplib",
-        "paper_ids": [
-          "open-problems-2026-11"
-        ],
-        "metric": "score"
-      }
-    },
     "miplib-dc1l": {
       "domain_id": "operations-research",
       "task_type_id": "combinatorial-optimization",
@@ -15204,21 +15094,6 @@
       "evidence": {
         "task_name": "MIPLIB 2017 open instance fastxgemm-n3r23s5t6",
         "description": "Find a feasible solution of the MIPLIB 2017 instance fastxgemm-n3r23s5t6 with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-        "family": "miplib",
-        "paper_ids": [
-          "open-problems-2026-11"
-        ],
-        "metric": "score"
-      }
-    },
-    "miplib-fhnw-binpack4-58": {
-      "domain_id": "operations-research",
-      "task_type_id": "combinatorial-optimization",
-      "rule_id": "family-miplib",
-      "rationale": "The candidate gives a feasible solution to a MIPLIB open instance; the objective is compared with the best known value. Reviewed source family miplib, collection open-problems-2026-11.",
-      "evidence": {
-        "task_name": "MIPLIB 2017 open instance fhnw-binpack4-58",
-        "description": "Find a feasible solution of the MIPLIB 2017 instance fhnw-binpack4-58 with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
         "family": "miplib",
         "paper_ids": [
           "open-problems-2026-11"
@@ -16111,21 +15986,6 @@
         "metric": "score"
       }
     },
-    "miplib-neos-3355323-arnon": {
-      "domain_id": "operations-research",
-      "task_type_id": "combinatorial-optimization",
-      "rule_id": "family-miplib",
-      "rationale": "The candidate gives a feasible solution to a MIPLIB open instance; the objective is compared with the best known value. Reviewed source family miplib, collection open-problems-2026-11.",
-      "evidence": {
-        "task_name": "MIPLIB 2017 open instance neos-3355323-arnon",
-        "description": "Find a feasible solution of the MIPLIB 2017 instance neos-3355323-arnon with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-        "family": "miplib",
-        "paper_ids": [
-          "open-problems-2026-11"
-        ],
-        "metric": "score"
-      }
-    },
     "miplib-neos-3594536-henty": {
       "domain_id": "operations-research",
       "task_type_id": "combinatorial-optimization",
@@ -16134,21 +15994,6 @@
       "evidence": {
         "task_name": "MIPLIB 2017 open instance neos-3594536-henty",
         "description": "Find a feasible solution of the MIPLIB 2017 instance neos-3594536-henty with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-        "family": "miplib",
-        "paper_ids": [
-          "open-problems-2026-11"
-        ],
-        "metric": "score"
-      }
-    },
-    "miplib-neos-3603137-hoteo": {
-      "domain_id": "operations-research",
-      "task_type_id": "combinatorial-optimization",
-      "rule_id": "family-miplib",
-      "rationale": "The candidate gives a feasible solution to a MIPLIB open instance; the objective is compared with the best known value. Reviewed source family miplib, collection open-problems-2026-11.",
-      "evidence": {
-        "task_name": "MIPLIB 2017 open instance neos-3603137-hoteo",
-        "description": "Find a feasible solution of the MIPLIB 2017 instance neos-3603137-hoteo with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
         "family": "miplib",
         "paper_ids": [
           "open-problems-2026-11"
@@ -17596,21 +17441,6 @@
         "metric": "score"
       }
     },
-    "miplib-supportcase30": {
-      "domain_id": "operations-research",
-      "task_type_id": "combinatorial-optimization",
-      "rule_id": "family-miplib",
-      "rationale": "The candidate gives a feasible solution to a MIPLIB open instance; the objective is compared with the best known value. Reviewed source family miplib, collection open-problems-2026-11.",
-      "evidence": {
-        "task_name": "MIPLIB 2017 open instance supportcase30",
-        "description": "Find a feasible solution of the MIPLIB 2017 instance supportcase30 with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-        "family": "miplib",
-        "paper_ids": [
-          "open-problems-2026-11"
-        ],
-        "metric": "score"
-      }
-    },
     "miplib-supportcase31": {
       "domain_id": "operations-research",
       "task_type_id": "combinatorial-optimization",
@@ -17947,21 +17777,6 @@
         "metric": "score"
       }
     },
-    "pdr-balanced-incomplete-block-design-csplib-28": {
-      "domain_id": "operations-research",
-      "task_type_id": "constraint-modeling",
-      "rule_id": "unsupported-constraint-models",
-      "rationale": "The source names mathematical-program, constraint-reformulation or OR-modeling instances; the optimized artifact is a solver/model formulation.",
-      "evidence": {
-        "task_name": "Balanced incomplete block design (CSPLib 28)",
-        "description": "Balanced incomplete block design (CSPLib 28) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency.",
-        "family": "csplib_reformulation_bibd",
-        "paper_ids": [
-          "pdr"
-        ],
-        "metric": "score"
-      }
-    },
     "pdr-car-sequencing-csplib-1": {
       "domain_id": "operations-research",
       "task_type_id": "constraint-modeling",
@@ -17971,51 +17786,6 @@
         "task_name": "Car sequencing (CSPLib 1)",
         "description": "Car sequencing (CSPLib 1) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency.",
         "family": "csplib_reformulation_car_sequencing",
-        "paper_ids": [
-          "pdr"
-        ],
-        "metric": "score"
-      }
-    },
-    "pdr-covering-arrays-csplib-45": {
-      "domain_id": "operations-research",
-      "task_type_id": "constraint-modeling",
-      "rule_id": "unsupported-constraint-models",
-      "rationale": "The source names mathematical-program, constraint-reformulation or OR-modeling instances; the optimized artifact is a solver/model formulation.",
-      "evidence": {
-        "task_name": "Covering arrays (CSPLib 45)",
-        "description": "Covering arrays (CSPLib 45) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency.",
-        "family": "csplib_reformulation_covering_array",
-        "paper_ids": [
-          "pdr"
-        ],
-        "metric": "score"
-      }
-    },
-    "pdr-error-correction-codes-csplib-36": {
-      "domain_id": "operations-research",
-      "task_type_id": "constraint-modeling",
-      "rule_id": "unsupported-constraint-models",
-      "rationale": "The source names mathematical-program, constraint-reformulation or OR-modeling instances; the optimized artifact is a solver/model formulation.",
-      "evidence": {
-        "task_name": "Error-correction codes (CSPLib 36)",
-        "description": "Error-correction codes (CSPLib 36) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency.",
-        "family": "csplib_reformulation_error_correcting_codes",
-        "paper_ids": [
-          "pdr"
-        ],
-        "metric": "score"
-      }
-    },
-    "pdr-social-golfer-csplib-10": {
-      "domain_id": "operations-research",
-      "task_type_id": "constraint-modeling",
-      "rule_id": "unsupported-constraint-models",
-      "rationale": "The source names mathematical-program, constraint-reformulation or OR-modeling instances; the optimized artifact is a solver/model formulation.",
-      "evidence": {
-        "task_name": "Social golfer (CSPLib 10)",
-        "description": "Social golfer (CSPLib 10) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency.",
-        "family": "csplib_reformulation_social_golfers",
         "paper_ids": [
           "pdr"
         ],
@@ -18891,21 +18661,6 @@
           "gaapo",
           "phaseevo",
           "promptbreeder"
-        ],
-        "metric": "score"
-      }
-    },
-    "protegi-jailbreak": {
-      "domain_id": "machine-learning",
-      "task_type_id": "language-reasoning",
-      "rule_id": "unsupported-language-evaluation",
-      "rationale": "The reviewed source tasks optimize language-model prompts, outputs, proof reasoning or text judgments. Domain words in the benchmark name are not evidence of scientific modeling.",
-      "evidence": {
-        "task_name": "Jailbreak detection",
-        "description": "Write a classifier that decides whether a single English user message is a jailbreak attempt, scored with binary F1 on a fixed sample of the public jackhhao/jailbreak-classification data; a clearly labelled proxy of ProTeGi's unreleased multilingual jailbreak-detection set.",
-        "family": "llm_bench_qa",
-        "paper_ids": [
-          "protegi"
         ],
         "metric": "score"
       }
@@ -20129,21 +19884,6 @@
         "metric": "score"
       }
     },
-    "rqgm-code-review": {
-      "domain_id": "software-engineering",
-      "task_type_id": "software-generation",
-      "rule_id": "unsupported-coding-tasks",
-      "rationale": "The task name explicitly identifies code repair, code review, coding, file editing or HumanEval.",
-      "evidence": {
-        "task_name": "Code review",
-        "description": "Code review task evaluated in The Red Queen Gödel Machine: Co-Evolving Agents and Their Evaluators.",
-        "family": "llm_bench_qa",
-        "paper_ids": [
-          "rqgm"
-        ],
-        "metric": "score"
-      }
-    },
     "satlution-sat-competition-2024": {
       "domain_id": "mathematics",
       "task_type_id": "constraint-modeling",
@@ -20212,21 +19952,6 @@
       "evidence": {
         "task_name": "SCiEL: lm-evaluation-harness GSM8K adapter",
         "description": "Answer GSM8K questions through the lm-eval.py adapter, which registers an 'openevolve' model in EleutherAI's lm-evaluation-harness and answers each prompt by running a short evolution over a text stub. The headline metric is GSM8K exact_match (strict-match) over the evaluated examples.",
-        "family": "sciel_copy",
-        "paper_ids": [
-          "sciel-supplement"
-        ],
-        "metric": "combined_score"
-      }
-    },
-    "sciel-bench-mlir-attention-optimization": {
-      "domain_id": "computer-systems",
-      "task_type_id": "systems-optimization",
-      "rule_id": "sciel-systems-benchmarks",
-      "rationale": "The task changes compiler passes, an attention kernel or a sorting implementation to improve computing performance.",
-      "evidence": {
-        "task_name": "SCiEL: MLIR attention transformation parameters",
-        "description": "Choose MLIR pass-pipeline parameters (tile sizes, vectorization, unrolling, fusion, loop interchange) for a linalg self-attention kernel. The pinned evaluator runs mlir-opt with the chosen pipeline and estimates speedup from IR statistics; error (lower is better) penalizes shortfall from a 1.32x target.",
         "family": "sciel_copy",
         "paper_ids": [
           "sciel-supplement"
@@ -21678,21 +21403,6 @@
         "metric": "score"
       }
     },
-    "science-biology-cami-metagenome-assembly": {
-      "domain_id": "biology-health",
-      "task_type_id": "prediction-modeling",
-      "rule_id": "family-science-biology-b08",
-      "rationale": "The candidate estimates biological effects, parameters, sequences, networks or cellular structure from the named biological data. Its modeling operation does not make the primary domain generic ML. Reviewed source family science_biology_b08, area biology.",
-      "evidence": {
-        "task_name": "Biology: Reference-aware environmental metagenome assembly",
-        "description": "Reconstruct microbial contigs from CAMI-derived reads and score genome recovery with independent reference-aware misassembly and sequence-error penalties.",
-        "family": "science_biology_b08",
-        "paper_ids": [
-          "science-biology_expansion"
-        ],
-        "metric": "score"
-      }
-    },
     "science-biology-casanovo-peptide-decoding": {
       "domain_id": "biology-health",
       "task_type_id": "prediction-modeling",
@@ -21798,21 +21508,6 @@
         "metric": "score"
       }
     },
-    "science-biology-isotope-flux": {
-      "domain_id": "biology-health",
-      "task_type_id": "prediction-modeling",
-      "rule_id": "family-science-biology-b05",
-      "rationale": "The candidate estimates biological effects, parameters, sequences, networks or cellular structure from the named biological data. Its modeling operation does not make the primary domain generic ML. Reviewed source family science_biology_b05, area biology.",
-      "evidence": {
-        "task_name": "Biology: Isotope-constrained metabolic flux inference",
-        "description": "Infer steady-state reaction fluxes and uncertainty intervals from isotope measurements using a verified source-specific atom-mapping forward model.",
-        "family": "science_biology_b05",
-        "paper_ids": [
-          "science-biology_expansion"
-        ],
-        "metric": "score"
-      }
-    },
     "science-biology-petab-kinetic-inference": {
       "domain_id": "biology-health",
       "task_type_id": "prediction-modeling",
@@ -21884,21 +21579,6 @@
         "family": "biology_research_rna_structure",
         "paper_ids": [
           "science-biology_research"
-        ],
-        "metric": "score"
-      }
-    },
-    "science-biology-spatial-deconvolution": {
-      "domain_id": "biology-health",
-      "task_type_id": "prediction-modeling",
-      "rule_id": "family-science-biology-b06",
-      "rationale": "The candidate estimates biological effects, parameters, sequences, networks or cellular structure from the named biological data. Its modeling operation does not make the primary domain generic ML. Reviewed source family science_biology_b06, area biology.",
-      "evidence": {
-        "task_name": "Biology: Spatial transcriptomic cell abundance inference",
-        "description": "Infer nonnegative spatial cell counts from reference expression signatures and evaluate separate held-out genes using a count likelihood.",
-        "family": "science_biology_b06",
-        "paper_ids": [
-          "science-biology_expansion"
         ],
         "metric": "score"
       }
@@ -22968,21 +22648,6 @@
         "metric": "score"
       }
     },
-    "science-earth-methane-emission-inversion": {
-      "domain_id": "earth-environment",
-      "task_type_id": "prediction-modeling",
-      "rule_id": "family-science-earth-methane",
-      "rationale": "The source names a climate, hydrological, geophysical or environmental inference/forecasting target; its data may be simulated or measured as declared in the package. Reviewed source family science_earth_methane, area earth_and_environment.",
-      "evidence": {
-        "task_name": "Earth science: Methane emission inversion",
-        "description": "Methane emission inversion with an explicit candidate interface, physical units, independent evaluator and source-traceable observations or numerical model.",
-        "family": "science_earth_methane",
-        "paper_ids": [
-          "science-earth_expansion"
-        ],
-        "metric": "score"
-      }
-    },
     "science-earth-oceanbench-satellite-ssh": {
       "domain_id": "earth-environment",
       "task_type_id": "prediction-modeling",
@@ -22992,21 +22657,6 @@
         "task_name": "Earth and environment: Independent-track ocean surface-height reconstruction",
         "description": "Reconstruct measured sea-surface-height anomalies from irregular satellite observations and evaluate a fully withheld satellite system.",
         "family": "science_earth_e06",
-        "paper_ids": [
-          "science-earth_data"
-        ],
-        "metric": "score"
-      }
-    },
-    "science-earth-openfwi-seismic-inversion": {
-      "domain_id": "earth-environment",
-      "task_type_id": "prediction-modeling",
-      "rule_id": "family-science-earth-e04",
-      "rationale": "The source names a climate, hydrological, geophysical or environmental inference/forecasting target; its data may be simulated or measured as declared in the package. Reviewed source family science_earth_e04, area earth_and_environment.",
-      "evidence": {
-        "task_name": "Earth and environment: OpenFWI subsurface seismic inversion",
-        "description": "Reconstruct a positive subsurface velocity field from simulated seismic traces, independently checking velocity structure and a pinned source-matching wave forward model.",
-        "family": "science_earth_e04",
         "paper_ids": [
           "science-earth_data"
         ],
@@ -25760,21 +25410,6 @@
         "metric": "score"
       }
     },
-    "science-physics-ariel-atmospheric-posterior": {
-      "domain_id": "physics",
-      "task_type_id": "prediction-modeling",
-      "rule_id": "family-science-physics-ariel-atmospheric-posterior",
-      "rationale": "The source specifies physical-event reconstruction, a physical surrogate, decoding, imaging or parameter inference. The scientific target, not use of a learned model, determines the primary domain. Reviewed source family science_physics_ariel_atmospheric_posterior, area cosmology_and_astrophysics.",
-      "evidence": {
-        "task_name": "Ariel atmospheric posterior retrieval",
-        "description": "retrieve(spectrum, uncertainty, planet_metadata) -> 32..4096 integer indices into source TauREx forward grid, with repetition. Metadata carries physical parameters, opacity-pinned spectra and prior bounds. Posterior is a declared discrete-grid adaptation. Score generating-truth CRPS, agreement with released nested-sampling reference posterior and independent spectral predictive likelihood. Split entire planets and atmospheric regimes.",
-        "family": "science_physics_ariel_atmospheric_posterior",
-        "paper_ids": [
-          "science-physics_expansion"
-        ],
-        "metric": "score"
-      }
-    },
     "science-physics-broadband-antireflection-coating": {
       "domain_id": "physics",
       "task_type_id": "mathematical-construction",
@@ -25880,21 +25515,6 @@
         "metric": "score"
       }
     },
-    "science-physics-jhtdb-subgrid-stress": {
-      "domain_id": "physics",
-      "task_type_id": "prediction-modeling",
-      "rule_id": "family-science-physics-jhtdb-subgrid-stress",
-      "rationale": "The source specifies physical-event reconstruction, a physical surrogate, decoding, imaging or parameter inference. The scientific target, not use of a learned model, determines the primary domain. Reviewed source family science_physics_jhtdb_subgrid_stress, area physics.",
-      "evidence": {
-        "task_name": "JHTDB turbulent subgrid stress",
-        "description": "closure(filtered_velocity, gradients, filter_width) -> N x N x N x 3 x 3 symmetric subgrid stress. Complete periodic source DNS boxes (not wrapped cutouts) supply independent box-filtered ground truth. Whole space-time blocks split. Score stress and energy-transfer errors plus Fourier energy error after evaluator RK2 coarse rollout. Galilean and cyclic rotational consistency and rollout stability required.",
-        "family": "science_physics_jhtdb_subgrid_stress",
-        "paper_ids": [
-          "science-physics_expansion"
-        ],
-        "metric": "score"
-      }
-    },
     "science-physics-mlgwsc-event-search": {
       "domain_id": "physics",
       "task_type_id": "signal-processing",
@@ -25904,21 +25524,6 @@
         "task_name": "MLGWSC gravitational-wave event search",
         "description": "search(h1, l1, metadata) -> N x 2 GPS time/ranking statistic array. Independent source observing blocks and source injections; triggers clustered and uniquely associated. Score sensitive distance at fixed FAR. At least 10 expected false alarms at the declared FAR must fit in the background duration; tiny noise clips cannot establish rare-event performance.",
         "family": "science_physics_mlgwsc_event_search",
-        "paper_ids": [
-          "science-physics_expansion"
-        ],
-        "metric": "score"
-      }
-    },
-    "science-physics-ngeht-closure-imaging": {
-      "domain_id": "physics",
-      "task_type_id": "prediction-modeling",
-      "rule_id": "family-science-physics-ngeht-closure-imaging",
-      "rationale": "The source specifies physical-event reconstruction, a physical surrogate, decoding, imaging or parameter inference. The scientific target, not use of a learned model, determines the primary domain. Reviewed source family science_physics_ngeht_closure_imaging, area cosmology_and_astrophysics.",
-      "evidence": {
-        "task_name": "ngEHT closure-constrained imaging",
-        "description": "reconstruct(visibilities, array_metadata, noise) -> nonnegative square image in Jy per pixel with calibrated total flux. Source data supply uv wavelengths, amplitudes, signed closure triangles and phases. Independent direct Fourier transform checks amplitude/closure likelihood and fixed-centre, resolution-matched image NRMSE. Source models/schedules split. Official ngEHT permission required before staging restricted challenge files.",
-        "family": "science_physics_ngeht_closure_imaging",
         "paper_ids": [
           "science-physics_expansion"
         ],
@@ -26011,21 +25616,6 @@
         "family": "physics_research_spin_glass_torus_3d",
         "paper_ids": [
           "science-physics_research"
-        ],
-        "metric": "score"
-      }
-    },
-    "science-physics-tdlmc-distance-posterior": {
-      "domain_id": "physics",
-      "task_type_id": "prediction-modeling",
-      "rule_id": "family-science-physics-tdlmc-distance-posterior",
-      "rationale": "The source specifies physical-event reconstruction, a physical surrogate, decoding, imaging or parameter inference. The scientific target, not use of a learned model, determines the primary domain. Reviewed source family science_physics_tdlmc_distance_posterior, area cosmology_and_astrophysics.",
-      "evidence": {
-        "task_name": "TDLMC time-delay distance posterior",
-        "description": "infer_distance(image, psf, time_delays, kinematics, metadata) -> 32..4096 joint physical posterior samples; first column time-delay distance Mpc, others named bounded lens/source nuisances. Metadata includes evaluator-owned lenstronomy forward callable and budget. TDLMC Rungs 1 or 2 whole systems only. Relative distance CRPS plus independent image/delay/dynamical forward-likelihood penalty; bias, interval width and coverage reported.",
-        "family": "science_physics_tdlmc_distance_posterior",
-        "paper_ids": [
-          "science-physics_expansion"
         ],
         "metric": "score"
       }
@@ -37236,7 +36826,7 @@
     "family-adrs-llm-sql": 1,
     "family-adrs-prism": 1,
     "family-adrs-txn-scheduling": 1,
-    "family-alebench": 10,
+    "family-alebench": 9,
     "family-arc-solver": 2,
     "family-bayesmark": 40,
     "family-bbob-optimizer": 25,
@@ -37311,7 +36901,7 @@
     "family-max-min-distance-ratio": 2,
     "family-maxcut": 72,
     "family-mcts-admissible-set": 1,
-    "family-miplib": 212,
+    "family-miplib": 207,
     "family-mis-greedy": 1,
     "family-mkp-aco": 1,
     "family-moo-optimizer": 15,
@@ -37343,10 +36933,7 @@
     "family-science-biology-b01": 1,
     "family-science-biology-b02": 1,
     "family-science-biology-b03": 1,
-    "family-science-biology-b05": 1,
-    "family-science-biology-b06": 1,
     "family-science-biology-b07": 1,
-    "family-science-biology-b08": 1,
     "family-science-biology-b09": 1,
     "family-science-biology-b10": 1,
     "family-science-biology-b11": 1,
@@ -37366,14 +36953,12 @@
     "family-science-earth-e01": 1,
     "family-science-earth-e02": 1,
     "family-science-earth-e03": 1,
-    "family-science-earth-e04": 1,
     "family-science-earth-e05": 1,
     "family-science-earth-e06": 1,
     "family-science-earth-fire": 1,
     "family-science-earth-groundwater": 1,
     "family-science-earth-ice": 1,
     "family-science-earth-irrigation": 1,
-    "family-science-earth-methane": 1,
     "family-science-earth-snow": 1,
     "family-science-economics-auctions": 1,
     "family-science-economics-consumption": 1,
@@ -37431,18 +37016,14 @@
     "family-science-physchem-polymer-glass-transition": 1,
     "family-science-physchem-rmd17-force-field": 1,
     "family-science-physchem-smrt-retention-time": 1,
-    "family-science-physics-ariel-atmospheric-posterior": 1,
     "family-science-physics-calochallenge-photon-showers": 1,
     "family-science-physics-experimental-surface-code": 1,
     "family-science-physics-freegsnke-coil-design": 1,
     "family-science-physics-great3-shear-calibration": 1,
-    "family-science-physics-jhtdb-subgrid-stress": 1,
     "family-science-physics-lhco-control-region-anomalies": 1,
     "family-science-physics-mlgwsc-event-search": 1,
-    "family-science-physics-ngeht-closure-imaging": 1,
     "family-science-physics-refnx-contrast-inversion": 1,
     "family-science-physics-robust-transmon-control": 1,
-    "family-science-physics-tdlmc-distance-posterior": 1,
     "family-science-physics-trackml-complete-events": 1,
     "family-science-physics-xy-critical-monte-carlo": 1,
     "family-science-prize-a-abc-quality": 1,
@@ -37709,27 +37290,25 @@
     "sciel-software-benchmarks": 2,
     "sciel-statistical-regression": 1,
     "sciel-symbolic-regression": 1,
-    "sciel-systems-benchmarks": 3,
+    "sciel-systems-benchmarks": 2,
     "signal-processing-packages": 1,
     "stress-strain-equations": 1,
     "unsupported-algorithm-programs": 17,
     "unsupported-architecture-search": 1,
-    "unsupported-benchmark-generation": 1,
-    "unsupported-coding-tasks": 3,
-    "unsupported-constraint-models": 32,
-    "unsupported-embodied-reward-suites": 11,
+    "unsupported-coding-tasks": 2,
+    "unsupported-constraint-models": 28,
+    "unsupported-embodied-reward-suites": 10,
     "unsupported-enpire-robotics": 1,
     "unsupported-generic-ml-datasets": 5,
     "unsupported-hyperagent-robotics": 1,
     "unsupported-infrastructure": 1,
-    "unsupported-kernel-and-compiler": 53,
-    "unsupported-language-evaluation": 30,
+    "unsupported-kernel-and-compiler": 52,
+    "unsupported-language-evaluation": 28,
     "unsupported-llm-scaling-law": 1,
     "unsupported-retrieval-corpora": 25,
     "unsupported-shinka-reasoning": 3,
     "unsupported-software-agent-suites": 3,
     "unsupported-task-planning": 3,
-    "unsupported-walker-synthesis": 1,
     "unsupported-web-and-tool-agents": 18
   }
 }

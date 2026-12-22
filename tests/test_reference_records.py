@@ -61,7 +61,7 @@ def test_every_stated_record_is_an_anchor_in_the_task_score(snapshot, record_pac
     assert stated == 1097
     assert snapshot["summary"]["tasks_with_best_known_record"] == sum(bool(rows) for rows in found.values())
     assert set(task_id for task_id, rows in found.items() if rows) <= set(record_packages)
-    assert len(record_packages) == 1309 and found["dga2d-maximum-cut"] == []
+    assert len(record_packages) == 1304 and found["dga2d-maximum-cut"] == []
 
 
 def test_record_evaluators_compare_candidates_with_the_record(record_packages):
@@ -76,7 +76,8 @@ def test_instances_without_a_readable_record_have_no_anchor(snapshot, record_pac
     found = anchors(snapshot)
     rows = {row["task_id"]: row for row in snapshot["tasks"]}
     unread = [task_id for task_id, problem in record_packages.items() if problem["parameters"].get("best_known") is None]
-    assert len(unread) == 6 and {record_packages[task_id]["family"] for task_id in unread} == {"miplib"}
+    # The five MIPLIB instances without a published solution are withdrawn; nucorsav's solution was replayed.
+    assert unread == []
     for task_id in unread:
         assert found[task_id] == []
         assert any("no best-known value" in note for note in rows[task_id]["evaluation"]["notes"])

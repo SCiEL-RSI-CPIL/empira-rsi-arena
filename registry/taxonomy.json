@@ -415,7 +415,6 @@
       "id": "sciel-systems-benchmarks",
       "match": {
         "task_ids": [
-          "sciel-bench-mlir-attention-optimization",
           "sciel-bench-mlx-qwen3-gqa-kernel",
           "sciel-bench-rust-adaptive-sort"
         ]
@@ -586,8 +585,7 @@
           "kernelpro-triton-inference-vec-matmul",
           "kernelpro-veomni-dw1-grouped-gemm-weight-gradient",
           "magellan-llvm-function-inlining-for-binary-size",
-          "magellan-xla-auto-sharding-iopddl",
-          "magellan-xla-enzyme-jax-e-graph-extraction"
+          "magellan-xla-auto-sharding-iopddl"
         ]
       },
       "domain_id": "computer-systems",
@@ -682,11 +680,7 @@
           "funl2o-predict-and-search-combinatorial-auctions",
           "funl2o-predict-and-search-minimum-vertex-cover",
           "pdr-balanced-academic-curriculum-csplib-30",
-          "pdr-balanced-incomplete-block-design-csplib-28",
           "pdr-car-sequencing-csplib-1",
-          "pdr-covering-arrays-csplib-45",
-          "pdr-error-correction-codes-csplib-36",
-          "pdr-social-golfer-csplib-10",
           "pdr-tail-assignment-csplib-115",
           "pdr-vessel-loading-csplib-8"
         ]
@@ -696,22 +690,10 @@
       "rationale": "The source names mathematical-program, constraint-reformulation or OR-modeling instances; the optimized artifact is a solver/model formulation."
     },
     {
-      "id": "unsupported-benchmark-generation",
-      "match": {
-        "task_ids": [
-          "eob-eob-bbob-benchmark-synthesis"
-        ]
-      },
-      "domain_id": "mathematics",
-      "task_type_id": "benchmark-generation",
-      "rationale": "EoB generates optimizer benchmark functions or surrogates; the generator itself is not a solved UAV or HPO application."
-    },
-    {
       "id": "unsupported-embodied-reward-suites",
       "match": {
         "task_ids": [
           "eureka-ant",
-          "eureka-ballbalance",
           "eureka-cartpole",
           "eureka-humanoid",
           "revolve-adroit-hand-door-opening",
@@ -749,17 +731,6 @@
       "domain_id": "robotics-control",
       "task_type_id": "reward-design",
       "rationale": "The package explicitly names quadruped reward design."
-    },
-    {
-      "id": "unsupported-walker-synthesis",
-      "match": {
-        "task_ids": [
-          "elm-sodarace-walker-program-evolution"
-        ]
-      },
-      "domain_id": "robotics-control",
-      "task_type_id": "control-policy",
-      "rationale": "The task synthesizes a Sodarace walker program, a simulated embodied controller."
     },
     {
       "id": "unsupported-web-and-tool-agents",
@@ -808,8 +779,7 @@
         "task_ids": [
           "dgm-aider-polyglot",
           "elm-single-step-code-bug-repair",
-          "qdaif-humaneval-88-conditional-sorting",
-          "rqgm-code-review"
+          "qdaif-humaneval-88-conditional-sorting"
         ]
       },
       "domain_id": "software-engineering",
@@ -881,12 +851,10 @@
           "deevo-mt-bench-roleplay",
           "deevo-mt-bench-writing",
           "dgm-aider-polyglot",
-          "elm-sodarace-walker-program-evolution",
           "eureka-ant",
           "evoprompt-asset",
           "gepa-ifbench",
           "gepa-pupa",
-          "hyperagents-conference-paper-acceptance-prediction",
           "hyperagents-imo-gradingbench",
           "hyperagents-quadruped-torso-height-reward-design",
           "lmx-gore-vidal-sentence-sentiment",
@@ -907,14 +875,12 @@
           "promptagent-ncbi-disease",
           "promptbreeder-addsub",
           "promptbreeder-singleeq",
-          "protegi-jailbreak",
           "qdaif-humaneval-88-conditional-sorting",
           "qdaif-opinion-writing",
           "qdaif-poetry-genre-and-tone",
           "qdaif-stories-ending",
           "qdaif-stories-genre",
-          "qdaif-stories-genre-and-ending",
-          "rqgm-code-review"
+          "qdaif-stories-genre-and-ending"
         ]
       },
       "domain_id": "machine-learning",
@@ -1881,28 +1847,6 @@
       "rationale": "The candidate estimates biological effects, parameters, sequences, networks or cellular structure from the named biological data. Its modeling operation does not make the primary domain generic ML. Reviewed source family science_biology_b04, area biology."
     },
     {
-      "id": "family-science-biology-b05",
-      "match": {
-        "families": [
-          "science_biology_b05"
-        ]
-      },
-      "domain_id": "biology-health",
-      "task_type_id": "prediction-modeling",
-      "rationale": "The candidate estimates biological effects, parameters, sequences, networks or cellular structure from the named biological data. Its modeling operation does not make the primary domain generic ML. Reviewed source family science_biology_b05, area biology."
-    },
-    {
-      "id": "family-science-biology-b06",
-      "match": {
-        "families": [
-          "science_biology_b06"
-        ]
-      },
-      "domain_id": "biology-health",
-      "task_type_id": "prediction-modeling",
-      "rationale": "The candidate estimates biological effects, parameters, sequences, networks or cellular structure from the named biological data. Its modeling operation does not make the primary domain generic ML. Reviewed source family science_biology_b06, area biology."
-    },
-    {
       "id": "family-science-biology-b07",
       "match": {
         "families": [
@@ -1912,17 +1856,6 @@
       "domain_id": "biology-health",
       "task_type_id": "mathematical-construction",
       "rationale": "The candidate constructs a valid phylogenetic tree and branch parameters; the evaluator recomputes likelihood on a DNA alignment. Reviewed source family science_biology_b07, area biology."
-    },
-    {
-      "id": "family-science-biology-b08",
-      "match": {
-        "families": [
-          "science_biology_b08"
-        ]
-      },
-      "domain_id": "biology-health",
-      "task_type_id": "prediction-modeling",
-      "rationale": "The candidate estimates biological effects, parameters, sequences, networks or cellular structure from the named biological data. Its modeling operation does not make the primary domain generic ML. Reviewed source family science_biology_b08, area biology."
     },
     {
       "id": "family-science-biology-b09",
@@ -2024,17 +1957,6 @@
       "rationale": "The source names a climate, hydrological, geophysical or environmental inference/forecasting target; its data may be simulated or measured as declared in the package. Reviewed source family science_earth_e03, area earth_and_environment."
     },
     {
-      "id": "family-science-earth-e04",
-      "match": {
-        "families": [
-          "science_earth_e04"
-        ]
-      },
-      "domain_id": "earth-environment",
-      "task_type_id": "prediction-modeling",
-      "rationale": "The source names a climate, hydrological, geophysical or environmental inference/forecasting target; its data may be simulated or measured as declared in the package. Reviewed source family science_earth_e04, area earth_and_environment."
-    },
-    {
       "id": "family-science-earth-e05",
       "match": {
         "families": [
@@ -2099,17 +2021,6 @@
       "domain_id": "earth-environment",
       "task_type_id": "control-policy",
       "rationale": "The candidate chooses sequential irrigation actions from past weather and current soil state under water limits; scoring uses a declared crop simulator. Reviewed source family science_earth_irrigation, area earth_and_environment."
-    },
-    {
-      "id": "family-science-earth-methane",
-      "match": {
-        "families": [
-          "science_earth_methane"
-        ]
-      },
-      "domain_id": "earth-environment",
-      "task_type_id": "prediction-modeling",
-      "rationale": "The source names a climate, hydrological, geophysical or environmental inference/forecasting target; its data may be simulated or measured as declared in the package. Reviewed source family science_earth_methane, area earth_and_environment."
     },
     {
       "id": "family-science-earth-snow",
@@ -2354,17 +2265,6 @@
       "rationale": "The candidate fits a compact expansion-history or growth formula against cosmological observations or numerical references; the source distinguishes these settings. Reviewed source family science_pantheon, area cosmology_and_astrophysics."
     },
     {
-      "id": "family-science-physics-ariel-atmospheric-posterior",
-      "match": {
-        "families": [
-          "science_physics_ariel_atmospheric_posterior"
-        ]
-      },
-      "domain_id": "physics",
-      "task_type_id": "prediction-modeling",
-      "rationale": "The source specifies physical-event reconstruction, a physical surrogate, decoding, imaging or parameter inference. The scientific target, not use of a learned model, determines the primary domain. Reviewed source family science_physics_ariel_atmospheric_posterior, area cosmology_and_astrophysics."
-    },
-    {
       "id": "family-science-physics-calochallenge-photon-showers",
       "match": {
         "families": [
@@ -2409,17 +2309,6 @@
       "rationale": "The source specifies physical-event reconstruction, a physical surrogate, decoding, imaging or parameter inference. The scientific target, not use of a learned model, determines the primary domain. Reviewed source family science_physics_great3_shear_calibration, area cosmology_and_astrophysics."
     },
     {
-      "id": "family-science-physics-jhtdb-subgrid-stress",
-      "match": {
-        "families": [
-          "science_physics_jhtdb_subgrid_stress"
-        ]
-      },
-      "domain_id": "physics",
-      "task_type_id": "prediction-modeling",
-      "rationale": "The source specifies physical-event reconstruction, a physical surrogate, decoding, imaging or parameter inference. The scientific target, not use of a learned model, determines the primary domain. Reviewed source family science_physics_jhtdb_subgrid_stress, area physics."
-    },
-    {
       "id": "family-science-physics-lhco-control-region-anomalies",
       "match": {
         "families": [
@@ -2442,17 +2331,6 @@
       "rationale": "The candidate detects and ranks events in gravitational-wave strain signals under a false-alarm constraint. Reviewed source family science_physics_mlgwsc_event_search, area cosmology_and_astrophysics."
     },
     {
-      "id": "family-science-physics-ngeht-closure-imaging",
-      "match": {
-        "families": [
-          "science_physics_ngeht_closure_imaging"
-        ]
-      },
-      "domain_id": "physics",
-      "task_type_id": "prediction-modeling",
-      "rationale": "The source specifies physical-event reconstruction, a physical surrogate, decoding, imaging or parameter inference. The scientific target, not use of a learned model, determines the primary domain. Reviewed source family science_physics_ngeht_closure_imaging, area cosmology_and_astrophysics."
-    },
-    {
       "id": "family-science-physics-refnx-contrast-inversion",
       "match": {
         "families": [
@@ -2473,17 +2351,6 @@
       "domain_id": "physics",
       "task_type_id": "control-policy",
       "rationale": "The candidate designs a constrained control pulse for a transmon gate and is scored through a fixed quantum-dynamics simulation. Reviewed source family science_physics_robust_transmon_control, area quantum_information."
-    },
-    {
-      "id": "family-science-physics-tdlmc-distance-posterior",
-      "match": {
-        "families": [
-          "science_physics_tdlmc_distance_posterior"
-        ]
-      },
-      "domain_id": "physics",
-      "task_type_id": "prediction-modeling",
-      "rationale": "The source specifies physical-event reconstruction, a physical surrogate, decoding, imaging or parameter inference. The scientific target, not use of a learned model, determines the primary domain. Reviewed source family science_physics_tdlmc_distance_posterior, area cosmology_and_astrophysics."
     },
     {
       "id": "family-science-physics-trackml-complete-events",
@@ -5929,17 +5796,6 @@
       "rationale": "Balanced academic curriculum (CSPLib 30) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency. Default for the source family csplib_reformulation_bacp, area optimization; the task-specific rules above classify its current packages."
     },
     {
-      "id": "family-csplib_reformulation_bibd",
-      "match": {
-        "families": [
-          "csplib_reformulation_bibd"
-        ]
-      },
-      "domain_id": "operations-research",
-      "task_type_id": "constraint-modeling",
-      "rationale": "Balanced incomplete block design (CSPLib 28) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency. Default for the source family csplib_reformulation_bibd, area optimization; the task-specific rules above classify its current packages."
-    },
-    {
       "id": "family-csplib_reformulation_car_sequencing",
       "match": {
         "families": [
@@ -5949,39 +5805,6 @@
       "domain_id": "operations-research",
       "task_type_id": "constraint-modeling",
       "rationale": "Car sequencing (CSPLib 1) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency. Default for the source family csplib_reformulation_car_sequencing, area optimization; the task-specific rules above classify its current packages."
-    },
-    {
-      "id": "family-csplib_reformulation_covering_array",
-      "match": {
-        "families": [
-          "csplib_reformulation_covering_array"
-        ]
-      },
-      "domain_id": "operations-research",
-      "task_type_id": "constraint-modeling",
-      "rationale": "Covering arrays (CSPLib 45) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency. Default for the source family csplib_reformulation_covering_array, area optimization; the task-specific rules above classify its current packages."
-    },
-    {
-      "id": "family-csplib_reformulation_error_correcting_codes",
-      "match": {
-        "families": [
-          "csplib_reformulation_error_correcting_codes"
-        ]
-      },
-      "domain_id": "operations-research",
-      "task_type_id": "constraint-modeling",
-      "rationale": "Error-correction codes (CSPLib 36) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency. Default for the source family csplib_reformulation_error_correcting_codes, area optimization; the task-specific rules above classify its current packages."
-    },
-    {
-      "id": "family-csplib_reformulation_social_golfers",
-      "match": {
-        "families": [
-          "csplib_reformulation_social_golfers"
-        ]
-      },
-      "domain_id": "operations-research",
-      "task_type_id": "constraint-modeling",
-      "rationale": "Social golfer (CSPLib 10) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency. Default for the source family csplib_reformulation_social_golfers, area optimization; the task-specific rules above classify its current packages."
     },
     {
       "id": "family-csplib_reformulation_tail_assignment",
@@ -6006,28 +5829,6 @@
       "rationale": "Vessel loading (CSPLib 8) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency. Default for the source family csplib_reformulation_vessel_loading, area optimization; the task-specific rules above classify its current packages."
     },
     {
-      "id": "family-egraph_extraction",
-      "match": {
-        "families": [
-          "egraph_extraction"
-        ]
-      },
-      "domain_id": "computer-systems",
-      "task_type_id": "systems-optimization",
-      "rationale": "XLA/Enzyme-JAX e-graph extraction task evaluated in Magellan: Autonomous Discovery of Novel Compiler Optimization Heuristics with AlphaEvolve. Default for the source family egraph_extraction, area systems_and_hardware; the task-specific rules above classify its current packages."
-    },
-    {
-      "id": "family-eob_benchmark_synthesis",
-      "match": {
-        "families": [
-          "eob_benchmark_synthesis"
-        ]
-      },
-      "domain_id": "mathematics",
-      "task_type_id": "benchmark-generation",
-      "rationale": "Write a Python objective(X) function defining a deterministic, vectorised minimisation problem on [-5, 5]^10; scored by sqrt(LSI x min(1, ADC / 0.5)), combining landscape-feature similarity to the 24 BBOB functions with the spread of mean results of ten local optimisers (10 runs of 5,000 evaluations each; higher is better). Default for the source family eob_benchmark_synthesis, area optimization; the task-specific rules above classify its current packages."
-    },
-    {
       "id": "family-frontier_cs_polyomino",
       "match": {
         "families": [
@@ -6048,17 +5849,6 @@
       "domain_id": "computer-systems",
       "task_type_id": "systems-optimization",
       "rationale": "XLA auto-sharding IOPDDL task evaluated in Magellan: Autonomous Discovery of Novel Compiler Optimization Heuristics with AlphaEvolve. Default for the source family iopddl_sharding, area systems_and_hardware; the task-specific rules above classify its current packages."
-    },
-    {
-      "id": "family-isaac_ballbalance_reward_design",
-      "match": {
-        "families": [
-          "isaac_ballbalance_reward_design"
-        ]
-      },
-      "domain_id": "robotics-control",
-      "task_type_id": "reward-design",
-      "rationale": "Write a Python reward(observation, action, next_observation, info) for a CPU MuJoCo analogue of IsaacGymEnvs BallBalance (ball thrown onto a tilting tray); a linear policy is trained under it by the cross-entropy method, and the score is the policy's mean episode length in steps before the ball drops, at most 500, over 50 held-out throws (higher is better). Default for the source family isaac_ballbalance_reward_design, area robotics_and_control; the task-specific rules above classify its current packages."
     },
     {
       "id": "family-kaggle_jigsaw_toxic",
@@ -6301,17 +6091,6 @@
       "domain_id": "robotics-control",
       "task_type_id": "control-policy",
       "rationale": "Write a Python class Policy whose act(observation) returns the pushing disc's target position in gym-pusht's PushT-v0 from the state vector (agent position, T-block position and angle); scored by the fraction of 100 fixed episodes (reset seeds 0-99, at most 300 steps each) in which the block covers more than 95% of the goal region (higher is better). Default for the source family pusht_heuristic_controller, area robotics_and_control; the task-specific rules above classify its current packages."
-    },
-    {
-      "id": "family-sodarace_walker_design",
-      "match": {
-        "families": [
-          "sodarace_walker_design"
-        ]
-      },
-      "domain_id": "robotics-control",
-      "task_type_id": "control-policy",
-      "rationale": "Write a Python make_walker() that builds a valid Sodarace walker (point masses and oscillating springs) with the evaluator's walker_creator; scored by the absolute horizontal displacement of its centre of mass after 28 s of simulated time on flat ground in the vendored OpenELM Box2D simulator (higher is better). Default for the source family sodarace_walker_design, area games; the task-specific rules above classify its current packages."
     },
     {
       "id": "family-station_zapbench_forecasting",

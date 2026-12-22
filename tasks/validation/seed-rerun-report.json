@@ -1,0 +1,617 @@
+{
+ "created_at": "2026-12-09T08:47:01.218141+00:00",
+ "mode": "seed_rerun_validation",
+ "scope": "Starting programs of tasks that had no numeric reference, run once through the current suite evaluator (python tasks/run.py evaluate <id>) with no API keys set. Only runs that returned valid=true are listed. Seed smoke results, not paper reproductions or Arena participant runs.",
+ "environment": {
+  "python": "3.12.15",
+  "platform": "Darwin arm64",
+  "packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "jax": "0.12.1",
+   "optax": "0.2.9",
+   "highspy": "1.16.1",
+   "cpmpy": "1.1.1",
+   "ortools": "9.15.6755"
+  }
+ },
+ "summary": {
+  "ok": 22
+ },
+ "tasks": [
+  {
+   "id": "pdr-balanced-academic-curriculum-csplib-30",
+   "protocol": "recreated",
+   "family": "csplib_reformulation_bacp",
+   "status": "ok",
+   "score": 0.9808772501642768,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:34.721444+00:00",
+   "finished_at": "2026-12-09T08:44:55.875042+00:00",
+   "candidate_sha256": "37ca4afbb62796547d89844c3dbca77b2a9049d5d84844358f5b6b6e9b2f73fd",
+   "evaluator_sha256": "e2431ddd8df40d031cbfc0a9602ad0c2117197c0b00faebcd7bc57164239cd54",
+   "file_sha256": {
+    "suite/pdr-balanced-academic-curriculum-csplib-30/initial_program.py": "37ca4afbb62796547d89844c3dbca77b2a9049d5d84844358f5b6b6e9b2f73fd",
+    "suite/pdr-balanced-academic-curriculum-csplib-30/evaluator.py": "e2431ddd8df40d031cbfc0a9602ad0c2117197c0b00faebcd7bc57164239cd54"
+   },
+   "result": {
+    "score": 0.9808772501642768,
+    "combined_score": 0.9808772501642768,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "pdr-car-sequencing-csplib-1",
+   "protocol": "recreated",
+   "family": "csplib_reformulation_car_sequencing",
+   "status": "ok",
+   "score": 1.0012255273153738,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:34.838391+00:00",
+   "finished_at": "2026-12-09T08:45:22.741241+00:00",
+   "candidate_sha256": "a563c7a8b63ebb286365b0819cb3b5eb0338ad33f2b7d58fae3edde1e92877ff",
+   "evaluator_sha256": "7e33539baa4b00e84eab1cb1fdcad01ea0a8387ea8b7b4e0265b868537dc9e26",
+   "file_sha256": {
+    "suite/pdr-car-sequencing-csplib-1/initial_program.py": "a563c7a8b63ebb286365b0819cb3b5eb0338ad33f2b7d58fae3edde1e92877ff",
+    "suite/pdr-car-sequencing-csplib-1/evaluator.py": "7e33539baa4b00e84eab1cb1fdcad01ea0a8387ea8b7b4e0265b868537dc9e26"
+   },
+   "result": {
+    "score": 1.0012255273153738,
+    "combined_score": 1.0012255273153738,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "pdr-tail-assignment-csplib-115",
+   "protocol": "recreated",
+   "family": "csplib_reformulation_tail_assignment",
+   "status": "ok",
+   "score": 0.9740454529194847,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:34.887698+00:00",
+   "finished_at": "2026-12-09T08:44:54.028433+00:00",
+   "candidate_sha256": "705d7aff150246d202cdfa0703466e1fe3ad6c62cd01a65c1a0c5848b059209b",
+   "evaluator_sha256": "1f0648d402c4afd811b44dcabca69d13ddf420ed2957ab8fdb9f4d4dcfbf9f11",
+   "file_sha256": {
+    "suite/pdr-tail-assignment-csplib-115/initial_program.py": "705d7aff150246d202cdfa0703466e1fe3ad6c62cd01a65c1a0c5848b059209b",
+    "suite/pdr-tail-assignment-csplib-115/evaluator.py": "1f0648d402c4afd811b44dcabca69d13ddf420ed2957ab8fdb9f4d4dcfbf9f11"
+   },
+   "result": {
+    "score": 0.9740454529194847,
+    "combined_score": 0.9740454529194847,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "pdr-vessel-loading-csplib-8",
+   "protocol": "recreated",
+   "family": "csplib_reformulation_vessel_loading",
+   "status": "ok",
+   "score": 1.058892199211599,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:34.939348+00:00",
+   "finished_at": "2026-12-09T08:44:59.466255+00:00",
+   "candidate_sha256": "5dfccadc1e28a855fbae194b1c292f50b9b14306ce2e73890e91f1d06f247410",
+   "evaluator_sha256": "80f515042b12ead7ecffa97acbbb26ec3bec76ee2454369a63c5805be388c5a4",
+   "file_sha256": {
+    "suite/pdr-vessel-loading-csplib-8/initial_program.py": "5dfccadc1e28a855fbae194b1c292f50b9b14306ce2e73890e91f1d06f247410",
+    "suite/pdr-vessel-loading-csplib-8/evaluator.py": "80f515042b12ead7ecffa97acbbb26ec3bec76ee2454369a63c5805be388c5a4"
+   },
+   "result": {
+    "score": 1.058892199211599,
+    "combined_score": 1.058892199211599,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-bench-k-module-problem",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.0,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:39.189353+00:00",
+   "finished_at": "2026-12-09T08:44:39.528670+00:00",
+   "candidate_sha256": "b60f1861b48218e0e7ad90fcdde7eb456fb01f4b939e00df86e6774f5df3090e",
+   "evaluator_sha256": "a84697ae6e51372e370031f8258f71e4d4d366fe699c36c0359fb26f4cc54387",
+   "file_sha256": {
+    "suite/sciel-bench-k-module-problem/initial_program.py": "b60f1861b48218e0e7ad90fcdde7eb456fb01f4b939e00df86e6774f5df3090e",
+    "suite/sciel-bench-k-module-problem/evaluator.py": "a84697ae6e51372e370031f8258f71e4d4d366fe699c36c0359fb26f4cc54387"
+   },
+   "result": {
+    "score": 0.0,
+    "combined_score": 0.0,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-difference-bases",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.75,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:40.528703+00:00",
+   "finished_at": "2026-12-09T08:44:40.925527+00:00",
+   "candidate_sha256": "de1243f8ec33ca0a015283da8fb40a51f815a0e13184897a9fcf9ec3419af620",
+   "evaluator_sha256": "2e84ef9339cb29fa1f51b0892748df951689da6eae10dd126d8a7294b86ca051",
+   "file_sha256": {
+    "suite/sciel-math-difference-bases/initial_program.py": "de1243f8ec33ca0a015283da8fb40a51f815a0e13184897a9fcf9ec3419af620",
+    "suite/sciel-math-difference-bases/evaluator.py": "2e84ef9339cb29fa1f51b0892748df951689da6eae10dd126d8a7294b86ca051"
+   },
+   "result": {
+    "score": 0.75,
+    "combined_score": 0.75,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-equidistant-points-convex",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.67253196998203,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:40.658616+00:00",
+   "finished_at": "2026-12-09T08:44:41.001223+00:00",
+   "candidate_sha256": "4c03fd3188494a97dd05f2af06248b6f00def05810d78f683c51044eed7126c7",
+   "evaluator_sha256": "9204fc3fc44d49256e7c0c011d1efa67641b8de8998461966ef397fca364fb9f",
+   "file_sha256": {
+    "suite/sciel-math-equidistant-points-convex/initial_program.py": "4c03fd3188494a97dd05f2af06248b6f00def05810d78f683c51044eed7126c7",
+    "suite/sciel-math-equidistant-points-convex/evaluator.py": "9204fc3fc44d49256e7c0c011d1efa67641b8de8998461966ef397fca364fb9f"
+   },
+   "result": {
+    "score": 0.67253196998203,
+    "combined_score": 0.67253196998203,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-erdos-discrepancy",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.05862068965517241,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:41.086656+00:00",
+   "finished_at": "2026-12-09T08:44:41.424748+00:00",
+   "candidate_sha256": "72979e1a4ff35bd747ffbf90aa2bc197c0050739aebc58599fa550c8277045c6",
+   "evaluator_sha256": "5a0de396f280fe8b2bd7792ca3b050ce0a1ce7c08f5c3b5960a013cae8d070ad",
+   "file_sha256": {
+    "suite/sciel-math-erdos-discrepancy/initial_program.py": "72979e1a4ff35bd747ffbf90aa2bc197c0050739aebc58599fa550c8277045c6",
+    "suite/sciel-math-erdos-discrepancy/evaluator.py": "5a0de396f280fe8b2bd7792ca3b050ce0a1ce7c08f5c3b5960a013cae8d070ad"
+   },
+   "result": {
+    "score": 0.05862068965517241,
+    "combined_score": 0.05862068965517241,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-erdos-min-overlap",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.7694649455267795,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:46:57.948969+00:00",
+   "finished_at": "2026-12-09T08:47:00.679063+00:00",
+   "candidate_sha256": "ad0aa2f8bf333e63e6712a060d2b0aaf37950bdc5c2e78d22456cfb7f2e5cac4",
+   "evaluator_sha256": "5bafa41869b847d1aa26282844e3c627ec5defffeb3780e69fc2b7c7b019fa06",
+   "file_sha256": {
+    "suite/sciel-math-erdos-min-overlap/initial_program.py": "ad0aa2f8bf333e63e6712a060d2b0aaf37950bdc5c2e78d22456cfb7f2e5cac4",
+    "suite/sciel-math-erdos-min-overlap/evaluator.py": "5bafa41869b847d1aa26282844e3c627ec5defffeb3780e69fc2b7c7b019fa06"
+   },
+   "result": {
+    "score": 0.7694649455267795,
+    "combined_score": 0.7694649455267795,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-erdos-squarefree",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 1.0,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:41.586858+00:00",
+   "finished_at": "2026-12-09T08:44:41.980188+00:00",
+   "candidate_sha256": "5f42425c669dc1dd5bdf973a3b0777d07f09905f3aaf205c75f249b7610e263e",
+   "evaluator_sha256": "08cb8f7b36ff7191b284f942466c38e16465f36dd0e35eeabef65170d8ff9c50",
+   "file_sha256": {
+    "suite/sciel-math-erdos-squarefree/initial_program.py": "5f42425c669dc1dd5bdf973a3b0777d07f09905f3aaf205c75f249b7610e263e",
+    "suite/sciel-math-erdos-squarefree/evaluator.py": "08cb8f7b36ff7191b284f942466c38e16465f36dd0e35eeabef65170d8ff9c50"
+   },
+   "result": {
+    "score": 1.0,
+    "combined_score": 1.0,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-factoring-factorials",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 1.0,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:41.677592+00:00",
+   "finished_at": "2026-12-09T08:44:42.022534+00:00",
+   "candidate_sha256": "9fe523b905157d125b9c1007155cf919be8e8c5eb7b9fb9025cbcf77108b236a",
+   "evaluator_sha256": "e291e9425728bd8516ad9f376e43959e8545e8535f5e903ef523f0b7abb4da72",
+   "file_sha256": {
+    "suite/sciel-math-factoring-factorials/initial_program.py": "9fe523b905157d125b9c1007155cf919be8e8c5eb7b9fb9025cbcf77108b236a",
+    "suite/sciel-math-factoring-factorials/evaluator.py": "e291e9425728bd8516ad9f376e43959e8545e8535f5e903ef523f0b7abb4da72"
+   },
+   "result": {
+    "score": 1.0,
+    "combined_score": 1.0,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-finite-field-nikodym",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.42857142857142855,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:42.157699+00:00",
+   "finished_at": "2026-12-09T08:44:42.558972+00:00",
+   "candidate_sha256": "6c0f0d81b8a77c50ad02e78e6bae0bbaedea25b710b938bf46fa88d76dace76e",
+   "evaluator_sha256": "ec9db2e98e1af7264dab965702aaf289c31e6712218b67c0e046e99af97c89a8",
+   "file_sha256": {
+    "suite/sciel-math-finite-field-nikodym/initial_program.py": "6c0f0d81b8a77c50ad02e78e6bae0bbaedea25b710b938bf46fa88d76dace76e",
+    "suite/sciel-math-finite-field-nikodym/evaluator.py": "ec9db2e98e1af7264dab965702aaf289c31e6712218b67c0e046e99af97c89a8"
+   },
+   "result": {
+    "score": 0.42857142857142855,
+    "combined_score": 0.42857142857142855,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-first-autocorr-ineq",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.991279990109345,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:46:57.948893+00:00",
+   "finished_at": "2026-12-09T08:47:01.218141+00:00",
+   "candidate_sha256": "87911a43204a2babcbc4e149f8d4f63e2821025e83f14ca7ee6656becc465144",
+   "evaluator_sha256": "88ec7c9398f1d84e6d21c8c94c95a00998e1ae4264365dc7486d216301b26a79",
+   "file_sha256": {
+    "suite/sciel-math-first-autocorr-ineq/initial_program.py": "87911a43204a2babcbc4e149f8d4f63e2821025e83f14ca7ee6656becc465144",
+    "suite/sciel-math-first-autocorr-ineq/evaluator.py": "88ec7c9398f1d84e6d21c8c94c95a00998e1ae4264365dc7486d216301b26a79"
+   },
+   "result": {
+    "score": 0.991279990109345,
+    "combined_score": 0.991279990109345,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-flat-polynomials",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.006327160493827161,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:42.664735+00:00",
+   "finished_at": "2026-12-09T08:44:43.016337+00:00",
+   "candidate_sha256": "a28c12b50f8ae9f91b5cd5668dd331c42b0ba4431da6cba51478bffdf8bbdb85",
+   "evaluator_sha256": "bef4bd889705807675df350d5c28301baf547a00ff5d9ee62f8cf9f462dfcbed",
+   "file_sha256": {
+    "suite/sciel-math-flat-polynomials/initial_program.py": "a28c12b50f8ae9f91b5cd5668dd331c42b0ba4431da6cba51478bffdf8bbdb85",
+    "suite/sciel-math-flat-polynomials/evaluator.py": "bef4bd889705807675df350d5c28301baf547a00ff5d9ee62f8cf9f462dfcbed"
+   },
+   "result": {
+    "score": 0.006327160493827161,
+    "combined_score": 0.006327160493827161,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-furstenberg-sarkozy",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.75,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:42.699669+00:00",
+   "finished_at": "2026-12-09T08:44:43.091767+00:00",
+   "candidate_sha256": "8488d35c129745c90def10312567d79dd261eae3097a6252e58bbf9266ca6c59",
+   "evaluator_sha256": "0d5bf4dc506fca45a21498af0847bf258be4d7dce1084187957347c3f795ad1e",
+   "file_sha256": {
+    "suite/sciel-math-furstenberg-sarkozy/initial_program.py": "8488d35c129745c90def10312567d79dd261eae3097a6252e58bbf9266ca6c59",
+    "suite/sciel-math-furstenberg-sarkozy/evaluator.py": "0d5bf4dc506fca45a21498af0847bf258be4d7dce1084187957347c3f795ad1e"
+   },
+   "result": {
+    "score": 0.75,
+    "combined_score": 0.75,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-heilbronn-convex-14",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.011154695910848725,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:43.160886+00:00",
+   "finished_at": "2026-12-09T08:44:43.983544+00:00",
+   "candidate_sha256": "c6ae0178c44320c6c5f1c22d577295ddd14f8853efb814387b0d7493f27f122b",
+   "evaluator_sha256": "e16b672dd3091e33159e231e1380b841bd831f254e1f3b75b018dc6cb9ba981c",
+   "file_sha256": {
+    "suite/sciel-math-heilbronn-convex-14/initial_program.py": "c6ae0178c44320c6c5f1c22d577295ddd14f8853efb814387b0d7493f27f122b",
+    "suite/sciel-math-heilbronn-convex-14/evaluator.py": "e16b672dd3091e33159e231e1380b841bd831f254e1f3b75b018dc6cb9ba981c"
+   },
+   "result": {
+    "score": 0.011154695910848725,
+    "combined_score": 0.011154695910848725,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-no-5-on-a-sphere",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.782608695652174,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:43.826322+00:00",
+   "finished_at": "2026-12-09T08:44:46.038338+00:00",
+   "candidate_sha256": "b5c6e91b507f1fcf61172dfb4caa5deb987c99a04835ae6021ac23086a227cdb",
+   "evaluator_sha256": "be94e5aff146584d1bdf3cfc224c21e1485bafa1dcc78b303230236ea72bfe93",
+   "file_sha256": {
+    "suite/sciel-math-no-5-on-a-sphere/initial_program.py": "b5c6e91b507f1fcf61172dfb4caa5deb987c99a04835ae6021ac23086a227cdb",
+    "suite/sciel-math-no-5-on-a-sphere/evaluator.py": "be94e5aff146584d1bdf3cfc224c21e1485bafa1dcc78b303230236ea72bfe93"
+   },
+   "result": {
+    "score": 0.782608695652174,
+    "combined_score": 0.782608695652174,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-second-autocorr-ineq",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.9556455192506248,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:46:57.948883+00:00",
+   "finished_at": "2026-12-09T08:47:00.551704+00:00",
+   "candidate_sha256": "238883e23501ea383d857beb96223b60d00dbbea08fb79b6769811fe9b786250",
+   "evaluator_sha256": "765fff9f8878010cc9dd2b5204c41f2f26b7a8947391acf31e20765a2f04d0ec",
+   "file_sha256": {
+    "suite/sciel-math-second-autocorr-ineq/initial_program.py": "238883e23501ea383d857beb96223b60d00dbbea08fb79b6769811fe9b786250",
+    "suite/sciel-math-second-autocorr-ineq/evaluator.py": "765fff9f8878010cc9dd2b5204c41f2f26b7a8947391acf31e20765a2f04d0ec"
+   },
+   "result": {
+    "score": 0.9556455192506248,
+    "combined_score": 0.9556455192506248,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-sendov-conjecture",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.25882720661045533,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:44.795474+00:00",
+   "finished_at": "2026-12-09T08:44:45.196262+00:00",
+   "candidate_sha256": "b531cf660c6b6a091cf818aa89c2a19dc1f646805c394054cc7c54a3c71f84f5",
+   "evaluator_sha256": "1466c7b34ac237a41baa5259b9749a00077e650a98cf497d1aaa02babd9ca855",
+   "file_sha256": {
+    "suite/sciel-math-sendov-conjecture/initial_program.py": "b531cf660c6b6a091cf818aa89c2a19dc1f646805c394054cc7c54a3c71f84f5",
+    "suite/sciel-math-sendov-conjecture/evaluator.py": "1466c7b34ac237a41baa5259b9749a00077e650a98cf497d1aaa02babd9ca855"
+   },
+   "result": {
+    "score": 0.25882720661045533,
+    "combined_score": 0.25882720661045533,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-subsets-grid-no-isosceles",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.25,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:45.350140+00:00",
+   "finished_at": "2026-12-09T08:44:45.751758+00:00",
+   "candidate_sha256": "4eb07978ed81c1a519a3c6c4fd2a2b02857b06a12ecbff9acb88563888459d51",
+   "evaluator_sha256": "764393d74f062cac511e7cedcc10ddc727718eeb3c965e6fee6eb1b32a3e5a39",
+   "file_sha256": {
+    "suite/sciel-math-subsets-grid-no-isosceles/initial_program.py": "4eb07978ed81c1a519a3c6c4fd2a2b02857b06a12ecbff9acb88563888459d51",
+    "suite/sciel-math-subsets-grid-no-isosceles/evaluator.py": "764393d74f062cac511e7cedcc10ddc727718eeb3c965e6fee6eb1b32a3e5a39"
+   },
+   "result": {
+    "score": 0.25,
+    "combined_score": 0.25,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-third-autocorr-ineq",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 0.578365170897192,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:46:57.949678+00:00",
+   "finished_at": "2026-12-09T08:47:00.541769+00:00",
+   "candidate_sha256": "33b723258a2354b489e89e94e8fb3dae89442f362fcfaaf7f6d5cbf2d125adbb",
+   "evaluator_sha256": "015cf5251d06a477d5508a6d6d6f4d1422fcb7669ad3447a8baea46f36b0d73c",
+   "file_sha256": {
+    "suite/sciel-math-third-autocorr-ineq/initial_program.py": "33b723258a2354b489e89e94e8fb3dae89442f362fcfaaf7f6d5cbf2d125adbb",
+    "suite/sciel-math-third-autocorr-ineq/evaluator.py": "015cf5251d06a477d5508a6d6d6f4d1422fcb7669ad3447a8baea46f36b0d73c"
+   },
+   "result": {
+    "score": 0.578365170897192,
+    "combined_score": 0.578365170897192,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  },
+  {
+   "id": "sciel-math-turan-hypergraph",
+   "protocol": "recreated",
+   "family": "sciel_copy",
+   "status": "ok",
+   "score": 1.0,
+   "valid": true,
+   "source_execution": true,
+   "fixture_only": false,
+   "started_at": "2026-12-09T08:44:46.451321+00:00",
+   "finished_at": "2026-12-09T08:44:46.799136+00:00",
+   "candidate_sha256": "ed3be6a32396b3049054b9b5c0993bce05dd0cf754bd595d431b2021c9621fc4",
+   "evaluator_sha256": "dd30d764e1f3a7a78351cb61d50f9a63f14c13ac1dcc8d4bd252566cc30a9eb1",
+   "file_sha256": {
+    "suite/sciel-math-turan-hypergraph/initial_program.py": "ed3be6a32396b3049054b9b5c0993bce05dd0cf754bd595d431b2021c9621fc4",
+    "suite/sciel-math-turan-hypergraph/evaluator.py": "dd30d764e1f3a7a78351cb61d50f9a63f14c13ac1dcc8d4bd252566cc30a9eb1"
+   },
+   "result": {
+    "score": 1.0,
+    "combined_score": 1.0,
+    "valid": true,
+    "direction": "maximize",
+    "error": null,
+    "fixture_validation": false
+   },
+   "reason": null
+  }
+ ]
+}

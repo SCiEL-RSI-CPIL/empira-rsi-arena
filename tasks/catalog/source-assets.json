@@ -39,15 +39,6 @@
       "role": "native_seed"
     },
     {
-      "path": "suite/evox-ahc027-cleaning-route/initial_program.cpp",
-      "url": "https://raw.githubusercontent.com/skydiscover-ai/skydiscover/0d932b690670a7e544388ad362e9876c8bd256a0/benchmarks/ale_bench/ale-bench-lite-problems/ahc027/initial_program.cpp",
-      "sha256": "50b76f4ff0160316cb6a64014bc3331f81e1cbc0c3261db839b1bbe69d9fde79",
-      "task_ids": [
-        "evox-ahc027-cleaning-route"
-      ],
-      "role": "native_seed"
-    },
-    {
       "path": "suite/evox-ahc039-fishing-net/initial_program.cpp",
       "url": "https://raw.githubusercontent.com/skydiscover-ai/skydiscover/0d932b690670a7e544388ad362e9876c8bd256a0/benchmarks/ale_bench/ale-bench-lite-problems/ahc039/initial_program.cpp",
       "sha256": "f28343521de9cefbf942364afdfeba8ff808c3d086daecad01773c6d5aa90ed5",

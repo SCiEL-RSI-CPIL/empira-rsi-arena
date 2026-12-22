@@ -1,0 +1,1136 @@
+{
+ "schema": "artask.reference-solution-checks/1",
+ "date": "2026-12-22",
+ "scope": "Every reference in validation/state-of-the-art-references.json whose basis is computed or run (exact_computation, published_method_run, reference_method_run, known_construction). replayed: a candidate shipped in validation/reference-solutions/ that reaches the reference when run through the task's own evaluator with `python -m autoresearch_tasks.cli evaluate <task> --candidate <file>`; candidate_sha256 and evaluator_sha256 pin both files and score is the replayed value. Candidates built from an offline solver name it in generated_by. stated_in_task: references the task itself states, either a stored optimum with its proof and sources (problem.json#/state_of_the_art/value) or a value measured when the task was built (stated_as, quoted from the text at locator); their data are not bundled, so they are checked against the task text, not re-run. Check offline with scripts/check_reference_solutions.py; --replay re-runs every candidate.",
+ "summary": {
+  "replayed": 50,
+  "stated_in_task": 92,
+  "computed_references": 142
+ },
+ "replayed": {
+  "a2dept-capacitated-facility-location": {
+   "basis": "exact_computation",
+   "value": 2356.9988201998353,
+   "candidate": "validation/reference-solutions/a2dept-capacitated-facility-location.py",
+   "candidate_sha256": "f8f255b792d6581a1afec255fa94d5c82e5815e9b3f3691cc623e189387e64eb",
+   "evaluator_sha256": "1a8dc9aa39c076f93240e82be1d9078f09cc046d868e361ee14799c27f2732a6",
+   "score": 2356.9988201998353,
+   "tolerance": 1e-09,
+   "method": "capacitated facility location MILP solved to optimality (HiGHS) for each of the five instances inside the candidate, scored by this evaluator, 2026-12-18"
+  },
+  "a2dept-maximum-independent-set": {
+   "basis": "exact_computation",
+   "value": 61.4,
+   "candidate": "validation/reference-solutions/a2dept-maximum-independent-set.py",
+   "candidate_sha256": "6f9c78f9421ba8d1f796c29ddddbcabcae1ee6196d5d40d0b9bbbfeb84a2e230",
+   "evaluator_sha256": "6fc9b45096159d614a439c5bc3babc875f62052c83be3d71877798d312ab67e1",
+   "score": 61.4,
+   "tolerance": 1e-09,
+   "method": "maximum independent sets of the five evaluation graphs solved to proven optimality by MILP (HiGHS, zero gap): 61, 63, 60, 64, 59; replayed through this evaluator with priority = membership, 2026-12-18",
+   "generated_by": [
+    "scripts/reference_solutions/mis_milp.py"
+   ]
+  },
+  "ael-traveling-salesman-constructive-heuristic": {
+   "basis": "published_method_run",
+   "value": 6.238418633052612,
+   "candidate": "validation/reference-solutions/ael-traveling-salesman-constructive-heuristic.py",
+   "candidate_sha256": "32a9c4888507c58082e35b432e94620c4b87c9ce6bd11457191f61b6d4e4bae4",
+   "evaluator_sha256": "ee407ae561a0ae85987766aea0fb0ed34559fc66df55f1ed2a7c87ee5002f2fe",
+   "score": 6.238418633052612,
+   "tolerance": 1e-09,
+   "method": "EoH-designed heuristic in examples/tsp_construct/evaluation/heuristic.py at FeiLiu36/EoH@47254578 (results.txt: 7.014 mean on EoH's own 100 instances of size 50), run with this evaluator 2026-12-18"
+  },
+  "cae-quadratic-optimization-xi-12": {
+   "basis": "exact_computation",
+   "value": -5.817514780802851,
+   "candidate": "validation/reference-solutions/cae-quadratic-optimization-xi-12.py",
+   "candidate_sha256": "e4d3a8327cf3037c28e3a59544e91674c8e953a482b629b1223b72c4ef13d08c",
+   "evaluator_sha256": "7dadaaf633212133432569134951583e13a76721610b8fac4238d85c0dcefb83",
+   "score": -5.817514780802851,
+   "tolerance": 1e-09,
+   "method": "global minima of the box QPs by a KKT-complementarity MILP (HiGHS), cross-checked against enumeration of all 3^12 active sets, scored by this evaluator, 2026-12-18"
+  },
+  "cae-quadratic-optimization-xi-16": {
+   "basis": "exact_computation",
+   "value": -9.16597837978232,
+   "candidate": "validation/reference-solutions/cae-quadratic-optimization-xi-16.py",
+   "candidate_sha256": "e4d3a8327cf3037c28e3a59544e91674c8e953a482b629b1223b72c4ef13d08c",
+   "evaluator_sha256": "2657d80e1c5be8de6349af9d49378811e6885f27bae0b3dc56c78142093d74a7",
+   "score": -9.16597837978232,
+   "tolerance": 1e-09,
+   "method": "global minima of the box QPs by a KKT-complementarity MILP (HiGHS), scored by this evaluator, 2026-12-18"
+  },
+  "cae-quadratic-optimization-xi-20": {
+   "basis": "exact_computation",
+   "value": -9.439312594954027,
+   "candidate": "validation/reference-solutions/cae-quadratic-optimization-xi-20.py",
+   "candidate_sha256": "e4d3a8327cf3037c28e3a59544e91674c8e953a482b629b1223b72c4ef13d08c",
+   "evaluator_sha256": "cc5eae7a2cf0cf36c9333c29ac4cf990ef13c29be589beeded6a20c1a9d7c168",
+   "score": -9.439312594954027,
+   "tolerance": 1e-09,
+   "method": "global minima of the box QPs by a KKT-complementarity MILP (HiGHS), scored by this evaluator, 2026-12-18"
+  },
+  "dga2d-feedback-control-cart-pole": {
+   "basis": "reference_method_run",
+   "value": -0.012392012906825659,
+   "candidate": "validation/reference-solutions/dga2d-feedback-control-cart-pole.py",
+   "candidate_sha256": "878222584d45e9507c9299cc975fdedaa84924154aac63171bd7a1b332f4a54a",
+   "evaluator_sha256": "56e96939facb3687f111bf804b8cf37bdaf567bbd455bcc2fbf79411b8561a01",
+   "score": -0.012392012906825659,
+   "tolerance": 1e-09,
+   "method": "linear state feedback u = -Kx with gains tuned by Nelder-Mead on the evaluator's cost (K = [-8.44, -9.77, -66.16, -15.79]), scored by this evaluator, 2026-12-18"
+  },
+  "dga2d-feedback-control-double-integrator": {
+   "basis": "reference_method_run",
+   "value": -0.22080167914099488,
+   "candidate": "validation/reference-solutions/dga2d-feedback-control-double-integrator.py",
+   "candidate_sha256": "a51cdd9d662f2d4913ee7fd246cdbced4697fa106357c83fe71ac3b9b3f50607",
+   "evaluator_sha256": "fe1fb84cc48383567548859509e1b73712cae7d4e866dbc4ef08fbb98517063c",
+   "score": -0.22080167914099488,
+   "tolerance": 1e-09,
+   "method": "open-loop optimal control sequence (500 steps, |u| <= 2) by box-constrained L-BFGS-B on the evaluator's RK4 dynamics and cost, replayed by time step in this evaluator, 2026-12-18",
+   "generated_by": [
+    "scripts/reference_solutions/trajopt.py"
+   ]
+  },
+  "dga2d-feedback-control-pendulum-swing-up": {
+   "basis": "reference_method_run",
+   "value": -0.6049214638326655,
+   "candidate": "validation/reference-solutions/dga2d-feedback-control-pendulum-swing-up.py",
+   "candidate_sha256": "d1ffb40f423789f029133f67e59ff745ca9684298fa707103a537b51ec6a0452",
+   "evaluator_sha256": "2d1411ae417a87547fafcf1f83302e34dd528971c0c431c2ddad64c15aed8911",
+   "score": -0.6049214638326655,
+   "tolerance": 1e-09,
+   "method": "direct single-shooting trajectory optimisation (L-BFGS-B, 4 starts) on the evaluator's dynamics and cost, replayed by time step in this evaluator, 2026-12-18",
+   "generated_by": [
+    "scripts/reference_solutions/trajopt.py"
+   ]
+  },
+  "dga2d-maximum-cut": {
+   "basis": "exact_computation",
+   "value": 367.8,
+   "candidate": "validation/reference-solutions/dga2d-maximum-cut.py",
+   "candidate_sha256": "0a332588442f6f1939290f9530ccb8ad94e3826bdf6edad817f9453501d75225",
+   "evaluator_sha256": "c198de1a0ae022d1db25a60ffb2432a250f9fd1fea844db297fbbbe3e29aad8f",
+   "score": 367.8,
+   "tolerance": 1e-09,
+   "method": "maximum cuts of the five evaluation graphs solved to proven optimality by MILP (HiGHS, zero gap): 370, 363, 368, 375, 363; replayed through this evaluator, 2026-12-18",
+   "generated_by": [
+    "scripts/reference_solutions/maxcut_milp.py"
+   ]
+  },
+  "dga2d-resource-constrained-project-scheduling": {
+   "basis": "reference_method_run",
+   "value": 49.0,
+   "candidate": "validation/reference-solutions/dga2d-resource-constrained-project-scheduling.py",
+   "candidate_sha256": "72cd4ac3b3e6cfe5eda1d09ec8f4aaeb226f3e2813374f2b8cde7aef67c8b769",
+   "evaluator_sha256": "0b502a33fcc41eff3112354f5ac715c395876a396ba7ad841f542053bae9f4db",
+   "score": 49.0,
+   "tolerance": 1e-09,
+   "method": "time-indexed MILP (HiGHS, 240 s per instance) best schedules 51, 47, 49, 51, 47, turned into priority lists and replayed by this evaluator's serial schedule-generation scheme, 2026-12-18",
+   "generated_by": [
+    "scripts/reference_solutions/rcpsp_milp.py"
+   ]
+  },
+  "dga2d-simple-assembly-line-balancing": {
+   "basis": "exact_computation",
+   "value": 7.6,
+   "candidate": "validation/reference-solutions/dga2d-simple-assembly-line-balancing.py",
+   "candidate_sha256": "b406d95946e706ce4ce335003cdf5ed12ca06497c2f909cbfd848dacb6034f12",
+   "evaluator_sha256": "ed6312bafc43646afb9a207dabfa515e1361e7967681911d4f467401f470a3f8",
+   "score": 7.6,
+   "tolerance": 1e-09,
+   "method": "minimum station counts 8, 8, 8, 7, 7 by MILP, equal to the capacity bound ceil(sum of times / 40); a priority from the optimal assignment reaches them in this evaluator, 2026-12-18"
+  },
+  "eoh-online-bin-packing": {
+   "basis": "published_method_run",
+   "value": 3.7641963986520315,
+   "candidate": "validation/reference-solutions/eoh-online-bin-packing.py",
+   "candidate_sha256": "dc5bbdb9477f377b42a7cb6c6f5a66d0dcf3eb032069f7e6db8069ca24d4b6b2",
+   "evaluator_sha256": "e42098bf37e14320ce4aff3477d73f225c7e4e1ae263e6247a84381cbaec133e",
+   "score": 3.7641963986520315,
+   "tolerance": 1e-09,
+   "method": "FunSearch (Romera-Paredes et al., Nature 2024) heuristic discovered for the Weibull datasets, google-deepmind/funsearch bin_packing/bin_packing.ipynb (commit 2a2c8641), run with this evaluator 2026-12-18"
+  },
+  "eoh-traveling-salesman-gls": {
+   "basis": "published_method_run",
+   "value": 8.629367,
+   "candidate": "validation/reference-solutions/eoh-traveling-salesman-gls.py",
+   "candidate_sha256": "d7fc12dce70a79eb01fb12a03259bee7d385b3bef04973a2e330b626acc9a1cc",
+   "evaluator_sha256": "36f8e165ffc8689c7135a0821c5720f1ce32e0e15970e8f0c55e49ee2c2aec8d",
+   "score": 8.620483686556854,
+   "tolerance": 0.01,
+   "method": "EoH (Liu et al., ICML 2024) best heuristic of the final published population, docs/Results/Prob2_TSP_GLS/run1/population_generation_19.json at FeiLiu36/EoH@47254578, run with this evaluator 2026-12-18 (mean of 3 runs: 8.6425, 8.6251, 8.6205)",
+   "runs": {
+    "2026-12-18": [
+     8.6425,
+     8.6251,
+     8.6205
+    ],
+    "2026-12-22": [
+     8.653147636206365,
+     8.580531913204425,
+     8.628946551150372,
+     8.620483686556854
+    ]
+   },
+   "note": "the heuristic draws unseeded random numbers, so a replay varies by up to about 0.6 percent; the reference is the mean of the first three runs"
+  },
+  "funl2o-dc3-convex-qp": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-dc3-convex-qp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "30bbda3f006def46ff8468b363e27080fde5c4a754c8fd5955ddcc96e1c83f21",
+   "score": 1.2884727884606155e-16,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-dc3-nonconvex-qp": {
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-dc3-nonconvex-qp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "8efe2817320f994eb4be6fbe559adfa99c65571777992af88e52e3dc4cc86590",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-dc3-nonsmooth-nonconvex-qp": {
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-dc3-nonsmooth-nonconvex-qp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "1acb123b91f509987a009f8032cba401d3d53e46ba9b971a7f17bab420be4fa4",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-fsnet-convex-qcqp": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-fsnet-convex-qcqp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "2eb6f3af856cc27c68211f0d3c95002590e9c54826e055549863c9f078509074",
+   "score": 6.60124721721433e-17,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-fsnet-convex-qp": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-fsnet-convex-qp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "7dbcdc67b28d21cca387792fae65417e94187cdf4ce26f445f0899ca00cb1be6",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-fsnet-convex-socp": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-fsnet-convex-socp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "783ce3a65ccd6dfe580df70938bd7fcc17fee7e06c03fd1ee1a4d926ad5b31a7",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-fsnet-nonconvex-qcqp": {
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-fsnet-nonconvex-qcqp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "b82eb006675e25d0ecd5a7a3cfe970d9ce429aff2f9061d731b76075af247d8f",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-fsnet-nonconvex-qp": {
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-fsnet-nonconvex-qp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "6758d4fd6bf09cc33c7b45d1ec78e60faff01a9391253ca83b0a5fa98e793182",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-fsnet-nonconvex-socp": {
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-fsnet-nonconvex-socp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "0bd250d8114f82e60b95a329bfb522fa54565001d6887fe462d7fff3a2e8e449",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-fsnet-nonsmooth-nonconvex-qcqp": {
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-fsnet-nonsmooth-nonconvex-qcqp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "93ccf182d6467c33befadff905b9cac86c8e5af69642b3a3a590b8c100c40b1c",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-fsnet-nonsmooth-nonconvex-qp": {
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-fsnet-nonsmooth-nonconvex-qp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "d6bcb7597a6593faafca71e8585b20d07b0d0d8998d6374d8d09b5007fe0c75a",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-fsnet-nonsmooth-nonconvex-socp": {
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-fsnet-nonsmooth-nonconvex-socp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "18b4316fca64a428565d39ef3b6d45a143a3169256a81f0b3bcc6c2dcf11e0d4",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-ipm-mpnn-lp-combinatorial-auction": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-ipm-mpnn-lp-combinatorial-auction.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "db7c9c223a0f49207ee557b0bbbb72082c54d4d054404b19e510687404e1eed0",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-ipm-mpnn-lp-gnnlp": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-ipm-mpnn-lp-gnnlp.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "bfe79f3010ab87b2ef8282b045c8d414c66f4d6322e2395066a68eb7814a3270",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-ipm-mpnn-lp-set-cover": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-ipm-mpnn-lp-set-cover.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "49e537fe0a7e57714098d95b6ae5290106ffcdbbddefaa507a7a71afb7cf1261",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-predict-and-search-combinatorial-auctions": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-predict-and-search-combinatorial-auctions.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "2ef0267ab6dedb8f46fd24e3c3c889a136058f914cf23445594f03ce5db543f2",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18"
+  },
+  "funl2o-predict-and-search-minimum-vertex-cover": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/funl2o-predict-and-search-minimum-vertex-cover.py",
+   "candidate_sha256": "fc0367246ccd208e2e847b4eaec5e7b81148686f8a4c106896e4b6c1dc105633",
+   "evaluator_sha256": "2aa0e76c5a7336f9bac286263e8bb8d601bc39fa16776761f6542ecb6d77cd06",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18"
+  },
+  "lmx-onemax-binary-strings": {
+   "basis": "exact_computation",
+   "value": 100,
+   "candidate": "validation/reference-solutions/lmx-onemax-binary-strings.py",
+   "candidate_sha256": "9cfe7dec5b7a1c2b85de945ddd0d9ac21311ef00d7f8741b84569445a61e9b5b",
+   "evaluator_sha256": "c666c6a0f6a89bf87bd9fdab833cc34138a70e018f27892e92a4d6053368e4e3",
+   "score": 100.0,
+   "tolerance": 1e-09,
+   "method": "optimum of OneMax with n = 100: the all-ones string"
+  },
+  "redahd-0-1-knapsack": {
+   "basis": "published_method_run",
+   "value": 27.828777283185268,
+   "candidate": "validation/reference-solutions/redahd-0-1-knapsack.py",
+   "candidate_sha256": "4f6cf4e2fe19aa952027741187532dfefb6ad20baebc7d9f098ef207f41f63de",
+   "evaluator_sha256": "d3a98044033d1b9d666101c21e793a1b7744b70201590f34efd0df3998f43ed5",
+   "score": 27.828777283185268,
+   "tolerance": 1e-09,
+   "method": "MCTS-AHD (Zheng et al., ICML 2025) leading heuristic, problems/kp_constructive/gpt.py at zz1358m/MCTS-AHD-master@ee9c4f42 (README: gpt.py holds a leading heuristic designed by MCTS-AHD), run with this evaluator 2026-12-18"
+  },
+  "redahd-capacitated-vehicle-routing": {
+   "basis": "published_method_run",
+   "value": 12.5739606218525,
+   "candidate": "validation/reference-solutions/redahd-capacitated-vehicle-routing.py",
+   "candidate_sha256": "0b30ae1f66f0dd334b671df2883e0f9f03587bedd6154f5288d6baee6d019dfb",
+   "evaluator_sha256": "5b4ef51351076fcc488c720bf90934b5ff2c767d4d55b92e97b62eb38f0d88e6",
+   "score": 12.5739606218525,
+   "tolerance": 1e-09,
+   "method": "EoH (Liu et al., ICML 2024) best heuristic of the published final population, examples/cvrp_construct/results/pops_best/population_generation_20.json at FeiLiu36/EoH@47254578, run with this evaluator 2026-12-18"
+  },
+  "reevo-cvrp-aco": {
+   "basis": "published_method_run",
+   "value": 11.103956540555918,
+   "candidate": "validation/reference-solutions/reevo-cvrp-aco.py",
+   "candidate_sha256": "a72cc17269e56820c70c31d176294f7bd37616b8c21a725e222789ef9a2b2326",
+   "evaluator_sha256": "d259197738bf22e737c6f06071319769b967f0dd7bc83454e462eb70f2a7f4b4",
+   "score": 11.103956540555918,
+   "tolerance": 1e-09,
+   "method": "ReEvo best heuristic, problems/cvrp_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825 (diagonal 1, +1e-9, clamp), run with this evaluator 2026-12-18"
+  },
+  "reevo-multiple-knapsack-aco": {
+   "basis": "published_method_run",
+   "value": 35.622966060582336,
+   "candidate": "validation/reference-solutions/reevo-multiple-knapsack-aco.py",
+   "candidate_sha256": "afbe40a70ecd660bebc0f99181d1acc951983b28edb625478e055bf724ebc017",
+   "evaluator_sha256": "78922ec4617235854b236ea7066418948187b995bf7d4d72de7db8c3c92921aa",
+   "score": 35.622966060582336,
+   "tolerance": 1e-09,
+   "method": "ReEvo best heuristic, problems/mkp_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825 (weights transposed to ReEvo's items x constraints layout, +1e-9, clamp), run with this evaluator 2026-12-18"
+  },
+  "reevo-offline-bin-packing-aco": {
+   "basis": "published_method_run",
+   "value": 50.666666666666664,
+   "candidate": "validation/reference-solutions/reevo-offline-bin-packing-aco.py",
+   "candidate_sha256": "f254bbd329492350117bd64a30c673c68381c8acf9cf734dc16b8cbb5f627a6a",
+   "evaluator_sha256": "b9a9f8365f3793074fdb0c287a5ab5e302b9dbda46e374c0f6518d3d31770f69",
+   "score": 50.666666666666664,
+   "tolerance": 1e-09,
+   "method": "ReEvo best heuristic, problems/bpp_offline_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825, run with this evaluator 2026-12-18"
+  },
+  "reevo-orienteering-aco": {
+   "basis": "published_method_run",
+   "value": 14.187009638936992,
+   "candidate": "validation/reference-solutions/reevo-orienteering-aco.py",
+   "candidate_sha256": "160cdfb0d34a7739f712c486b516879b083b5e54206517ac2e2eb88b44eba1e7",
+   "evaluator_sha256": "8352024a95ae14c38b2d27086c3638702cf2305d52b168af76056afcd39d2a86",
+   "score": 14.187009638936992,
+   "tolerance": 1e-09,
+   "method": "ReEvo best heuristic, problems/op_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825 (diagonal 1e9 as in ReEvo's gen_inst, +1e-9, clamp), run with this evaluator 2026-12-18"
+  },
+  "reevo-tsp-aco": {
+   "basis": "published_method_run",
+   "value": 6.040992698180143,
+   "candidate": "validation/reference-solutions/reevo-tsp-aco.py",
+   "candidate_sha256": "86dfd68f0fc0117ebc06696bf238497757c6590103397961817f734e4330cd87",
+   "evaluator_sha256": "7d88698e058cabdd21be1e5893fcd1a71b49146f17d2fb21d4e338f292368406",
+   "score": 6.040992698180143,
+   "tolerance": 1e-09,
+   "method": "ReEvo (Ye et al., NeurIPS 2024) best heuristic, problems/tsp_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825, with ReEvo's input convention (diagonal 1, +1e-9, clamp), run with this evaluator 2026-12-18"
+  },
+  "reference-sat": {
+   "basis": "exact_computation",
+   "value": 1.0,
+   "candidate": "validation/reference-solutions/reference-sat.py",
+   "candidate_sha256": "44ca318028d70670d8751328a295d64e385b866c950ef2a0058ecdc2b35ba255",
+   "evaluator_sha256": "902213f32318831532fc1c57ddcb4805bef23ccc60e93cfd2a14b59bc47ced06",
+   "score": 1.0,
+   "tolerance": 1e-09,
+   "method": "every instance has a planted satisfying assignment (sat_instances), so all 10 are satisfiable; a WalkSAT solver and the seed both reach 1.0"
+  },
+  "sciel-math-function-guessing-game": {
+   "basis": "exact_computation",
+   "value": 1.0,
+   "candidate": "validation/reference-solutions/sciel-math-function-guessing-game.py",
+   "candidate_sha256": "b5a4e206fe7f401ddc82ccfe1aef9a4b077fe6bd8127c551f2b823b31b90a074",
+   "evaluator_sha256": "0cca6aca88ee3572b4c646b54295878098d0353bf282522e119b1484e55dddf6",
+   "score": 1.0,
+   "tolerance": 1e-09,
+   "method": "best achievable net reward: every function reconstructed with the minimal number of queries (994); the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it."
+  },
+  "sciel-math-kakeya-needle-3d": {
+   "basis": "published_method_run",
+   "value": 1.0,
+   "candidate": "validation/reference-solutions/sciel-math-kakeya-needle-3d.py",
+   "candidate_sha256": "e458181ed1cb77d28fe2563ef5baf8304abf54d8dbc2369eca3c52ca16695ded",
+   "evaluator_sha256": "518e704c847a3e83b8806e1324c866ed67ebe064a78e12bf6bd8187b8c8f8f22",
+   "score": 1.0,
+   "tolerance": 1e-09,
+   "method": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): AlphaEvolve's N = 8 construction (arrays X_RAND / Y_RAND) measured with this evaluator's Monte Carlo settings, union volume 0.133310. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "source": {
+    "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/experiments/kakeya_needle_3d/kakeya_needle_3d.ipynb",
+    "locator": "cell \"Constructions found by AlphaEvolve\", X_RAND and Y_RAND under \"# n = 8\"",
+    "sha256": "2a503d78432fb1d7c218e9c53538e2e260e137fabf4dcc54eb6d1a51fa1c3652",
+    "license": "Apache-2.0"
+   }
+  },
+  "sciel-math-spherical-design": {
+   "basis": "exact_computation",
+   "value": 1.0,
+   "candidate": "validation/reference-solutions/sciel-math-spherical-design.py",
+   "candidate_sha256": "b3f2e3d4b8a10cd517c56ef41ed06239f9d2dc06ad6f3d7a6f97c5a3941a1ea8",
+   "evaluator_sha256": "420b750b113a9f7d3c9c56c23b328f7731b5c93927e329f90f44a34322871bb2",
+   "score": 1.0,
+   "tolerance": 1e-09,
+   "method": "the 12 icosahedron vertices form a spherical 5-design, so the 2-design defect is 0; scored 1.0 with this evaluator, 2026-12-18"
+  },
+  "science-cosmology-luminosity-distance-quadrature": {
+   "basis": "reference_method_run",
+   "value": 0.0364821295987694,
+   "candidate": "validation/reference-solutions/science-cosmology-luminosity-distance-quadrature.py",
+   "candidate_sha256": "f22ded80012ad9993a31b5a8da4df89c181c86a541c1c85abd858ec76295e69d",
+   "evaluator_sha256": "887ed79209a69e255bcb0e677546add1ed7ce266b2af841e02f9dc4ef10c6154",
+   "score": 0.0364821295987694,
+   "tolerance": 1e-09,
+   "method": "8-point Gauss-Legendre rule mapped to [0, 1] (the standard quadrature), run with this evaluator, 2026-12-18"
+  },
+  "science-economics-finite-auction-design": {
+   "basis": "exact_computation",
+   "value": 1.0,
+   "candidate": "validation/reference-solutions/science-economics-finite-auction-design.py",
+   "candidate_sha256": "24419bd44fd3134cf5e27feda3598951ff9f17dbb56ca1a168217e2e40b00fad",
+   "evaluator_sha256": "2be3c74a66d25a0b3de6a8e7fee921b481ff6fc66ae5c0eb43b38d35fb0d88db",
+   "score": 1.0,
+   "tolerance": 1e-09,
+   "method": "the score is revenue divided by the optimal finite-support mechanism LP; the LP mechanism itself (scratchpad econ/auction_lp.py) passes the evaluator's independent IC/IR checks and scores 1.0, 2026-12-18"
+  },
+  "science-economics-optimal-stopping": {
+   "basis": "reference_method_run",
+   "value": 6.848022750027757,
+   "candidate": "validation/reference-solutions/science-economics-optimal-stopping.py",
+   "candidate_sha256": "80425f94f3be12272261c106d8bae477f2da568f4fd8171634d60bc53095cfaa",
+   "evaluator_sha256": "874c31fab45f7c8241663657a86736c1385cdd98c74f8d8a872be0ac803406aa",
+   "score": 6.848022750027757,
+   "tolerance": 1e-09,
+   "method": "exercise rule of the evaluator's own 1200-step binomial-tree reference (continuation value interpolated in log price), applied to the evaluation paths with this evaluator, 2026-12-18"
+  },
+  "science-quantum-ising-vqe": {
+   "basis": "reference_method_run",
+   "value": 0.006617453060692398,
+   "candidate": "validation/reference-solutions/science-quantum-ising-vqe.py",
+   "candidate_sha256": "fda257cbf896044dfedc2254749f01733319753c8afcc28211437f2de5342839",
+   "evaluator_sha256": "3153629eb6af82004ad8824d6234b6994d36028b652a1676e99c4b2139dcdb98",
+   "score": 0.006617453060692398,
+   "tolerance": 1e-09,
+   "method": "per-instance multistart L-BFGS-B optimisation of the 3-layer Ry/CZ angles (80 starts, seed 0) with this task's evaluator, 2026-12-18"
+  },
+  "science-quantum-qaoa-maxcut": {
+   "basis": "reference_method_run",
+   "value": 0.8638010308288727,
+   "candidate": "validation/reference-solutions/science-quantum-qaoa-maxcut.py",
+   "candidate_sha256": "92158fc24ccbb9c788d857158d69f1d0003c7a1d616d5f6510f49526b1317b19",
+   "evaluator_sha256": "fa22b9e97aeaa698459e996a4457041e508bab294490c9d0d6d798cc66f9cd01",
+   "score": 0.8638010308288727,
+   "tolerance": 1e-09,
+   "method": "per-graph multistart L-BFGS-B optimisation of the p = 2 angles (60 starts, seed 0) with this task's evaluator, 2026-12-18; candidate at scratchpad quantum/qaoa_opt.py"
+  },
+  "science-tcs-spectral-graph-lifts": {
+   "basis": "exact_computation",
+   "value": 2.110063685017062,
+   "candidate": "validation/reference-solutions/science-tcs-spectral-graph-lifts.py",
+   "candidate_sha256": "58e7fcd2b98a22966e603cd9217ea867fa6c84799c68e2aa27765c460005c33c",
+   "evaluator_sha256": "53990f22937ce50c7d04af5a0606b7654c871eeda90be8f7a402743f4ca9d7d8",
+   "score": 2.110063685017062,
+   "tolerance": 1e-09,
+   "method": "exhaustive search over all signings up to switching (2^(E-n+1) cotree sign patterns per prism, at most 1,024) with this evaluator, 2026-12-18; per-instance optima 1.7321, 2.2361, 2.2361, 2.2361 for m = 4, 5, 7, 9"
+  },
+  "science-tcs-streaming-frequency-sketches": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "candidate": "validation/reference-solutions/science-tcs-streaming-frequency-sketches.py",
+   "candidate_sha256": "2b69ad8fa972266509ad6503e9831d690a897316c8cf03c36506d19e491b12c8",
+   "evaluator_sha256": "7bdf6965febc90d653a91b5ed22b179ad2e7e18b075573fdd4aa7f726baee630",
+   "score": 0.0,
+   "tolerance": 1e-09,
+   "method": "exact counting fits the state: 400 items x 16-bit counters = 800 of 1024 bytes; an exact counter scores 0 error with this evaluator, 2026-12-18"
+  }
+ },
+ "stated_in_task": {
+  "science-acyclic-vertex-coloring": {
+   "basis": "exact_computation",
+   "value": 4,
+   "locator": "suite/science-acyclic-vertex-coloring/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-biology-rna-secondary-structure": {
+   "basis": "published_method_run",
+   "value": 0.609,
+   "locator": "suite/science-biology-rna-secondary-structure/problem.json#/notes/0",
+   "stated_as": "0.609",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-clique-transversal-instances": {
+   "basis": "exact_computation",
+   "value": 44,
+   "locator": "suite/science-clique-transversal-instances/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-cochromatic-homogeneous-partition": {
+   "basis": "exact_computation",
+   "value": 4,
+   "locator": "suite/science-cochromatic-homogeneous-partition/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-common-vertex-edge-disjoint-cycles": {
+   "basis": "exact_computation",
+   "value": 3,
+   "locator": "suite/science-common-vertex-edge-disjoint-cycles/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-coprime-reciprocal-distances-512": {
+   "basis": "exact_computation",
+   "value": 2.762987911413,
+   "locator": "suite/science-coprime-reciprocal-distances-512/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-disjoint-congruence-classes-128": {
+   "basis": "known_construction",
+   "value": 20,
+   "locator": "suite/science-disjoint-congruence-classes-128/problem.json#/state_of_the_art/statement",
+   "stated_as": "20",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-distinct-modular-inverse-cover-101": {
+   "basis": "exact_computation",
+   "value": 5,
+   "locator": "suite/science-distinct-modular-inverse-cover-101/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-distinct-multiple-worst-window": {
+   "basis": "exact_computation",
+   "value": 22,
+   "locator": "suite/science-distinct-multiple-worst-window/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-distinct-three-unit-fractions-four-over-n": {
+   "basis": "exact_computation",
+   "value": 1.0,
+   "locator": "suite/science-distinct-three-unit-fractions-four-over-n/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-distinct-totient-runs-1e12": {
+   "basis": "exact_computation",
+   "value": 200,
+   "locator": "suite/science-distinct-totient-runs-1e12/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-earth-arctic-sea-ice-drift": {
+   "basis": "published_method_run",
+   "value": 10.98,
+   "locator": "suite/science-earth-arctic-sea-ice-drift/problem.json#/state_of_the_art/statement",
+   "stated_as": "10.98",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-enso-nino34-forecast": {
+   "basis": "published_method_run",
+   "value": 0.65,
+   "locator": "suite/science-earth-enso-nino34-forecast/problem.json#/state_of_the_art/statement",
+   "stated_as": "0.650",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-global-aftershock-forecast": {
+   "basis": "published_method_run",
+   "value": -1.048,
+   "locator": "suite/science-earth-global-aftershock-forecast/problem.json#/state_of_the_art/statement",
+   "stated_as": "-1.048",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-global-temperature-emulation": {
+   "basis": "reference_method_run",
+   "value": 0.163,
+   "locator": "suite/science-earth-global-temperature-emulation/problem.json#/state_of_the_art/statement",
+   "stated_as": "0.163",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-great-lakes-wave-hindcast": {
+   "basis": "reference_method_run",
+   "value": 0.219,
+   "locator": "suite/science-earth-great-lakes-wave-hindcast/problem.json#/state_of_the_art/statement",
+   "stated_as": "0.219",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-hurricane-wind-radii-forecast": {
+   "basis": "reference_method_run",
+   "value": 27.88,
+   "locator": "suite/science-earth-hurricane-wind-radii-forecast/problem.json#/state_of_the_art/statement",
+   "stated_as": "27.88",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-mauna-loa-co2-forecast": {
+   "basis": "reference_method_run",
+   "value": 0.708,
+   "locator": "suite/science-earth-mauna-loa-co2-forecast/problem.json#/state_of_the_art/statement",
+   "stated_as": "0.708",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-river-nitrate-loads": {
+   "basis": "published_method_run",
+   "value": 24.8,
+   "locator": "suite/science-earth-river-nitrate-loads/problem.json#/state_of_the_art/statement",
+   "stated_as": "24.8",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-snow-depth-to-swe": {
+   "basis": "published_method_run",
+   "value": 71.8,
+   "locator": "suite/science-earth-snow-depth-to-swe/problem.json#/state_of_the_art/statement",
+   "stated_as": "71.8",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-solar-irradiance-separation": {
+   "basis": "reference_method_run",
+   "value": 75.8,
+   "locator": "suite/science-earth-solar-irradiance-separation/problem.json#/state_of_the_art/statement",
+   "stated_as": "75.8",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-earth-two-stream-radiative-transfer": {
+   "basis": "published_method_run",
+   "value": 0.01904,
+   "locator": "suite/science-earth-two-stream-radiative-transfer/problem.json#/state_of_the_art/statement",
+   "stated_as": "0.01904",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-economics-fredmd-industrial-production-forecasting": {
+   "basis": "published_method_run",
+   "value": 1.003,
+   "locator": "suite/science-economics-fredmd-industrial-production-forecasting/problem.json#/notes/0",
+   "stated_as": "1.003",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-economics-fredmd-inflation-forecasting": {
+   "basis": "published_method_run",
+   "value": 0.985,
+   "locator": "suite/science-economics-fredmd-inflation-forecasting/problem.json#/notes/0",
+   "stated_as": "0.985",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-economics-fredmd-unemployment-forecasting": {
+   "basis": "published_method_run",
+   "value": 0.969,
+   "locator": "suite/science-economics-fredmd-unemployment-forecasting/problem.json#/notes/0",
+   "stated_as": "0.969",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-economics-kidney-exchange": {
+   "basis": "exact_computation",
+   "value": 1.0,
+   "locator": "suite/science-economics-kidney-exchange/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-economics-maximum-nash-welfare": {
+   "basis": "exact_computation",
+   "value": 1.0,
+   "locator": "suite/science-economics-maximum-nash-welfare/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-economics-school-choice-tie-breaking": {
+   "basis": "exact_computation",
+   "value": 1.0,
+   "locator": "suite/science-economics-school-choice-tie-breaking/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-equal-divisor-sum-ratio-approximation": {
+   "basis": "exact_computation",
+   "value": 8.17496384622239e-08,
+   "locator": "suite/science-equal-divisor-sum-ratio-approximation/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-erdos-gyarfas-five-colours-k16": {
+   "basis": "known_construction",
+   "value": 15,
+   "locator": "suite/science-erdos-gyarfas-five-colours-k16/problem.json#/notes/0",
+   "stated_as": "15",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-finance-arbitrage-free-svi-surface": {
+   "basis": "reference_method_run",
+   "value": 0.284,
+   "locator": "suite/science-finance-arbitrage-free-svi-surface/problem.json#/state_of_the_art/statement",
+   "stated_as": "0.284",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-finance-covariance-minimum-variance": {
+   "basis": "published_method_run",
+   "value": 10.8,
+   "locator": "suite/science-finance-covariance-minimum-variance/problem.json#/notes/0",
+   "stated_as": "10.80",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-finance-index-tracking": {
+   "basis": "reference_method_run",
+   "value": 0.764,
+   "locator": "suite/science-finance-index-tracking/problem.json#/notes/0",
+   "stated_as": "0.764",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-finance-market-making": {
+   "basis": "exact_computation",
+   "value": 1.0,
+   "locator": "suite/science-finance-market-making/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-finance-optimal-execution": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "locator": "suite/science-finance-optimal-execution/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-finance-portfolio-choice-industry49": {
+   "basis": "reference_method_run",
+   "value": 0.0332,
+   "locator": "suite/science-finance-portfolio-choice-industry49/problem.json#/state_of_the_art/statement",
+   "stated_as": "0.0332",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-finance-volatility-forecasting": {
+   "basis": "published_method_run",
+   "value": -7.6125,
+   "locator": "suite/science-finance-volatility-forecasting/problem.json#/notes/0",
+   "stated_as": "-7.6125",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-finance-yield-curve-forecasting": {
+   "basis": "published_method_run",
+   "value": 1.171,
+   "locator": "suite/science-finance-yield-curve-forecasting/problem.json#/notes/0",
+   "stated_as": "1.171",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-gaussian-prime-moat-path-50": {
+   "basis": "exact_computation",
+   "value": 8,
+   "locator": "suite/science-gaussian-prime-moat-path-50/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-girth-degree-cycle-length-diversity": {
+   "basis": "exact_computation",
+   "value": 2,
+   "locator": "suite/science-girth-degree-cycle-length-diversity/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-lonely-runner-rational-time": {
+   "basis": "exact_computation",
+   "value": 0.2,
+   "locator": "suite/science-lonely-runner-rational-time/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-minimum-span-distinct-multiples": {
+   "basis": "exact_computation",
+   "value": 16,
+   "locator": "suite/science-minimum-span-distinct-multiples/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-multiplicative-triple-free-4096": {
+   "basis": "exact_computation",
+   "value": 3281,
+   "locator": "suite/science-multiplicative-triple-free-4096/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-bounded-lcm": {
+   "basis": "exact_computation",
+   "value": 26,
+   "locator": "suite/science-number-theory-bounded-lcm/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-convex-primes": {
+   "basis": "exact_computation",
+   "value": 98,
+   "locator": "suite/science-number-theory-convex-primes/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-coprime-sumset": {
+   "basis": "exact_computation",
+   "value": 9,
+   "locator": "suite/science-number-theory-coprime-sumset/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-dissociated-reciprocals": {
+   "basis": "exact_computation",
+   "value": 16,
+   "locator": "suite/science-number-theory-dissociated-reciprocals/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-egyptian-long": {
+   "basis": "exact_computation",
+   "value": 10,
+   "locator": "suite/science-number-theory-egyptian-long/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-egyptian-maximum": {
+   "basis": "exact_computation",
+   "value": 186,
+   "locator": "suite/science-number-theory-egyptian-maximum/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-equal-lcm-free": {
+   "basis": "exact_computation",
+   "value": 95,
+   "locator": "suite/science-number-theory-equal-lcm-free/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-factorial-large-factors": {
+   "basis": "exact_computation",
+   "value": 33,
+   "locator": "suite/science-number-theory-factorial-large-factors/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-factorial-valuation": {
+   "basis": "exact_computation",
+   "value": 32,
+   "locator": "suite/science-number-theory-factorial-valuation/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-inverse-free-interval": {
+   "basis": "exact_computation",
+   "value": 85,
+   "locator": "suite/science-number-theory-inverse-free-interval/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-lcm-reciprocal-weight": {
+   "basis": "exact_computation",
+   "value": 0.969774168765093,
+   "locator": "suite/science-number-theory-lcm-reciprocal-weight/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-noncoprime-forced": {
+   "basis": "exact_computation",
+   "value": 85,
+   "locator": "suite/science-number-theory-noncoprime-forced/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-pair-sum-nondivisibility": {
+   "basis": "exact_computation",
+   "value": 188,
+   "locator": "suite/science-number-theory-pair-sum-nondivisibility/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-power-residue-run": {
+   "basis": "exact_computation",
+   "value": 1,
+   "locator": "suite/science-number-theory-power-residue-run/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-powerful-parts": {
+   "basis": "exact_computation",
+   "value": 216340800500,
+   "locator": "suite/science-number-theory-powerful-parts/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-reciprocal-schur-free": {
+   "basis": "exact_computation",
+   "value": 152,
+   "locator": "suite/science-number-theory-reciprocal-schur-free/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-reciprocal-subset-free": {
+   "basis": "exact_computation",
+   "value": 19,
+   "locator": "suite/science-number-theory-reciprocal-subset-free/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-sidon-obstruction": {
+   "basis": "exact_computation",
+   "value": 5,
+   "locator": "suite/science-number-theory-sidon-obstruction/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-signed-harmonic": {
+   "basis": "exact_computation",
+   "value": 5.727559907126471e-09,
+   "locator": "suite/science-number-theory-signed-harmonic/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-smooth-decomposition": {
+   "basis": "exact_computation",
+   "value": 11,
+   "locator": "suite/science-number-theory-smooth-decomposition/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-smooth-parts": {
+   "basis": "exact_computation",
+   "value": 14,
+   "locator": "suite/science-number-theory-smooth-parts/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-square-sum-free": {
+   "basis": "exact_computation",
+   "value": 89,
+   "locator": "suite/science-number-theory-square-sum-free/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-number-theory-unit-fraction-packing": {
+   "basis": "exact_computation",
+   "value": 1.3439388840443045e-10,
+   "locator": "suite/science-number-theory-unit-fraction-packing/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-oppositely-ordered-farey-pair-1000": {
+   "basis": "exact_computation",
+   "value": 252,
+   "locator": "suite/science-oppositely-ordered-farey-pair-1000/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-physics-broadband-antireflection-coating": {
+   "basis": "reference_method_run",
+   "value": 0.084,
+   "locator": "suite/science-physics-broadband-antireflection-coating/problem.json#/state_of_the_art/statement",
+   "stated_as": "0.084",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-physics-cnot-budgeted-unitary-synthesis": {
+   "basis": "exact_computation",
+   "value": 0.0,
+   "locator": "suite/science-physics-cnot-budgeted-unitary-synthesis/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-physics-heisenberg-product-formula": {
+   "basis": "published_method_run",
+   "value": 0.31,
+   "locator": "suite/science-physics-heisenberg-product-formula/problem.json#/state_of_the_art/statement",
+   "stated_as": "0.31",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-practical-divisor-sum-5040": {
+   "basis": "exact_computation",
+   "value": 5,
+   "locator": "suite/science-practical-divisor-sum-5040/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-prime-additive-complement-256": {
+   "basis": "exact_computation",
+   "value": 10,
+   "locator": "suite/science-prime-additive-complement-256/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-projective-blocking-intersections-pg27": {
+   "basis": "exact_computation",
+   "value": 4,
+   "locator": "suite/science-projective-blocking-intersections-pg27/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-property-p-divisibility-256": {
+   "basis": "exact_computation",
+   "value": 86,
+   "locator": "suite/science-property-p-divisibility-256/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-ramsey-induced-degree-diversity": {
+   "basis": "exact_computation",
+   "value": 5,
+   "locator": "suite/science-ramsey-induced-degree-diversity/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-random-graph-hamiltonian-arrival": {
+   "basis": "exact_computation",
+   "value": 45,
+   "locator": "suite/science-random-graph-hamiltonian-arrival/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-random-hypergraph-matching-arrival": {
+   "basis": "exact_computation",
+   "value": 31,
+   "locator": "suite/science-random-hypergraph-matching-arrival/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-rough-numbers-in-consecutive-prime-gaps": {
+   "basis": "exact_computation",
+   "value": 22,
+   "locator": "suite/science-rough-numbers-in-consecutive-prime-gaps/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-smooth-divisibility-antichain-sums-128": {
+   "basis": "exact_computation",
+   "value": 220,
+   "locator": "suite/science-smooth-divisibility-antichain-sums-128/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-software-ci-prioritization-iofrol": {
+   "basis": "exact_computation",
+   "value": 0.8152001111015904,
+   "locator": "suite/science-software-ci-prioritization-iofrol/problem.json#/limitations/3",
+   "stated_as": "0.815",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-software-ci-prioritization-paintcontrol": {
+   "basis": "exact_computation",
+   "value": 0.9034233230829306,
+   "locator": "suite/science-software-ci-prioritization-paintcontrol/problem.json#/limitations/3",
+   "stated_as": "0.903",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-software-fault-localization-seeded": {
+   "basis": "published_method_run",
+   "value": 0.0248,
+   "locator": "suite/science-software-fault-localization-seeded/problem.json#/limitations/3",
+   "stated_as": "0.0248",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-software-fuzz-htmlparser": {
+   "basis": "published_method_run",
+   "value": 172,
+   "locator": "suite/science-software-fuzz-htmlparser/problem.json#/limitations/3",
+   "stated_as": "172",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-software-fuzz-plistlib": {
+   "basis": "published_method_run",
+   "value": 111,
+   "locator": "suite/science-software-fuzz-plistlib/problem.json#/limitations/3",
+   "stated_as": "111",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-software-fuzz-re": {
+   "basis": "published_method_run",
+   "value": 636,
+   "locator": "suite/science-software-fuzz-re/problem.json#/limitations/3",
+   "stated_as": "636",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-software-fuzz-tomllib": {
+   "basis": "published_method_run",
+   "value": 278,
+   "locator": "suite/science-software-fuzz-tomllib/problem.json#/limitations/3",
+   "stated_as": "278",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-software-log-parsing-loghub2k": {
+   "basis": "published_method_run",
+   "value": 0.8605,
+   "locator": "suite/science-software-log-parsing-loghub2k/problem.json#/notes/0",
+   "stated_as": "0.8605",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-sparse-random-graph-long-path": {
+   "basis": "exact_computation",
+   "value": 34,
+   "locator": "suite/science-sparse-random-graph-long-path/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-sum-free-subsets-instances": {
+   "basis": "exact_computation",
+   "value": 328,
+   "locator": "suite/science-sum-free-subsets-instances/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-sums-of-two-powerful-numbers": {
+   "basis": "exact_computation",
+   "value": 1000,
+   "locator": "suite/science-sums-of-two-powerful-numbers/problem.json#/state_of_the_art/value",
+   "origin": "optimum stored with its statement and sources in the task's problem.json"
+  },
+  "science-triangle-degree-sums-above-turan-16": {
+   "basis": "known_construction",
+   "value": 24,
+   "locator": "suite/science-triangle-degree-sums-above-turan-16/problem.json#/notes/0",
+   "stated_as": "24",
+   "origin": "measured when the task was built and stated in its problem.json"
+  },
+  "science-unique-triple-sum-b3-4096": {
+   "basis": "known_construction",
+   "value": 16,
+   "locator": "suite/science-unique-triple-sum-b3-4096/problem.json#/state_of_the_art/statement",
+   "stated_as": "16",
+   "origin": "measured when the task was built and stated in its problem.json"
+  }
+ }
+}

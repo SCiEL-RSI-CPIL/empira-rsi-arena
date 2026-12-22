@@ -40,11 +40,11 @@
     },
     {
       "path": "catalog/duplicates.json",
-      "sha256": "d3316dbde68d989de567ee79626d5d146b5de3294428cfd6c974fd5e7b019836",
+      "sha256": "75b307f6174fb10a2194285e02b71098db68de767fd23e5d14e2b12f64c8f397",
       "source_path": "catalog/duplicates.json",
       "source_sha256": "893a8c1a07444195c510b644cb59c82b98f3437ccc4971fa75e4d57d3b407f28",
       "origin": "adapted",
-      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json)"
+      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json); 27 withdrawn packages removed (5 packages with scoring shortcuts, 5 MIPLIB instances without a published solution, 17 packages whose metric could not be verified)"
     },
     {
       "path": "catalog/earth-data-lock.json",
@@ -72,11 +72,11 @@
     },
     {
       "path": "catalog/papers.json",
-      "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+      "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
       "source_path": "catalog/papers.json",
       "source_sha256": "dbcdb95a6447649fd8843c381e570778e7ee6444f37711870d110ab2b92c3dc3",
       "origin": "adapted",
-      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json); records of the 21 literature and competition packages added on 2026-12-12 (validation/literature-competition-report.json)"
+      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json); records of the 21 literature and competition packages added on 2026-12-12 (validation/literature-competition-report.json); 27 withdrawn packages removed (5 packages with scoring shortcuts, 5 MIPLIB instances without a published solution, 17 packages whose metric could not be verified)"
     },
     {
       "path": "catalog/science/biology_research.json",
@@ -240,11 +240,11 @@
     },
     {
       "path": "catalog/tasks.json",
-      "sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
+      "sha256": "a5388f4ef556cbdb408f3b97107fd6b74bc0e621985441952f31fcb723be9ddb",
       "source_path": "catalog/tasks.json",
       "source_sha256": "448c918105cdf434369ef9eb08218d209c8f5325f6b85e7a184dce9852f75b68",
       "origin": "adapted",
-      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); statement corrected: 1 reference value out of date; 1 reference value out of date (shared limitation sentence); 2 enforced limit of 1000 pairs not stated; 3 wrong lower bound for f(4); 4a solved instance: optimum 7372; 4b solved instance: optimum 28; 4c solved instance: optimum 143; 4d solved instance: optimum 64; 4e solved instance: optimum 121; 5a number of chains; 5b number of numerically solved instances; 5c FTSE tabu-search value; 5e authors of the cited paper; 5f Füredi's lower bound; 5g block order in the contract; 5h authors of arXiv:2603.07088; extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; contracts and limitations of the 18 finance and economics packages state the sandbox; statements, labels or lock text corrected in the evaluator audit of 2026-11-24; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json); best-known cuts of the 71 G-set packages recorded on 2026-12-12 (validation/gset-record-checks.json); records of the 21 literature and competition packages added on 2026-12-12 (validation/literature-competition-report.json)"
+      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); statement corrected: 1 reference value out of date; 1 reference value out of date (shared limitation sentence); 2 enforced limit of 1000 pairs not stated; 3 wrong lower bound for f(4); 4a solved instance: optimum 7372; 4b solved instance: optimum 28; 4c solved instance: optimum 143; 4d solved instance: optimum 64; 4e solved instance: optimum 121; 5a number of chains; 5b number of numerically solved instances; 5c FTSE tabu-search value; 5e authors of the cited paper; 5f Füredi's lower bound; 5g block order in the contract; 5h authors of arXiv:2603.07088; extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; contracts and limitations of the 18 finance and economics packages state the sandbox; statements, labels or lock text corrected in the evaluator audit of 2026-11-24; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json); best-known cuts of the 71 G-set packages recorded on 2026-12-12 (validation/gset-record-checks.json); records of the 21 literature and competition packages added on 2026-12-12 (validation/literature-competition-report.json); 27 withdrawn packages removed (5 packages with scoring shortcuts, 5 MIPLIB instances without a published solution, 17 packages whose metric could not be verified)"
     },
     {
       "path": "context/LABELS.txt",
@@ -1038,11 +1038,11 @@
     },
     {
       "path": "suite/index.json",
-      "sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458",
+      "sha256": "8f23acfb1025ee4ea04b8ba02b431dbe3b19c015491353180848d7155b9f5f8d",
       "source_path": "suite/index.json",
       "source_sha256": "8995a1f90274a948139d7bf18ce568925395512d7eecc05ec7fb03b9c50a9d48",
       "origin": "adapted",
-      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); statement corrected: 4a solved instance: optimum 7372; 4b solved instance: optimum 28; 4c solved instance: optimum 143; 4d solved instance: optimum 64; 4e solved instance: optimum 121; extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; statements, labels or lock text corrected in the evaluator audit of 2026-11-24; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json); best-known cuts of the 71 G-set packages recorded on 2026-12-12 (validation/gset-record-checks.json); records of the 21 literature and competition packages added on 2026-12-12 (validation/literature-competition-report.json)"
+      "note": "the target's own file with the added records merged in (the source file also holds packages that are not part of this addition); statement corrected: 4a solved instance: optimum 7372; 4b solved instance: optimum 28; 4c solved instance: optimum 143; 4d solved instance: optimum 64; 4e solved instance: optimum 121; extended afterwards with the 1,301 open-problems records (source id open-problems-2026-11), which are not part of this addition; statements, labels or lock text corrected in the evaluator audit of 2026-11-24; records of the 81 packages whose evaluators were ported from the source library on 2026-11-27 (validation/upgrade-port-report.json); best-known cuts of the 71 G-set packages recorded on 2026-12-12 (validation/gset-record-checks.json); records of the 21 literature and competition packages added on 2026-12-12 (validation/literature-competition-report.json); 27 withdrawn packages removed (5 packages with scoring shortcuts, 5 MIPLIB instances without a published solution, 17 packages whose metric could not be verified)"
     },
     {
       "path": "suite/mcts-ahd-asp-constructive/README.txt",
@@ -15378,7 +15378,7 @@
     },
     {
       "path": "tests/test_collection_runtime.py",
-      "sha256": "b4314572e39d96d8e891d31af02c98321c8a828dbf7592080c62e4ab3fa8b8b5",
+      "sha256": "b654bb37f0234094ed816e5fe680cbbb4d75605be5b60849c792aac823260083",
       "origin": "the target's own file, changed",
       "note": "task count"
     },

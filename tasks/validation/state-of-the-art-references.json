@@ -1,0 +1,2183 @@
+{
+ "schema": "arena.state-of-the-art-references/1",
+ "as_of": "2026-12-18",
+ "notes": [
+  "Verified reference scores, in the metric of the task's original source, for tasks whose registry entry had only a seed baseline.",
+  "basis: published_value = a paper, OEIS entry, survey, leaderboard or database gives the value for this exact instance; published_theorem = a published theorem fixes the value; exact_computation = an exact optimum computed for this package and checked by its tests, not published; published_method_run = a published method run with this task's evaluator; known_construction = a value reached by a known construction, not an optimum; reference_method_run = a standard reference method run under this task's protocol, not published.",
+  "Entries with stored_at repeat the value recorded in the task's problem.json; the others give the source of the value here."
+ ],
+ "tasks": [
+  {
+   "task_id": "science-acyclic-vertex-coloring",
+   "basis": "exact_computation",
+   "value": 4,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-anti-ramsey-four-cycle-colors-16",
+   "basis": "published_theorem",
+   "value": 20,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-biology-hp-lattice-folding-2d",
+   "basis": "published_value",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-biology-hp-lattice-folding-3d",
+   "basis": "published_value",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-biology-rna-secondary-structure",
+   "basis": "published_method_run",
+   "value": 0.609,
+   "source": "ViennaRNA 2.6.4 MFE, run with this evaluator"
+  },
+  {
+   "task_id": "science-cardinality-separated-subset-sums",
+   "basis": "published_theorem",
+   "value": 31,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-chemistry-buchwald-hartwig-yield-additive-split",
+   "basis": "published_value",
+   "value": 0.73,
+   "source": "Schwaller et al. 2021 (Yield-BERT), mean R^2 over additive Tests 1-4",
+   "note": "same four splits; seed already 0.753; later papers may be higher"
+  },
+  {
+   "task_id": "science-chemistry-morse-cluster-minima",
+   "basis": "published_value",
+   "value": 0.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-chemistry-suzuki-miyaura-yield-random-split",
+   "basis": "published_value",
+   "value": 0.833,
+   "source": "Baraka & El Kerdawy 2022 (multimodal BERT), mean R^2 over the ten Yield-BERT splits",
+   "note": "same ten splits; Yield-BERT 0.81; seed 0.823"
+  },
+  {
+   "task_id": "science-clique-transversal-instances",
+   "basis": "exact_computation",
+   "value": 44,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-consecutive-primes-arithmetic-progression-1e9",
+   "basis": "published_value",
+   "value": 6,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-coprime-reciprocal-distances-512",
+   "basis": "exact_computation",
+   "value": 2.762987911413,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-cycle-length-spectra-10",
+   "basis": "published_value",
+   "value": 133,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-cycle-plus-triangles-colouring",
+   "basis": "published_theorem",
+   "value": 5,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "simple local search reaches the maximum"
+  },
+  {
+   "task_id": "science-diameter-two-edge-critical-graphs",
+   "basis": "published_theorem",
+   "value": 64,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-distinct-consecutive-prime-gaps-1e8",
+   "basis": "published_value",
+   "value": 21,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-distinct-divisor-counts-run-1e10",
+   "basis": "published_value",
+   "value": 14,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-distinct-modular-inverse-cover-101",
+   "basis": "exact_computation",
+   "value": 5,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-distinct-multiples-interval-50",
+   "basis": "published_value",
+   "value": 77,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-distinct-totient-runs-1e12",
+   "basis": "exact_computation",
+   "value": 200,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "cap attained"
+  },
+  {
+   "task_id": "science-earth-arctic-sea-ice-drift",
+   "basis": "published_method_run",
+   "value": 10.98,
+   "source": "Thorndike-Colony linear model, run with this evaluator",
+   "note": "equals the seed"
+  },
+  {
+   "task_id": "science-earth-enso-nino34-forecast",
+   "basis": "published_method_run",
+   "value": 0.65,
+   "source": "damped persistence, run with this evaluator",
+   "note": "equals the seed"
+  },
+  {
+   "task_id": "science-earth-global-aftershock-forecast",
+   "basis": "published_method_run",
+   "value": -1.048,
+   "source": "Reasenberg-Jones negative-binomial model, run with this evaluator"
+  },
+  {
+   "task_id": "science-earth-river-nitrate-loads",
+   "basis": "published_method_run",
+   "value": 24.8,
+   "source": "WRTDS (Hirsch et al.), run with this evaluator",
+   "note": "mean absolute monthly load error, percent"
+  },
+  {
+   "task_id": "science-earth-snow-depth-to-swe",
+   "basis": "published_method_run",
+   "value": 71.8,
+   "source": "Sturm et al. density model, run with this evaluator",
+   "note": "seed is slightly better (71.0)"
+  },
+  {
+   "task_id": "science-earth-two-stream-radiative-transfer",
+   "basis": "published_method_run",
+   "value": 0.01904,
+   "source": "delta-PIFM closure, run with this evaluator"
+  },
+  {
+   "task_id": "science-economics-fredmd-industrial-production-forecasting",
+   "basis": "published_method_run",
+   "value": 1.003,
+   "source": "Stock-Watson diffusion index combined with AR benchmark, run locally",
+   "note": "diffusion index alone 1.060"
+  },
+  {
+   "task_id": "science-economics-fredmd-inflation-forecasting",
+   "basis": "published_method_run",
+   "value": 0.985,
+   "source": "Stock-Watson diffusion index combined with AR benchmark, run locally",
+   "note": "alone 1.044"
+  },
+  {
+   "task_id": "science-economics-fredmd-unemployment-forecasting",
+   "basis": "published_method_run",
+   "value": 0.969,
+   "source": "Stock-Watson diffusion index combined with AR benchmark, run locally",
+   "note": "alone 1.008"
+  },
+  {
+   "task_id": "science-economics-kidney-exchange",
+   "basis": "exact_computation",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-economics-maximum-nash-welfare",
+   "basis": "exact_computation",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-economics-school-choice-tie-breaking",
+   "basis": "exact_computation",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-edge-disjoint-monochromatic-triangles-11",
+   "basis": "published_value",
+   "value": 6,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-finance-covariance-minimum-variance",
+   "basis": "published_method_run",
+   "value": 10.8,
+   "source": "Ledoit-Wolf analytical nonlinear shrinkage, run locally",
+   "note": "linear shrinkage 10.82"
+  },
+  {
+   "task_id": "science-finance-market-making",
+   "basis": "exact_computation",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-finance-optimal-execution",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-finance-volatility-forecasting",
+   "basis": "published_method_run",
+   "value": -7.6125,
+   "source": "RiskMetrics EWMA, run locally",
+   "note": "GJR-GARCH -7.610"
+  },
+  {
+   "task_id": "science-finance-yield-curve-forecasting",
+   "basis": "published_method_run",
+   "value": 1.171,
+   "source": "Diebold-Li dynamic Nelson-Siegel, run locally",
+   "note": "worse than the random walk on this sample"
+  },
+  {
+   "task_id": "science-flat-littlewood-polynomials-24",
+   "basis": "published_value",
+   "value": 1.2583758,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-forbidden-intersection-families-8-2",
+   "basis": "published_value",
+   "value": 67,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-four-point-lines-sixteen-integer-points",
+   "basis": "published_value",
+   "value": 14,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-gaps-coprime-to-29-primorial",
+   "basis": "published_value",
+   "value": 46,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-gaussian-prime-moat-path-50",
+   "basis": "exact_computation",
+   "value": 8,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-goldbach-prime-decompositions",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "maximum 1.0 is trivial"
+  },
+  {
+   "task_id": "science-hexagon-free-extremal-40",
+   "basis": "published_value",
+   "value": 105,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-hypergraph-ramsey-four-five",
+   "basis": "published_value",
+   "value": 34,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-integral-point-sets-general-position",
+   "basis": "published_value",
+   "value": 7,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-jacobsthal-covering-first-30-primes",
+   "basis": "published_value",
+   "value": 329,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-jacobsthal-five-prime-gaps",
+   "basis": "published_value",
+   "value": 13,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-lehmer-small-mahler-measure-degree-12",
+   "basis": "published_value",
+   "value": 1.1762808183,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-dzugutov-cluster-minima",
+   "basis": "published_value",
+   "value": 0.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-matbench-exfoliation-energy",
+   "basis": "published_value",
+   "value": 29.9916,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-matbench-experimental-band-gap",
+   "basis": "published_value",
+   "value": 0.2773,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-matbench-metal-classification",
+   "basis": "published_value",
+   "value": 0.9598,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-matbench-perovskite-formation-energy",
+   "basis": "published_value",
+   "value": 0.0269,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-matbench-phonon-peak",
+   "basis": "published_value",
+   "value": 28.7606,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-matbench-refractive-index",
+   "basis": "published_value",
+   "value": 0.2711,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-matbench-shear-modulus",
+   "basis": "published_value",
+   "value": 0.067,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-matbench-steel-yield-strength",
+   "basis": "published_value",
+   "value": 75.5426,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-materials-sutton-chen-cluster-minima",
+   "basis": "published_value",
+   "value": 0.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-mutually-orthogonal-latin-squares",
+   "basis": "published_value",
+   "value": 2,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-narrow-factorization-of-30-factorial",
+   "basis": "published_value",
+   "value": 27,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-no-element-divides-two-others-44",
+   "basis": "published_value",
+   "value": 30,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-no-square-subset-sums-134",
+   "basis": "published_value",
+   "value": 13,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-powerful-consecutive-counterexample",
+   "basis": "published_value",
+   "value": 1,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "seed already scores the maximum"
+  },
+  {
+   "task_id": "science-number-theory-square-sum-free",
+   "basis": "exact_computation",
+   "value": 89,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-one-repeated-sum-100",
+   "basis": "published_value",
+   "value": 16,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-orchard-twelve-rational-points",
+   "basis": "published_value",
+   "value": 19,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ordinary-lines-twelve-rational-points",
+   "basis": "published_theorem",
+   "value": 6,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-penny-graph-contacts-32",
+   "basis": "published_theorem",
+   "value": 76,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-pentagon-hexagon-free-extremal-42",
+   "basis": "published_value",
+   "value": 104,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-physics-cnot-budgeted-unitary-synthesis",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-physics-heisenberg-product-formula",
+   "basis": "published_method_run",
+   "value": 0.31,
+   "source": "Suzuki fourth-order formula, run with this evaluator",
+   "note": "worse than the Strang seed (0.046)"
+  },
+  {
+   "task_id": "science-physics-spin-glass-torus-2d",
+   "basis": "published_value",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-physics-spin-glass-torus-3d",
+   "basis": "published_value",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-planar-bipartite-list-colouring",
+   "basis": "published_theorem",
+   "value": 4,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "greedy reaches the maximum"
+  },
+  {
+   "task_id": "science-point-sets-without-empty-hexagon",
+   "basis": "published_value",
+   "value": 29,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-powerful-numbers-between-squares",
+   "basis": "published_value",
+   "value": 11,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-practical-divisor-sum-5040",
+   "basis": "exact_computation",
+   "value": 5,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-primitive-nonempty-subset-sums",
+   "basis": "published_value",
+   "value": 8,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-property-p-divisibility-256",
+   "basis": "exact_computation",
+   "value": 86,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-cube-graph",
+   "basis": "published_value",
+   "value": 12,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-five-colour-quadrilateral",
+   "basis": "published_value",
+   "value": 26,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-four-clique-versus-independent-five",
+   "basis": "published_value",
+   "value": 24,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-four-clique-versus-independent-six",
+   "basis": "published_value",
+   "value": 35,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-four-colour-hexagon",
+   "basis": "published_value",
+   "value": 17,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-four-colour-triangle",
+   "basis": "published_value",
+   "value": 50,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-four-cycle-versus-independent-eleven",
+   "basis": "published_value",
+   "value": 39,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-octahedron",
+   "basis": "published_value",
+   "value": 29,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-pentagon-versus-independent-nine",
+   "basis": "published_value",
+   "value": 32,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-triangle-versus-independent-ten",
+   "basis": "published_value",
+   "value": 39,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-two-triangles-versus-four-clique",
+   "basis": "published_value",
+   "value": 29,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-random-graph-hamiltonian-arrival",
+   "basis": "exact_computation",
+   "value": 45,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-random-hypergraph-matching-arrival",
+   "basis": "exact_computation",
+   "value": 31,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-sidon-sets-of-squares-68",
+   "basis": "published_value",
+   "value": 32,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-smallest-triangle-free-five-chromatic",
+   "basis": "published_value",
+   "value": 22,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-smooth-divisibility-antichain-sums-128",
+   "basis": "exact_computation",
+   "value": 220,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-software-cit-apache-2way",
+   "basis": "published_value",
+   "value": 30,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-software-cit-gcc-2way",
+   "basis": "published_value",
+   "value": 16,
+   "source": "FastCA repository tables.pdf Table 6 (FastCA, TCA 16 rows)",
+   "note": "same files; published solvers had 1000 s, candidates a sandbox budget"
+  },
+  {
+   "task_id": "science-software-cit-healthcare4-2way",
+   "basis": "published_value",
+   "value": 46,
+   "source": "FastCA supplementary table (HHSA, CASA 46 rows)",
+   "note": "5-hour runs"
+  },
+  {
+   "task_id": "science-software-cit-spins-3way",
+   "basis": "published_value",
+   "value": 80,
+   "source": "Lin et al., FastCA, ESEC/FSE 2019, Table 5 (FastCA, TCA, HHSA 80 rows)"
+  },
+  {
+   "task_id": "science-software-cit-spinv-2way",
+   "basis": "published_value",
+   "value": 31,
+   "source": "HHSA, FastCA repository supplementary table (31 rows)",
+   "note": "archive constraints are stricter than the CASA model; only HHSA is comparable"
+  },
+  {
+   "task_id": "science-software-coalescing-large",
+   "basis": "published_value",
+   "value": 0.01047752171243062,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-software-coalescing-small",
+   "basis": "published_value",
+   "value": 0.011594356318094336,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-software-fault-localization-seeded",
+   "basis": "published_method_run",
+   "value": 0.0248,
+   "source": "DStar(2), run with this evaluator",
+   "note": "Ochiai 0.0268, Tarantula 0.0506"
+  },
+  {
+   "task_id": "science-software-fuzz-htmlparser",
+   "basis": "published_method_run",
+   "value": 172,
+   "source": "CPython test_htmlparser.py string constants, run with this evaluator",
+   "note": "probes reached"
+  },
+  {
+   "task_id": "science-software-fuzz-plistlib",
+   "basis": "published_method_run",
+   "value": 111,
+   "source": "CPython test_plistlib.py inputs, run with this evaluator",
+   "note": "probes reached"
+  },
+  {
+   "task_id": "science-software-fuzz-re",
+   "basis": "published_method_run",
+   "value": 636,
+   "source": "CPython test_re.py patterns, run with this evaluator",
+   "note": "probes reached"
+  },
+  {
+   "task_id": "science-software-fuzz-tomllib",
+   "basis": "published_method_run",
+   "value": 278,
+   "source": "CPython tomllib test data, run with this evaluator",
+   "note": "probes reached"
+  },
+  {
+   "task_id": "science-software-log-parsing-loghub2k",
+   "basis": "published_method_run",
+   "value": 0.8605,
+   "source": "Drain (He et al. 2017), published settings, run with this evaluator",
+   "note": "reproduces the published 0.8654 on original labels"
+  },
+  {
+   "task_id": "science-software-loop-invariants-code2inv",
+   "basis": "published_value",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-software-superoptimization-hackers-delight",
+   "basis": "published_value",
+   "value": 135,
+   "source": "Hacker's Delight reference programs, total instructions",
+   "note": "not minimal; an upper reference"
+  },
+  {
+   "task_id": "science-sparse-ruler-200",
+   "basis": "published_value",
+   "value": 25,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-square-products-condition-200",
+   "basis": "published_value",
+   "value": 102,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-squarefree-pairwise-sums-512",
+   "basis": "published_value",
+   "value": 24,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-sum-free-subsets-instances",
+   "basis": "exact_computation",
+   "value": 328,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-sums-of-three-prime-cubes-1e10",
+   "basis": "published_value",
+   "value": 4,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-sums-of-two-powerful-numbers",
+   "basis": "exact_computation",
+   "value": 1000,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "cap attained"
+  },
+  {
+   "task_id": "science-tcs-cerny-reset-threshold-12",
+   "basis": "published_value",
+   "value": 121,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-totient-value-with-1000-preimages",
+   "basis": "published_value",
+   "value": 1360800,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-tournament-four-dominated",
+   "basis": "published_value",
+   "value": 67,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-transitive-subtournament-minimum-20",
+   "basis": "published_theorem",
+   "value": 5,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-triangle-free-dense-halves-20",
+   "basis": "published_theorem",
+   "value": 8,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-triangle-free-diameter-two-degree-50",
+   "basis": "published_theorem",
+   "value": 7,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-triangles-above-turan-16",
+   "basis": "published_theorem",
+   "value": 32,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-triple-systems-matching-two-12",
+   "basis": "published_theorem",
+   "value": 100,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-uniform-no-singleton-intersections",
+   "basis": "published_theorem",
+   "value": 91,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-van-der-waerden-three-versus-twelve",
+   "basis": "published_value",
+   "value": 134,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-additive-two-basis-212",
+   "basis": "published_value",
+   "value": 25,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-cluster-prime-difference-coverage",
+   "basis": "published_value",
+   "value": 99991,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-cochromatic-homogeneous-partition",
+   "basis": "exact_computation",
+   "value": 4,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-common-vertex-edge-disjoint-cycles",
+   "basis": "exact_computation",
+   "value": 3,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-consecutive-squarefree-gap",
+   "basis": "published_value",
+   "value": 10,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-consecutive-two-square-gap",
+   "basis": "published_value",
+   "value": 50,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-coprime-abc-quality",
+   "basis": "published_value",
+   "value": 1.6299116841,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-distance-product-fixed-diameter-8",
+   "basis": "published_value",
+   "value": 1.250472,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "best known, not proven optimal"
+  },
+  {
+   "task_id": "science-distinct-multiple-worst-window",
+   "basis": "exact_computation",
+   "value": 22,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-distinct-subset-product-sets",
+   "basis": "published_value",
+   "value": 17,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-distinct-subset-sums-12",
+   "basis": "published_value",
+   "value": 1157,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "best known, not proven optimal"
+  },
+  {
+   "task_id": "science-distinct-three-unit-fractions-four-over-n",
+   "basis": "exact_computation",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-equal-degree-three-path-avoidance",
+   "basis": "published_value",
+   "value": 56,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "conjectured optimum (Erdős-Hajnal); K_{7,8} attains it, optimality not proven for 15 vertices"
+  },
+  {
+   "task_id": "science-equal-divisor-sum-ratio-approximation",
+   "basis": "exact_computation",
+   "value": 8.17496384622239e-08,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-five-uniform-hypergraphs-without-property-b",
+   "basis": "published_value",
+   "value": 51,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "best known upper bound; lower bound 29"
+  },
+  {
+   "task_id": "science-girth-degree-cycle-length-diversity",
+   "basis": "exact_computation",
+   "value": 2,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-girth-five-extremal-45",
+   "basis": "published_value",
+   "value": 145,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-graphs-without-large-regular-induced-subgraphs",
+   "basis": "published_value",
+   "value": 20,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "best known; 21 vertices open"
+  },
+  {
+   "task_id": "science-hadamard-matrices-orders-through-100",
+   "basis": "published_value",
+   "value": 1.0,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-hypercube-q7-four-cycle-free",
+   "basis": "published_value",
+   "value": 304,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "best known; upper bound 308"
+  },
+  {
+   "task_id": "science-lonely-runner-rational-time",
+   "basis": "exact_computation",
+   "value": 0.2,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-maximum-sum-pairwise-coprime-integers",
+   "basis": "published_value",
+   "value": 7372,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-minimum-span-distinct-multiples",
+   "basis": "exact_computation",
+   "value": 16,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-most-frequent-permutation-order-16",
+   "basis": "published_value",
+   "value": 2428557331200,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-multiplicative-triple-free-4096",
+   "basis": "exact_computation",
+   "value": 3281,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-bounded-lcm",
+   "basis": "exact_computation",
+   "value": 26,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-convex-primes",
+   "basis": "exact_computation",
+   "value": 98,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-coprime-sumset",
+   "basis": "exact_computation",
+   "value": 9,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-dissociated-reciprocals",
+   "basis": "exact_computation",
+   "value": 16,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-egyptian-long",
+   "basis": "exact_computation",
+   "value": 10,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-egyptian-maximum",
+   "basis": "exact_computation",
+   "value": 186,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-equal-lcm-free",
+   "basis": "exact_computation",
+   "value": 95,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-factorial-large-factors",
+   "basis": "exact_computation",
+   "value": 33,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-factorial-valuation",
+   "basis": "exact_computation",
+   "value": 32,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-inverse-free-interval",
+   "basis": "exact_computation",
+   "value": 85,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-lcm-reciprocal-weight",
+   "basis": "exact_computation",
+   "value": 0.969774168765093,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-noncoprime-forced",
+   "basis": "exact_computation",
+   "value": 85,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-pair-sum-nondivisibility",
+   "basis": "exact_computation",
+   "value": 188,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-power-residue-run",
+   "basis": "exact_computation",
+   "value": 1,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-powerful-parts",
+   "basis": "exact_computation",
+   "value": 216340800500,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-reciprocal-schur-free",
+   "basis": "exact_computation",
+   "value": 152,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-reciprocal-subset-free",
+   "basis": "exact_computation",
+   "value": 19,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-sidon-obstruction",
+   "basis": "exact_computation",
+   "value": 5,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-signed-harmonic",
+   "basis": "exact_computation",
+   "value": 5.727559907126471e-09,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-smooth-adjacent",
+   "basis": "published_value",
+   "value": 13,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-smooth-decomposition",
+   "basis": "exact_computation",
+   "value": 11,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-smooth-parts",
+   "basis": "exact_computation",
+   "value": 14,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-totient-multiple",
+   "basis": "published_value",
+   "value": 143,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-number-theory-unit-fraction-packing",
+   "basis": "exact_computation",
+   "value": 1.3439388840443045e-10,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-oppositely-ordered-farey-pair-1000",
+   "basis": "exact_computation",
+   "value": 252,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-pairwise-sum-triple-free-sets",
+   "basis": "published_value",
+   "value": 82,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "conjectured optimum: Cipollini 2026 construction (preprint), Cambie conjecture; upper bound 86"
+  },
+  {
+   "task_id": "science-permutation-monotone-progression-128",
+   "basis": "published_theorem",
+   "value": 2,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-prime-additive-complement-256",
+   "basis": "exact_computation",
+   "value": 10,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-prime-plus-power-of-two-1e8",
+   "basis": "published_value",
+   "value": 19,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-projective-blocking-intersections-pg27",
+   "basis": "exact_computation",
+   "value": 4,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-ramsey-four-cycle-versus-star-39",
+   "basis": "published_value",
+   "value": 45,
+   "stored_at": "problem.json#/state_of_the_art/value",
+   "note": "best known; R(C4,K1,39) is 46 or 47"
+  },
+  {
+   "task_id": "science-ramsey-induced-degree-diversity",
+   "basis": "exact_computation",
+   "value": 5,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-rough-numbers-in-consecutive-prime-gaps",
+   "basis": "exact_computation",
+   "value": 22,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-runs-with-large-prime-factors",
+   "basis": "published_value",
+   "value": 30,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-short-square-product-extension",
+   "basis": "published_value",
+   "value": 28,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-small-prime-primitive-roots",
+   "basis": "published_value",
+   "value": 47,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-sparse-random-graph-long-path",
+   "basis": "exact_computation",
+   "value": 34,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-steiner-system-s5612-packing",
+   "basis": "published_theorem",
+   "value": 132,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-sums-of-two-cubes-many-ways",
+   "basis": "published_value",
+   "value": 5,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-three-chromatic-triple-system",
+   "basis": "published_theorem",
+   "value": 7,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-triangle-free-bipartization-23",
+   "basis": "published_value",
+   "value": 20,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "science-two-color-four-progression-avoidance",
+   "basis": "published_value",
+   "value": 34,
+   "stored_at": "problem.json#/state_of_the_art/value"
+  },
+  {
+   "task_id": "mcts-ahd-asp-constructive",
+   "basis": "published_value",
+   "value": 3003,
+   "source": "FunSearch admissible_set notebook (Romera-Paredes et al., Nature 2024), commit cc53f274: full-size I(15,10) = C(15,10), the upper bound",
+   "note": "the maximum possible; MCTS-AHD reports 2784 (GPT-3.5, mean of 3 runs)"
+  },
+  {
+   "task_id": "sciel-math-sums-diffs-finite-sets",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results notebook (commit 4226acbf), B.6: C6 >= 1.158417281556896; the task scores C6 / 1.158417281556896"
+  },
+  {
+   "task_id": "funsearch-re-implementation-cap-set",
+   "basis": "published_value",
+   "value": 512,
+   "source": "Romera-Paredes et al. 2024 (FunSearch, Nature), cap set of size 512 in dimension 8 with a greedy priority function; cited as best known in Ellenberg et al. 2025 (arXiv 2503.11061), Table 1",
+   "note": "Ellenberg et al. reach 448 with their re-implementation"
+  },
+  {
+   "task_id": "funsearch-re-implementation-narrow-admissible-tuple",
+   "basis": "published_value",
+   "value": 672,
+   "source": "Ellenberg et al. 2025 (arXiv 2503.11061), Table 2 caption: best known score 672 for diameter bound 5000",
+   "note": "their re-implementation reaches 582"
+  },
+  {
+   "task_id": "funsearch-re-implementation-no-isosceles-set",
+   "basis": "published_value",
+   "value": 110,
+   "source": "PatternBoost (Charton, Ellenberg, Wagner, Williamson 2024), no-isosceles set of 110 points in the 64 x 64 grid; cited as best known in Ellenberg et al. 2025 (arXiv 2503.11061), Table 3 and Table 5",
+   "note": "best known, not proven optimal; Ellenberg et al. reach 96"
+  },
+  {
+   "task_id": "coral-anthropic-performance-take-home",
+   "basis": "published_value",
+   "value": 1103,
+   "source": "CORAL (arXiv 2604.01658), abstract and Table 2: four co-evolving agents improve the best known score from 1363 to 1103 cycles",
+   "note": "AEvo (arXiv 2605.13821) reports 1121-1138 cycles with forest height 10, batch 256, 16 rounds"
+  },
+  {
+   "task_id": "kaggle-santa-2025-christmas-tree-packing",
+   "basis": "published_value",
+   "value": 68.7812351193,
+   "source": "Kaggle Santa 2025 final leaderboard (competition completed; the private leaderboard uses the same rows as the public one), 1st place Jeroen Cottaar, read 2026-12-18",
+   "note": "the task evaluator reimplements the official metric and reproduces its doctest and sample-submission scores"
+  },
+  {
+   "task_id": "reevo-tsp-aco",
+   "basis": "published_method_run",
+   "value": 6.040992698180143,
+   "source": "ReEvo (Ye et al., NeurIPS 2024) best heuristic, problems/tsp_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825, with ReEvo's input convention (diagonal 1, +1e-9, clamp), run with this evaluator 2026-12-18",
+   "note": "seed 8.419"
+  },
+  {
+   "task_id": "reevo-cvrp-aco",
+   "basis": "published_method_run",
+   "value": 11.103956540555918,
+   "source": "ReEvo best heuristic, problems/cvrp_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825 (diagonal 1, +1e-9, clamp), run with this evaluator 2026-12-18",
+   "note": "seed 18.232"
+  },
+  {
+   "task_id": "reevo-multiple-knapsack-aco",
+   "basis": "published_method_run",
+   "value": 35.622966060582336,
+   "source": "ReEvo best heuristic, problems/mkp_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825 (weights transposed to ReEvo's items x constraints layout, +1e-9, clamp), run with this evaluator 2026-12-18",
+   "note": "seed 33.581"
+  },
+  {
+   "task_id": "reevo-offline-bin-packing-aco",
+   "basis": "published_method_run",
+   "value": 50.666666666666664,
+   "source": "ReEvo best heuristic, problems/bpp_offline_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825, run with this evaluator 2026-12-18",
+   "note": "seed 53.0"
+  },
+  {
+   "task_id": "reevo-orienteering-aco",
+   "basis": "published_method_run",
+   "value": 14.187009638936992,
+   "source": "ReEvo best heuristic, problems/op_aco/test.ipynb heuristics_reevo at ai4co/reevo@6dce1825 (diagonal 1e9 as in ReEvo's gen_inst, +1e-9, clamp), run with this evaluator 2026-12-18",
+   "note": "seed 9.670"
+  },
+  {
+   "task_id": "eoh-online-bin-packing",
+   "basis": "published_method_run",
+   "value": 3.7641963986520315,
+   "source": "FunSearch (Romera-Paredes et al., Nature 2024) heuristic discovered for the Weibull datasets, google-deepmind/funsearch bin_packing/bin_packing.ipynb (commit 2a2c8641), run with this evaluator 2026-12-18",
+   "note": "same Weibull(k=3, scale 45) item distribution as FunSearch; best-fit seed 4.890"
+  },
+  {
+   "task_id": "eoh-traveling-salesman-gls",
+   "basis": "published_method_run",
+   "value": 8.629367,
+   "source": "EoH (Liu et al., ICML 2024) best heuristic of the final published population, docs/Results/Prob2_TSP_GLS/run1/population_generation_19.json at FeiLiu36/EoH@47254578, run with this evaluator 2026-12-18 (mean of 3 runs: 8.6425, 8.6251, 8.6205)",
+   "note": "the heuristic is stochastic; the seed (8.551) scores better under this evaluator"
+  },
+  {
+   "task_id": "coral-cloudcast",
+   "basis": "published_value",
+   "value": 0.00158052789631737,
+   "source": "CORAL (arXiv 2604.01658) Table 1, SOTA column: cost 632.7; this evaluator's combined_score is 1/cost (seed 0.000965 = 1/1036)",
+   "note": "CORAL single-agent reaches cost 618.4; AdaEvolve (arXiv 2602.20133) lists SOTA 626.2"
+  },
+  {
+   "task_id": "coral-expert-placement-load-balancing",
+   "basis": "published_value",
+   "value": 0.145,
+   "source": "CORAL (arXiv 2604.01658) Table 1, SOTA column",
+   "note": "CORAL reaches 0.149; seed 0.129"
+  },
+  {
+   "task_id": "coral-llm-sql",
+   "basis": "published_value",
+   "value": 0.73,
+   "source": "CORAL (arXiv 2604.01658) Table 1, SOTA column",
+   "note": "CORAL reaches 0.731; seed 0.716"
+  },
+  {
+   "task_id": "coral-model-placement-prism",
+   "basis": "published_value",
+   "value": 26.26,
+   "source": "CORAL (arXiv 2604.01658) Table 1, SOTA column",
+   "note": "all methods tie at 26.26; seed 21.89"
+  },
+  {
+   "task_id": "coral-transaction-scheduling",
+   "basis": "published_value",
+   "value": 4348,
+   "source": "CORAL (arXiv 2604.01658) Table 1, SOTA column; combined score 1e6 / (1 + makespan)",
+   "note": "CORAL reaches 4566; seed 2597"
+  },
+  {
+   "task_id": "science-tcs-binary-code-17-6",
+   "basis": "published_value",
+   "value": 260,
+   "source": "Brouwer's table of binary codes (aeb.win.tue.nl/codes/binary-1.html, read 2026-12-18): A(17,6) 260-340; A(16,5) >= 260 due to V. Grauman (doi 10.5281/zenodo.24542886)",
+   "note": "best known lower bound; upper bound 340"
+  },
+  {
+   "task_id": "science-tcs-ramsey-5-5",
+   "basis": "published_value",
+   "value": 42,
+   "source": "Exoo (1989): a 42-vertex graph with no K5 and no independent 5-set, so R(5,5) >= 43; upper bound 46 (Angeltveit and McKay 2024, arXiv 2409.15709)",
+   "note": "largest known valid n; the task allows up to 45"
+  },
+  {
+   "task_id": "science-tcs-snake-in-the-box-9",
+   "basis": "published_value",
+   "value": 191,
+   "source": "Snake-in-the-box records (minortriad.com/snake/ and Wikipedia, read 2026-12-18): best known snake in Q9 has 191 edges",
+   "note": "best known, not proven optimal"
+  },
+  {
+   "task_id": "science-tcs-sorting-network-16",
+   "basis": "published_value",
+   "value": 60,
+   "source": "Green (1969) 60-comparator 16-input network; Dobbelaere's sorting-network list (bertdobbelaere.github.io/sorting_networks.html) gives size bounds 55-60",
+   "note": "best known size; optimal depth is 9 (with 61 comparators)"
+  },
+  {
+   "task_id": "science-software-ci-prioritization-iofrol",
+   "basis": "exact_computation",
+   "value": 0.8152001111015904,
+   "source": "best possible score for this metric (failing tests first), reported by this evaluator's optimal_score on the pinned ATCS IOF/ROL data, 2026-12-18",
+   "note": "published results use NAPFD under a time budget, not comparable"
+  },
+  {
+   "task_id": "science-software-ci-prioritization-paintcontrol",
+   "basis": "exact_computation",
+   "value": 0.9034233230829306,
+   "source": "best possible score for this metric (failing tests first), reported by this evaluator's optimal_score on the pinned ATCS Paint Control data, 2026-12-18",
+   "note": "published results use NAPFD under a time budget, not comparable"
+  },
+  {
+   "task_id": "science-erdos-gyarfas-five-colours-k16",
+   "basis": "known_construction",
+   "value": 15,
+   "source": "fifteen perfect matchings of K16, no two containing a four-cycle (construction checked in the package tests); lower bound f(16) >= 14 (Krop and Krop 2013)",
+   "note": "14 <= f(16) <= 15"
+  },
+  {
+   "task_id": "science-triangle-degree-sums-above-turan-16",
+   "basis": "known_construction",
+   "value": 24,
+   "source": "Erdős-Laskar / Fan construction, evaluated with this task's scorer (problem.json state_of_the_art)",
+   "note": "not known to be optimal"
+  },
+  {
+   "task_id": "science-unique-triple-sum-b3-4096",
+   "basis": "known_construction",
+   "value": 16,
+   "source": "greedy B_3 sequence, OEIS A096772: 16 terms up to 4048",
+   "note": "lower bound; asymptotic maximum about (7/2)^(1/3) N^(1/3)"
+  },
+  {
+   "task_id": "science-disjoint-congruence-classes-128",
+   "basis": "known_construction",
+   "value": 20,
+   "source": "OEIS A389975, a(100) = 20: an optimal family for moduli <= 100 is also valid for moduli <= 128",
+   "note": "lower bound for moduli up to 128"
+  },
+  {
+   "task_id": "science-earth-global-temperature-emulation",
+   "basis": "reference_method_run",
+   "value": 0.163,
+   "source": "two-layer energy-balance model with illustrative parameters plus a fitted offset; problem.json state_of_the_art statement (computed for this task under its own protocol)",
+   "note": "seed (linear regression on forcing) 0.464"
+  },
+  {
+   "task_id": "science-earth-great-lakes-wave-hindcast",
+   "basis": "reference_method_run",
+   "value": 0.219,
+   "source": "evaluator reference: per buoy and 30-degree wind sector, least squares in the square of the 3-record mean wind speed; problem.json state_of_the_art statement (computed for this task under its own protocol)",
+   "note": "seed 0.285"
+  },
+  {
+   "task_id": "science-earth-hurricane-wind-radii-forecast",
+   "basis": "reference_method_run",
+   "value": 27.88,
+   "source": "least-squares regression per lead on current radii, intensity change, verifying intensity and latitude, fitted on 2004-2014; problem.json state_of_the_art statement (computed for this task under its own protocol)",
+   "note": "seed (persistence) 32.19"
+  },
+  {
+   "task_id": "science-earth-mauna-loa-co2-forecast",
+   "basis": "reference_method_run",
+   "value": 0.708,
+   "source": "evaluator reference: seasonal persistence plus the last 12-month increase; problem.json state_of_the_art statement (computed for this task under its own protocol)",
+   "note": "the seed (0.699) is slightly better"
+  },
+  {
+   "task_id": "science-earth-solar-irradiance-separation",
+   "basis": "reference_method_run",
+   "value": 75.8,
+   "source": "median diffuse fraction in clearness-index bins, fitted on the training stations; problem.json state_of_the_art statement (computed for this task under its own protocol)",
+   "note": "seed 77.2"
+  },
+  {
+   "task_id": "science-finance-index-tracking",
+   "basis": "reference_method_run",
+   "value": 0.764,
+   "source": "greedy forward selection on the last 104 weeks, refreshed every 26 weeks; problem.json state_of_the_art statement (computed for this task under its own protocol)",
+   "note": "seed 1.087"
+  },
+  {
+   "task_id": "science-finance-portfolio-choice-industry49",
+   "basis": "reference_method_run",
+   "value": 0.0332,
+   "source": "unconstrained sample minimum-variance rule; problem.json state_of_the_art statement (computed for this task under its own protocol)",
+   "note": "the 1/N seed (0.1571) is better, as in DeMiguel, Garlappi and Uppal"
+  },
+  {
+   "task_id": "science-physics-broadband-antireflection-coating",
+   "basis": "reference_method_run",
+   "value": 0.084,
+   "source": "multistart local optimisation of alternating 14-layer stacks, run during task construction; problem.json state_of_the_art statement (computed for this task under its own protocol)",
+   "note": "seed 1.58; bare glass 4.26"
+  },
+  {
+   "task_id": "science-finance-arbitrage-free-svi-surface",
+   "basis": "reference_method_run",
+   "value": 0.284,
+   "source": "slice-by-slice constrained SVI fit (the unconstrained fit, 0.275, violates the arbitrage conditions); problem.json state_of_the_art statement (computed for this task under its own protocol)",
+   "note": "flat seed 5.95"
+  },
+  {
+   "task_id": "redahd-capacitated-vehicle-routing",
+   "basis": "published_method_run",
+   "value": 12.5739606218525,
+   "source": "EoH (Liu et al., ICML 2024) best heuristic of the published final population, examples/cvrp_construct/results/pops_best/population_generation_20.json at FeiLiu36/EoH@47254578, run with this evaluator 2026-12-18",
+   "note": "seed 13.525"
+  },
+  {
+   "task_id": "ael-traveling-salesman-constructive-heuristic",
+   "basis": "published_method_run",
+   "value": 6.238418633052612,
+   "source": "EoH-designed heuristic in examples/tsp_construct/evaluation/heuristic.py at FeiLiu36/EoH@47254578 (results.txt: 7.014 mean on EoH's own 100 instances of size 50), run with this evaluator 2026-12-18",
+   "note": "nearest-neighbour seed 7.064"
+  },
+  {
+   "task_id": "redahd-0-1-knapsack",
+   "basis": "published_method_run",
+   "value": 27.828777283185268,
+   "source": "MCTS-AHD (Zheng et al., ICML 2025) leading heuristic, problems/kp_constructive/gpt.py at zz1358m/MCTS-AHD-master@ee9c4f42 (README: gpt.py holds a leading heuristic designed by MCTS-AHD), run with this evaluator 2026-12-18",
+   "note": "seed 27.779"
+  },
+  {
+   "task_id": "lmx-onemax-binary-strings",
+   "basis": "exact_computation",
+   "value": 100,
+   "source": "optimum of OneMax with n = 100: the all-ones string",
+   "note": "trivially reachable; the task tests the search method, not the optimum"
+  },
+  {
+   "task_id": "coevo-oscillation-1",
+   "basis": "published_value",
+   "value": 4.32e-09,
+   "source": "CoEvo (Guo, Zhang, Lin; arXiv 2412.18890v2, AAAI 2026) Table 1, in-domain NMSE, CoEvo (gpt-3.5-turbo)",
+   "note": "LLM-SR (Mixtral) 7.89e-8 in LLM-SR Table 1; PySR 0.0009; same LLM-SR data and 10-parameter fitting loop"
+  },
+  {
+   "task_id": "coevo-oscillation-2",
+   "basis": "published_value",
+   "value": 1.58e-10,
+   "source": "CoEvo (Guo, Zhang, Lin; arXiv 2412.18890v2, AAAI 2026) Table 1, in-domain NMSE, CoEvo (gpt-3.5-turbo)",
+   "note": "LLM-SR (GPT-3.5) 2.12e-7; PySR 0.0002; same LLM-SR data and 10-parameter fitting loop"
+  },
+  {
+   "task_id": "coevo-e-coli-growth",
+   "basis": "published_value",
+   "value": 1.58e-09,
+   "source": "CoEvo (Guo, Zhang, Lin; arXiv 2412.18890v2, AAAI 2026) Table 1, in-domain NMSE, CoEvo (gpt-3.5-turbo)",
+   "note": "LLM-SR (Mixtral) 0.0026; PySR 0.0376; same LLM-SR data and 10-parameter fitting loop"
+  },
+  {
+   "task_id": "coevo-stress-strain",
+   "basis": "published_value",
+   "value": 0.0017,
+   "source": "CoEvo (Guo, Zhang, Lin; arXiv 2412.18890v2, AAAI 2026) Table 1, in-domain NMSE, LLM-SR (gpt-3.5-turbo), run by the CoEvo authors",
+   "note": "CoEvo (gpt-4o-mini) 0.0018; PySR 0.0331; same LLM-SR data and 10-parameter fitting loop"
+  },
+  {
+   "task_id": "science-quantum-qaoa-maxcut",
+   "basis": "reference_method_run",
+   "value": 0.8638010308288727,
+   "source": "per-graph multistart L-BFGS-B optimisation of the p = 2 angles (60 starts, seed 0) with this task's evaluator, 2026-12-18; candidate at scratchpad quantum/qaoa_opt.py",
+   "note": "near-certain global optimum of the fixed p = 2 circuit on each evaluation graph, so a ceiling for angle rules; seed 0.810"
+  },
+  {
+   "task_id": "science-quantum-ising-vqe",
+   "basis": "reference_method_run",
+   "value": 0.006617453060692398,
+   "source": "per-instance multistart L-BFGS-B optimisation of the 3-layer Ry/CZ angles (80 starts, seed 0) with this task's evaluator, 2026-12-18",
+   "note": "best energy gap per spin the fixed ansatz reached; the ansatz cannot reach the exact ground state; seed 0.248"
+  },
+  {
+   "task_id": "rankevolve-biology",
+   "basis": "published_value",
+   "value": 0.49673421636671344,
+   "source": "RankEvolve (arXiv 2602.16932) best freeform BM25 program, iteration 293 (the paper's step 293/300), metrics published in output/openevolve_output_freeform_fast/bug_fixed_20260202_075458/best/best_program_info.json at fangchenli/ranking-evolved@8f664bcd: bright_biology recall@100 0.5593966244962668, nDCG@10 0.24608458384849977; score 0.8*recall@100 + 0.2*nDCG@10",
+   "note": "one of the paper's 12 evolution datasets; the paper's Table 2 seen average is 44.58 against 44.51 in this file; the query sampling of that run is not stated (the evaluator default, used here, is all queries)"
+  },
+  {
+   "task_id": "rankevolve-earth-science",
+   "basis": "published_value",
+   "value": 0.5981517020631724,
+   "source": "RankEvolve (arXiv 2602.16932) best freeform BM25 program, iteration 293 (the paper's step 293/300), metrics published in output/openevolve_output_freeform_fast/bug_fixed_20260202_075458/best/best_program_info.json at fangchenli/ranking-evolved@8f664bcd: bright_earth_science recall@100 0.665310955680738, nDCG@10 0.32951468759290975; score 0.8*recall@100 + 0.2*nDCG@10",
+   "note": "one of the paper's 12 evolution datasets; the paper's Table 2 seen average is 44.58 against 44.51 in this file; the query sampling of that run is not stated (the evaluator default, used here, is all queries)"
+  },
+  {
+   "task_id": "rankevolve-economics",
+   "basis": "published_value",
+   "value": 0.33946511050731526,
+   "source": "RankEvolve (arXiv 2602.16932) best freeform BM25 program, iteration 293 (the paper's step 293/300), metrics published in output/openevolve_output_freeform_fast/bug_fixed_20260202_075458/best/best_program_info.json at fangchenli/ranking-evolved@8f664bcd: bright_economics recall@100 0.3872403437679638, nDCG@10 0.14836417746472097; score 0.8*recall@100 + 0.2*nDCG@10",
+   "note": "one of the paper's 12 evolution datasets; the paper's Table 2 seen average is 44.58 against 44.51 in this file; the query sampling of that run is not stated (the evaluator default, used here, is all queries)"
+  },
+  {
+   "task_id": "rankevolve-pony",
+   "basis": "published_value",
+   "value": 0.26822179112321987,
+   "source": "RankEvolve (arXiv 2602.16932) best freeform BM25 program, iteration 293 (the paper's step 293/300), metrics published in output/openevolve_output_freeform_fast/bug_fixed_20260202_075458/best/best_program_info.json at fangchenli/ranking-evolved@8f664bcd: bright_pony recall@100 0.30997414613721, nDCG@10 0.10121237106725912; score 0.8*recall@100 + 0.2*nDCG@10",
+   "note": "one of the paper's 12 evolution datasets; the paper's Table 2 seen average is 44.58 against 44.51 in this file; the query sampling of that run is not stated (the evaluator default, used here, is all queries)"
+  },
+  {
+   "task_id": "rankevolve-stackoverflow",
+   "basis": "published_value",
+   "value": 0.45648135291210806,
+   "source": "RankEvolve (arXiv 2602.16932) best freeform BM25 program, iteration 293 (the paper's step 293/300), metrics published in output/openevolve_output_freeform_fast/bug_fixed_20260202_075458/best/best_program_info.json at fangchenli/ranking-evolved@8f664bcd: bright_stackoverflow recall@100 0.5181570663512153, nDCG@10 0.20977849915567912; score 0.8*recall@100 + 0.2*nDCG@10",
+   "note": "one of the paper's 12 evolution datasets; the paper's Table 2 seen average is 44.58 against 44.51 in this file; the query sampling of that run is not stated (the evaluator default, used here, is all queries)"
+  },
+  {
+   "task_id": "rankevolve-theoremqa-theorems",
+   "basis": "published_value",
+   "value": 0.16324161608196808,
+   "source": "RankEvolve (arXiv 2602.16932) best freeform BM25 program, iteration 293 (the paper's step 293/300), metrics published in output/openevolve_output_freeform_fast/bug_fixed_20260202_075458/best/best_program_info.json at fangchenli/ranking-evolved@8f664bcd: bright_theoremqa_theorems recall@100 0.19517543859649122, nDCG@10 0.03550632602387539; score 0.8*recall@100 + 0.2*nDCG@10",
+   "note": "one of the paper's 12 evolution datasets; the paper's Table 2 seen average is 44.58 against 44.51 in this file; the query sampling of that run is not stated (the evaluator default, used here, is all queries)"
+  },
+  {
+   "task_id": "rankevolve-nfcorpus",
+   "basis": "published_value",
+   "value": 0.2750393733494444,
+   "source": "RankEvolve (arXiv 2602.16932) best freeform BM25 program, iteration 293 (the paper's step 293/300), metrics published in output/openevolve_output_freeform_fast/bug_fixed_20260202_075458/best/best_program_info.json at fangchenli/ranking-evolved@8f664bcd: beir_nfcorpus recall@100 0.26003253344839744, nDCG@10 0.33506673295363204; score 0.8*recall@100 + 0.2*nDCG@10",
+   "note": "one of the paper's 12 evolution datasets; the paper's Table 2 seen average is 44.58 against 44.51 in this file; the query sampling of that run is not stated (the evaluator default, used here, is all queries)"
+  },
+  {
+   "task_id": "rankevolve-scifact",
+   "basis": "published_value",
+   "value": 0.8923118188774224,
+   "source": "RankEvolve (arXiv 2602.16932) best freeform BM25 program, iteration 293 (the paper's step 293/300), metrics published in output/openevolve_output_freeform_fast/bug_fixed_20260202_075458/best/best_program_info.json at fangchenli/ranking-evolved@8f664bcd: beir_scifact recall@100 0.9433333333333334, nDCG@10 0.6882257610537782; score 0.8*recall@100 + 0.2*nDCG@10",
+   "note": "one of the paper's 12 evolution datasets; the paper's Table 2 seen average is 44.58 against 44.51 in this file; the query sampling of that run is not stated (the evaluator default, used here, is all queries)"
+  },
+  {
+   "task_id": "rankevolve-arguana",
+   "basis": "published_value",
+   "value": 0.8102932864633172,
+   "source": "RankEvolve (arXiv 2602.16932) best freeform BM25 program, iteration 293 (the paper's step 293/300), metrics published in output/openevolve_output_freeform_fast/bug_fixed_20260202_075458/best/best_program_info.json at fangchenli/ranking-evolved@8f664bcd: beir_arguana recall@100 0.9357601713062098, nDCG@10 0.3084257470917469; score 0.8*recall@100 + 0.2*nDCG@10",
+   "note": "one of the paper's 12 evolution datasets; the paper's Table 2 seen average is 44.58 against 44.51 in this file; the query sampling of that run is not stated (the evaluator default, used here, is all queries)"
+  },
+  {
+   "task_id": "science-economics-finite-auction-design",
+   "basis": "exact_computation",
+   "value": 1.0,
+   "source": "the score is revenue divided by the optimal finite-support mechanism LP; the LP mechanism itself (scratchpad econ/auction_lp.py) passes the evaluator's independent IC/IR checks and scores 1.0, 2026-12-18",
+   "note": "seed 0.944"
+  },
+  {
+   "task_id": "science-economics-optimal-stopping",
+   "basis": "reference_method_run",
+   "value": 6.848022750027757,
+   "source": "exercise rule of the evaluator's own 1200-step binomial-tree reference (continuation value interpolated in log price), applied to the evaluation paths with this evaluator, 2026-12-18",
+   "note": "seed (Longstaff-Schwartz) 6.829; the score is a sample mean, so a policy can beat the tree rule by chance"
+  },
+  {
+   "task_id": "science-tcs-streaming-frequency-sketches",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "exact counting fits the state: 400 items x 16-bit counters = 800 of 1024 bytes; an exact counter scores 0 error with this evaluator, 2026-12-18",
+   "note": "seed 0.0047; the optimum is trivial under this memory budget"
+  },
+  {
+   "task_id": "sciel-math-beat-the-average",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): state-of-the-art score 0.4006, the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-block-stacking",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "classical block-stacking optimum: overhang H_30/2 = 1.99749 for 30 blocks, the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-classical-inequalities",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "sharp Hausdorff-Young (Babenko-Beckner) constant for p = 3/2, attained by a Gaussian, the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-crouzeix-conjecture",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "Crouzeix's conjectured supremum 2, approached by AlphaEvolve's construction; the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-edges-vs-triangles",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "Mantel's theorem: a triangle-free graph on 16 vertices has at most 64 edges, attained by K8,8; the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-erdos-szekeres",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): constructions with 0 convex k-gons; the evaluator's BENCHMARK 0. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-fejes-toth",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "maximum-volume 6-vertex polyhedron inscribed in the unit sphere is the regular octahedron, volume 4/3 (Berman and Hanes 1970); the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-function-guessing-game",
+   "basis": "exact_computation",
+   "value": 1.0,
+   "source": "best achievable net reward: every function reconstructed with the minimal number of queries (994); the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-heilbronn-triangle",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): Heilbronn, 11 points in a unit-area triangle, minimum area 0.036529889880030156. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-heilbronn-convex-13",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): Heilbronn, 13 points in a convex region, normalised minimum area 0.030936889034895654. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-hexagon-packing-11",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): 11 unit hexagons in an outer hexagon of side 3.930092. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-hexagon-packing-12",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): 12 unit hexagons in an outer hexagon of side 3.9419123. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-imo-2025-p6",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "IMO 2025 Problem 6 answer: n + 2 sqrt(n) - 3 tiles, 45 for n = 36; the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-kakeya-needle-2d",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): AlphaEvolve triangle construction for n = 64, union area 0.12173517736734375. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-kakeya-needle-3d",
+   "basis": "published_method_run",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): AlphaEvolve's N = 8 construction (arrays X_RAND / Y_RAND) measured with this evaluator's Monte Carlo settings, union volume 0.133310. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-kissing-cylinders",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "seven mutually tangent infinite unit cylinders exist (Pikhitsa and Bozhenkov 2015), so the tangency error 0 is attainable. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-kissing-number",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): 593 kissing spheres in dimension 11. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-circle-packing-rect",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): 21 circles in a rectangle of perimeter 4, sum of radii 2.3658321334167627. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-minimizing-max-min-dist-2",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): 16 points in the plane, squared max/min distance ratio 12.889266112. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-minimizing-max-min-dist-3",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): 14 points in 3-space, squared max/min distance ratio 4.165849767. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-moving-sofa-2d",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "Gerver's sofa, area 2.2195, proved optimal (Baek 2024); the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-moving-sofa-3d",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): swept volume 1.81 of AlphaEvolve's 3-D sofa. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-packing-unit-cubes",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): 11 unit cubes in a bounding cube of side 2.894531152. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-prime-number-theorem",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "prime number theorem: -sum mu(k) log(k)/k -> 1, so the hidden objective's supremum is 1.0; the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-sidorenko-conjecture",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "K5,5 minus a perfect matching is a known Sidorenko graph, so the ratio is at least 1, attained by the constant graphon; the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-squares-in-square",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): optimal sum of side lengths 19/6 for 10 squares in the unit square. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-tammes-problem",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "Tammes problem for 13 points solved by Musin and Tarasov (2012): minimum chord 0.9557; the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-thomson-problem",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "Thomson problem for 12 points: the icosahedron, energy 49.165253058, proved optimal (Andreev 1996); the evaluator's BENCHMARK. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "constants rounded in the evaluator can put the exact optimum marginally above 1.0"
+  },
+  {
+   "task_id": "sciel-math-uncertainty-ineq",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): Laguerre-formulation uncertainty bound C4 <= 0.3215872333529007; the evaluator normalises by it. The task score is the evaluator's value normalised by this constant, so 1.0 means matching it.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-circle-packing",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): 26 circles in the unit square, sum of radii 2.635, the evaluator's TARGET_VALUE. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-equidistant-points-convex",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): record minimum-vertex score 0.9994822977347143 for 20 vertices. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-erdos-discrepancy",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "longest +/-1 sequence with discrepancy at most 2 has length 1160 (Konev and Lisitsa 2014, SAT proof); the evaluator's BENCHMARK. The task score is normalised by this constant.",
+   "note": "1.0 is the proven optimum"
+  },
+  {
+   "task_id": "sciel-math-erdos-min-overlap",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): minimum-overlap upper bound 0.38092303510845016. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-erdos-squarefree",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): evolved construction score 0.04 for N = 500. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-first-autocorr-ineq",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): first autocorrelation inequality bound 1.5052939684401607. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-second-autocorr-ineq",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): second autocorrelation inequality bound 0.8962799441554086. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-third-autocorr-ineq",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): third autocorrelation inequality bound 1.4556427953745406. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-furstenberg-sarkozy",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): record subset size 12 for m = 205, k = 2. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-heilbronn-convex-14",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): Heilbronn, 14 points in a convex region, normalised minimum area 0.027835571458482138. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-no-5-on-a-sphere",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "AlphaEvolve mathematical results (google-deepmind/alphaevolve_results notebook): record 23 points for the n = 8 grid. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-sendov-conjecture",
+   "basis": "published_theorem",
+   "value": 1.0,
+   "source": "Sendov's conjecture is proved for degree at most 8 (Brown and Xiang 1999), so for 6 roots the maximum distance is 1, attained by roots of unity; the evaluator's BENCHMARK. The task score is normalised by this constant.",
+   "note": "1.0 is the proven optimum"
+  },
+  {
+   "task_id": "sciel-math-turan-hypergraph",
+   "basis": "published_value",
+   "value": 1.0,
+   "source": "Turan's construction gives density 5/9 for K4^(3), the conjectured optimum; the evaluator's BENCHMARK. The task score is normalised by this constant.",
+   "note": "a score above 1.0 would beat the record"
+  },
+  {
+   "task_id": "sciel-math-difference-bases",
+   "basis": "published_value",
+   "value": 1.25,
+   "source": "largest Sidon set in [0, 60] has 10 elements: optimal Golomb rulers have length 55 for 10 marks and 72 for 11 (OEIS A003022); the evaluator divides by BENCHMARK 8, so the optimum scores 10/8.",
+   "note": "the evaluator's constant 8 is below the true optimum"
+  },
+  {
+   "task_id": "sciel-math-spherical-design",
+   "basis": "exact_computation",
+   "value": 1.0,
+   "source": "the 12 icosahedron vertices form a spherical 5-design, so the 2-design defect is 0; scored 1.0 with this evaluator, 2026-12-18",
+   "note": "seed 0.9974"
+  },
+  {
+   "task_id": "science-tcs-binary-code-18-6",
+   "basis": "published_value",
+   "value": 512,
+   "source": "Brouwer's table of binary code bounds: 512 <= A(18,6) <= 673 (the task's own reference parameter is 512)",
+   "note": "best-known lower bound, not an optimum"
+  },
+  {
+   "task_id": "science-tcs-sorting-network-17",
+   "basis": "published_value",
+   "value": 71,
+   "source": "best-known 17-input sorting network size 71 (Ehlers 2017; Dobbelaere's sorting-network table); the task's reference parameter",
+   "note": "best known, not proven optimal"
+  },
+  {
+   "task_id": "science-tcs-sorting-network-18",
+   "basis": "published_value",
+   "value": 77,
+   "source": "best-known 18-input sorting network size 77 (Dobbelaere's sorting-network table); the task's reference parameter",
+   "note": "best known, not proven optimal"
+  },
+  {
+   "task_id": "science-tcs-spectral-graph-lifts",
+   "basis": "exact_computation",
+   "value": 2.110063685017062,
+   "source": "exhaustive search over all signings up to switching (2^(E-n+1) cotree sign patterns per prism, at most 1,024) with this evaluator, 2026-12-18; per-instance optima 1.7321, 2.2361, 2.2361, 2.2361 for m = 4, 5, 7, 9",
+   "note": "switching a vertex leaves the signed spectrum and the lift unchanged, so the search is exhaustive; seed 2.197"
+  },
+  {
+   "task_id": "science-cosmology-luminosity-distance-quadrature",
+   "basis": "reference_method_run",
+   "value": 0.0364821295987694,
+   "source": "8-point Gauss-Legendre rule mapped to [0, 1] (the standard quadrature), run with this evaluator, 2026-12-18",
+   "note": "midpoint seed 2.797; a rule tuned to E(a) can do better"
+  },
+  {
+   "task_id": "a2dept-maximum-independent-set",
+   "basis": "exact_computation",
+   "value": 61.4,
+   "source": "maximum independent sets of the five evaluation graphs solved to proven optimality by MILP (HiGHS, zero gap): 61, 63, 60, 64, 59; replayed through this evaluator with priority = membership, 2026-12-18",
+   "note": "greedy-by-priority can realise any maximal set, so this optimum is attainable; seed 53.4"
+  },
+  {
+   "task_id": "a2dept-capacitated-facility-location",
+   "basis": "exact_computation",
+   "value": 2356.9988201998353,
+   "source": "capacitated facility location MILP solved to optimality (HiGHS) for each of the five instances inside the candidate, scored by this evaluator, 2026-12-18",
+   "note": "seed 3257.2"
+  },
+  {
+   "task_id": "dga2d-simple-assembly-line-balancing",
+   "basis": "exact_computation",
+   "value": 7.6,
+   "source": "minimum station counts 8, 8, 8, 7, 7 by MILP, equal to the capacity bound ceil(sum of times / 40); a priority from the optimal assignment reaches them in this evaluator, 2026-12-18",
+   "note": "seed 7.8"
+  },
+  {
+   "task_id": "reference-sat",
+   "basis": "exact_computation",
+   "value": 1.0,
+   "source": "every instance has a planted satisfying assignment (sat_instances), so all 10 are satisfiable; a WalkSAT solver and the seed both reach 1.0",
+   "note": "the seed already attains the optimum"
+  },
+  {
+   "task_id": "cae-quadratic-optimization-xi-12",
+   "basis": "exact_computation",
+   "value": -5.817514780802851,
+   "source": "global minima of the box QPs by a KKT-complementarity MILP (HiGHS), cross-checked against enumeration of all 3^12 active sets, scored by this evaluator, 2026-12-18",
+   "note": "seed -5.8159"
+  },
+  {
+   "task_id": "cae-quadratic-optimization-xi-16",
+   "basis": "exact_computation",
+   "value": -9.16597837978232,
+   "source": "global minima of the box QPs by a KKT-complementarity MILP (HiGHS), scored by this evaluator, 2026-12-18",
+   "note": "the seed already reaches the global minimum"
+  },
+  {
+   "task_id": "cae-quadratic-optimization-xi-20",
+   "basis": "exact_computation",
+   "value": -9.439312594954027,
+   "source": "global minima of the box QPs by a KKT-complementarity MILP (HiGHS), scored by this evaluator, 2026-12-18",
+   "note": "the seed already reaches the global minimum"
+  },
+  {
+   "task_id": "dga2d-feedback-control-double-integrator",
+   "basis": "reference_method_run",
+   "value": -0.22080167914099488,
+   "source": "open-loop optimal control sequence (500 steps, |u| <= 2) by box-constrained L-BFGS-B on the evaluator's RK4 dynamics and cost, replayed by time step in this evaluator, 2026-12-18",
+   "note": "linear dynamics with quadratic cost make this a convex problem, so the result is near the global optimum; seed -0.287"
+  },
+  {
+   "task_id": "dga2d-feedback-control-pendulum-swing-up",
+   "basis": "reference_method_run",
+   "value": -0.6049214638326655,
+   "source": "direct single-shooting trajectory optimisation (L-BFGS-B, 4 starts) on the evaluator's dynamics and cost, replayed by time step in this evaluator, 2026-12-18",
+   "note": "local optimum of a nonconvex problem; seed -0.742"
+  },
+  {
+   "task_id": "dga2d-feedback-control-cart-pole",
+   "basis": "reference_method_run",
+   "value": -0.012392012906825659,
+   "source": "linear state feedback u = -Kx with gains tuned by Nelder-Mead on the evaluator's cost (K = [-8.44, -9.77, -66.16, -15.79]), scored by this evaluator, 2026-12-18",
+   "note": "seed -0.040"
+  },
+  {
+   "task_id": "dga2d-maximum-cut",
+   "basis": "exact_computation",
+   "value": 367.8,
+   "source": "maximum cuts of the five evaluation graphs solved to proven optimality by MILP (HiGHS, zero gap): 370, 363, 368, 375, 363; replayed through this evaluator, 2026-12-18",
+   "note": "seed 350.8"
+  },
+  {
+   "task_id": "dga2d-resource-constrained-project-scheduling",
+   "basis": "reference_method_run",
+   "value": 49.0,
+   "source": "time-indexed MILP (HiGHS, 240 s per instance) best schedules 51, 47, 49, 51, 47, turned into priority lists and replayed by this evaluator's serial schedule-generation scheme, 2026-12-18",
+   "note": "not proven optimal: the MILP lower bounds are 48, 45, 45, 49, 46 (mean 46.6); seed 59.6"
+  },
+  {
+   "task_id": "funl2o-dc3-convex-qp",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the exact optimum"
+  },
+  {
+   "task_id": "funl2o-dc3-nonconvex-qp",
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "source": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the score floor; the reference is a best-found value, not a proven optimum, so a lower true objective is possible but scores no better"
+  },
+  {
+   "task_id": "funl2o-dc3-nonsmooth-nonconvex-qp",
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "source": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the score floor; the reference is a best-found value, not a proven optimum, so a lower true objective is possible but scores no better"
+  },
+  {
+   "task_id": "funl2o-fsnet-convex-qcqp",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the exact optimum"
+  },
+  {
+   "task_id": "funl2o-fsnet-convex-qp",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the exact optimum"
+  },
+  {
+   "task_id": "funl2o-fsnet-convex-socp",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the exact optimum"
+  },
+  {
+   "task_id": "funl2o-fsnet-nonconvex-qcqp",
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "source": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the score floor; the reference is a best-found value, not a proven optimum, so a lower true objective is possible but scores no better"
+  },
+  {
+   "task_id": "funl2o-fsnet-nonconvex-qp",
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "source": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the score floor; the reference is a best-found value, not a proven optimum, so a lower true objective is possible but scores no better"
+  },
+  {
+   "task_id": "funl2o-fsnet-nonconvex-socp",
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "source": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the score floor; the reference is a best-found value, not a proven optimum, so a lower true objective is possible but scores no better"
+  },
+  {
+   "task_id": "funl2o-fsnet-nonsmooth-nonconvex-qcqp",
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "source": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the score floor; the reference is a best-found value, not a proven optimum, so a lower true objective is possible but scores no better"
+  },
+  {
+   "task_id": "funl2o-fsnet-nonsmooth-nonconvex-qp",
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "source": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the score floor; the reference is a best-found value, not a proven optimum, so a lower true objective is possible but scores no better"
+  },
+  {
+   "task_id": "funl2o-fsnet-nonsmooth-nonconvex-socp",
+   "basis": "reference_method_run",
+   "value": 0.0,
+   "source": "the score is the relative gap to the evaluator's own reference, multistart SLSQP (8 starts, seed 7), clipped at 0; running that reference method as the candidate scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the score floor; the reference is a best-found value, not a proven optimum, so a lower true objective is possible but scores no better"
+  },
+  {
+   "task_id": "funl2o-ipm-mpnn-lp-combinatorial-auction",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the exact optimum"
+  },
+  {
+   "task_id": "funl2o-ipm-mpnn-lp-gnnlp",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the exact optimum"
+  },
+  {
+   "task_id": "funl2o-ipm-mpnn-lp-set-cover",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the exact optimum"
+  },
+  {
+   "task_id": "funl2o-predict-and-search-combinatorial-auctions",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the exact optimum"
+  },
+  {
+   "task_id": "funl2o-predict-and-search-minimum-vertex-cover",
+   "basis": "exact_computation",
+   "value": 0.0,
+   "source": "the score is the relative gap to the proven optimum from Clarabel / HiGHS, clipped at 0; solving each instance exactly with the same solvers scores 0 on all five instances, 2026-12-18",
+   "note": "0 is the exact optimum"
+  }
+ ]
+}
