@@ -1,4 +1,5 @@
 """Scientific evidence semantics, using only the shipped offline snapshot."""
+from collections import Counter
 from copy import deepcopy
 import json
 import hashlib
@@ -42,24 +43,37 @@ def test_added_packages_carry_seed_baselines_bound_to_their_code(snapshot):
     assert identity["evaluator_source"]["path"] == f"suite/{task_id}/evaluator.py"
     # A package that has not been run (it needs a pinned upstream checkout) has a row without a score, and no baseline.
     unprepared = task(snapshot, "mcts-ahd-asp-constructive")
-    assert unprepared["anchors"] == []
+    assert not any(a["kind"] == "recorded_seed_baseline" for a in unprepared["anchors"])
     assert any("no successful source execution" in note for note in unprepared["evaluation"]["notes"])
 
 
 def test_full_coverage_and_honest_evidence_counts(snapshot, catalog):
     assert {row["task_id"] for row in snapshot["tasks"]} == {row["id"] for row in catalog["tasks"]}
     summary = snapshot["summary"]
-    assert summary["task_count"] == 2424
-    assert summary["tasks_with_published_reference"] == 1573
-    assert summary["tasks_with_best_known_record"] == 1303
+    assert summary["task_count"] == 2397
+    assert summary["tasks_with_published_reference"] == 1739
+    assert summary["tasks_with_best_known_record"] == 1304
     assert summary["tasks_with_catalog_state_of_the_art"] == 170
-    assert summary["tasks_with_recorded_baseline"] == 2042
-    assert summary["valid_recorded_baselines"] == 1973
+    assert summary["tasks_with_recorded_baseline"] == 2064
+    assert summary["valid_recorded_baselines"] == 1995
     assert summary["validity_unknown_baselines"] == 69
-    assert summary["tasks_without_numeric_reference"] == 147
+    assert summary["tasks_without_numeric_reference"] == 94
     assert summary["tasks_with_recorded_reproduction"] == 34
     assert summary["arena_reproduced_references"] == 0
     assert summary["current_sota_status"] == "not_assessed"
+
+
+def test_state_of_the_art_references_keep_their_basis(snapshot):
+    bases = Counter(a.get("basis") for row in snapshot["tasks"] for a in row["anchors"] if a["kind"] == "published_reference")
+    assert {k: v for k, v in bases.items() if k} == {"published_value": 162, "published_theorem": 29,
+                                                     "exact_computation": 82, "published_method_run": 31,
+                                                     "reference_method_run": 25, "known_construction": 4}
+    stored = task(snapshot, "science-ramsey-four-clique-versus-independent-six")["anchors"][0]
+    assert stored["value"] == 35 and stored["source"]["locator"] == "#/state_of_the_art/value"
+    local = task(snapshot, "science-clique-transversal-instances")["anchors"][0]
+    assert local["basis"] == "exact_computation"
+    run = task(snapshot, "science-software-log-parsing-loghub2k")["anchors"][0]
+    assert run["basis"] == "published_method_run" and run["source"]["path"] == "validation/state-of-the-art-references.json"
 
 
 def test_adapted_validity_contracts_do_not_inherit_original_protocol_baselines(snapshot):
@@ -73,9 +87,12 @@ def test_adapted_validity_contracts_do_not_inherit_original_protocol_baselines(s
         "matmul", "uncertainty-ineq")]
     for task_id in [*adapted, "sciel-bench-k-module-problem"]:
         row = task(snapshot, task_id)
-        assert not any(anchor["kind"] == "recorded_seed_baseline" for anchor in row["anchors"])
-        assert any("different task family, protocol or direction" in note
-                   for note in row["evaluation"]["notes"])
+        seeds = [anchor for anchor in row["anchors"] if anchor["kind"] == "recorded_seed_baseline"]
+        # The old suite row belongs to the original protocol; only a rerun of the current code may supply a seed.
+        assert all(anchor["source"]["path"] == "validation/seed-rerun-report.json"
+                   and anchor["execution_identity"]["source_execution"] is True for anchor in seeds)
+        assert seeds or any("different task family, protocol or direction" in note
+                            for note in row["evaluation"]["notes"])
 
 
 def test_missing_is_empty_not_zero_and_zero_is_a_real_score(snapshot):
@@ -84,13 +101,18 @@ def test_missing_is_empty_not_zero_and_zero_is_a_real_score(snapshot):
     zeros = [a for row in snapshot["tasks"] for a in row["anchors"] if a["value"] == 0]
     # A zero is a recorded value: a seed score of a reviewed report, or a catalog reference whose record states 0
     # (a gap or an error that the record says is attainable).
-    stated = [a for a in zeros if a["kind"] == "published_reference"]
+    stated = [a for a in zeros if a["kind"] == "published_reference"
+              and a["source"]["path"] != "validation/state-of-the-art-references.json"]
+    # A reference entry of 0 is the best possible score of a gap metric (the l2o packages) or an exact count of 0.
+    entries = [a for a in zeros if a["kind"] == "published_reference" and a not in stated]
+    assert entries and all(a["basis"] in ("exact_computation", "reference_method_run") for a in entries)
     assert all(a["id"].endswith(":state-of-the-art") and a["record"]["listed_value"] == 0 for a in stated)
     assert len(stated) == 5
     zeros = [a for a in zeros if a["kind"] == "recorded_seed_baseline"]
-    assert zeros and len(zeros) + len(stated) == sum(a["value"] == 0 for row in snapshot["tasks"] for a in row["anchors"])
+    assert zeros and len(zeros) + len(stated) + len(entries) == sum(a["value"] == 0 for row in snapshot["tasks"] for a in row["anchors"])
     assert all(a["source"]["path"] in {"validation/suite-report.json", "validation/science-expansion-report.json",
-                                       "validation/suite-additions-report.json"} for a in zeros)
+                                       "validation/suite-additions-report.json",
+                                       "validation/seed-rerun-report.json"} for a in zeros)
 
 
 def test_complex_tensor_rank_and_raw_minimization(snapshot):
@@ -190,7 +212,7 @@ def test_unsupported_claims_and_metric_mismatch_rejected(snapshot, catalog, fiel
 def test_isolated_snapshot_return_and_offline_cli(snapshot):
     data = get_references()
     data["tasks"].clear()
-    assert len(get_references()["tasks"]) == 2424
+    assert len(get_references()["tasks"]) == 2397
     result = subprocess.run([sys.executable, "-m", "arena.references", "validate"],
                             text=True, capture_output=True, check=True)
     assert json.loads(result.stdout) == snapshot["summary"]

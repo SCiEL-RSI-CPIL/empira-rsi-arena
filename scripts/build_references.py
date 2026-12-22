@@ -51,6 +51,15 @@ LABELS = {
     "science_frontier_physics_log_energy": "Logarithmic energy Σ log(1/|xᵢ − xⱼ|) on the unit sphere",
     "science_frontier_physics_sphere_covering": "Covering radius of n points on the unit sphere, degrees",
 }
+SOTA_PATH = "validation/state-of-the-art-references.json"
+SOTA_LABELS = {
+    "published_value": "Published best-known value or optimum",
+    "published_theorem": "Value fixed by a published theorem",
+    "exact_computation": "Exact optimum computed for this package (not published)",
+    "published_method_run": "Published method run with this task's evaluator",
+    "known_construction": "Value reached by a known construction (not an optimum)",
+    "reference_method_run": "Standard reference method run with this task's evaluator (not published)",
+}
 RAW_LABELS = {**LABELS,
     "llmsr_equation": "NMSE on the in-distribution test split",
     "ode_integrator": "−log10(relative endpoint error) − 0.5 log10(function evaluations)",
@@ -165,6 +174,8 @@ def build(source: Path, catalog: dict, *, registry_root=None) -> dict:
     tensor_path = "validation/tensor-exact.json"
     tensors = {tuple(item["dimensions"]): (index, item)
                for index, item in enumerate(read(tensor_path)["published_decompositions"])}
+    sota_rows = ({row["task_id"]: (index, row) for index, row in enumerate(read(SOTA_PATH)["tasks"])}
+                 if SOTA_PATH in tracked else {})
     tasks = []
     llm_samples = None
     for task in catalog["tasks"]:
@@ -277,8 +288,28 @@ def build(source: Path, catalog: dict, *, registry_root=None) -> dict:
 
         if not anchors and task["protocol"] != "unsupported" and has_state_of_the_art(problem):
             anchors.append(state_of_the_art_anchor(task_id, problem, evidence(problem_path, STATE_LOCATOR)))
+            if task_id in sota_rows and "stored_at" in sota_rows[task_id][1]:
+                anchors[-1]["basis"] = sota_rows[task_id][1]["basis"]
         elif not anchors and other_protocol_value(problem):
             evaluation["notes"].append(OTHER_PROTOCOL_NOTE)
+
+        if not any(a["kind"] == "published_reference" for a in anchors) and task_id in sota_rows \
+                and "stored_at" not in sota_rows[task_id][1]:
+            index, row = sota_rows[task_id]
+            source = evidence(SOTA_PATH, f"#/tasks/{index}/value")
+            anchors.append({
+                "id": task_id + ":published", "label": SOTA_LABELS[row["basis"]],
+                "kind": "published_reference", "value": row["value"],
+                "metric": "score", "metric_label": "Task evaluator score", "score_space": "raw_task_metric",
+                "direction": problem["direction"], "status": "source_reference",
+                "scope": "Reference for this exact task and evaluator at the recorded date; not a claim about today's world best.",
+                "comparison": "same_task_protocol_reference", "automatic_comparison": False,
+                "reproduction": "not_recorded", "current_sota": "not_assessed", "validity": None,
+                "source": source, "basis": row["basis"],
+                "primary_sources": [s for s in problem.get("state_of_the_art", {}).get("sources", []) if s.get("url")],
+                "evaluation": {"case_count": None, "case_count_kind": "not_recorded"},
+                "notes": [row.get("note") or "See the source for how the value was obtained."],
+            })
 
         receipt = smoke.get(task_id)
         identity = None

@@ -11,6 +11,7 @@ import argparse
 from collections import Counter
 import json
 import math
+import re
 
 from .reference_records import (OBJECTIVE_SENSES, PUBLISHED_VALUE, RECORD_FAMILIES, RECORD_LOCATOR, STATE_KINDS,
                                 STATE_LOCATOR, is_record_anchor, is_state_anchor)
@@ -27,6 +28,7 @@ EXPANSION_REPORTS = {
     "validation/suite-additions-report.json": "suite_additions_validation",
     "validation/open-problems-seed-report.json": "open_problems_validation",
     "validation/literature-competition-report.json": "literature_competition_validation",
+    "validation/seed-rerun-report.json": "seed_rerun_validation",
 }
 
 
@@ -156,20 +158,24 @@ def validate_references(data, catalog):
             if kind == "published_reference":
                 _require(anchor["comparison"] == "same_task_protocol_reference" and anchor["score_space"] == "raw_task_metric", "published reference must bind raw task metric")
                 _require(anchor["validity"] is None, "published reference is not a candidate validity result")
-                locator = (RECORD_LOCATOR if is_record_anchor(anchor) else STATE_LOCATOR if is_state_anchor(anchor)
-                           else "#/parameters/published")
-                _require(anchor["source"]["path"] == f"suite/{task_id}/problem.json" and anchor["source"]["locator"] == locator, "published anchor: exact source parameter required")
-                if is_record_anchor(anchor):
-                    _record(anchor, declared)
-                if is_state_anchor(anchor):
-                    state = anchor.get("record")
-                    _require(type(state) is dict and state.get("maintained_as") == "catalog_record"
-                             and state.get("state_kind") in STATE_KINDS and state.get("listed_value") == anchor["value"],
-                             "state-of-the-art anchor: reviewed kind and the listed value required")
-                    _require((state["state_kind"] == PUBLISHED_VALUE) == (state.get("protocol_identical") is True)
-                             and state.get("protocol_identical") in (None, True),
-                             "state-of-the-art anchor: a published value must be recorded as obtained under the task's protocol")
-                _require(anchor["source"]["sha256"] == declared["contract_source"]["sha256"], "published anchor: problem digest differs from catalog contract")
+                if anchor["source"]["path"] == "validation/state-of-the-art-references.json":
+                    _require(re.fullmatch(r"#/tasks/\d+/value", anchor["source"]["locator"]) is not None, "published anchor: exact reference entry required")
+                else:
+                    locator = (RECORD_LOCATOR if is_record_anchor(anchor) else STATE_LOCATOR if is_state_anchor(anchor)
+                               else "#/parameters/published")
+                    _require(anchor["source"]["path"] == f"suite/{task_id}/problem.json" and anchor["source"]["locator"] == locator, "published anchor: exact source parameter required")
+                    if is_record_anchor(anchor):
+                        _record(anchor, declared)
+                    if is_state_anchor(anchor):
+                        state = anchor.get("record")
+                        _require(type(state) is dict and state.get("maintained_as") == "catalog_record"
+                                 and state.get("state_kind") in STATE_KINDS and state.get("listed_value") == anchor["value"],
+                                 "state-of-the-art anchor: reviewed kind and the listed value required")
+                        _require((state["state_kind"] == PUBLISHED_VALUE) == (state.get("protocol_identical") is True)
+                                 and state.get("protocol_identical") in (None, True),
+                                 "state-of-the-art anchor: a published value must be recorded as obtained under the task's protocol")
+                    _require(anchor["source"]["sha256"] == declared["contract_source"]["sha256"], "published anchor: problem digest differs from catalog contract")
+                _require(anchor.get("basis") in (None, "published_value", "published_theorem", "exact_computation", "published_method_run", "known_construction", "reference_method_run"), "published anchor: unknown basis")
             else:
                 _require(anchor["comparison"] == "historical_smoke_only", "seed smoke cannot authorize benchmark comparisons")
                 _require(anchor.get("recorded_status") == "ok", "seed baseline: successful recorded execution required")
