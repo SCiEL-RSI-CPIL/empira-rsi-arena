@@ -69,7 +69,7 @@
     },
     {
       "path": "catalog/papers.json",
-      "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+      "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
       "origin": "the target's own file, changed",
       "note": "the target's own file with the records of the 21 added packages merged in; every earlier record keeps its bytes",
       "source_path": "catalog/papers.json",
@@ -85,7 +85,7 @@
     },
     {
       "path": "catalog/problem-groups.json",
-      "sha256": "aefeec7f4917957f4d89b5d0541fef5d62ee3834e960f0de2f6d8e33bf32dac9",
+      "sha256": "332bb8de71c47b00b73c5f37bf0d2c72a422e33324bf354e6d5626627e722042",
       "origin": "the target's own file, changed",
       "note": "the 20 problems of the 21 added packages, in the target's shape; counts recomputed",
       "source_path": "catalog/problem-groups.json",
@@ -125,7 +125,7 @@
     },
     {
       "path": "catalog/tasks.json",
-      "sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
+      "sha256": "a5388f4ef556cbdb408f3b97107fd6b74bc0e621985441952f31fcb723be9ddb",
       "origin": "the target's own file, changed",
       "note": "the target's own file with the records of the 21 added packages merged in; every earlier record keeps its bytes",
       "source_path": "catalog/tasks.json",
@@ -671,7 +671,7 @@
     },
     {
       "path": "suite/index.json",
-      "sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458",
+      "sha256": "8f23acfb1025ee4ea04b8ba02b431dbe3b19c015491353180848d7155b9f5f8d",
       "origin": "the target's own file, changed",
       "note": "the target's own file with the records of the 21 added packages merged in; every earlier record keeps its bytes",
       "source_path": "suite/index.json",
@@ -1454,7 +1454,7 @@
     },
     {
       "path": "validation/suite-additions-provenance.json",
-      "sha256": "026e3b3f4f2ca4168e7c9f98a10b0b75bbf545a0a25cb49896c0e7a1659b48aa",
+      "sha256": "dda306a20b386a0f55a8176a9551e85a93d8a8755c076ed0b79e44458d5223a8",
       "origin": "the target's own file, changed",
       "note": "digests of the catalog files this change touches refreshed"
     },

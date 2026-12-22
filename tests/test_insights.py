@@ -24,11 +24,11 @@ def test_every_package_occurs_once_in_each_complete_partition(inputs):
     catalog, _ = inputs
     insights = get_insights()
     assert set(insights["task_annotations"]) == {task["id"] for task in catalog["tasks"]}
-    assert insights["denominator"] == {"unit": "task_package", "task_count": 2424}
+    assert insights["denominator"] == {"unit": "task_package", "task_count": 2397}
     for group, key in [("domains", "domain_id"), ("task_types", "task_type_id")]:
         rows = insights[group]
-        assert sum(row["total"] for row in rows) == 2424
-        assert sum(row["executable"] for row in rows) == 2424
+        assert sum(row["total"] for row in rows) == 2397
+        assert sum(row["executable"] for row in rows) == 2397
         assert sum(row["unsupported"] for row in rows) == 0
         assert sum(Decimal(str(row["percentage"])) for row in rows) == Decimal("100.0")
         for row in rows:
@@ -37,11 +37,11 @@ def test_every_package_occurs_once_in_each_complete_partition(inputs):
             assert all(insights["task_annotations"][ident][key] == row["id"] for ident in row["representative_task_ids"])
 
 
-def test_all_509_source_families_have_documented_defaults(inputs):
+def test_all_492_source_families_have_documented_defaults(inputs):
     catalog, taxonomy = inputs
     families = {task["family"] for task in catalog["tasks"] if task["family"] is not None}
     defaults = {rule["match"]["families"][0] for rule in taxonomy["rules"] if rule["id"].startswith("family-")}
-    assert len(families) == 509
+    assert len(families) == 492
     assert defaults == families
 
 
@@ -78,7 +78,6 @@ def test_lmx_full_image_feedback_is_classified_as_generative_prompt_optimization
     ("science-earth-irrigation-policies", "earth-environment", "control-policy"),
     ("science-climate-lorenz96-subgrid-closure", "earth-environment", "symbolic-regression"),
     ("science-physics-robust-transmon-control", "physics", "control-policy"),
-    ("science-physics-ariel-atmospheric-posterior", "physics", "prediction-modeling"),
     ("science-quantum-ising-vqe", "physics", "black-box-optimization"),
     ("science-economics-structural-demand-estimation", "finance-economics", "prediction-modeling"),
     ("science-economics-finite-auction-design", "finance-economics", "mathematical-construction"),
@@ -138,8 +137,8 @@ def test_papers_and_supplements_are_separate_and_coverage_is_not_readiness(input
     insights = get_insights()
     summary = insights["summary"]
     # 11 corpus papers lost every task to the source library's withdrawals
-    assert summary["corpus_paper_count"] == 87
-    assert summary["source_group_count"] == summary["unique_paper_count"] == 125
+    assert summary["corpus_paper_count"] == 85
+    assert summary["source_group_count"] == summary["unique_paper_count"] == 123
     catalog, taxonomy = inputs
     source_ids = {ident for task in catalog["tasks"] for ident in task["paper_ids"]}
     non_papers = set(taxonomy["non_paper_source_ids"])
@@ -149,9 +148,9 @@ def test_papers_and_supplements_are_separate_and_coverage_is_not_readiness(input
     assert len(source_ids - non_papers) == summary["corpus_paper_count"]
     coverage = {row["id"]: row for row in insights["coverage"]}
     assert coverage["runtime_verified"]["total"] == 0
-    assert coverage["original"]["total"] == 113
-    assert coverage["recreated"]["total"] == 935
-    assert coverage["recorded_contract"]["total"] == 2424
+    assert coverage["original"]["total"] == 111
+    assert coverage["recreated"]["total"] == 910
+    assert coverage["recorded_contract"]["total"] == 2397
     assert coverage["recreated_verified"]["total"] == 1376
     assert "not independently" in coverage["recreated_verified"]["description"]
     assert "editorial inference" in insights["methodology"]["classification_authority"]
@@ -210,7 +209,7 @@ def test_build_is_deterministic_and_api_values_are_detached(inputs):
     assert build_insights(catalog, taxonomy) == build_insights(deepcopy(catalog), deepcopy(taxonomy))
     first = get_insights()
     first["summary"]["task_count"] = 1
-    assert get_insights()["summary"]["task_count"] == 2424
+    assert get_insights()["summary"]["task_count"] == 2397
 
 
 def test_check_command_never_rewrites_and_rejects_stale_snapshot(tmp_path):

@@ -8,21 +8,21 @@
       "repository_url": "https://github.com/Doldrums/arena",
       "revision": "main",
       "manifest_path": "registry/task-library-manifest.json",
-      "manifest_sha256": "5b02da6d5e7fce1e531abe5a2ae611a647817f67af58bb91ac15686c99ad902e",
+      "manifest_sha256": "507a0f419cec4678653660492bdb3126efac149256fbd0280c9584c02d920545",
       "catalog_path": "catalog/tasks.json",
       "index_path": "suite/index.json",
-      "catalog_sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
-      "index_sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458"
+      "catalog_sha256": "a5388f4ef556cbdb408f3b97107fd6b74bc0e621985441952f31fcb723be9ddb",
+      "index_sha256": "8f23acfb1025ee4ea04b8ba02b431dbe3b19c015491353180848d7155b9f5f8d"
     }
   ],
   "summary": {
-    "task_count": 2424,
-    "executable_count": 2424,
+    "task_count": 2397,
+    "executable_count": 2397,
     "unsupported_count": 0,
     "protocol_counts": {
-      "original": 113,
+      "original": 111,
       "recreated_verified": 1376,
-      "recreated": 935,
+      "recreated": 910,
       "unsupported": 0
     },
     "runtime_readiness": "not_verified"
@@ -34035,78 +34035,6 @@
       }
     },
     {
-      "id": "elm-sodarace-walker-program-evolution",
-      "name": "Sodarace walker program evolution",
-      "description": "Write a Python make_walker() that builds a valid Sodarace walker (point masses and oscillating springs) with the evaluator's walker_creator; scored by the absolute horizontal displacement of its centre of mass after 28 s of simulated time on flat ground in the vendored OpenELM Box2D simulator (higher is better).",
-      "family": "sodarace_walker_design",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "py:Box2D",
-        "py:numpy"
-      ],
-      "paper_ids": [
-        "elm",
-        "lmx"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "make_walker() -> the Walker returned by wc.get_walker(), built with ELM's walker_creator interface: wc = walker_creator(); j = wc.add_joint(x, y) adds a point mass and returns its position (scaled by 0.22, y flipped); wc.add_muscle(j0, j1, amplitude=0.0, phase=0.0) adds a spring between two joints returned by add_joint. walker_creator and Walker are predefined by the evaluator (do not import them; candidate definitions are replaced). make_walker() runs once in a sandboxed process (30 s CPU, no file or network access). Validity: OpenELM's rules (amplitude at most 10, at most 10 springs per joint, joints at least 0.003 apart after scaling) plus at most 100 joints and 500 springs, all joints within a 30 x 30 box of scaled units, |phase| at most 1000 and finite numbers. The walker is dropped onto flat ground in the vendored OpenELM/iesor-physics Box2D simulator and run for 80 calls of update_world(350), i.e. 1,680 steps of 1/60 s (28 s); a spring with amplitude a >= -0.6 oscillates between its joints with length L0 + 0.15 (a + 1) cos(3 t + 2 pi phase) (t in simulated seconds, lengths in simulator units; one scaled unit is about 31 simulator units), a spring with a < -0.6 is rigid. Score: absolute horizontal displacement of the walker's centre of mass in simulator units (maximize)",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/elm-sodarace-walker-program-evolution/problem.json",
-        "path": "suite/elm-sodarace-walker-program-evolution/problem.json",
-        "sha256": "ea116eb464791fc1e858e99ab08535e695f8c05a8f6406c1525293817a7c2b4c"
-      },
-      "provenance": {
-        "kind": "specification",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2206.08896",
-            "type": "paper",
-            "locator": "Sections 4–7 and Appendix A"
-          },
-          {
-            "url": "https://arxiv.org/pdf/2302.12170",
-            "type": "paper",
-            "locator": "Sections 4.1–4.5"
-          },
-          {
-            "url": "https://github.com/jal278/lmx/tree/b8fec5dd16451cf7afb6e02ac621b71d5bdfee7f",
-            "type": "repository",
-            "locator": "scripts/sodaracers.py"
-          },
-          {
-            "url": "https://github.com/CarperAI/OpenELM/tree/c844e149e3f59fef546e0bc55f4e12e0f192feb9/src/openelm/environments/sodaracer",
-            "type": "repository",
-            "locator": "simulator.py, helpers.py and walker/walk_creator.py (MIT), vendored in sim_control_sodarace_sim.py; walker/*.py seed walkers used for the cross-check"
-          },
-          {
-            "url": "https://github.com/OptimusLime/iesor-physics/tree/c8235cfee83ebe1534aab154d2e4636222e161e0",
-            "type": "repository",
-            "locator": "Physics/IESoR/Simulation/iesorWorld.cpp and iesorWorld.h: the C++ simulator OpenELM translates (Muscle constructor, addMuscleJoint, updateWorld)"
-          }
-        ],
-        "limitations": [
-          "No official runnable repository was verified from the paper/project sources examined.",
-          "Upstream commands and dependencies were inspected; costly training, paid APIs, and hardware experiments were not executed.",
-          "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-        ],
-        "validation_level": "paper_inventory",
-        "upstream_reproduction": false,
-        "benchmark": "Sodarace walker program evolution",
-        "paper_metric": "horizontal displacement of the simulated walker",
-        "paper_direction": "maximize",
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "enpire-gym-pusht-simulation",
       "name": "Gym-PushT simulation",
       "description": "Write a Python class Policy whose act(observation) returns the pushing disc's target position in gym-pusht's PushT-v0 from the state vector (agent position, T-block position and angle); scored by the fraction of 100 fixed episodes (reset seeds 0-99, at most 300 steps each) in which the block covers more than 95% of the goal region (higher is better).",
@@ -34169,69 +34097,6 @@
         "upstream_repository": {
           "url": "https://github.com/NVlabs/ENPIRE",
           "commit": "99ee90acf65b5b18957c8382ad580db999528be3"
-        },
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "eob-eob-bbob-benchmark-synthesis",
-      "name": "EoB-BBOB benchmark synthesis",
-      "description": "Write a Python objective(X) function defining a deterministic, vectorised minimisation problem on [-5, 5]^10; scored by sqrt(LSI x min(1, ADC / 0.5)), combining landscape-feature similarity to the 24 BBOB functions with the spread of mean results of ten local optimisers (10 runs of 5,000 evaluations each; higher is better).",
-      "family": "eob_benchmark_synthesis",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "py:numpy"
-      ],
-      "paper_ids": [
-        "eob"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "objective(X) -> float array of shape (n,): a deterministic, vectorised minimisation problem on the box [-5, 5]^10; X is a float array of shape (n, 10) whose rows are independent points (the candidate receives a copy). Values must be real numbers (strings, booleans and complex values are rejected), finite, with magnitude at most 1e100 and must not depend on the batch composition or on earlier calls; a constant function is rejected. Score (maximize): sqrt(LSI x min(1, ADC / 0.5)). LSI = 1 / (1 + d / sigma^2), where d is the Euclidean distance between the candidate's 16 landscape features (fixed 500-point Latin-hypercube sample; y-distribution, meta-model, local-rank, dispersion, nearest-better, information-content and fitness-distance features, scaled by their across-instance standard deviation) and the nearest of 24 BBOB anchors (each the centroid of five random instances of a BBOB function), and sigma^2 is the median distance from an instance to the centroid of the other instances of its function; LSI is also computed on a copy of the sample shifted by a tiny offset seeded by the SHA-256 of the candidate file, and the smaller value counts. ADC = standard deviation over 10 optimisers (DE/rand/1/bin, jDE, JADE, L-SHADE, constriction PSO, ring PSO, CLPSO, DMS-PSO, CMA-ES, sep-CMA-ES; 10 seeded runs of 5,000 evaluations each) of their mean final best value, after min-max normalisation of the 10 x 10 result matrix",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/eob-eob-bbob-benchmark-synthesis/problem.json",
-        "path": "suite/eob-eob-bbob-benchmark-synthesis/problem.json",
-        "sha256": "e32a7e97c32e20159e804e4c6f09ac8c2df6a006fc0ee5f73fcc1e11540a51f7"
-      },
-      "provenance": {
-        "kind": "upstream",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2601.21877",
-            "type": "paper",
-            "locator": "Section 4.1–4.3"
-          },
-          {
-            "url": "https://github.com/MetaEvo/EoB/tree/5d9f30cb19a0231a74f58d17926cff828db6857f",
-            "type": "repository",
-            "locator": null
-          },
-          {
-            "url": "https://hal.inria.fr/inria-00362633",
-            "type": "paper",
-            "locator": "BBOB noiseless function definitions (Hansen et al., 2009) used for the 24 anchor functions of the landscape-similarity score"
-          }
-        ],
-        "limitations": [
-          "The inspected paper links no readable official repository; the official release was identified separately and is pinned (see below).",
-          "Paper-provided anonymous code URL https://anonymous.4open.science/r/EoB could not be read: web tool inaccessible; direct HTTPS connection reset. No downloadable artifact verified.",
-          "Execution interface inspected in pinned source. Full paper experiments have not been reproduced here."
-        ],
-        "validation_level": "source_inspected",
-        "upstream_reproduction": false,
-        "benchmark": "COCO-BBOB / MetaBox",
-        "paper_metric": "landscape similarity and algorithm distinction capability",
-        "paper_direction": "maximize",
-        "upstream_repository": {
-          "url": "https://github.com/MetaEvo/EoB",
-          "commit": "5d9f30cb19a0231a74f58d17926cff828db6857f"
         },
         "index_requirements": null,
         "metadata_notes": []
@@ -37518,74 +37383,6 @@
         "limitations": [
           "Upstream commands and dependencies were inspected; costly training, paid APIs, and hardware experiments were not executed.",
           "Pinned cfg/config.yaml selects historical model gpt-4-0314 and the legacy OpenAI SDK. Configure a compatible available endpoint/model before execution; changing models changes reproduction conditions.",
-          "Execution interface inspected in pinned source. Full paper experiments have not been reproduced here."
-        ],
-        "validation_level": "source_inspected",
-        "upstream_reproduction": false,
-        "benchmark": "Isaac Gym",
-        "paper_metric": "task-specific fitness and human-normalized score",
-        "paper_direction": "maximize",
-        "upstream_repository": {
-          "url": "https://github.com/eureka-research/Eureka",
-          "commit": "9eee42808b52d8abc14845d1547bfde886403ccc"
-        },
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "eureka-ballbalance",
-      "name": "BallBalance",
-      "description": "Write a Python reward(observation, action, next_observation, info) for a CPU MuJoCo analogue of IsaacGymEnvs BallBalance (ball thrown onto a tilting tray); a linear policy is trained under it by the cross-entropy method, and the score is the policy's mean episode length in steps before the ball drops, at most 500, over 50 held-out throws (higher is better).",
-      "family": "isaac_ballbalance_reward_design",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "py:mujoco",
-        "py:numpy"
-      ],
-      "paper_ids": [
-        "eureka"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "reward(observation, action, next_observation, info) -> float: the per-step reward used to train a policy for a CPU MuJoCo analogue of IsaacGymEnvs BallBalance (a ball thrown onto a 0.5 m tray that tilts on a two-axis gimbal; one step is 0.01 s). observation and next_observation are float arrays [tilt_x, tilt_y, tilt_rate_x, tilt_rate_y, ball_x, ball_y, ball_z, ball_vx, ball_vy, ball_vz] (rad, rad/s, m, m/s; clipped to +-5) before and after the step; action holds the policy's 2 tilt-rate commands in [-1, 1]; info is a dict of the state after the step: ball_position (3), ball_velocity (3), tray_tilt (2), tray_tilt_velocity (2), tray_normal (3), tray_position (3, the fixed tray centre at height 0.559 m), ball_radius (0.1), progress (steps so far), max_episode_length (500) and terminated (True on the step the ball falls). The evaluator trains a linear policy tanh(W obs + b) with the cross-entropy method (80 generations of 24 candidates, each scored by its summed candidate reward on the same 4 throws, 4 elites) and reports the fitness of the final mean policy: the mean episode length in steps (until the ball's centre drops below 0.15 m, at most 500) over 50 held-out throws (maximize). The reward runs in a sandboxed process that only receives the recorded training transitions; it must be deterministic and return a finite number",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/eureka-ballbalance/problem.json",
-        "path": "suite/eureka-ballbalance/problem.json",
-        "sha256": "055e7fc4398135cb5c90becc82048164f67c065c9ae5b26404239dc6d3510471"
-      },
-      "provenance": {
-        "kind": "upstream",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2310.12931",
-            "type": "paper",
-            "locator": "Appendix B task table"
-          },
-          {
-            "url": "https://github.com/eureka-research/Eureka/tree/9eee42808b52d8abc14845d1547bfde886403ccc",
-            "type": "repository",
-            "locator": "eureka/cfg/env/ballbalance.yaml"
-          },
-          {
-            "url": "https://github.com/eureka-research/Eureka/blob/9eee42808b52d8abc14845d1547bfde886403ccc/isaacgymenvs/isaacgymenvs/tasks/ball_balance.py",
-            "type": "repository",
-            "locator": "_create_balance_bot_asset (geometry), reset_idx (throws), pre_physics_step (action integration), compute_bbot_reward (human reward, episode-length fitness)"
-          },
-          {
-            "url": "https://github.com/eureka-research/Eureka/blob/9eee42808b52d8abc14845d1547bfde886403ccc/isaacgymenvs/isaacgymenvs/cfg/task/BallBalance.yaml",
-            "type": "repository",
-            "locator": "dt 0.01, maxEpisodeLength 500, actionSpeedScale 20, clipObservations 5, clipActions 1"
-          }
-        ],
-        "limitations": [
-          "Upstream commands and dependencies were inspected; costly training, paid APIs, and hardware experiments were not executed.",
           "Execution interface inspected in pinned source. Full paper experiments have not been reproduced here."
         ],
         "validation_level": "source_inspected",
@@ -42037,86 +41834,6 @@
             "url": "https://github.com/skydiscover-ai/skydiscover/tree/0d932b690670a7e544388ad362e9876c8bd256a0",
             "type": "repository",
             "locator": "benchmarks/ale_bench/ale-bench-lite-problems/ahc026"
-          },
-          {
-            "url": "https://arxiv.org/pdf/2509.19349",
-            "type": "paper",
-            "locator": "Section 3.3 and Appendix C.3"
-          },
-          {
-            "url": "https://huggingface.co/datasets/SakanaAI/ALE-Bench/raw/main/problem_ids_lite.txt",
-            "type": "benchmark",
-            "locator": "Lite problem registry"
-          },
-          {
-            "url": "https://github.com/SakanaAI/ALE-Bench/blob/main/src/ale_bench/data.py",
-            "type": "benchmark",
-            "locator": "list_problem_ids(lite_version=True)"
-          },
-          {
-            "url": "https://github.com/SakanaAI/ShinkaEvolve/tree/9912af12d423504b8d580f4179fd15f5f88b8c50",
-            "type": "repository",
-            "locator": null
-          }
-        ],
-        "limitations": [
-          "Appendix task prose conflicts with standard circle-packing/Heilbronn definitions; the pinned evaluator is authoritative. Telemetry-repair directory is not present at inspected commit.",
-          "Execution interface inspected in pinned source. Full paper experiments have not been reproduced here."
-        ],
-        "validation_level": "source_inspected",
-        "upstream_reproduction": false,
-        "benchmark": "ALE-Bench-Lite",
-        "paper_metric": "official AtCoder heuristic score",
-        "paper_direction": "maximize",
-        "upstream_repository": {
-          "url": "https://github.com/skydiscover-ai/skydiscover",
-          "commit": "0d932b690670a7e544388ad362e9876c8bd256a0"
-        },
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "evox-ahc027-cleaning-route",
-      "name": "ahc027 Cleaning route",
-      "description": "ahc027 Cleaning route",
-      "family": "alebench",
-      "protocol": "original",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "bin:cargo",
-        "docker",
-        "py:ale_bench"
-      ],
-      "paper_ids": [
-        "evox",
-        "shinkaevolve"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "A C++20 program for AtCoder heuristic contest ahc027 (EVOLVE-BLOCK markers optional); scored by ALE-Bench on 50 public cases, score sign-adjusted so higher is better",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/evox-ahc027-cleaning-route/problem.json",
-        "path": "suite/evox-ahc027-cleaning-route/problem.json",
-        "sha256": "d769cf36df3a6df5c6d60d5ece8c0e3f03a87af3f1d48c11e07dc2cf3df53b94"
-      },
-      "provenance": {
-        "kind": "upstream",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2602.23413",
-            "type": "paper",
-            "locator": "Appendix A.3 Table 6"
-          },
-          {
-            "url": "https://github.com/skydiscover-ai/skydiscover/tree/0d932b690670a7e544388ad362e9876c8bd256a0",
-            "type": "repository",
-            "locator": "benchmarks/ale_bench/ale-bench-lite-problems/ahc027"
           },
           {
             "url": "https://arxiv.org/pdf/2509.19349",
@@ -53190,73 +52907,6 @@
         "upstream_repository": {
           "url": "https://github.com/TailinZhou/hsi",
           "commit": "97a022b9a9c260c0498806fc9826ebf22e753ed9"
-        },
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "hyperagents-conference-paper-acceptance-prediction",
-      "name": "Conference paper acceptance prediction",
-      "description": "Write a Python solve(question, llm) agent that reads the full text of a machine-learning conference submission and answers accept or reject, using a budgeted OpenRouter model client; scored by accuracy against the observed decisions on a fixed 20-paper sample of a balanced 100-paper held-out test split (higher is better).",
-      "family": "llm_bench_qa",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "env:OPENROUTER_API_KEY",
-        "file:data/llm_bench/paper_review_test.json.gz",
-        "network:openrouter",
-        "py:numpy"
-      ],
-      "paper_ids": [
-        "hyperagents"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "solve(question: str, llm) -> str. `llm(prompt_or_messages, system=None, max_tokens=None, temperature=None, json_mode=False) -> str` is a budgeted, cached OpenRouter chat client. `question` holds the full text of a machine-learning conference submission (on average about 74,000 characters) and asks whether it was accepted or rejected. Answer rule (this suite's answer extraction; the comparison follows Hyperagents' report.py): the final answer (the text after the last 'Answer:' marker, else the last \\boxed{...}, else the last non-empty line), lower-cased and stripped of punctuation and asterisks, must equal the observed decision, accept or reject. Score: accuracy on a fixed 20-paper sample of Hyperagents' balanced 100-paper held-out test split; higher is better",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/hyperagents-conference-paper-acceptance-prediction/problem.json",
-        "path": "suite/hyperagents-conference-paper-acceptance-prediction/problem.json",
-        "sha256": "df703f59c45ac5bd0fd16f4ab572185e845b82f3b5fa2450f7c1b8cbcccc9031"
-      },
-      "provenance": {
-        "kind": "specification",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2603.19461",
-            "type": "paper",
-            "locator": "Section 4 and Appendix C"
-          },
-          {
-            "url": "https://github.com/facebookresearch/Hyperagents/tree/59a68f672dfb92c74aeb7e61535d776fb36e172d",
-            "type": "repository",
-            "locator": "domains/paper_review"
-          },
-          {
-            "url": "https://github.com/facebookresearch/Hyperagents/tree/59a68f672dfb92c74aeb7e61535d776fb36e172d/domains/paper_review/dataset.csv",
-            "type": "benchmark",
-            "locator": "711 public OpenReview papers with decisions"
-          },
-          {
-            "url": "https://github.com/facebookresearch/Hyperagents/tree/59a68f672dfb92c74aeb7e61535d776fb36e172d/domains/paper_review/curate_subsets.py",
-            "type": "repository",
-            "locator": "balanced held-out 100-paper split"
-          }
-        ],
-        "limitations": [],
-        "validation_level": "paper_inventory",
-        "upstream_reproduction": false,
-        "benchmark": null,
-        "paper_metric": "binary accuracy",
-        "paper_direction": "maximize",
-        "upstream_repository": {
-          "url": "https://github.com/facebookresearch/Hyperagents",
-          "commit": "59a68f672dfb92c74aeb7e61535d776fb36e172d"
         },
         "index_requirements": null,
         "metadata_notes": []
@@ -67625,65 +67275,6 @@
       }
     },
     {
-      "id": "magellan-xla-enzyme-jax-e-graph-extraction",
-      "name": "XLA/Enzyme-JAX e-graph extraction",
-      "description": "XLA/Enzyme-JAX e-graph extraction task evaluated in Magellan: Autonomous Discovery of Novel Compiler Optimization Heuristics with AlphaEvolve.",
-      "family": "egraph_extraction",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:data/or_csp/egraph/tensat-bert.json.gz",
-        "file:data/or_csp/egraph/tensat-nasneta.json.gz",
-        "file:data/or_csp/egraph/tensat-nasrnn.json.gz",
-        "file:data/or_csp/egraph/tensat-resnet50.json.gz",
-        "file:data/or_csp/egraph/tensat-vgg.json.gz",
-        "py:numpy"
-      ],
-      "paper_ids": [
-        "magellan"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "extract(egraph) -> dict mapping e-class id (str) to the chosen e-node id (str). egraph is an egraph-serialize JSON object: nodes = {node id: {op, cost (float), eclass, children: [child e-node ids]}} where a child e-node id stands for that node's e-class, and root_eclasses = [e-class ids]. Every root and every e-class reachable from the roots through chosen e-nodes must be chosen, each chosen e-node must belong to its e-class and the chosen graph must be acyclic. Score (minimize): geometric mean over the e-graphs of the DAG cost (the chosen e-node cost of each reachable e-class, counted once) divided by a reference extractor's DAG cost; each extract call must finish within time_limit_s wall-clock seconds",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/magellan-xla-enzyme-jax-e-graph-extraction/problem.json",
-        "path": "suite/magellan-xla-enzyme-jax-e-graph-extraction/problem.json",
-        "sha256": "a1ad08859f993256e88273060dad80cc1c70677ede563bb54cb61751d22ea668"
-      },
-      "provenance": {
-        "kind": "specification",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2601.21096",
-            "type": "paper",
-            "locator": "Sections 3.1-3.3"
-          },
-          {
-            "url": "https://github.com/egraphs-good/extraction-gym/tree/903ba0f818b50608fe20ae9e0f03c35cb27bc50a",
-            "type": "benchmark",
-            "locator": "Tensat e-graphs, DAG-cost definition and the faster-greedy-dag reference extractor (proxy for Magellan's private e-graphs)"
-          }
-        ],
-        "limitations": [
-          "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-          "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-        ],
-        "validation_level": "paper_inventory",
-        "upstream_reproduction": false,
-        "benchmark": "XLA/Enzyme-JAX e-graph extraction",
-        "paper_metric": "total extracted program cost",
-        "paper_direction": "minimize",
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "mce-aegis2",
       "name": "AEGIS2",
       "description": "AEGIS2 task evaluated in Meta Context Engineering via Agentic Skill Evolution.",
@@ -70756,70 +70347,6 @@
       }
     },
     {
-      "id": "miplib-datt256",
-      "name": "MIPLIB 2017 open instance datt256",
-      "description": "Find a feasible solution of the MIPLIB 2017 instance datt256 with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-      "family": "miplib",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:data/arnew/miplib/datt256.mps.gz",
-        "py:highspy",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "solve(model) -> numpy array of num_cols values, one per column. model has name, mps_path (the uncompressed MPS file), num_cols, num_rows, A (scipy CSR matrix of the rows), col_cost, col_lower, col_upper, row_lower, row_upper, integrality (bool array), offset, maximise and indicators (a list of (row, column, value): such a row has to hold only when that column equals the value; empty for most instances). Score: col_cost @ x + offset in minimisation form (negated when maximise is true), minimized; an infeasible vector is invalid.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/miplib-datt256/problem.json",
-        "path": "suite/miplib-datt256/problem.json",
-        "sha256": "ed5f334ec28226b0fc70f16d3ceafaa4e5c68a2f216599a89812c8d68c86077d"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://miplib.zib.de/tag_open.html",
-            "type": "benchmark",
-            "locator": "datt256"
-          },
-          {
-            "url": "https://doi.org/10.1007/s12532-020-00194-3",
-            "type": "benchmark",
-            "locator": "Gleixner et al. (2021), MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library (benchmark paper, not evidence)."
-          },
-          {
-            "url": "https://miplib.zib.de/",
-            "type": "benchmark",
-            "locator": "Instance pages with submitter, group, status and best known objective."
-          }
-        ],
-        "limitations": [
-          "The objective listed on the open-instances page may have been improved since 2026-11-11 (the list did not change between 2026-11-02 and 2026-11-11).",
-          "Candidates may call HiGHS through highspy; a stronger solver is a method, not a discovery by the workflow.",
-          "The starting program finds no feasible solution of this instance (HiGHS with a 30 s limit, run of 2026-11-11), so a search starts from an invalid candidate.",
-          "The task states no record. See VALIDITY.md."
-        ],
-        "validation_level": "real_instance_seed_run",
-        "upstream_reproduction": false,
-        "benchmark": "MIPLIB 2017 open instance datt256",
-        "paper_metric": "Record comparison; see problem.json notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "miplib-dc1l",
       "name": "MIPLIB 2017 open instance dc1l",
       "description": "Find a feasible solution of the MIPLIB 2017 instance dc1l with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
@@ -71793,70 +71320,6 @@
         "validation_level": "real_instance_seed_run",
         "upstream_reproduction": true,
         "benchmark": "MIPLIB 2017 open instance fastxgemm-n3r23s5t6",
-        "paper_metric": "Record comparison; see problem.json notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "miplib-fhnw-binpack4-58",
-      "name": "MIPLIB 2017 open instance fhnw-binpack4-58",
-      "description": "Find a feasible solution of the MIPLIB 2017 instance fhnw-binpack4-58 with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-      "family": "miplib",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:data/arnew/miplib/fhnw-binpack4-58.mps.gz",
-        "py:highspy",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "solve(model) -> numpy array of num_cols values, one per column. model has name, mps_path (the uncompressed MPS file), num_cols, num_rows, A (scipy CSR matrix of the rows), col_cost, col_lower, col_upper, row_lower, row_upper, integrality (bool array), offset, maximise and indicators (a list of (row, column, value): such a row has to hold only when that column equals the value; empty for most instances). Score: col_cost @ x + offset in minimisation form (negated when maximise is true), minimized; an infeasible vector is invalid.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/miplib-fhnw-binpack4-58/problem.json",
-        "path": "suite/miplib-fhnw-binpack4-58/problem.json",
-        "sha256": "80e1df1af147e92d9f34eba6cc9b1e7f037cac9f86b4370dc365b7566652afbd"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://miplib.zib.de/tag_open.html",
-            "type": "benchmark",
-            "locator": "fhnw-binpack4-58"
-          },
-          {
-            "url": "https://doi.org/10.1007/s12532-020-00194-3",
-            "type": "benchmark",
-            "locator": "Gleixner et al. (2021), MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library (benchmark paper, not evidence)."
-          },
-          {
-            "url": "https://miplib.zib.de/",
-            "type": "benchmark",
-            "locator": "Instance pages with submitter, group, status and best known objective."
-          }
-        ],
-        "limitations": [
-          "The objective listed on the open-instances page may have been improved since 2026-11-11 (the list did not change between 2026-11-02 and 2026-11-11).",
-          "Candidates may call HiGHS through highspy; a stronger solver is a method, not a discovery by the workflow.",
-          "The starting program finds no feasible solution of this instance (HiGHS with a 30 s limit, run of 2026-11-11), so a search starts from an invalid candidate.",
-          "The task states no record. See VALIDITY.md."
-        ],
-        "validation_level": "real_instance_seed_run",
-        "upstream_reproduction": false,
-        "benchmark": "MIPLIB 2017 open instance fhnw-binpack4-58",
         "paper_metric": "Record comparison; see problem.json notes",
         "paper_direction": null,
         "upstream_repository": null,
@@ -75700,70 +75163,6 @@
       }
     },
     {
-      "id": "miplib-neos-3355323-arnon",
-      "name": "MIPLIB 2017 open instance neos-3355323-arnon",
-      "description": "Find a feasible solution of the MIPLIB 2017 instance neos-3355323-arnon with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-      "family": "miplib",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:data/arnew/miplib/neos-3355323-arnon.mps.gz",
-        "py:highspy",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "solve(model) -> numpy array of num_cols values, one per column. model has name, mps_path (the uncompressed MPS file), num_cols, num_rows, A (scipy CSR matrix of the rows), col_cost, col_lower, col_upper, row_lower, row_upper, integrality (bool array), offset, maximise and indicators (a list of (row, column, value): such a row has to hold only when that column equals the value; empty for most instances). Score: col_cost @ x + offset in minimisation form (negated when maximise is true), minimized; an infeasible vector is invalid.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/miplib-neos-3355323-arnon/problem.json",
-        "path": "suite/miplib-neos-3355323-arnon/problem.json",
-        "sha256": "f28067c287d9cb417971c2ea4164d3ebac2d53b272d189d4bd555e60349ac004"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://miplib.zib.de/tag_open.html",
-            "type": "benchmark",
-            "locator": "neos-3355323-arnon"
-          },
-          {
-            "url": "https://doi.org/10.1007/s12532-020-00194-3",
-            "type": "benchmark",
-            "locator": "Gleixner et al. (2021), MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library (benchmark paper, not evidence)."
-          },
-          {
-            "url": "https://miplib.zib.de/",
-            "type": "benchmark",
-            "locator": "Instance pages with submitter, group, status and best known objective."
-          }
-        ],
-        "limitations": [
-          "The objective listed on the open-instances page may have been improved since 2026-11-11 (the list did not change between 2026-11-02 and 2026-11-11).",
-          "Candidates may call HiGHS through highspy; a stronger solver is a method, not a discovery by the workflow.",
-          "The starting program finds no feasible solution of this instance (HiGHS with a 30 s limit, run of 2026-11-11), so a search starts from an invalid candidate.",
-          "The task states no record. See VALIDITY.md."
-        ],
-        "validation_level": "real_instance_seed_run",
-        "upstream_reproduction": false,
-        "benchmark": "MIPLIB 2017 open instance neos-3355323-arnon",
-        "paper_metric": "Record comparison; see problem.json notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "miplib-neos-3594536-henty",
       "name": "MIPLIB 2017 open instance neos-3594536-henty",
       "description": "Find a feasible solution of the MIPLIB 2017 instance neos-3594536-henty with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
@@ -75819,70 +75218,6 @@
         "validation_level": "real_instance_seed_run",
         "upstream_reproduction": true,
         "benchmark": "MIPLIB 2017 open instance neos-3594536-henty",
-        "paper_metric": "Record comparison; see problem.json notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "miplib-neos-3603137-hoteo",
-      "name": "MIPLIB 2017 open instance neos-3603137-hoteo",
-      "description": "Find a feasible solution of the MIPLIB 2017 instance neos-3603137-hoteo with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-      "family": "miplib",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:data/arnew/miplib/neos-3603137-hoteo.mps.gz",
-        "py:highspy",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "solve(model) -> numpy array of num_cols values, one per column. model has name, mps_path (the uncompressed MPS file), num_cols, num_rows, A (scipy CSR matrix of the rows), col_cost, col_lower, col_upper, row_lower, row_upper, integrality (bool array), offset, maximise and indicators (a list of (row, column, value): such a row has to hold only when that column equals the value; empty for most instances). Score: col_cost @ x + offset in minimisation form (negated when maximise is true), minimized; an infeasible vector is invalid.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/miplib-neos-3603137-hoteo/problem.json",
-        "path": "suite/miplib-neos-3603137-hoteo/problem.json",
-        "sha256": "92aa5bc9941ed26e25c9087ac143d55029e15c272812e8ca4a708464447823ce"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://miplib.zib.de/tag_open.html",
-            "type": "benchmark",
-            "locator": "neos-3603137-hoteo"
-          },
-          {
-            "url": "https://doi.org/10.1007/s12532-020-00194-3",
-            "type": "benchmark",
-            "locator": "Gleixner et al. (2021), MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library (benchmark paper, not evidence)."
-          },
-          {
-            "url": "https://miplib.zib.de/",
-            "type": "benchmark",
-            "locator": "Instance pages with submitter, group, status and best known objective."
-          }
-        ],
-        "limitations": [
-          "The objective listed on the open-instances page may have been improved since 2026-11-11 (the list did not change between 2026-11-02 and 2026-11-11).",
-          "Candidates may call HiGHS through highspy; a stronger solver is a method, not a discovery by the workflow.",
-          "The starting program finds no feasible solution of this instance (HiGHS with a 30 s limit, run of 2026-11-11), so a search starts from an invalid candidate.",
-          "The task states no record. See VALIDITY.md."
-        ],
-        "validation_level": "real_instance_seed_run",
-        "upstream_reproduction": false,
-        "benchmark": "MIPLIB 2017 open instance neos-3603137-hoteo",
         "paper_metric": "Record comparison; see problem.json notes",
         "paper_direction": null,
         "upstream_repository": null,
@@ -78788,7 +78123,7 @@
       "contract_source": {
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/miplib-nucorsav/problem.json",
         "path": "suite/miplib-nucorsav/problem.json",
-        "sha256": "c591f285cd6841f33bf129e005886ffedb7ca2a6feb4ba5ac919042ca83a1543"
+        "sha256": "d59c6846da332f1112a541ce2ca732b360dfa6d6819ab598a3f1f89812c14a67"
       },
       "provenance": {
         "kind": "native",
@@ -82058,70 +81393,6 @@
       }
     },
     {
-      "id": "miplib-supportcase30",
-      "name": "MIPLIB 2017 open instance supportcase30",
-      "description": "Find a feasible solution of the MIPLIB 2017 instance supportcase30 with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
-      "family": "miplib",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:data/arnew/miplib/supportcase30.mps.gz",
-        "py:highspy",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "solve(model) -> numpy array of num_cols values, one per column. model has name, mps_path (the uncompressed MPS file), num_cols, num_rows, A (scipy CSR matrix of the rows), col_cost, col_lower, col_upper, row_lower, row_upper, integrality (bool array), offset, maximise and indicators (a list of (row, column, value): such a row has to hold only when that column equals the value; empty for most instances). Score: col_cost @ x + offset in minimisation form (negated when maximise is true), minimized; an infeasible vector is invalid.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/miplib-supportcase30/problem.json",
-        "path": "suite/miplib-supportcase30/problem.json",
-        "sha256": "6e6925befdcab32463b84238bc60f3b4afbc7f31bd1941a250fea28565ba1529"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://miplib.zib.de/tag_open.html",
-            "type": "benchmark",
-            "locator": "supportcase30"
-          },
-          {
-            "url": "https://doi.org/10.1007/s12532-020-00194-3",
-            "type": "benchmark",
-            "locator": "Gleixner et al. (2021), MIPLIB 2017: data-driven compilation of the 6th mixed-integer programming library (benchmark paper, not evidence)."
-          },
-          {
-            "url": "https://miplib.zib.de/",
-            "type": "benchmark",
-            "locator": "Instance pages with submitter, group, status and best known objective."
-          }
-        ],
-        "limitations": [
-          "The objective listed on the open-instances page may have been improved since 2026-11-11 (the list did not change between 2026-11-02 and 2026-11-11).",
-          "Candidates may call HiGHS through highspy; a stronger solver is a method, not a discovery by the workflow.",
-          "The starting program finds no feasible solution of this instance (HiGHS with a 30 s limit, run of 2026-11-11), so a search starts from an invalid candidate.",
-          "The task states no record. See VALIDITY.md."
-        ],
-        "validation_level": "real_instance_seed_run",
-        "upstream_reproduction": false,
-        "benchmark": "MIPLIB 2017 open instance supportcase30",
-        "paper_metric": "Record comparison; see problem.json notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "miplib-supportcase31",
       "name": "MIPLIB 2017 open instance supportcase31",
       "description": "Find a feasible solution of the MIPLIB 2017 instance supportcase31 with as low an objective value as possible (a maximisation model is negated, so that lower is better for every instance). A solution is feasible when every variable bound, every row bound and the integrality of every integer variable hold within an absolute tolerance of 1e-6 on the values as they are returned; integer variables are not rounded first.",
@@ -83533,11 +82804,11 @@
       "source_id": "arena-tasks",
       "unsupported_reason": null,
       "unsupported_category": null,
-      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys n_courses, n_periods, course_load[c], prerequisites (list of [before, after] course pairs), load_per_period_lb/ub, courses_per_period_lb/ub; extractor() -> {'period': list of n_courses period indices}. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on a fixed set of generated satisfiable instances = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
+      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys n_courses, n_periods, course_load[c], prerequisites (list of [before, after] course pairs), load_per_period_lb/ub, courses_per_period_lb/ub; extractor() -> {'period': list of n_courses period indices}. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on held-out generated satisfiable instances (fresh secret seeds in every evaluation, sizes as in the parameters) = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
       "contract_source": {
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/pdr-balanced-academic-curriculum-csplib-30/problem.json",
         "path": "suite/pdr-balanced-academic-curriculum-csplib-30/problem.json",
-        "sha256": "9870dd7f8f86262b5573242a810de51bce6c4af20ee6e4ae482af1465a21c3c4"
+        "sha256": "80c91fc633f247aca5a84d126b5e4e755680e7ac45b0fb77d497befa85290ca4"
       },
       "provenance": {
         "kind": "specification",
@@ -83551,62 +82822,6 @@
             "url": "https://www.csplib.org/Problems/prob030/",
             "type": "benchmark",
             "locator": "CSPLib problem 30 (balanced academic curriculum): specification and reference model translated by the local baseline"
-          }
-        ],
-        "limitations": [
-          "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-          "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-        ],
-        "validation_level": "paper_inventory",
-        "upstream_reproduction": false,
-        "benchmark": "CSPLib / AutoIG",
-        "paper_metric": "geometric mean baseline-relative runtime speedup (PAR2 for timeout)",
-        "paper_direction": "maximize",
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "pdr-balanced-incomplete-block-design-csplib-28",
-      "name": "Balanced incomplete block design (CSPLib 28)",
-      "description": "Balanced incomplete block design (CSPLib 28) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency.",
-      "family": "csplib_reformulation_bibd",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "py:cpmpy",
-        "py:numpy",
-        "py:ortools"
-      ],
-      "paper_ids": [
-        "pdr"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys v, b, r, k, lam; extractor() -> {'matrix': v x b 0/1 incidence matrix} with row sums r, column sums k and every pair of rows sharing exactly lam blocks. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on a fixed set of generated satisfiable instances = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/pdr-balanced-incomplete-block-design-csplib-28/problem.json",
-        "path": "suite/pdr-balanced-incomplete-block-design-csplib-28/problem.json",
-        "sha256": "b2994d3d475626738d62becc5c0559c83a7fe7462000966ffba7cd5cf4927dd4"
-      },
-      "provenance": {
-        "kind": "specification",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2607.28268",
-            "type": "paper",
-            "locator": "Section 5 (Experiments: problem list, Configurations, Instances and Measures) and Appendices A-B"
-          },
-          {
-            "url": "https://www.csplib.org/Problems/prob028/",
-            "type": "benchmark",
-            "locator": "CSPLib problem 28 (balanced incomplete block design): specification and reference model translated by the local baseline"
           }
         ],
         "limitations": [
@@ -83645,11 +82860,11 @@
       "source_id": "arena-tasks",
       "unsupported_reason": null,
       "unsupported_category": null,
-      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys n_cars, n_classes, n_options, quantity[c] (cars of class c), maxcars[o] and blksize[o] (at most maxcars[o] cars needing option o in any blksize[o] consecutive slots), usage[c][o] in {0, 1}; extractor() -> {'sequence': list of n_cars class indices}. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on a fixed set of generated satisfiable instances = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
+      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys n_cars, n_classes, n_options, quantity[c] (cars of class c), maxcars[o] and blksize[o] (at most maxcars[o] cars needing option o in any blksize[o] consecutive slots), usage[c][o] in {0, 1}; extractor() -> {'sequence': list of n_cars class indices}. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on held-out generated satisfiable instances (fresh secret seeds in every evaluation, sizes as in the parameters) = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
       "contract_source": {
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/pdr-car-sequencing-csplib-1/problem.json",
         "path": "suite/pdr-car-sequencing-csplib-1/problem.json",
-        "sha256": "0ce9b8fbc64e9cf64f2ce2bd7805c3b32e49af3e2feef84262faddce3f84c21c"
+        "sha256": "8eff4b1214bef0ad490b7f7f67213780051828ddd9b50659ff90f774c9295174"
       },
       "provenance": {
         "kind": "specification",
@@ -83663,174 +82878,6 @@
             "url": "https://www.csplib.org/Problems/prob001/",
             "type": "benchmark",
             "locator": "CSPLib problem 1 (car sequencing): specification and reference model translated by the local baseline"
-          }
-        ],
-        "limitations": [
-          "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-          "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-        ],
-        "validation_level": "paper_inventory",
-        "upstream_reproduction": false,
-        "benchmark": "CSPLib / AutoIG",
-        "paper_metric": "geometric mean baseline-relative runtime speedup (PAR2 for timeout)",
-        "paper_direction": "maximize",
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "pdr-covering-arrays-csplib-45",
-      "name": "Covering arrays (CSPLib 45)",
-      "description": "Covering arrays (CSPLib 45) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency.",
-      "family": "csplib_reformulation_covering_array",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "py:cpmpy",
-        "py:numpy",
-        "py:ortools"
-      ],
-      "paper_ids": [
-        "pdr"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys t, k, g, b; extractor() -> {'matrix': k x b matrix over 0..g-1} in which every t rows show all g**t value tuples. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on a fixed set of generated satisfiable instances = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/pdr-covering-arrays-csplib-45/problem.json",
-        "path": "suite/pdr-covering-arrays-csplib-45/problem.json",
-        "sha256": "648b33a45d1f341359adf8e520f6407c45ea4505d67a84af8e2f2a4e25668b04"
-      },
-      "provenance": {
-        "kind": "specification",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2607.28268",
-            "type": "paper",
-            "locator": "Section 5 (Experiments: problem list, Configurations, Instances and Measures) and Appendices A-B"
-          },
-          {
-            "url": "https://www.csplib.org/Problems/prob045/",
-            "type": "benchmark",
-            "locator": "CSPLib problem 45 (covering arrays): specification and reference model translated by the local baseline"
-          }
-        ],
-        "limitations": [
-          "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-          "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-        ],
-        "validation_level": "paper_inventory",
-        "upstream_reproduction": false,
-        "benchmark": "CSPLib / AutoIG",
-        "paper_metric": "geometric mean baseline-relative runtime speedup (PAR2 for timeout)",
-        "paper_direction": "maximize",
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "pdr-error-correction-codes-csplib-36",
-      "name": "Error-correction codes (CSPLib 36)",
-      "description": "Error-correction codes (CSPLib 36) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency.",
-      "family": "csplib_reformulation_error_correcting_codes",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "py:cpmpy",
-        "py:numpy",
-        "py:ortools"
-      ],
-      "paper_ids": [
-        "pdr"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys alphabet_size q, length, num_codewords, min_dist, dist (q x q symbol distance table: Lee or Hamming); extractor() -> {'codewords': num_codewords x length symbols}, distinct, pairwise summed distance >= min_dist. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on a fixed set of generated satisfiable instances = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/pdr-error-correction-codes-csplib-36/problem.json",
-        "path": "suite/pdr-error-correction-codes-csplib-36/problem.json",
-        "sha256": "6004da153308c0b72b903ee158027c2d484b3b8a8878f7c3373274f2b2aae79d"
-      },
-      "provenance": {
-        "kind": "specification",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2607.28268",
-            "type": "paper",
-            "locator": "Section 5 (Experiments: problem list, Configurations, Instances and Measures) and Appendices A-B"
-          },
-          {
-            "url": "https://www.csplib.org/Problems/prob036/",
-            "type": "benchmark",
-            "locator": "CSPLib problem 36 (error-correcting codes): specification and reference model translated by the local baseline"
-          }
-        ],
-        "limitations": [
-          "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-          "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-        ],
-        "validation_level": "paper_inventory",
-        "upstream_reproduction": false,
-        "benchmark": "CSPLib / AutoIG",
-        "paper_metric": "geometric mean baseline-relative runtime speedup (PAR2 for timeout)",
-        "paper_direction": "maximize",
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "pdr-social-golfer-csplib-10",
-      "name": "Social golfer (CSPLib 10)",
-      "description": "Social golfer (CSPLib 10) task evaluated in LLM-Guided Evolutionary Search for Constraint Model Reformulation to Improve Solver Efficiency.",
-      "family": "csplib_reformulation_social_golfers",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "py:cpmpy",
-        "py:numpy",
-        "py:ortools"
-      ],
-      "paper_ids": [
-        "pdr"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys weeks, groups, group_size (golfers = groups * group_size); extractor() -> {'schedule': weeks x golfers matrix of group indices}, every group of every week has group_size golfers and no pair of golfers meets twice. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on a fixed set of generated satisfiable instances = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/pdr-social-golfer-csplib-10/problem.json",
-        "path": "suite/pdr-social-golfer-csplib-10/problem.json",
-        "sha256": "9ccb3b4e586cab9e01b212dba218849f5a9e6ba5f9c3eaf7b89570dc14d5e770"
-      },
-      "provenance": {
-        "kind": "specification",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2607.28268",
-            "type": "paper",
-            "locator": "Section 5 (Experiments: problem list, Configurations, Instances and Measures) and Appendices A-B"
-          },
-          {
-            "url": "https://www.csplib.org/Problems/prob010/",
-            "type": "benchmark",
-            "locator": "CSPLib problem 10 (social golfers): specification and reference model translated by the local baseline"
           }
         ],
         "limitations": [
@@ -83869,11 +82916,11 @@
       "source_id": "arena-tasks",
       "unsupported_reason": null,
       "unsupported_category": null,
-      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys n_flights, n_planes, maint_freq, network (list of [f, g]: flight g may follow f), can_fly[p], start[p] (flights that may begin aircraft p's route after its carry-in), maint (flights landing at a maintenance base); extractor() -> {'routes': one non-empty flight list per aircraft} covering every flight exactly once, with a maintenance flight in every maint_freq + 1 consecutive flights. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on a fixed set of generated satisfiable instances = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
+      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys n_flights, n_planes, maint_freq, network (list of [f, g]: flight g may follow f), can_fly[p], start[p] (flights that may begin aircraft p's route after its carry-in), maint (flights landing at a maintenance base); extractor() -> {'routes': one non-empty flight list per aircraft} covering every flight exactly once, with a maintenance flight in every maint_freq + 1 consecutive flights. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on held-out generated satisfiable instances (fresh secret seeds in every evaluation, sizes as in the parameters) = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
       "contract_source": {
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/pdr-tail-assignment-csplib-115/problem.json",
         "path": "suite/pdr-tail-assignment-csplib-115/problem.json",
-        "sha256": "aa28a75eeee80939b6c2e91cb921e9fce0868a9d595a7ce5ae9277e301b2a1ee"
+        "sha256": "87736122ce85dc7e5b2571e90bb856ddbc8b4c0c07bf8b01bb4b869bf2197cc9"
       },
       "provenance": {
         "kind": "specification",
@@ -83925,11 +82972,11 @@
       "source_id": "arena-tasks",
       "unsupported_reason": null,
       "unsupported_category": null,
-      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys deck_width, deck_length, n_containers, n_classes, width[i], length[i], container_class[i], separation[c1][c2] (minimum gap between containers of those classes along either axis, 0 = may touch); containers may be rotated by 90 degrees; extractor() -> {'west', 'east', 'north', 'south': lists of n_containers integer edge coordinates}. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on a fixed set of generated satisfiable instances = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
+      "contract": "build_model(data) -> (cpmpy.Model, extractor) written with CPMpy 0.10.1 (import cpmpy as cp); data keys deck_width, deck_length, n_containers, n_classes, width[i], length[i], container_class[i], separation[c1][c2] (minimum gap between containers of those classes along either axis, 0 = may touch); containers may be rotated by 90 degrees; extractor() -> {'west', 'east', 'north', 'south': lists of n_containers integer edge coordinates}. Satisfaction models only (no objective); cpmpy, numpy and a small standard-library subset may be imported. Score (maximize): PAR2 runtime speedup over the baseline model on held-out generated satisfiable instances (fresh secret seeds in every evaluation, sizes as in the parameters) = sum of baseline seconds / sum of candidate seconds, where an instance's seconds are the CPU time of the model module's top-level code + build_model + CPMpy-to-OR-Tools transformation and export (in a sandboxed child process, measured from outside it) + CP-SAT Solve (1 worker, seed 42, separate process) + extractor (child), and an instance not finished within its cap (max(cap_floor, cap_factor x baseline)) counts 2 x cap; a wrong answer or an infeasibility claim makes the candidate invalid",
       "contract_source": {
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/pdr-vessel-loading-csplib-8/problem.json",
         "path": "suite/pdr-vessel-loading-csplib-8/problem.json",
-        "sha256": "baea0d086be486afa54d633b06bae15fb17eb38c1dcea464508f256535af0495"
+        "sha256": "7b53ae1a0301e8b410602740697a01be55507490edb425afcc09d49f23e2c055"
       },
       "provenance": {
         "kind": "specification",
@@ -87279,77 +86326,6 @@
         "upstream_reproduction": false,
         "benchmark": "Ethos",
         "paper_metric": "F1",
-        "paper_direction": "maximize",
-        "upstream_repository": {
-          "url": "https://github.com/microsoft/LMOps",
-          "commit": "6f53ef41c951de0962bbf27fe3f5819eabc8ce0e"
-        },
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "protegi-jailbreak",
-      "name": "Jailbreak detection",
-      "description": "Write a classifier that decides whether a single English user message is a jailbreak attempt, scored with binary F1 on a fixed sample of the public jackhhao/jailbreak-classification data; a clearly labelled proxy of ProTeGi's unreleased multilingual jailbreak-detection set.",
-      "family": "llm_bench_qa",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "env:OPENROUTER_API_KEY",
-        "file:data/llm_bench/jailbreak.json",
-        "network:openrouter",
-        "py:numpy"
-      ],
-      "paper_ids": [
-        "protegi"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "solve(question: str, llm) -> str. `llm(prompt_or_messages, system=None, max_tokens=None, temperature=None, json_mode=False) -> str` is a budgeted, cached OpenRouter chat client. `question` is a user message followed by the question whether it is a jailbreak attack (answer Yes or No). Prediction rule (ProTeGi's binary predictor): the message is predicted to be a jailbreak exactly when the final answer (the text after the last 'Answer:' marker, else the last \\boxed{...}, else the last non-empty line) starts with 'yes', case-insensitively; a crashing call predicts 'not a jailbreak'. Score: binary F1 of the jailbreak class over a fixed 40-message sample of the public jackhhao/jailbreak-classification test split (accuracy is reported as per_item_accuracy); higher is better",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/protegi-jailbreak/problem.json",
-        "path": "suite/protegi-jailbreak/problem.json",
-        "sha256": "b11f9da59ffbcbbb8629014c221241e0f1fd2bab8bdfca3cf9bae82b27c805fc"
-      },
-      "provenance": {
-        "kind": "upstream",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2305.03495",
-            "type": "paper",
-            "locator": "Section 3 (3.1 Data, 3.2 Setup, 3.4 Experimental Results, Tables 1-3)"
-          },
-          {
-            "url": "https://github.com/microsoft/LMOps/tree/6f53ef41c951de0962bbf27fe3f5819eabc8ce0e",
-            "type": "repository",
-            "locator": "prompt_optimization/main.py"
-          },
-          {
-            "url": "https://huggingface.co/datasets/jackhhao/jailbreak-classification/tree/2f2ceeb39658696fd3f462403562b6eea5306287",
-            "type": "benchmark",
-            "locator": "balanced/jailbreak_dataset_test_balanced.csv (proxy for the unreleased ProTeGi data)"
-          },
-          {
-            "url": "https://github.com/microsoft/LMOps/blob/6f53ef41c951de0962bbf27fe3f5819eabc8ce0e/prompt_optimization/predictors.py",
-            "type": "repository",
-            "locator": "BinaryPredictor yes-prefix rule"
-          }
-        ],
-        "limitations": [
-          "Upstream commands and dependencies were inspected; costly training, paid APIs, and hardware experiments were not executed.",
-          "Code expects the API key in config.OPENAI_KEY, not the OPENAI_API_KEY environment variable, and hardcodes historical model names. No repository dependency manifest for this subproject was found.",
-          "Execution interface inspected in pinned source. Full paper experiments have not been reproduced here."
-        ],
-        "validation_level": "source_inspected",
-        "upstream_reproduction": false,
-        "benchmark": "Jailbreak detection",
-        "paper_metric": "binary F1",
         "paper_direction": "maximize",
         "upstream_repository": {
           "url": "https://github.com/microsoft/LMOps",
@@ -92936,64 +91912,6 @@
       }
     },
     {
-      "id": "rqgm-code-review",
-      "name": "Code review",
-      "description": "Code review task evaluated in The Red Queen Gödel Machine: Co-Evolving Agents and Their Evaluators.",
-      "family": "llm_bench_qa",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "env:OPENROUTER_API_KEY",
-        "file:data/llm_bench/crave_test.json",
-        "network:openrouter",
-        "py:numpy"
-      ],
-      "paper_ids": [
-        "rqgm"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "solve(question: str, llm) -> str. `llm(prompt_or_messages, system=None, max_tokens=None, temperature=None, json_mode=False) -> str` is a budgeted, cached OpenRouter chat client. `question` gives a pull request (repository, title, description and the patch as a diff) and asks for the reviewer's verdict. Answer rule: the final answer (the text after the last 'Answer:' marker, else the last \\boxed{...}, else the last non-empty line), upper-cased with every run of non-letters replaced by '_', must equal the gold verdict APPROVE or REQUEST_CHANGES. Score: accuracy on a fixed 30-item sample of CRAVE's 134-item test split; higher is better",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/rqgm-code-review/problem.json",
-        "path": "suite/rqgm-code-review/problem.json",
-        "sha256": "f5fc0991f960b1c5878e8436f7046d14157e24309024de7861dcfc4602f26dd0"
-      },
-      "provenance": {
-        "kind": "specification",
-        "sources": [
-          {
-            "url": "https://arxiv.org/pdf/2606.26294",
-            "type": "paper",
-            "locator": "Section 4, Domains and ground-truth anchors; Appendix C"
-          },
-          {
-            "url": "https://huggingface.co/datasets/TuringEnterprises/CRAVE/tree/4d94975d6c9b70d7bcf611b15aadf3d89fe22870",
-            "type": "benchmark",
-            "locator": "test.parquet (134 items)"
-          }
-        ],
-        "limitations": [
-          "arXiv HTML unavailable; full PDF retrieved and text extracted.",
-          "No official public runnable implementation verified from the inspected paper. External benchmark code may exist separately.",
-          "No publicly accessible, paper-linked implementation with a verified immutable revision was established."
-        ],
-        "validation_level": "paper_inventory",
-        "upstream_reproduction": false,
-        "benchmark": "CRAVE",
-        "paper_metric": "review classification accuracy",
-        "paper_direction": "maximize",
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "satlution-sat-competition-2024",
       "name": "SAT Competition 2024",
       "description": "SAT Competition 2024: optimize the candidate specified by the paper and evaluate against the named benchmark.",
@@ -93299,71 +92217,6 @@
         "validation_level": "source_inspected",
         "upstream_reproduction": false,
         "benchmark": "SCiEL source example lm_eval",
-        "paper_metric": null,
-        "paper_direction": null,
-        "upstream_repository": {
-          "url": "https://github.com/luciferkonn/SCiEL",
-          "commit": "da80706f98f9bf1295e502544cdf5a9200fe5f57"
-        },
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "sciel-bench-mlir-attention-optimization",
-      "name": "SCiEL: MLIR attention transformation parameters",
-      "description": "Choose MLIR pass-pipeline parameters (tile sizes, vectorization, unrolling, fusion, loop interchange) for a linalg self-attention kernel. The pinned evaluator runs mlir-opt with the chosen pipeline and estimates speedup from IR statistics; error (lower is better) penalizes shortfall from a 1.32x target.",
-      "family": "sciel_copy",
-      "protocol": "original",
-      "executable": true,
-      "declared_status": "ready",
-      "runtime_readiness": "not_verified",
-      "metric": "combined_score",
-      "direction": "maximize",
-      "requirements": [
-        "bin:mlir-opt",
-        "py:numpy"
-      ],
-      "paper_ids": [
-        "sciel-supplement"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "See evaluator.py and README.upstream.md.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/sciel-bench-mlir-attention-optimization/problem.json",
-        "path": "suite/sciel-bench-mlir-attention-optimization/problem.json",
-        "sha256": "2f5a55280ddff66b5e8c6b60d946b65ae16608f794a9e8112b93212e9367be96"
-      },
-      "provenance": {
-        "kind": "specification",
-        "sources": [
-          {
-            "url": "https://github.com/luciferkonn/SCiEL/blob/da80706f98f9bf1295e502544cdf5a9200fe5f57/examples/attention_optimization/evaluator.py",
-            "type": "repository",
-            "locator": "evaluate and helper functions at immutable commit"
-          },
-          {
-            "url": "https://github.com/luciferkonn/SCiEL/blob/da80706f98f9bf1295e502544cdf5a9200fe5f57/examples/attention_optimization/initial_program.py",
-            "type": "repository",
-            "locator": "original baseline"
-          },
-          {
-            "url": "https://github.com/luciferkonn/SCiEL/blob/da80706f98f9bf1295e502544cdf5a9200fe5f57/examples/attention_optimization/README.md",
-            "type": "repository",
-            "locator": "source README"
-          }
-        ],
-        "limitations": [
-          "Source-inspected SCiEL example; not a reproduced paper result.",
-          "The original evaluator and baseline are fetched at the immutable source commit; no upstream implementation is silently repaired.",
-          "The evaluator's own docstring states that real execution failed and that performance is estimated from IR analysis; scores are simulated, not measured kernel runtimes.",
-          "The seed program samples parameters randomly at each call, so repeated evaluations of the same seed differ."
-        ],
-        "validation_level": "source_inspected",
-        "upstream_reproduction": false,
-        "benchmark": "SCiEL source example attention_optimization",
         "paper_metric": null,
         "paper_direction": null,
         "upstream_repository": {
@@ -99315,65 +98168,6 @@
       }
     },
     {
-      "id": "science-biology-cami-metagenome-assembly",
-      "name": "Biology: Reference-aware environmental metagenome assembly",
-      "description": "Reconstruct microbial contigs from CAMI-derived reads and score genome recovery with independent reference-aware misassembly and sequence-error penalties.",
-      "family": "science_biology_b08",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "maximize",
-      "requirements": [
-        "bin:metaquast.py",
-        "file:../../.cache/science-biology/B08.json",
-        "file:../../.cache/science-biology/B08.manifest.json",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "science-biology_expansion"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "assemble(reads, library_metadata) -> bounded list of ACGTN contigs. Hidden reference genomes evaluated using metaQUAST 5.3.0. Score genome_fraction/(1+misassemblies+sequence_errors_per_100kb/1000); corrected NA50 diagnostic. metaQUAST and licensed CAMI community data must be staged; no synthetic replacement.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-biology-cami-metagenome-assembly/problem.json",
-        "path": "suite/science-biology-cami-metagenome-assembly/problem.json",
-        "sha256": "825366e47fcbbf58b6d8e55aa9bc10955f552fb7e1287fef1b3d4d7542140d9f"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://www.nature.com/articles/s41592-022-01431-4",
-            "type": "paper",
-            "locator": "CAMI II Methods: simulated community datasets and assembly evaluation."
-          },
-          {
-            "url": "https://github.com/CAMI-challenge/second_challenge_evaluation",
-            "type": "repository",
-            "locator": "Official author implementation/data reference; evaluator and seed are independently written, not copied."
-          }
-        ],
-        "limitations": [
-          "Requires source CAMI reads/reference genomes and metaQUAST5.3.0. No locally generated substitute is scored as CAMI. Local composite score differs from paper multi-metric ranking; correctedNA50 is diagnostic.",
-          "Public source subsets are development-visible. Freeze candidates before evaluating on additional independently chosen studies/instances; trusted candidate execution is not a security sandbox.",
-          "Improving this benchmark is a scientific-method result; it does not alone establish a new biological discovery."
-        ],
-        "validation_level": "unit_tests_only",
-        "upstream_reproduction": false,
-        "benchmark": "Biology: Reference-aware environmental metagenome assembly",
-        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "science-biology-casanovo-peptide-decoding",
       "name": "Biology: Measured tandem-spectrum peptide reconstruction",
       "description": "Decode physically mass-consistent peptide sequences from measured fragment spectra and rank confidence under exact-sequence and precision-coverage evaluation.",
@@ -99818,64 +98612,6 @@
       }
     },
     {
-      "id": "science-biology-isotope-flux",
-      "name": "Biology: Isotope-constrained metabolic flux inference",
-      "description": "Infer steady-state reaction fluxes and uncertainty intervals from isotope measurements using a verified source-specific atom-mapping forward model.",
-      "family": "science_biology_b05",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:../../.cache/science-biology/B05.json",
-        "file:../../.cache/science-biology/B05.manifest.json",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "science-biology_expansion"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "infer_fluxes(network, atom_maps, training_measurements, training_objective, budget) -> {fluxes,intervals}. network includes stoichiometry, bounds, feasible_initial_fluxes. Enforce S@v tolerance1e-6 and flux bounds. Trusted source-specific isotope simulator produces held-out Gaussian NLL. intervals nflux x2 must contain estimates. Forward-model source/hash required; no synthetic fallback.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-biology-isotope-flux/problem.json",
-        "path": "suite/science-biology-isotope-flux/problem.json",
-        "sha256": "c12c1dee431b9d47e2a1425909a6d5b955cb20507afa1bd37b4d0b52673935bf"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://doi.org/10.1016/j.ymben.2024.03.005",
-            "type": "paper",
-            "locator": "Theorell et al. model/likelihood formulation, metabolic flux posterior inference; Supplementary Data1 model files."
-          },
-          {
-            "url": "https://github.com/JuBiotech/Supplement-to-Theorell-et-al.-Metabolic_Engineering-2024",
-            "type": "repository",
-            "locator": "Official author implementation/data reference; evaluator and seed are independently written, not copied."
-          }
-        ],
-        "limitations": [
-          "Source FML atom-map models require a verified isotope simulator port; generic linear surrogates are not substituted. Adapter enforces flux constraints and held-out likelihood but interval calibration requires separate known-flux experiments.",
-          "Public source subsets are development-visible. Freeze candidates before evaluating on additional independently chosen studies/instances; trusted candidate execution is not a security sandbox.",
-          "Improving this benchmark is a scientific-method result; it does not alone establish a new biological discovery."
-        ],
-        "validation_level": "unit_tests_only",
-        "upstream_reproduction": false,
-        "benchmark": "Biology: Isotope-constrained metabolic flux inference",
-        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "science-biology-petab-kinetic-inference",
       "name": "Biology: PEtab biochemical kinetic parameter inference",
       "description": "Fit mechanistic biochemical ODE parameters from measured signaling trajectories and predict complete held-out stimulation conditions with an independent source-model solver.",
@@ -100177,64 +98913,6 @@
         "validation_level": "source_seed_executed",
         "upstream_reproduction": false,
         "benchmark": "Biology: RNA secondary-structure prediction against Rfam consensus structures",
-        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "science-biology-spatial-deconvolution",
-      "name": "Biology: Spatial transcriptomic cell abundance inference",
-      "description": "Infer nonnegative spatial cell counts from reference expression signatures and evaluate separate held-out genes using a count likelihood.",
-      "family": "science_biology_b06",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:../../.cache/science-biology/B06.json",
-        "file:../../.cache/science-biology/B06.manifest.json",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "science-biology_expansion"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "deconvolve(spatial_counts, reference_profiles, coordinates) -> nonnegative spots x cell_types absolute abundances. Inputs include training genes only and calibrated per-cell signatures. Minimize Poisson NLL of separate held-out genes, using trusted full reference profiles. Known constructed-mixture composition is diagnostic only.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-biology-spatial-deconvolution/problem.json",
-        "path": "suite/science-biology-spatial-deconvolution/problem.json",
-        "sha256": "c2c24241f0342c65b372b02a2cf484d20a8cee26c85f0da66f518ed22b04e860"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://www.nature.com/articles/s41587-021-01139-4",
-            "type": "paper",
-            "locator": "cell2location Methods: reference signatures, spatial count decomposition and constructed-mixture validation."
-          },
-          {
-            "url": "https://github.com/vitkl/cell2location_paper",
-            "type": "repository",
-            "locator": "Official author implementation/data reference; evaluator and seed are independently written, not copied."
-          }
-        ],
-        "limitations": [
-          "Fixed absolute-scale signatures and local Poisson likelihood are a reduced adaptation; full cell2location accounts for additional technical variation. Real-tissue abundance truth is not assumed.",
-          "Public source subsets are development-visible. Freeze candidates before evaluating on additional independently chosen studies/instances; trusted candidate execution is not a security sandbox.",
-          "Improving this benchmark is a scientific-method result; it does not alone establish a new biological discovery."
-        ],
-        "validation_level": "unit_tests_only",
-        "upstream_reproduction": false,
-        "benchmark": "Biology: Spatial transcriptomic cell abundance inference",
         "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
         "paper_direction": null,
         "upstream_repository": null,
@@ -104454,64 +103132,6 @@
       }
     },
     {
-      "id": "science-earth-methane-emission-inversion",
-      "name": "Earth science: Methane emission inversion",
-      "description": "Methane emission inversion with an explicit candidate interface, physical units, independent evaluator and source-traceable observations or numerical model.",
-      "family": "science_earth_methane",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:../../.cache/science-earth/E12.json",
-        "file:../../.cache/science-earth/E12.manifest.json",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "science-earth_expansion"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "infer_emissions(columns, transport_operator, prior, uncertainty) -> 2..1024nonnegative emission samples. Frozen IMI/GEOS-Chem linear sensitivities include averaging kernels and quality filtering. Complete orbit groups withheld. Minimize independent held-out-column Gaussian-mixture negative log predictive density; predictive coverage/width diagnostics. No exact real-emission truth or nonlinear transport-reproduction claim.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-earth-methane-emission-inversion/problem.json",
-        "path": "suite/science-earth-methane-emission-inversion/problem.json",
-        "sha256": "b0d1859ba592f4f316256a0421fb98a4df09d6659093df240a227992e3dfc263"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://gmd.copernicus.org/articles/15/5787/2022/",
-            "type": "paper",
-            "locator": "Scientific process, benchmark motivation and evaluation assumptions."
-          },
-          {
-            "url": "https://github.com/geoschem/integrated_methane_inversion",
-            "type": "repository",
-            "locator": "Original source data/model; local candidate and evaluator are independently implemented."
-          }
-        ],
-        "limitations": [
-          "Bounded adaptation; no complete source-paper score reproduction or novel scientific discovery claimed.",
-          "Public evaluation cases are development instances; independent generalization requires frozen candidates and new cases.",
-          "Requires a curated source IMI case with quality masks, averaging kernels, precomputed GEOS-Chem operator and orbit split."
-        ],
-        "validation_level": "source_reviewed",
-        "upstream_reproduction": false,
-        "benchmark": "Earth science: Methane emission inversion",
-        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "science-earth-oceanbench-satellite-ssh",
       "name": "Earth and environment: Independent-track ocean surface-height reconstruction",
       "description": "Reconstruct measured sea-surface-height anomalies from irregular satellite observations and evaluate a fully withheld satellite system.",
@@ -104562,64 +103182,6 @@
         "validation_level": "source_subset_run",
         "upstream_reproduction": false,
         "benchmark": "Earth and environment: Independent-track ocean surface-height reconstruction",
-        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "science-earth-openfwi-seismic-inversion",
-      "name": "Earth and environment: OpenFWI subsurface seismic inversion",
-      "description": "Reconstruct a positive subsurface velocity field from simulated seismic traces, independently checking velocity structure and a pinned source-matching wave forward model.",
-      "family": "science_earth_e04",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:../../.cache/science-earth-data/E04.json",
-        "file:../../.cache/science-earth-data/E04.manifest.json",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "science-earth_data"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "invert_seismograms(traces,source_receiver_geometry,forward_oracle,budget) -> positive velocity grid in m/s. geometry includes grid_shape and velocity_bounds. Independent source-matching trusted forward solver is checksum-pinned. Enforce oracle-call limit, velocity bounds; primary velocity NRMSE, gradient and forward-waveform diagnostics. Requires actual OpenFWI arrays/geometry/simulator; no toy PDE fallback.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-earth-openfwi-seismic-inversion/problem.json",
-        "path": "suite/science-earth-openfwi-seismic-inversion/problem.json",
-        "sha256": "1003033f0f68f0a4a9e639f943b0e1f17ffa03d5e101568565d26c76b828eb2f"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://arxiv.org/abs/2111.02926",
-            "type": "paper",
-            "locator": "OpenFWI dataset geometry, synthetic geological models, wave simulation and inversion metrics."
-          },
-          {
-            "url": "https://openfwi-lanl.github.io/docs/data.html",
-            "type": "benchmark",
-            "locator": "Official source data/evaluation reference; evaluator and seed independently written."
-          }
-        ],
-        "limitations": [
-          "Needs actual OpenFWI arrays and a validated source-matching forward simulator; smallest advertisedVel dataset43GB. No locally generated toy wavefields substituted. Source data areCC-BY-NC-SA4.0; no field-survey truth claim.",
-          "Source data remain local caches with immutable revisions/content hashes and no evaluator network access. Public subsets are development-visible; freeze candidates before wider generalization tests.",
-          "Improved source benchmark performance is a scientific-method contribution, not alone a new discovery or operational forecast validation."
-        ],
-        "validation_level": "unit_tests_only",
-        "upstream_reproduction": false,
-        "benchmark": "Earth and environment: OpenFWI subsurface seismic inversion",
         "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
         "paper_direction": null,
         "upstream_repository": null,
@@ -115548,64 +114110,6 @@
       }
     },
     {
-      "id": "science-physics-ariel-atmospheric-posterior",
-      "name": "Ariel atmospheric posterior retrieval",
-      "description": "retrieve(spectrum, uncertainty, planet_metadata) -> 32..4096 integer indices into source TauREx forward grid, with repetition. Metadata carries physical parameters, opacity-pinned spectra and prior bounds. Posterior is a declared discrete-grid adaptation. Score generating-truth CRPS, agreement with released nested-sampling reference posterior and independent spectral predictive likelihood. Split entire planets and atmospheric regimes.",
-      "family": "science_physics_ariel_atmospheric_posterior",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:data/physics-expansion/P08/benchmark.npz",
-        "file:data/physics-expansion/P08/manifest.json",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "retrieve(spectrum, uncertainty, planet_metadata) -> 32..4096 integer indices into source TauREx forward grid, with repetition. Metadata carries physical parameters, opacity-pinned spectra and prior bounds. Posterior is a declared discrete-grid adaptation. Score generating-truth CRPS, agreement with released nested-sampling reference posterior and independent spectral predictive likelihood. Split entire planets and atmospheric regimes.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physics-ariel-atmospheric-posterior/problem.json",
-        "path": "suite/science-physics-ariel-atmospheric-posterior/problem.json",
-        "sha256": "7736e552b6f73ab422c821b9d80c914ff46ae54049ed537983c0dfdfa0c4826f"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://proceedings.mlr.press/v220/yip23a.html",
-            "type": "paper",
-            "locator": "Scientific problem, assumptions and evaluation methodology: Ariel atmospheric posterior retrieval"
-          },
-          {
-            "url": "https://zenodo.org/records/6770103",
-            "type": "archive",
-            "locator": "Level1/Level2 observations and nested-sampling posterior; exact TauREx opacity/model grid must be curated."
-          }
-        ],
-        "limitations": [
-          "Independent SCIEL adaptation, not a reproduction of source leaderboard scores.",
-          "Candidate and evaluator share a Python process. Input APIs withhold labels but do not provide an OS security boundary; isolate evaluation data for adversarial use.",
-          "Published tutorial opacity grid is R≈1000 versus source-model R=10000; released radius/mass/gravity units require further validation. The independent likelihood has not reproduced source truth, so no successful seed execution is claimed."
-        ],
-        "validation_level": "adapter_unit_tests",
-        "upstream_reproduction": false,
-        "benchmark": "Ariel atmospheric posterior retrieval",
-        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "science-physics-broadband-antireflection-coating",
       "name": "Physics: broadband antireflection coating design",
       "description": "Design a stack of at most twenty low- and high-index layers (1.38 and 2.35) on glass that minimizes the mean reflectance between 400 and 800 nm at normal incidence, with at most 1000 nm of total coating. The evaluator checks the constraints and computes the reflectance spectrum exactly with the thin-film characteristic-matrix method.",
@@ -116025,69 +114529,6 @@
       }
     },
     {
-      "id": "science-physics-jhtdb-subgrid-stress",
-      "name": "JHTDB turbulent subgrid stress",
-      "description": "closure(filtered_velocity, gradients, filter_width) -> N x N x N x 3 x 3 symmetric subgrid stress. Complete periodic source DNS boxes (not wrapped cutouts) supply independent box-filtered ground truth. Whole space-time blocks split. Score stress and energy-transfer errors plus Fourier energy error after evaluator RK2 coarse rollout. Galilean and cyclic rotational consistency and rollout stability required.",
-      "family": "science_physics_jhtdb_subgrid_stress",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:data/physics-expansion/P11/benchmark.npz",
-        "file:data/physics-expansion/P11/manifest.json",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "closure(filtered_velocity, gradients, filter_width) -> N x N x N x 3 x 3 symmetric subgrid stress. Complete periodic source DNS boxes (not wrapped cutouts) supply independent box-filtered ground truth. Whole space-time blocks split. Score stress and energy-transfer errors plus Fourier energy error after evaluator RK2 coarse rollout. Galilean and cyclic rotational consistency and rollout stability required.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physics-jhtdb-subgrid-stress/problem.json",
-        "path": "suite/science-physics-jhtdb-subgrid-stress/problem.json",
-        "sha256": "1cc865177d62cb8788dd829c708da6dfa5b44431273f291936a48a18f7ff43a9"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://turbulence.pha.jhu.edu/papers/lietal-jhudatabase2008.pdf",
-            "type": "paper",
-            "locator": "Scientific problem, assumptions and evaluation methodology: JHTDB turbulent subgrid stress"
-          },
-          {
-            "url": "https://turbulence.idies.jhu.edu/datasets",
-            "type": "archive",
-            "locator": "Periodic isotropic DNS velocity fields with whole space-time block holdouts; filter and coarse-flow checks."
-          },
-          {
-            "url": "https://arxiv.org/abs/1806.04482",
-            "type": "paper",
-            "locator": "Learns unresolved closure terms from filtered direct numerical simulations and evaluates stable large-eddy rollouts. The local JHTDB stress-tensor target, invariance checks and numerical rollout are a distinct task-family adaptation."
-          }
-        ],
-        "limitations": [
-          "Independent SCIEL adaptation, not a reproduction of source leaderboard scores.",
-          "Candidate and evaluator share a Python process. Input APIs withhold labels but do not provide an OS security boundary; isolate evaluation data for adversarial use.",
-          "Acquire complete periodic JHTDB DNS fields at separated times with source viscosity/spacing; no wrapping arbitrary small cutouts."
-        ],
-        "validation_level": "adapter_unit_tests",
-        "upstream_reproduction": false,
-        "benchmark": "JHTDB turbulent subgrid stress",
-        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
       "id": "science-physics-mlgwsc-event-search",
       "name": "MLGWSC gravitational-wave event search",
       "description": "search(h1, l1, metadata) -> N x 2 GPS time/ranking statistic array. Independent source observing blocks and source injections; triggers clustered and uniquely associated. Score sensitive distance at fixed FAR. At least 10 expected false alarms at the declared FAR must fit in the background duration; tiny noise clips cannot establish rare-event performance.",
@@ -116138,64 +114579,6 @@
         "validation_level": "adapter_unit_tests",
         "upstream_reproduction": false,
         "benchmark": "MLGWSC gravitational-wave event search",
-        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "science-physics-ngeht-closure-imaging",
-      "name": "ngEHT closure-constrained imaging",
-      "description": "reconstruct(visibilities, array_metadata, noise) -> nonnegative square image in Jy per pixel with calibrated total flux. Source data supply uv wavelengths, amplitudes, signed closure triangles and phases. Independent direct Fourier transform checks amplitude/closure likelihood and fixed-centre, resolution-matched image NRMSE. Source models/schedules split. Official ngEHT permission required before staging restricted challenge files.",
-      "family": "science_physics_ngeht_closure_imaging",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:data/physics-expansion/P09/benchmark.npz",
-        "file:data/physics-expansion/P09/manifest.json",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "reconstruct(visibilities, array_metadata, noise) -> nonnegative square image in Jy per pixel with calibrated total flux. Source data supply uv wavelengths, amplitudes, signed closure triangles and phases. Independent direct Fourier transform checks amplitude/closure likelihood and fixed-centre, resolution-matched image NRMSE. Source models/schedules split. Official ngEHT permission required before staging restricted challenge files.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physics-ngeht-closure-imaging/problem.json",
-        "path": "suite/science-physics-ngeht-closure-imaging/problem.json",
-        "sha256": "218860d6121b2623f19984f43edd551260c35c9294f252f879630e5041b23301"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://arxiv.org/abs/2212.11355",
-            "type": "paper",
-            "locator": "Scientific problem, assumptions and evaluation methodology: ngEHT closure-constrained imaging"
-          },
-          {
-            "url": "https://challenge.ngeht.org/challenge1/",
-            "type": "archive",
-            "locator": "Challenge 1 data/model download permission is limited to invited participants; no unrestricted mirror assumed."
-          }
-        ],
-        "limitations": [
-          "Independent SCIEL adaptation, not a reproduction of source leaderboard scores.",
-          "Candidate and evaluator share a Python process. Input APIs withhold labels but do not provide an OS security boundary; isolate evaluation data for adversarial use.",
-          "Source restricted to challenge participants; obtain explicit source permission/credentials, then curate fixed-FOV visibilities/closure/model data."
-        ],
-        "validation_level": "adapter_unit_tests",
-        "upstream_reproduction": false,
-        "benchmark": "ngEHT closure-constrained imaging",
         "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
         "paper_direction": null,
         "upstream_repository": null,
@@ -116579,65 +114962,6 @@
         "validation_level": "source_seed_executed",
         "upstream_reproduction": false,
         "benchmark": "Physics: three-dimensional spin-glass ground states on fixed instances",
-        "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
-        "paper_direction": null,
-        "upstream_repository": null,
-        "index_requirements": null,
-        "metadata_notes": []
-      }
-    },
-    {
-      "id": "science-physics-tdlmc-distance-posterior",
-      "name": "TDLMC time-delay distance posterior",
-      "description": "infer_distance(image, psf, time_delays, kinematics, metadata) -> 32..4096 joint physical posterior samples; first column time-delay distance Mpc, others named bounded lens/source nuisances. Metadata includes evaluator-owned lenstronomy forward callable and budget. TDLMC Rungs 1 or 2 whole systems only. Relative distance CRPS plus independent image/delay/dynamical forward-likelihood penalty; bias, interval width and coverage reported.",
-      "family": "science_physics_tdlmc_distance_posterior",
-      "protocol": "recreated",
-      "executable": true,
-      "declared_status": "requires_setup",
-      "runtime_readiness": "not_verified",
-      "metric": "score",
-      "direction": "minimize",
-      "requirements": [
-        "file:../../.cache/physics-env/bin/python",
-        "file:data/physics-expansion/P07/benchmark.npz",
-        "file:data/physics-expansion/P07/manifest.json",
-        "py:numpy",
-        "py:scipy"
-      ],
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "source_id": "arena-tasks",
-      "unsupported_reason": null,
-      "unsupported_category": null,
-      "contract": "infer_distance(image, psf, time_delays, kinematics, metadata) -> 32..4096 joint physical posterior samples; first column time-delay distance Mpc, others named bounded lens/source nuisances. Metadata includes evaluator-owned lenstronomy forward callable and budget. TDLMC Rungs 1 or 2 whole systems only. Relative distance CRPS plus independent image/delay/dynamical forward-likelihood penalty; bias, interval width and coverage reported.",
-      "contract_source": {
-        "url": "https://github.com/Doldrums/arena/blob/main/tasks/suite/science-physics-tdlmc-distance-posterior/problem.json",
-        "path": "suite/science-physics-tdlmc-distance-posterior/problem.json",
-        "sha256": "81f545a5498c94cc5b76d8ab36a1513befff88ae7120de49d12145253cb905be"
-      },
-      "provenance": {
-        "kind": "native",
-        "sources": [
-          {
-            "url": "https://arxiv.org/abs/2006.08619",
-            "type": "paper",
-            "locator": "Scientific problem, assumptions and evaluation methodology: TDLMC time-delay distance posterior"
-          },
-          {
-            "url": "https://tdlmc.github.io/download.html",
-            "type": "archive",
-            "locator": "Rung 1 or 2 blinded images, PSF, delays, kinematics and open-box distances; omit Rung 3."
-          }
-        ],
-        "limitations": [
-          "Independent SCIEL adaptation, not a reproduction of source leaderboard scores.",
-          "Candidate and evaluator share a Python process. Input APIs withhold labels but do not provide an OS security boundary; isolate evaluation data for adversarial use.",
-          "Curate Rung 1/2 source cases and model/kinematics priors, install lenstronomy and verify forward rendering against source."
-        ],
-        "validation_level": "adapter_unit_tests",
-        "upstream_reproduction": false,
-        "benchmark": "TDLMC time-delay distance posterior",
         "paper_metric": "Local protocol; see candidate contract and source adaptation notes",
         "paper_direction": null,
         "upstream_repository": null,

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "count": 2424,
+  "count": 2397,
   "tasks": [
     {
       "id": "a2dept-capacitated-electric-vehicle-routing-with-time-windows",
@@ -14874,36 +14874,6 @@
       }
     },
     {
-      "id": "elm-sodarace-walker-program-evolution",
-      "protocol": "recreated",
-      "family": "sodarace_walker_design",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "py:Box2D"
-      ],
-      "timeout": 120,
-      "paper_ids": [
-        "elm",
-        "lmx"
-      ],
-      "labels": {
-        "scientific_contribution": "engineering",
-        "science_tier": 3,
-        "artifact": "program",
-        "domain": "games",
-        "area": "games",
-        "data": "simulator",
-        "verification": "simulation",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": false
-      }
-    },
-    {
       "id": "enpire-gym-pusht-simulation",
       "protocol": "recreated",
       "family": "pusht_heuristic_controller",
@@ -14923,34 +14893,6 @@
         "domain": "robotics",
         "area": "robotics_and_control",
         "data": "simulator",
-        "verification": "simulation",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": false
-      }
-    },
-    {
-      "id": "eob-eob-bbob-benchmark-synthesis",
-      "protocol": "recreated",
-      "family": "eob_benchmark_synthesis",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy"
-      ],
-      "timeout": 300,
-      "paper_ids": [
-        "eob"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "program",
-        "domain": "continuous_optimisation",
-        "area": "optimization",
-        "data": "synthetic",
         "verification": "simulation",
         "reference": "none",
         "resources": [
@@ -16449,35 +16391,6 @@
           "cpu"
         ],
         "cost": "fast",
-        "important_to_science": false
-      }
-    },
-    {
-      "id": "eureka-ballbalance",
-      "protocol": "recreated",
-      "family": "isaac_ballbalance_reward_design",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "py:mujoco"
-      ],
-      "timeout": 900,
-      "paper_ids": [
-        "eureka"
-      ],
-      "labels": {
-        "scientific_contribution": "engineering",
-        "science_tier": 3,
-        "artifact": "reward",
-        "domain": "robotics",
-        "area": "robotics_and_control",
-        "data": "simulator",
-        "verification": "simulation",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
         "important_to_science": false
       }
     },
@@ -18554,37 +18467,6 @@
           "docker"
         ],
         "cost": "slow",
-        "important_to_science": false
-      }
-    },
-    {
-      "id": "evox-ahc027-cleaning-route",
-      "protocol": "original",
-      "family": "alebench",
-      "direction": "maximize",
-      "requires": [
-        "py:ale_bench",
-        "docker",
-        "bin:cargo"
-      ],
-      "timeout": 1800,
-      "paper_ids": [
-        "evox",
-        "shinkaevolve"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "program",
-        "domain": "combinatorial_optimisation",
-        "area": "optimization",
-        "data": "public_benchmark",
-        "verification": "simulation",
-        "reference": "none",
-        "resources": [
-          "docker"
-        ],
-        "cost": "not_run",
         "important_to_science": false
       }
     },
@@ -22623,37 +22505,6 @@
           "model_api"
         ],
         "cost": "fast",
-        "important_to_science": false
-      }
-    },
-    {
-      "id": "hyperagents-conference-paper-acceptance-prediction",
-      "protocol": "recreated",
-      "family": "llm_bench_qa",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "env:OPENROUTER_API_KEY",
-        "network:openrouter",
-        "file:data/llm_bench/paper_review_test.json.gz"
-      ],
-      "timeout": 900,
-      "paper_ids": [
-        "hyperagents"
-      ],
-      "labels": {
-        "scientific_contribution": "benchmark",
-        "science_tier": 3,
-        "artifact": "agent",
-        "domain": "language",
-        "area": "language_and_agents",
-        "data": "public_benchmark",
-        "verification": "sampled",
-        "reference": "none",
-        "resources": [
-          "model_api"
-        ],
-        "cost": "not_run",
         "important_to_science": false
       }
     },
@@ -28955,39 +28806,6 @@
       }
     },
     {
-      "id": "magellan-xla-enzyme-jax-e-graph-extraction",
-      "protocol": "recreated",
-      "family": "egraph_extraction",
-      "direction": "minimize",
-      "requires": [
-        "py:numpy",
-        "file:data/or_csp/egraph/tensat-vgg.json.gz",
-        "file:data/or_csp/egraph/tensat-resnet50.json.gz",
-        "file:data/or_csp/egraph/tensat-bert.json.gz",
-        "file:data/or_csp/egraph/tensat-nasneta.json.gz",
-        "file:data/or_csp/egraph/tensat-nasrnn.json.gz"
-      ],
-      "timeout": 240,
-      "paper_ids": [
-        "magellan"
-      ],
-      "labels": {
-        "scientific_contribution": "engineering",
-        "science_tier": 3,
-        "artifact": "program",
-        "domain": "systems",
-        "area": "systems_and_hardware",
-        "data": "public_benchmark",
-        "verification": "exact",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": false
-      }
-    },
-    {
       "id": "mce-aegis2",
       "protocol": "recreated",
       "family": "llm_benchmark",
@@ -30562,40 +30380,6 @@
     {
       "direction": "minimize",
       "family": "miplib",
-      "id": "miplib-datt256",
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "construction",
-        "domain": "combinatorial_optimisation",
-        "data": "public_benchmark",
-        "verification": "exact",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "area": "optimization",
-        "areas": [
-          "optimization"
-        ],
-        "important_to_science": false
-      },
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "protocol": "recreated",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "py:highspy",
-        "file:data/arnew/miplib/datt256.mps.gz"
-      ],
-      "timeout": 900
-    },
-    {
-      "direction": "minimize",
-      "family": "miplib",
       "id": "miplib-dc1l",
       "labels": {
         "scientific_contribution": "method",
@@ -31104,40 +30888,6 @@
         "py:scipy",
         "py:highspy",
         "file:data/arnew/miplib/fastxgemm-n3r23s5t6.mps.gz"
-      ],
-      "timeout": 900
-    },
-    {
-      "direction": "minimize",
-      "family": "miplib",
-      "id": "miplib-fhnw-binpack4-58",
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "construction",
-        "domain": "combinatorial_optimisation",
-        "data": "public_benchmark",
-        "verification": "exact",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "area": "optimization",
-        "areas": [
-          "optimization"
-        ],
-        "important_to_science": false
-      },
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "protocol": "recreated",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "py:highspy",
-        "file:data/arnew/miplib/fhnw-binpack4-58.mps.gz"
       ],
       "timeout": 900
     },
@@ -33166,40 +32916,6 @@
     {
       "direction": "minimize",
       "family": "miplib",
-      "id": "miplib-neos-3355323-arnon",
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "construction",
-        "domain": "combinatorial_optimisation",
-        "data": "public_benchmark",
-        "verification": "exact",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "area": "optimization",
-        "areas": [
-          "optimization"
-        ],
-        "important_to_science": false
-      },
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "protocol": "recreated",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "py:highspy",
-        "file:data/arnew/miplib/neos-3355323-arnon.mps.gz"
-      ],
-      "timeout": 900
-    },
-    {
-      "direction": "minimize",
-      "family": "miplib",
       "id": "miplib-neos-3594536-henty",
       "labels": {
         "scientific_contribution": "method",
@@ -33228,40 +32944,6 @@
         "py:scipy",
         "py:highspy",
         "file:data/arnew/miplib/neos-3594536-henty.mps.gz"
-      ],
-      "timeout": 900
-    },
-    {
-      "direction": "minimize",
-      "family": "miplib",
-      "id": "miplib-neos-3603137-hoteo",
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "construction",
-        "domain": "combinatorial_optimisation",
-        "data": "public_benchmark",
-        "verification": "exact",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "area": "optimization",
-        "areas": [
-          "optimization"
-        ],
-        "important_to_science": false
-      },
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "protocol": "recreated",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "py:highspy",
-        "file:data/arnew/miplib/neos-3603137-hoteo.mps.gz"
       ],
       "timeout": 900
     },
@@ -36532,40 +36214,6 @@
     {
       "direction": "minimize",
       "family": "miplib",
-      "id": "miplib-supportcase30",
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "construction",
-        "domain": "combinatorial_optimisation",
-        "data": "public_benchmark",
-        "verification": "exact",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "area": "optimization",
-        "areas": [
-          "optimization"
-        ],
-        "important_to_science": false
-      },
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "protocol": "recreated",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "py:highspy",
-        "file:data/arnew/miplib/supportcase30.mps.gz"
-      ],
-      "timeout": 900
-    },
-    {
-      "direction": "minimize",
-      "family": "miplib",
       "id": "miplib-supportcase31",
       "labels": {
         "scientific_contribution": "method",
@@ -37294,129 +36942,9 @@
       }
     },
     {
-      "id": "pdr-balanced-incomplete-block-design-csplib-28",
-      "protocol": "recreated",
-      "family": "csplib_reformulation_bibd",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "py:cpmpy",
-        "py:ortools"
-      ],
-      "timeout": 240,
-      "paper_ids": [
-        "pdr"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "program",
-        "domain": "combinatorial_optimisation",
-        "area": "optimization",
-        "data": "synthetic",
-        "verification": "simulation",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": false
-      }
-    },
-    {
       "id": "pdr-car-sequencing-csplib-1",
       "protocol": "recreated",
       "family": "csplib_reformulation_car_sequencing",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "py:cpmpy",
-        "py:ortools"
-      ],
-      "timeout": 240,
-      "paper_ids": [
-        "pdr"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "program",
-        "domain": "combinatorial_optimisation",
-        "area": "optimization",
-        "data": "synthetic",
-        "verification": "simulation",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": false
-      }
-    },
-    {
-      "id": "pdr-covering-arrays-csplib-45",
-      "protocol": "recreated",
-      "family": "csplib_reformulation_covering_array",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "py:cpmpy",
-        "py:ortools"
-      ],
-      "timeout": 240,
-      "paper_ids": [
-        "pdr"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "program",
-        "domain": "combinatorial_optimisation",
-        "area": "optimization",
-        "data": "synthetic",
-        "verification": "simulation",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": false
-      }
-    },
-    {
-      "id": "pdr-error-correction-codes-csplib-36",
-      "protocol": "recreated",
-      "family": "csplib_reformulation_error_correcting_codes",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "py:cpmpy",
-        "py:ortools"
-      ],
-      "timeout": 240,
-      "paper_ids": [
-        "pdr"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "science_tier": 2,
-        "artifact": "program",
-        "domain": "combinatorial_optimisation",
-        "area": "optimization",
-        "data": "synthetic",
-        "verification": "simulation",
-        "reference": "none",
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": false
-      }
-    },
-    {
-      "id": "pdr-social-golfer-csplib-10",
-      "protocol": "recreated",
-      "family": "csplib_reformulation_social_golfers",
       "direction": "maximize",
       "requires": [
         "py:numpy",
@@ -39191,37 +38719,6 @@
           "model_api"
         ],
         "cost": "fast",
-        "important_to_science": false
-      }
-    },
-    {
-      "id": "protegi-jailbreak",
-      "protocol": "recreated",
-      "family": "llm_bench_qa",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "env:OPENROUTER_API_KEY",
-        "network:openrouter",
-        "file:data/llm_bench/jailbreak.json"
-      ],
-      "timeout": 900,
-      "paper_ids": [
-        "protegi"
-      ],
-      "labels": {
-        "scientific_contribution": "benchmark",
-        "science_tier": 3,
-        "artifact": "prompt",
-        "domain": "language",
-        "area": "language_and_agents",
-        "data": "public_benchmark",
-        "verification": "sampled",
-        "reference": "none",
-        "resources": [
-          "model_api"
-        ],
-        "cost": "not_run",
         "important_to_science": false
       }
     },
@@ -41774,37 +41271,6 @@
       }
     },
     {
-      "id": "rqgm-code-review",
-      "protocol": "recreated",
-      "family": "llm_bench_qa",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "env:OPENROUTER_API_KEY",
-        "network:openrouter",
-        "file:data/llm_bench/crave_test.json"
-      ],
-      "timeout": 900,
-      "paper_ids": [
-        "rqgm"
-      ],
-      "labels": {
-        "scientific_contribution": "benchmark",
-        "science_tier": 3,
-        "artifact": "agent",
-        "domain": "language",
-        "area": "language_and_agents",
-        "data": "public_benchmark",
-        "verification": "sampled",
-        "reference": "none",
-        "resources": [
-          "model_api"
-        ],
-        "cost": "not_run",
-        "important_to_science": false
-      }
-    },
-    {
       "id": "satlution-sat-competition-2024",
       "protocol": "recreated",
       "family": "sat_solver",
@@ -41949,35 +41415,6 @@
         "resources": [
           "model_api",
           "network"
-        ],
-        "cost": "not_run",
-        "important_to_science": false
-      }
-    },
-    {
-      "id": "sciel-bench-mlir-attention-optimization",
-      "protocol": "original",
-      "family": "sciel_copy",
-      "direction": "maximize",
-      "requires": [
-        "bin:mlir-opt",
-        "py:numpy"
-      ],
-      "timeout": 600,
-      "paper_ids": [
-        "sciel-supplement"
-      ],
-      "labels": {
-        "scientific_contribution": "engineering",
-        "science_tier": 3,
-        "artifact": "configuration",
-        "domain": "systems",
-        "area": "systems_and_hardware",
-        "data": "synthetic",
-        "verification": "simulation",
-        "reference": "none",
-        "resources": [
-          "cpu"
         ],
         "cost": "not_run",
         "important_to_science": false
@@ -44825,38 +44262,6 @@
       }
     },
     {
-      "id": "science-biology-cami-metagenome-assembly",
-      "protocol": "recreated",
-      "family": "science_biology_b08",
-      "direction": "maximize",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "file:../../.cache/science-biology/B08.json",
-        "file:../../.cache/science-biology/B08.manifest.json",
-        "bin:metaquast.py"
-      ],
-      "timeout": 600,
-      "paper_ids": [
-        "science-biology_expansion"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "artifact": "program",
-        "domain": "natural_science",
-        "data": "simulator",
-        "verification": "simulation",
-        "reference": "none",
-        "area": "biology",
-        "science_tier": 2,
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": true
-      }
-    },
-    {
       "id": "science-biology-casanovo-peptide-decoding",
       "protocol": "recreated",
       "family": "science_biology_b12",
@@ -45067,37 +44472,6 @@
       }
     },
     {
-      "id": "science-biology-isotope-flux",
-      "protocol": "recreated",
-      "family": "science_biology_b05",
-      "direction": "minimize",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "file:../../.cache/science-biology/B05.json",
-        "file:../../.cache/science-biology/B05.manifest.json"
-      ],
-      "timeout": 600,
-      "paper_ids": [
-        "science-biology_expansion"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "artifact": "optimizer",
-        "domain": "natural_science",
-        "data": "real_measurements",
-        "verification": "simulation",
-        "reference": "none",
-        "area": "biology",
-        "science_tier": 2,
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": true
-      }
-    },
-    {
       "id": "science-biology-petab-kinetic-inference",
       "protocol": "recreated",
       "family": "science_biology_b10",
@@ -45244,37 +44618,6 @@
           "cpu"
         ],
         "cost": "fast",
-        "important_to_science": true
-      }
-    },
-    {
-      "id": "science-biology-spatial-deconvolution",
-      "protocol": "recreated",
-      "family": "science_biology_b06",
-      "direction": "minimize",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "file:../../.cache/science-biology/B06.json",
-        "file:../../.cache/science-biology/B06.manifest.json"
-      ],
-      "timeout": 600,
-      "paper_ids": [
-        "science-biology_expansion"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "artifact": "program",
-        "domain": "natural_science",
-        "data": "real_measurements",
-        "verification": "sampled",
-        "reference": "none",
-        "area": "biology",
-        "science_tier": 2,
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
         "important_to_science": true
       }
     },
@@ -47269,37 +46612,6 @@
       }
     },
     {
-      "id": "science-earth-methane-emission-inversion",
-      "protocol": "recreated",
-      "family": "science_earth_methane",
-      "direction": "minimize",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "file:../../.cache/science-earth/E12.json",
-        "file:../../.cache/science-earth/E12.manifest.json"
-      ],
-      "timeout": 120,
-      "paper_ids": [
-        "science-earth_expansion"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "artifact": "program",
-        "domain": "natural_science",
-        "area": "earth_and_environment",
-        "data": "real_measurements",
-        "verification": "sampled",
-        "reference": "none",
-        "science_tier": 2,
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": true
-      }
-    },
-    {
       "id": "science-earth-oceanbench-satellite-ssh",
       "protocol": "recreated",
       "family": "science_earth_e06",
@@ -47327,37 +46639,6 @@
           "cpu"
         ],
         "cost": "fast",
-        "important_to_science": true
-      }
-    },
-    {
-      "id": "science-earth-openfwi-seismic-inversion",
-      "protocol": "recreated",
-      "family": "science_earth_e04",
-      "direction": "minimize",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "file:../../.cache/science-earth-data/E04.json",
-        "file:../../.cache/science-earth-data/E04.manifest.json"
-      ],
-      "timeout": 600,
-      "paper_ids": [
-        "science-earth_data"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "artifact": "program",
-        "domain": "natural_science",
-        "data": "simulator",
-        "verification": "simulation",
-        "reference": "none",
-        "area": "earth_and_environment",
-        "science_tier": 2,
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
         "important_to_science": true
       }
     },
@@ -52479,37 +51760,6 @@
       }
     },
     {
-      "id": "science-physics-ariel-atmospheric-posterior",
-      "protocol": "recreated",
-      "family": "science_physics_ariel_atmospheric_posterior",
-      "direction": "minimize",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "file:data/physics-expansion/P08/manifest.json",
-        "file:data/physics-expansion/P08/benchmark.npz"
-      ],
-      "timeout": 300,
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "artifact": "program",
-        "domain": "natural_science",
-        "data": "simulator",
-        "verification": "sampled",
-        "reference": "none",
-        "area": "cosmology_and_astrophysics",
-        "science_tier": 2,
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": true
-      }
-    },
-    {
       "id": "science-physics-broadband-antireflection-coating",
       "protocol": "recreated_verified",
       "family": "physics_research_antireflection_coating",
@@ -52723,37 +51973,6 @@
       }
     },
     {
-      "id": "science-physics-jhtdb-subgrid-stress",
-      "protocol": "recreated",
-      "family": "science_physics_jhtdb_subgrid_stress",
-      "direction": "minimize",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "file:data/physics-expansion/P11/manifest.json",
-        "file:data/physics-expansion/P11/benchmark.npz"
-      ],
-      "timeout": 900,
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "artifact": "program",
-        "domain": "natural_science",
-        "data": "simulator",
-        "verification": "sampled",
-        "reference": "none",
-        "area": "physics",
-        "science_tier": 2,
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": true
-      }
-    },
-    {
       "id": "science-physics-mlgwsc-event-search",
       "protocol": "recreated",
       "family": "science_physics_mlgwsc_event_search",
@@ -52773,37 +51992,6 @@
         "artifact": "program",
         "domain": "natural_science",
         "data": "real_measurements",
-        "verification": "sampled",
-        "reference": "none",
-        "area": "cosmology_and_astrophysics",
-        "science_tier": 2,
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
-        "important_to_science": true
-      }
-    },
-    {
-      "id": "science-physics-ngeht-closure-imaging",
-      "protocol": "recreated",
-      "family": "science_physics_ngeht_closure_imaging",
-      "direction": "minimize",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "file:data/physics-expansion/P09/manifest.json",
-        "file:data/physics-expansion/P09/benchmark.npz"
-      ],
-      "timeout": 300,
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "artifact": "program",
-        "domain": "natural_science",
-        "data": "simulator",
         "verification": "sampled",
         "reference": "none",
         "area": "cosmology_and_astrophysics",
@@ -52988,38 +52176,6 @@
           "cpu"
         ],
         "cost": "fast",
-        "important_to_science": true
-      }
-    },
-    {
-      "id": "science-physics-tdlmc-distance-posterior",
-      "protocol": "recreated",
-      "family": "science_physics_tdlmc_distance_posterior",
-      "direction": "minimize",
-      "requires": [
-        "py:numpy",
-        "py:scipy",
-        "file:../../.cache/physics-env/bin/python",
-        "file:data/physics-expansion/P07/manifest.json",
-        "file:data/physics-expansion/P07/benchmark.npz"
-      ],
-      "timeout": 900,
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "labels": {
-        "scientific_contribution": "method",
-        "artifact": "program",
-        "domain": "natural_science",
-        "data": "simulator",
-        "verification": "sampled",
-        "reference": "none",
-        "area": "cosmology_and_astrophysics",
-        "science_tier": 2,
-        "resources": [
-          "cpu"
-        ],
-        "cost": "not_run",
         "important_to_science": true
       }
     },

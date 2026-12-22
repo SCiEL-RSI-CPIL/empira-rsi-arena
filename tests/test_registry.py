@@ -30,8 +30,8 @@ def catalog():
 
 def test_pinned_catalog_is_available_without_runtime_or_frameworks(catalog):
     assert catalog["summary"] == {
-        "task_count": 2424, "executable_count": 2424, "unsupported_count": 0,
-        "protocol_counts": {"original": 113, "recreated_verified": 1376, "recreated": 935, "unsupported": 0},
+        "task_count": 2397, "executable_count": 2397, "unsupported_count": 0,
+        "protocol_counts": {"original": 111, "recreated_verified": 1376, "recreated": 910, "unsupported": 0},
         "runtime_readiness": "not_verified"}
     assert catalog["sources"][0]["kind"] == "bundled"
     assert catalog["sources"][0]["id"] == "arena-tasks"
@@ -81,7 +81,7 @@ def test_current_source_dependency_declarations_agree(catalog):
 
 def test_evaluator_definition_can_require_setup_without_claiming_runtime_readiness(catalog):
     pending = [task for task in catalog["tasks"] if task["executable"] and task["declared_status"] == "requires_setup"]
-    assert len(pending) == 609
+    assert len(pending) == 595
     assert all(task["runtime_readiness"] == "not_verified" for task in pending)
     assert validate_catalog(catalog) is catalog
     pending[0]["declared_status"] = "blocked"
@@ -101,7 +101,7 @@ def test_missing_evaluator_cannot_claim_ready(catalog):
 def test_get_catalog_returns_detached_values():
     first = get_catalog()
     first["tasks"].clear()
-    assert len(get_catalog()["tasks"]) == 2424
+    assert len(get_catalog()["tasks"]) == 2397
 
 
 def test_input_output_contracts_are_bound_to_pinned_problem_files(catalog):

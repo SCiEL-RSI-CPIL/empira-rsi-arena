@@ -7,17 +7,17 @@
     "repository_url": "https://github.com/Doldrums/arena",
     "revision": "main",
     "manifest_path": "registry/task-library-manifest.json",
-    "manifest_sha256": "5b02da6d5e7fce1e531abe5a2ae611a647817f67af58bb91ac15686c99ad902e",
+    "manifest_sha256": "507a0f419cec4678653660492bdb3126efac149256fbd0280c9584c02d920545",
     "catalog_path": "catalog/tasks.json",
     "index_path": "suite/index.json",
-    "catalog_sha256": "1cc9d6a9ce480122d2e8afccb1d33f619caa56ee070713d1e92673d70fb918ae",
-    "index_sha256": "9a0827dcaf5686566817f42321ff4fe4e1b4a963091c436cc093ac0dc826a458"
+    "catalog_sha256": "a5388f4ef556cbdb408f3b97107fd6b74bc0e621985441952f31fcb723be9ddb",
+    "index_sha256": "8f23acfb1025ee4ea04b8ba02b431dbe3b19c015491353180848d7155b9f5f8d"
   },
   "files": [
     {
       "path": "catalog/papers.json",
       "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-      "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953"
+      "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d"
     },
     {
       "path": "catalog/corpus.json",
@@ -620,8 +620,7 @@
       "corpus_url": "https://human-harness-corpus.small-pine-3af7.workers.dev/#row-elm",
       "source_kind": "corpus_paper",
       "declared_task_ids": [
-        "elm-single-step-code-bug-repair",
-        "elm-sodarace-walker-program-evolution"
+        "elm-single-step-code-bug-repair"
       ]
     },
     {
@@ -644,9 +643,7 @@
       "paper_url": "https://arxiv.org/pdf/2601.21877",
       "corpus_url": "https://human-harness-corpus.small-pine-3af7.workers.dev/#row-eob",
       "source_kind": "corpus_paper",
-      "declared_task_ids": [
-        "eob-eob-bbob-benchmark-synthesis"
-      ]
+      "declared_task_ids": []
     },
     {
       "id": "eoh",
@@ -687,7 +684,6 @@
       "source_kind": "corpus_paper",
       "declared_task_ids": [
         "eureka-ant",
-        "eureka-ballbalance",
         "eureka-cartpole",
         "eureka-humanoid"
       ]
@@ -880,7 +876,6 @@
         "evox-ahc024-map-compression",
         "evox-ahc025-weight-balancing",
         "evox-ahc026-box-stacking",
-        "evox-ahc027-cleaning-route",
         "evox-ahc039-fishing-net",
         "evox-ahc046-skating-with-blocks",
         "evox-telemetry-repair",
@@ -1068,7 +1063,6 @@
       "declared_task_ids": [
         "dgm-aider-polyglot",
         "eureka-ant",
-        "hyperagents-conference-paper-acceptance-prediction",
         "hyperagents-imo-gradingbench",
         "hyperagents-quadruped-torso-height-reward-design"
       ]
@@ -1345,7 +1339,6 @@
       "corpus_url": "https://human-harness-corpus.small-pine-3af7.workers.dev/#row-lmx",
       "source_kind": "corpus_paper",
       "declared_task_ids": [
-        "elm-sodarace-walker-program-evolution",
         "lmx-gore-vidal-sentence-sentiment",
         "lmx-homer-simpson-sentence-sentiment",
         "lmx-onemax-binary-strings",
@@ -1389,8 +1382,7 @@
       "source_kind": "corpus_paper",
       "declared_task_ids": [
         "magellan-llvm-function-inlining-for-binary-size",
-        "magellan-xla-auto-sharding-iopddl",
-        "magellan-xla-enzyme-jax-e-graph-extraction"
+        "magellan-xla-auto-sharding-iopddl"
       ]
     },
     {
@@ -1998,7 +1990,6 @@
         "miplib-cvrpp-n16k8vrpi",
         "miplib-d20200",
         "miplib-dano3mip",
-        "miplib-datt256",
         "miplib-dc1l",
         "miplib-dfn-bwin-dbe",
         "miplib-dlr1",
@@ -2014,7 +2005,6 @@
         "miplib-fastxgemm-n3r21s3t6",
         "miplib-fastxgemm-n3r22s4t6",
         "miplib-fastxgemm-n3r23s5t6",
-        "miplib-fhnw-binpack4-58",
         "miplib-fhnw-binschedule0",
         "miplib-fhnw-binschedule1",
         "miplib-fhnw-binschedule2",
@@ -2074,9 +2064,7 @@
         "miplib-neos-3009394-lami",
         "miplib-neos-3208254-reiu",
         "miplib-neos-3355120-tarago",
-        "miplib-neos-3355323-arnon",
         "miplib-neos-3594536-henty",
-        "miplib-neos-3603137-hoteo",
         "miplib-neos-3615091-sutlej",
         "miplib-neos-3634244-kauru",
         "miplib-neos-3682128-sandon",
@@ -2173,7 +2161,6 @@
         "miplib-stockholm",
         "miplib-supportcase22",
         "miplib-supportcase23",
-        "miplib-supportcase30",
         "miplib-supportcase31",
         "miplib-supportcase35",
         "miplib-supportcase38",
@@ -2870,11 +2857,7 @@
       "source_kind": "corpus_paper",
       "declared_task_ids": [
         "pdr-balanced-academic-curriculum-csplib-30",
-        "pdr-balanced-incomplete-block-design-csplib-28",
         "pdr-car-sequencing-csplib-1",
-        "pdr-covering-arrays-csplib-45",
-        "pdr-error-correction-codes-csplib-36",
-        "pdr-social-golfer-csplib-10",
         "pdr-tail-assignment-csplib-115",
         "pdr-vessel-loading-csplib-8"
       ]
@@ -3019,7 +3002,6 @@
       "source_kind": "corpus_paper",
       "declared_task_ids": [
         "protegi-ethos",
-        "protegi-jailbreak",
         "protegi-liar",
         "protegi-sarcasm"
       ]
@@ -3153,9 +3135,7 @@
       "paper_url": "https://arxiv.org/pdf/2606.26294",
       "corpus_url": "https://human-harness-corpus.small-pine-3af7.workers.dev/#row-rqgm",
       "source_kind": "corpus_paper",
-      "declared_task_ids": [
-        "rqgm-code-review"
-      ]
+      "declared_task_ids": []
     },
     {
       "id": "satlution",
@@ -3182,7 +3162,6 @@
         "sciel-bench-k-module-problem",
         "sciel-bench-kattis-alphabet",
         "sciel-bench-lm-eval-gsm8k",
-        "sciel-bench-mlir-attention-optimization",
         "sciel-bench-mlx-qwen3-gqa-kernel",
         "sciel-bench-prompt-optimization-emotion",
         "sciel-bench-prompt-optimization-gsm8k",
@@ -3283,16 +3262,13 @@
       "source_kind": "supplement",
       "declared_task_ids": [
         "science-biology-beeline-regulatory-network",
-        "science-biology-cami-metagenome-assembly",
         "science-biology-casanovo-peptide-decoding",
         "science-biology-eterna-rna-design",
         "science-biology-fmd-microscopy-denoising",
         "science-biology-gears-perturbation",
-        "science-biology-isotope-flux",
         "science-biology-petab-kinetic-inference",
         "science-biology-phylogenetic-likelihood",
         "science-biology-proteingym-fitness",
-        "science-biology-spatial-deconvolution",
         "the-station-single-cell-batch-integration"
       ]
     },
@@ -3430,7 +3406,6 @@
         "science-earth-climatebench-emissions-response",
         "science-earth-fluxnet-ecosystem-flux",
         "science-earth-oceanbench-satellite-ssh",
-        "science-earth-openfwi-seismic-inversion",
         "science-earth-weatherbench-calibration"
       ]
     },
@@ -3445,7 +3420,6 @@
       "declared_task_ids": [
         "science-earth-groundwater-uncertainty",
         "science-earth-irrigation-policies",
-        "science-earth-methane-emission-inversion",
         "science-earth-seasonal-sea-ice",
         "science-earth-snow-accumulation-melt",
         "science-earth-wildfire-spread-law"
@@ -3633,17 +3607,13 @@
       "declared_task_ids": [
         "science-particle-collider-anomaly-ranking",
         "science-particle-helical-track-reconstruction",
-        "science-physics-ariel-atmospheric-posterior",
         "science-physics-calochallenge-photon-showers",
         "science-physics-experimental-surface-code",
         "science-physics-freegsnke-coil-design",
         "science-physics-great3-shear-calibration",
-        "science-physics-jhtdb-subgrid-stress",
         "science-physics-mlgwsc-event-search",
-        "science-physics-ngeht-closure-imaging",
         "science-physics-refnx-contrast-inversion",
         "science-physics-robust-transmon-control",
-        "science-physics-tdlmc-distance-posterior",
         "science-physics-xy-critical-monte-carlo"
       ]
     },
@@ -4091,7 +4061,6 @@
         "evox-ahc024-map-compression",
         "evox-ahc025-weight-balancing",
         "evox-ahc026-box-stacking",
-        "evox-ahc027-cleaning-route",
         "evox-ahc039-fishing-net",
         "evox-ahc046-skating-with-blocks",
         "sepo-aime-25",

@@ -3,37 +3,37 @@
   "rule": "A problem is a set of tasks of catalog/tasks.json that are parametric variants of one task: the same objective, the same candidate contract and the same evaluator code, differing only in instance parameters. Instance parameters are numbers (size, n, dimension, shape, budget, noise level, seed, coefficient domain) or the choice of a test function, dataset, model/dataset pair, algorithm, environment, sub-task, year or instance file from one benchmark suite or library, provided the candidate's interface does not change with that choice. Tasks are separate problems when the objective, the contract (what the candidate must compute or produce), the meaning of the data or the protocol differ: different benchmarks, operators, contests, laws to discover, target behaviours of a reward, or mathematical problem classes. Mathematical constructions that ask for the same kind of object under the same kind of constraint and objective, and differ only in numbers (sizes, dimensions, numbers of colours, orders of forbidden cliques, lengths of forbidden cycles or progressions), are one problem; another kind of object or constraint, or an added structural condition, makes another problem. Every evaluator family with more than one task has a reviewed decision in the source library's catalog/problem-group-decisions.json: one problem, separate problems or sub-groups (with keys and reasons). Tasks of different families that pose the same problem are merged by an explicit cross-family entry that states the reason. A task that is alone in its family and in no merge is its own problem. Every task is in exactly one problem. A problem's area, domain and scientific contribution are those of most of its members (ties: alphabetical order); when members disagree, the counts and the reason are recorded. A problem is SOTA-type when at least one member's state_of_the_art.kind in catalog/task-dossier.json is best_known, conjectured_optimum or leaderboard; a task missing from the dossier gets the kind that scripts/build_task_dossier.py derives for it. 'varying' lists, for each parameter whose value differs between members, one value per member in member order (null when a member lacks the parameter); reference values (published, reference, lower_bound, data_sha256) are left out. A text replaces the list when the members' parameters are not comparable. The 1,301 instance-level open-problem packages are grouped by verifier family: each family is one problem type whose tasks are benchmark instances.",
   "source": "autoresearch-tasks catalog/problem-groups.json, members under this library's task ids",
   "counts": {
-    "tasks": 2424,
-    "problems": 726,
+    "tasks": 2397,
+    "problems": 704,
     "by_decision": {
       "cross-family merge": 27,
       "instance family": 13,
       "one problem": 37,
-      "separate problem": 227,
-      "singleton": 398,
+      "separate problem": 222,
+      "singleton": 381,
       "sub-group": 24
     },
     "by_area": {
-      "biology": 22,
+      "biology": 19,
       "chemistry": 24,
       "climate_dynamics": 2,
-      "cosmology_and_astrophysics": 8,
-      "earth_and_environment": 30,
+      "cosmology_and_astrophysics": 5,
+      "earth_and_environment": 28,
       "finance": 19,
-      "games": 7,
+      "games": 6,
       "information_retrieval": 1,
-      "language_and_agents": 91,
+      "language_and_agents": 88,
       "machine_learning": 25,
       "materials_science": 17,
       "mathematics": 274,
-      "optimization": 76,
+      "optimization": 70,
       "particle_physics": 3,
-      "physics": 16,
+      "physics": 15,
       "quantum_information": 6,
-      "robotics_and_control": 24,
+      "robotics_and_control": 23,
       "scientific_computing": 14,
       "software_engineering": 16,
-      "systems_and_hardware": 40,
+      "systems_and_hardware": 38,
       "theoretical_computer_science": 11
     }
   },
@@ -2365,22 +2365,6 @@
       "scientific_contribution": "benchmark"
     },
     {
-      "id": "elm-sodarace-walker-program-evolution",
-      "name": "Sodarace walker program evolution",
-      "members": [
-        "elm-sodarace-walker-program-evolution"
-      ],
-      "families": [
-        "sodarace_walker_design"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "games",
-      "domain": "games",
-      "scientific_contribution": "engineering"
-    },
-    {
       "id": "enpire-gym-pusht-simulation",
       "name": "Gym-PushT simulation",
       "members": [
@@ -2395,22 +2379,6 @@
       "area": "robotics_and_control",
       "domain": "robotics",
       "scientific_contribution": "engineering"
-    },
-    {
-      "id": "eob-eob-bbob-benchmark-synthesis",
-      "name": "EoB-BBOB benchmark synthesis",
-      "members": [
-        "eob-eob-bbob-benchmark-synthesis"
-      ],
-      "families": [
-        "eob_benchmark_synthesis"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "optimization",
-      "domain": "continuous_optimisation",
-      "scientific_contribution": "method"
     },
     {
       "id": "eoh-online-bin-packing",
@@ -2556,22 +2524,6 @@
       "varying": {},
       "decision": "separate problem",
       "reason": "All tasks share reward(observation, action, next_observation, info) and the cross-entropy training loop, but each task names its own environment and fitness, the behaviour the reward must produce, so tasks are separate problems.",
-      "area": "robotics_and_control",
-      "domain": "robotics",
-      "scientific_contribution": "engineering"
-    },
-    {
-      "id": "eureka-ballbalance",
-      "name": "BallBalance",
-      "members": [
-        "eureka-ballbalance"
-      ],
-      "families": [
-        "isaac_ballbalance_reward_design"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
       "area": "robotics_and_control",
       "domain": "robotics",
       "scientific_contribution": "engineering"
@@ -2933,22 +2885,6 @@
       "name": "ahc026 Box stacking",
       "members": [
         "evox-ahc026-box-stacking"
-      ],
-      "families": [
-        "alebench"
-      ],
-      "varying": {},
-      "decision": "separate problem",
-      "reason": "Each task is a different AtCoder Heuristic Contest problem (ahc008 to ahc046) with its own statement, input format and scorer; the C++ program solves only that contest.",
-      "area": "optimization",
-      "domain": "combinatorial_optimisation",
-      "scientific_contribution": "method"
-    },
-    {
-      "id": "evox-ahc027-cleaning-route",
-      "name": "ahc027 Cleaning route",
-      "members": [
-        "evox-ahc027-cleaning-route"
       ],
       "families": [
         "alebench"
@@ -3464,22 +3400,6 @@
       "reason": "All tasks share act(observation, valid_actions, history, llm) and the normalised game score; the six Jericho games are items of one suite under one protocol, while the TextWorld treasure hunt comes from another benchmark and engine.",
       "area": "games",
       "domain": "games",
-      "scientific_contribution": "benchmark"
-    },
-    {
-      "id": "hyperagents-conference-paper-acceptance-prediction",
-      "name": "Conference paper acceptance prediction",
-      "members": [
-        "hyperagents-conference-paper-acceptance-prediction"
-      ],
-      "families": [
-        "llm_bench_qa"
-      ],
-      "varying": {},
-      "decision": "separate problem",
-      "reason": "Each task uses a different benchmark (NLP4LP, ReSocratic, conference reviews, IMO-GradingBench, FiNER, USPTO-50k, ArXivMath, AddSub, SingleEq, jailbreak detection, CRAVE) with its own question format and answer rule; only solve(question, llm) is shared.",
-      "area": "language_and_agents",
-      "domain": "language",
       "scientific_contribution": "benchmark"
     },
     {
@@ -4727,22 +4647,6 @@
       ],
       "families": [
         "iopddl_sharding"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "systems_and_hardware",
-      "domain": "systems",
-      "scientific_contribution": "engineering"
-    },
-    {
-      "id": "magellan-xla-enzyme-jax-e-graph-extraction",
-      "name": "XLA/Enzyme-JAX e-graph extraction",
-      "members": [
-        "magellan-xla-enzyme-jax-e-graph-extraction"
-      ],
-      "families": [
-        "egraph_extraction"
       ],
       "varying": {},
       "decision": "singleton",
@@ -6053,7 +5957,6 @@
         "miplib-cvrpp-n16k8vrpi",
         "miplib-d20200",
         "miplib-dano3mip",
-        "miplib-datt256",
         "miplib-dc1l",
         "miplib-dfn-bwin-dbe",
         "miplib-dlr1",
@@ -6069,7 +5972,6 @@
         "miplib-fastxgemm-n3r21s3t6",
         "miplib-fastxgemm-n3r22s4t6",
         "miplib-fastxgemm-n3r23s5t6",
-        "miplib-fhnw-binpack4-58",
         "miplib-fhnw-binschedule0",
         "miplib-fhnw-binschedule1",
         "miplib-fhnw-binschedule2",
@@ -6129,9 +6031,7 @@
         "miplib-neos-3009394-lami",
         "miplib-neos-3208254-reiu",
         "miplib-neos-3355120-tarago",
-        "miplib-neos-3355323-arnon",
         "miplib-neos-3594536-henty",
-        "miplib-neos-3603137-hoteo",
         "miplib-neos-3615091-sutlej",
         "miplib-neos-3634244-kauru",
         "miplib-neos-3682128-sandon",
@@ -6228,7 +6128,6 @@
         "miplib-stockholm",
         "miplib-supportcase22",
         "miplib-supportcase23",
-        "miplib-supportcase30",
         "miplib-supportcase31",
         "miplib-supportcase35",
         "miplib-supportcase38",
@@ -6996,22 +6895,6 @@
       "scientific_contribution": "method"
     },
     {
-      "id": "pdr-balanced-incomplete-block-design-csplib-28",
-      "name": "Balanced incomplete block design (CSPLib 28)",
-      "members": [
-        "pdr-balanced-incomplete-block-design-csplib-28"
-      ],
-      "families": [
-        "csplib_reformulation_bibd"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "optimization",
-      "domain": "combinatorial_optimisation",
-      "scientific_contribution": "method"
-    },
-    {
       "id": "pdr-car-sequencing-csplib-1",
       "name": "Car sequencing (CSPLib 1)",
       "members": [
@@ -7019,54 +6902,6 @@
       ],
       "families": [
         "csplib_reformulation_car_sequencing"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "optimization",
-      "domain": "combinatorial_optimisation",
-      "scientific_contribution": "method"
-    },
-    {
-      "id": "pdr-covering-arrays-csplib-45",
-      "name": "Covering arrays (CSPLib 45)",
-      "members": [
-        "pdr-covering-arrays-csplib-45"
-      ],
-      "families": [
-        "csplib_reformulation_covering_array"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "optimization",
-      "domain": "combinatorial_optimisation",
-      "scientific_contribution": "method"
-    },
-    {
-      "id": "pdr-error-correction-codes-csplib-36",
-      "name": "Error-correction codes (CSPLib 36)",
-      "members": [
-        "pdr-error-correction-codes-csplib-36"
-      ],
-      "families": [
-        "csplib_reformulation_error_correcting_codes"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "optimization",
-      "domain": "combinatorial_optimisation",
-      "scientific_contribution": "method"
-    },
-    {
-      "id": "pdr-social-golfer-csplib-10",
-      "name": "Social golfer (CSPLib 10)",
-      "members": [
-        "pdr-social-golfer-csplib-10"
-      ],
-      "families": [
-        "csplib_reformulation_social_golfers"
       ],
       "varying": {},
       "decision": "singleton",
@@ -7399,22 +7234,6 @@
       "varying": {},
       "decision": "separate problem",
       "reason": "One solve(question, llm) contract and one scorer (llm_benchmarks.spec) serve every task, but different benchmarks have different data, answer formats and metrics, so each benchmark is a problem; tasks that differ only in a sub-task, category, subset, year or prompt set of one benchmark are one problem.",
-      "area": "language_and_agents",
-      "domain": "language",
-      "scientific_contribution": "benchmark"
-    },
-    {
-      "id": "protegi-jailbreak",
-      "name": "Jailbreak detection",
-      "members": [
-        "protegi-jailbreak"
-      ],
-      "families": [
-        "llm_bench_qa"
-      ],
-      "varying": {},
-      "decision": "separate problem",
-      "reason": "Each task uses a different benchmark (NLP4LP, ReSocratic, conference reviews, IMO-GradingBench, FiNER, USPTO-50k, ArXivMath, AddSub, SingleEq, jailbreak detection, CRAVE) with its own question format and answer rule; only solve(question, llm) is shared.",
       "area": "language_and_agents",
       "domain": "language",
       "scientific_contribution": "benchmark"
@@ -7814,22 +7633,6 @@
       "scientific_contribution": "method"
     },
     {
-      "id": "rqgm-code-review",
-      "name": "Code review",
-      "members": [
-        "rqgm-code-review"
-      ],
-      "families": [
-        "llm_bench_qa"
-      ],
-      "varying": {},
-      "decision": "separate problem",
-      "reason": "Each task uses a different benchmark (NLP4LP, ReSocratic, conference reviews, IMO-GradingBench, FiNER, USPTO-50k, ArXivMath, AddSub, SingleEq, jailbreak detection, CRAVE) with its own question format and answer rule; only solve(question, llm) is shared.",
-      "area": "language_and_agents",
-      "domain": "language",
-      "scientific_contribution": "benchmark"
-    },
-    {
       "id": "sampl-octanol-water-logp-blind-prediction",
       "name": "Blind prediction of octanol-water log P (SAMPL challenges)",
       "members": [
@@ -7954,22 +7757,6 @@
       "area": "language_and_agents",
       "domain": "language",
       "scientific_contribution": "benchmark"
-    },
-    {
-      "id": "sciel-bench-mlir-attention-optimization",
-      "name": "MLIR attention transformation tuning (IR estimate)",
-      "members": [
-        "sciel-bench-mlir-attention-optimization"
-      ],
-      "families": [
-        "source_copy"
-      ],
-      "varying": {},
-      "decision": "separate problem",
-      "reason": "Each task copies one upstream SCiEL example with its own evaluator code, contract and objective; the six prompt-optimisation copies and the eight SLDBench copies share an example directory but select different datasets or scaling laws, and the planar and spatial copies of the Kakeya (Problems 6.9 and 6.10 of the source paper) and moving-sofa problems (6.62, right-angle corridor; 6.64, three-dimensional snake corridor) are distinct problems there. Copies of problems that the suite also implements in another family are merged across families.",
-      "area": "systems_and_hardware",
-      "domain": "systems",
-      "scientific_contribution": "engineering"
     },
     {
       "id": "sciel-bench-mlx-qwen3-gqa-kernel",
@@ -9204,22 +8991,6 @@
       "scientific_contribution": "method"
     },
     {
-      "id": "science-biology-cami-metagenome-assembly",
-      "name": "Biology: Reference-aware environmental metagenome assembly",
-      "members": [
-        "science-biology-cami-metagenome-assembly"
-      ],
-      "families": [
-        "science_biology_b08"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "biology",
-      "domain": "natural_science",
-      "scientific_contribution": "method"
-    },
-    {
       "id": "science-biology-casanovo-peptide-decoding",
       "name": "Biology: Measured tandem-spectrum peptide reconstruction",
       "members": [
@@ -9300,22 +9071,6 @@
       "scientific_contribution": "discovery"
     },
     {
-      "id": "science-biology-isotope-flux",
-      "name": "Biology: Isotope-constrained metabolic flux inference",
-      "members": [
-        "science-biology-isotope-flux"
-      ],
-      "families": [
-        "science_biology_b05"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "biology",
-      "domain": "natural_science",
-      "scientific_contribution": "method"
-    },
-    {
       "id": "science-biology-petab-kinetic-inference",
       "name": "Biology: PEtab biochemical kinetic parameter inference",
       "members": [
@@ -9387,22 +9142,6 @@
       ],
       "families": [
         "biology_research_rna_structure"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "biology",
-      "domain": "natural_science",
-      "scientific_contribution": "method"
-    },
-    {
-      "id": "science-biology-spatial-deconvolution",
-      "name": "Biology: Spatial transcriptomic cell abundance inference",
-      "members": [
-        "science-biology-spatial-deconvolution"
-      ],
-      "families": [
-        "science_biology_b06"
       ],
       "varying": {},
       "decision": "singleton",
@@ -10452,22 +10191,6 @@
       "scientific_contribution": "method"
     },
     {
-      "id": "science-earth-methane-emission-inversion",
-      "name": "Earth science: Methane emission inversion",
-      "members": [
-        "science-earth-methane-emission-inversion"
-      ],
-      "families": [
-        "science_earth_methane"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "earth_and_environment",
-      "domain": "natural_science",
-      "scientific_contribution": "method"
-    },
-    {
       "id": "science-earth-oceanbench-satellite-ssh",
       "name": "Earth and environment: Independent-track ocean surface-height reconstruction",
       "members": [
@@ -10475,22 +10198,6 @@
       ],
       "families": [
         "science_earth_e06"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "earth_and_environment",
-      "domain": "natural_science",
-      "scientific_contribution": "method"
-    },
-    {
-      "id": "science-earth-openfwi-seismic-inversion",
-      "name": "Earth and environment: OpenFWI subsurface seismic inversion",
-      "members": [
-        "science-earth-openfwi-seismic-inversion"
-      ],
-      "families": [
-        "science_earth_e04"
       ],
       "varying": {},
       "decision": "singleton",
@@ -12676,22 +12383,6 @@
       "scientific_contribution": "method"
     },
     {
-      "id": "science-physics-ariel-atmospheric-posterior",
-      "name": "Ariel atmospheric posterior retrieval",
-      "members": [
-        "science-physics-ariel-atmospheric-posterior"
-      ],
-      "families": [
-        "science_physics_ariel_atmospheric_posterior"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "cosmology_and_astrophysics",
-      "domain": "natural_science",
-      "scientific_contribution": "method"
-    },
-    {
       "id": "science-physics-broadband-antireflection-coating",
       "name": "Physics: broadband antireflection coating design",
       "members": [
@@ -12804,22 +12495,6 @@
       "scientific_contribution": "method"
     },
     {
-      "id": "science-physics-jhtdb-subgrid-stress",
-      "name": "JHTDB turbulent subgrid stress",
-      "members": [
-        "science-physics-jhtdb-subgrid-stress"
-      ],
-      "families": [
-        "science_physics_jhtdb_subgrid_stress"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "physics",
-      "domain": "natural_science",
-      "scientific_contribution": "method"
-    },
-    {
       "id": "science-physics-mlgwsc-event-search",
       "name": "MLGWSC gravitational-wave event search",
       "members": [
@@ -12827,22 +12502,6 @@
       ],
       "families": [
         "science_physics_mlgwsc_event_search"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "cosmology_and_astrophysics",
-      "domain": "natural_science",
-      "scientific_contribution": "method"
-    },
-    {
-      "id": "science-physics-ngeht-closure-imaging",
-      "name": "ngEHT closure-constrained imaging",
-      "members": [
-        "science-physics-ngeht-closure-imaging"
-      ],
-      "families": [
-        "science_physics_ngeht_closure_imaging"
       ],
       "varying": {},
       "decision": "singleton",
@@ -12912,22 +12571,6 @@
       "decision": "singleton",
       "reason": "The only task of its family, and not merged with a task of another family.",
       "area": "quantum_information",
-      "domain": "natural_science",
-      "scientific_contribution": "method"
-    },
-    {
-      "id": "science-physics-tdlmc-distance-posterior",
-      "name": "TDLMC time-delay distance posterior",
-      "members": [
-        "science-physics-tdlmc-distance-posterior"
-      ],
-      "families": [
-        "science_physics_tdlmc_distance_posterior"
-      ],
-      "varying": {},
-      "decision": "singleton",
-      "reason": "The only task of its family, and not merged with a task of another family.",
-      "area": "cosmology_and_astrophysics",
       "domain": "natural_science",
       "scientific_contribution": "method"
     },

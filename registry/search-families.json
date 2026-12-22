@@ -1,12 +1,12 @@
 {
   "schema": "arena.search-families/1",
-  "catalog_digest": "75d25b39435b33c8070368d99131e23100abf706d5258da7f2fd057d9204a5e7",
-  "source_digest": "70bc7c3bdd52cacb0737607e2853e21072db3ab282c727c592a982535a6ca15a",
+  "catalog_digest": "7555a4cc6eb5b59a60a79e3bf39384492b75105bcb2c5d17cedd0f6a59cd50f5",
+  "source_digest": "9defedffdf0d0df32e9b0da6ed60cbd65d1a124c4b5b22bf0cae2ed1d8555bb4",
   "sources": [
     {
       "path": "catalog/papers.json",
       "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-      "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953"
+      "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d"
     },
     {
       "path": "catalog/corpus.json",
@@ -20,14 +20,14 @@
     }
   ],
   "summary": {
-    "task_count": 2424,
+    "task_count": 2397,
     "source_group_count": 136,
     "corpus_paper_count": 98,
     "group_count": 10,
     "unknown_family_source_count": 0,
     "unknown_family_task_count": 0,
     "cross_family_task_count": 25,
-    "executable_count": 2424,
+    "executable_count": 2397,
     "unsupported_count": 0
   },
   "groups": [
@@ -172,7 +172,6 @@
         "evox-ahc024-map-compression",
         "evox-ahc025-weight-balancing",
         "evox-ahc026-box-stacking",
-        "evox-ahc027-cleaning-route",
         "evox-ahc039-fishing-net",
         "evox-ahc046-skating-with-blocks",
         "evox-telemetry-repair",
@@ -183,7 +182,6 @@
         "loongflow-us-patent-phrase-to-phrase-matching",
         "magellan-llvm-function-inlining-for-binary-size",
         "magellan-xla-auto-sharding-iopddl",
-        "magellan-xla-enzyme-jax-e-graph-extraction",
         "rankevolve-aops",
         "rankevolve-arguana",
         "rankevolve-biology",
@@ -218,9 +216,9 @@
         "the-station-single-cell-batch-integration",
         "the-station-zapbench-neural-activity-prediction"
       ],
-      "task_count": 159,
-      "total": 159,
-      "executable": 159,
+      "task_count": 157,
+      "total": 157,
+      "executable": 157,
       "unsupported": 0,
       "addressed_task_ids": [
         "aevo-arc-agi-2",
@@ -341,7 +339,6 @@
         "evox-ahc024-map-compression",
         "evox-ahc025-weight-balancing",
         "evox-ahc026-box-stacking",
-        "evox-ahc027-cleaning-route",
         "evox-ahc039-fishing-net",
         "evox-ahc046-skating-with-blocks",
         "evox-telemetry-repair",
@@ -352,7 +349,6 @@
         "loongflow-us-patent-phrase-to-phrase-matching",
         "magellan-llvm-function-inlining-for-binary-size",
         "magellan-xla-auto-sharding-iopddl",
-        "magellan-xla-enzyme-jax-e-graph-extraction",
         "rankevolve-aops",
         "rankevolve-arguana",
         "rankevolve-biology",
@@ -390,7 +386,7 @@
         "the-station-single-cell-batch-integration",
         "the-station-zapbench-neural-activity-prediction"
       ],
-      "addressed_task_count": 166,
+      "addressed_task_count": 164,
       "representative_task_ids": [
         "agentic-optimization-decode-attention-kernel-optimization",
         "alphaevolve-circle-packing-in-perimeter-4-rectangle",
@@ -506,11 +502,7 @@
         "mcts-ahd-asp-constructive",
         "mcts-ahd-bo-caf",
         "pdr-balanced-academic-curriculum-csplib-30",
-        "pdr-balanced-incomplete-block-design-csplib-28",
         "pdr-car-sequencing-csplib-1",
-        "pdr-covering-arrays-csplib-45",
-        "pdr-error-correction-codes-csplib-36",
-        "pdr-social-golfer-csplib-10",
         "pdr-tail-assignment-csplib-115",
         "pdr-vessel-loading-csplib-8",
         "redahd-0-1-knapsack",
@@ -526,9 +518,9 @@
         "reevo-tsp-lehd-attention-reshaping",
         "reevo-tsp-pomo-attention-reshaping"
       ],
-      "task_count": 98,
-      "total": 98,
-      "executable": 98,
+      "task_count": 94,
+      "total": 94,
+      "executable": 94,
       "unsupported": 0,
       "addressed_task_ids": [
         "a2dept-capacitated-electric-vehicle-routing-with-time-windows",
@@ -610,11 +602,7 @@
         "mcts-ahd-asp-constructive",
         "mcts-ahd-bo-caf",
         "pdr-balanced-academic-curriculum-csplib-30",
-        "pdr-balanced-incomplete-block-design-csplib-28",
         "pdr-car-sequencing-csplib-1",
-        "pdr-covering-arrays-csplib-45",
-        "pdr-error-correction-codes-csplib-36",
-        "pdr-social-golfer-csplib-10",
         "pdr-tail-assignment-csplib-115",
         "pdr-vessel-loading-csplib-8",
         "redahd-0-1-knapsack",
@@ -630,7 +618,7 @@
         "reevo-tsp-lehd-attention-reshaping",
         "reevo-tsp-pomo-attention-reshaping"
       ],
-      "addressed_task_count": 98,
+      "addressed_task_count": 94,
       "representative_task_ids": [
         "a2dept-capacitated-electric-vehicle-routing-with-time-windows",
         "a2dept-capacitated-facility-location",
@@ -689,7 +677,6 @@
         "hsi-crafter",
         "hsi-minihack",
         "hsi-textworld",
-        "hyperagents-conference-paper-acceptance-prediction",
         "hyperagents-imo-gradingbench",
         "hyperagents-quadruped-torso-height-reward-design",
         "meta-harness-amazon-reviews-5-class",
@@ -703,13 +690,12 @@
         "meta-harness-scitail",
         "meta-harness-tweeteval-hate",
         "polymath-math-level-5",
-        "rqgm-code-review",
         "sica-aime-2024",
         "sica-livecodebench"
       ],
-      "task_count": 41,
-      "total": 41,
-      "executable": 41,
+      "task_count": 39,
+      "total": 39,
+      "executable": 39,
       "unsupported": 0,
       "addressed_task_ids": [
         "adas-arc",
@@ -741,7 +727,6 @@
         "hsi-crafter",
         "hsi-minihack",
         "hsi-textworld",
-        "hyperagents-conference-paper-acceptance-prediction",
         "hyperagents-imo-gradingbench",
         "hyperagents-quadruped-torso-height-reward-design",
         "mce-finer",
@@ -763,11 +748,10 @@
         "promptbreeder-gsm8k",
         "promptbreeder-multiarith",
         "promptbreeder-svamp",
-        "rqgm-code-review",
         "sica-aime-2024",
         "sica-livecodebench"
       ],
-      "addressed_task_count": 54,
+      "addressed_task_count": 52,
       "representative_task_ids": [
         "adas-arc",
         "adas-asdiv",
@@ -794,7 +778,6 @@
       "source_group_count": 7,
       "task_ids": [
         "eureka-ant",
-        "eureka-ballbalance",
         "eureka-cartpole",
         "eureka-humanoid",
         "limen-easy-pickup",
@@ -828,13 +811,12 @@
         "text2reward-window-close-v2",
         "text2reward-window-open-v2"
       ],
-      "task_count": 34,
-      "total": 34,
-      "executable": 34,
+      "task_count": 33,
+      "total": 33,
+      "executable": 33,
       "unsupported": 0,
       "addressed_task_ids": [
         "eureka-ant",
-        "eureka-ballbalance",
         "eureka-cartpole",
         "eureka-humanoid",
         "limen-easy-pickup",
@@ -868,12 +850,12 @@
         "text2reward-window-close-v2",
         "text2reward-window-open-v2"
       ],
-      "addressed_task_count": 34,
+      "addressed_task_count": 33,
       "representative_task_ids": [
         "eureka-ant",
-        "eureka-ballbalance",
         "limen-easy-pickup",
-        "limen-hard-rule-chain"
+        "limen-hard-rule-chain",
+        "limen-medium-place-near"
       ]
     },
     {
@@ -1050,15 +1032,14 @@
         "promptbreeder-trans-en-fr",
         "promptbreeder-word-in-context",
         "protegi-ethos",
-        "protegi-jailbreak",
         "protegi-liar",
         "protegi-sarcasm",
         "sepo-aime-25",
         "sepo-sudoku"
       ],
-      "task_count": 93,
-      "total": 93,
-      "executable": 93,
+      "task_count": 92,
+      "total": 92,
+      "executable": 92,
       "unsupported": 0,
       "addressed_task_ids": [
         "adas-arc",
@@ -1154,7 +1135,6 @@
         "promptbreeder-trans-en-fr",
         "promptbreeder-word-in-context",
         "protegi-ethos",
-        "protegi-jailbreak",
         "protegi-liar",
         "protegi-sarcasm",
         "sciel-math-signal-processing",
@@ -1162,7 +1142,7 @@
         "sepo-sudoku",
         "sica-aime-2024"
       ],
-      "addressed_task_count": 100,
+      "addressed_task_count": 99,
       "representative_task_ids": [
         "deevo-bbh-navigate",
         "gepa-ifbench",
@@ -1222,9 +1202,7 @@
         "ael-harness-non-stationary-contextual-bandit",
         "cocoevo-leetcode-contest",
         "elm-single-step-code-bug-repair",
-        "elm-sodarace-walker-program-evolution",
         "enpire-gym-pusht-simulation",
-        "eob-eob-bbob-benchmark-synthesis",
         "evolcaf-ackley-2d",
         "evolcaf-cosine8-8d",
         "evolcaf-griewank-2d",
@@ -1382,9 +1360,9 @@
         "qdaif-stories-genre",
         "qdaif-stories-genre-and-ending"
       ],
-      "task_count": 176,
-      "total": 176,
-      "executable": 176,
+      "task_count": 174,
+      "total": 174,
+      "executable": 174,
       "unsupported": 0,
       "addressed_task_ids": [
         "accelopt-adamw-m10944-n2048-0",
@@ -1404,9 +1382,7 @@
         "ael-harness-non-stationary-contextual-bandit",
         "cocoevo-leetcode-contest",
         "elm-single-step-code-bug-repair",
-        "elm-sodarace-walker-program-evolution",
         "enpire-gym-pusht-simulation",
-        "eob-eob-bbob-benchmark-synthesis",
         "eoh-online-bin-packing",
         "eoh-traveling-salesman-gls",
         "evolcaf-ackley-2d",
@@ -1566,12 +1542,12 @@
         "qdaif-stories-genre",
         "qdaif-stories-genre-and-ending"
       ],
-      "addressed_task_count": 178,
+      "addressed_task_count": 176,
       "representative_task_ids": [
         "accelopt-adamw-m10944-n2048-0",
         "ael-harness-non-stationary-contextual-bandit",
         "cocoevo-leetcode-contest",
-        "elm-sodarace-walker-program-evolution"
+        "enpire-gym-pusht-simulation"
       ]
     },
     {
@@ -1590,7 +1566,6 @@
         "sciel-bench-k-module-problem",
         "sciel-bench-kattis-alphabet",
         "sciel-bench-lm-eval-gsm8k",
-        "sciel-bench-mlir-attention-optimization",
         "sciel-bench-mlx-qwen3-gqa-kernel",
         "sciel-bench-prompt-optimization-emotion",
         "sciel-bench-prompt-optimization-gsm8k",
@@ -1680,16 +1655,15 @@
         "sciel-math-turan-hypergraph",
         "sciel-math-uncertainty-ineq"
       ],
-      "task_count": 93,
-      "total": 93,
-      "executable": 93,
+      "task_count": 92,
+      "total": 92,
+      "executable": 92,
       "unsupported": 0,
       "addressed_task_ids": [
         "sciel-bench-arc-agi-evaluation-task-0",
         "sciel-bench-k-module-problem",
         "sciel-bench-kattis-alphabet",
         "sciel-bench-lm-eval-gsm8k",
-        "sciel-bench-mlir-attention-optimization",
         "sciel-bench-mlx-qwen3-gqa-kernel",
         "sciel-bench-prompt-optimization-emotion",
         "sciel-bench-prompt-optimization-gsm8k",
@@ -1779,7 +1753,7 @@
         "sciel-math-turan-hypergraph",
         "sciel-math-uncertainty-ineq"
       ],
-      "addressed_task_count": 93,
+      "addressed_task_count": 92,
       "representative_task_ids": [
         "sciel-bench-arc-agi-evaluation-task-0"
       ]
@@ -2300,7 +2274,6 @@
         "miplib-cvrpp-n16k8vrpi",
         "miplib-d20200",
         "miplib-dano3mip",
-        "miplib-datt256",
         "miplib-dc1l",
         "miplib-dfn-bwin-dbe",
         "miplib-dlr1",
@@ -2316,7 +2289,6 @@
         "miplib-fastxgemm-n3r21s3t6",
         "miplib-fastxgemm-n3r22s4t6",
         "miplib-fastxgemm-n3r23s5t6",
-        "miplib-fhnw-binpack4-58",
         "miplib-fhnw-binschedule0",
         "miplib-fhnw-binschedule1",
         "miplib-fhnw-binschedule2",
@@ -2376,9 +2348,7 @@
         "miplib-neos-3009394-lami",
         "miplib-neos-3208254-reiu",
         "miplib-neos-3355120-tarago",
-        "miplib-neos-3355323-arnon",
         "miplib-neos-3594536-henty",
-        "miplib-neos-3603137-hoteo",
         "miplib-neos-3615091-sutlej",
         "miplib-neos-3634244-kauru",
         "miplib-neos-3682128-sandon",
@@ -2475,7 +2445,6 @@
         "miplib-stockholm",
         "miplib-supportcase22",
         "miplib-supportcase23",
-        "miplib-supportcase30",
         "miplib-supportcase31",
         "miplib-supportcase35",
         "miplib-supportcase38",
@@ -2527,7 +2496,6 @@
         "science-b2-2-sets-1000",
         "science-biology-balibase-protein-alignment",
         "science-biology-beeline-regulatory-network",
-        "science-biology-cami-metagenome-assembly",
         "science-biology-casanovo-peptide-decoding",
         "science-biology-eterna-rna-design",
         "science-biology-fmd-microscopy-denoising",
@@ -2535,13 +2503,11 @@
         "science-biology-hp-lattice-folding-2d",
         "science-biology-hp-lattice-folding-3d",
         "science-biology-influenza-hospitalization-forecasting",
-        "science-biology-isotope-flux",
         "science-biology-petab-kinetic-inference",
         "science-biology-phylogenetic-likelihood",
         "science-biology-phylogeny-topology-recovery",
         "science-biology-proteingym-fitness",
         "science-biology-rna-secondary-structure",
-        "science-biology-spatial-deconvolution",
         "science-bounded-additive-basis-multiplicity-128",
         "science-cardinality-separated-subset-sums",
         "science-chemistry-adme-mdr1-efflux-biogen",
@@ -2613,9 +2579,7 @@
         "science-earth-hurricane-wind-radii-forecast",
         "science-earth-irrigation-policies",
         "science-earth-mauna-loa-co2-forecast",
-        "science-earth-methane-emission-inversion",
         "science-earth-oceanbench-satellite-ssh",
-        "science-earth-openfwi-seismic-inversion",
         "science-earth-river-nitrate-loads",
         "science-earth-seasonal-sea-ice",
         "science-earth-snow-accumulation-melt",
@@ -2799,7 +2763,6 @@
         "science-physchem-polymer-glass-transition",
         "science-physchem-rmd17-force-fields",
         "science-physchem-smrt-retention-time",
-        "science-physics-ariel-atmospheric-posterior",
         "science-physics-broadband-antireflection-coating",
         "science-physics-calochallenge-photon-showers",
         "science-physics-cnot-budgeted-unitary-synthesis",
@@ -2807,16 +2770,13 @@
         "science-physics-freegsnke-coil-design",
         "science-physics-great3-shear-calibration",
         "science-physics-heisenberg-product-formula",
-        "science-physics-jhtdb-subgrid-stress",
         "science-physics-mlgwsc-event-search",
-        "science-physics-ngeht-closure-imaging",
         "science-physics-nuclear-mass-extrapolation",
         "science-physics-photonic-crystal-tm-band-gap",
         "science-physics-refnx-contrast-inversion",
         "science-physics-robust-transmon-control",
         "science-physics-spin-glass-torus-2d",
         "science-physics-spin-glass-torus-3d",
-        "science-physics-tdlmc-distance-posterior",
         "science-physics-xy-critical-monte-carlo",
         "science-planar-bipartite-list-colouring",
         "science-point-sets-without-empty-hexagon",
@@ -3540,9 +3500,9 @@
         "thomson-n98",
         "thomson-n99"
       ],
-      "task_count": 1709,
-      "total": 1709,
-      "executable": 1709,
+      "task_count": 1695,
+      "total": 1695,
+      "executable": 1695,
       "unsupported": 0,
       "addressed_task_ids": [
         "competition-azspcs-stepping-stones-31",
@@ -4015,7 +3975,6 @@
         "miplib-cvrpp-n16k8vrpi",
         "miplib-d20200",
         "miplib-dano3mip",
-        "miplib-datt256",
         "miplib-dc1l",
         "miplib-dfn-bwin-dbe",
         "miplib-dlr1",
@@ -4031,7 +3990,6 @@
         "miplib-fastxgemm-n3r21s3t6",
         "miplib-fastxgemm-n3r22s4t6",
         "miplib-fastxgemm-n3r23s5t6",
-        "miplib-fhnw-binpack4-58",
         "miplib-fhnw-binschedule0",
         "miplib-fhnw-binschedule1",
         "miplib-fhnw-binschedule2",
@@ -4091,9 +4049,7 @@
         "miplib-neos-3009394-lami",
         "miplib-neos-3208254-reiu",
         "miplib-neos-3355120-tarago",
-        "miplib-neos-3355323-arnon",
         "miplib-neos-3594536-henty",
-        "miplib-neos-3603137-hoteo",
         "miplib-neos-3615091-sutlej",
         "miplib-neos-3634244-kauru",
         "miplib-neos-3682128-sandon",
@@ -4190,7 +4146,6 @@
         "miplib-stockholm",
         "miplib-supportcase22",
         "miplib-supportcase23",
-        "miplib-supportcase30",
         "miplib-supportcase31",
         "miplib-supportcase35",
         "miplib-supportcase38",
@@ -4242,7 +4197,6 @@
         "science-b2-2-sets-1000",
         "science-biology-balibase-protein-alignment",
         "science-biology-beeline-regulatory-network",
-        "science-biology-cami-metagenome-assembly",
         "science-biology-casanovo-peptide-decoding",
         "science-biology-eterna-rna-design",
         "science-biology-fmd-microscopy-denoising",
@@ -4250,13 +4204,11 @@
         "science-biology-hp-lattice-folding-2d",
         "science-biology-hp-lattice-folding-3d",
         "science-biology-influenza-hospitalization-forecasting",
-        "science-biology-isotope-flux",
         "science-biology-petab-kinetic-inference",
         "science-biology-phylogenetic-likelihood",
         "science-biology-phylogeny-topology-recovery",
         "science-biology-proteingym-fitness",
         "science-biology-rna-secondary-structure",
-        "science-biology-spatial-deconvolution",
         "science-bounded-additive-basis-multiplicity-128",
         "science-cardinality-separated-subset-sums",
         "science-chemistry-adme-mdr1-efflux-biogen",
@@ -4328,9 +4280,7 @@
         "science-earth-hurricane-wind-radii-forecast",
         "science-earth-irrigation-policies",
         "science-earth-mauna-loa-co2-forecast",
-        "science-earth-methane-emission-inversion",
         "science-earth-oceanbench-satellite-ssh",
-        "science-earth-openfwi-seismic-inversion",
         "science-earth-river-nitrate-loads",
         "science-earth-seasonal-sea-ice",
         "science-earth-snow-accumulation-melt",
@@ -4514,7 +4464,6 @@
         "science-physchem-polymer-glass-transition",
         "science-physchem-rmd17-force-fields",
         "science-physchem-smrt-retention-time",
-        "science-physics-ariel-atmospheric-posterior",
         "science-physics-broadband-antireflection-coating",
         "science-physics-calochallenge-photon-showers",
         "science-physics-cnot-budgeted-unitary-synthesis",
@@ -4522,16 +4471,13 @@
         "science-physics-freegsnke-coil-design",
         "science-physics-great3-shear-calibration",
         "science-physics-heisenberg-product-formula",
-        "science-physics-jhtdb-subgrid-stress",
         "science-physics-mlgwsc-event-search",
-        "science-physics-ngeht-closure-imaging",
         "science-physics-nuclear-mass-extrapolation",
         "science-physics-photonic-crystal-tm-band-gap",
         "science-physics-refnx-contrast-inversion",
         "science-physics-robust-transmon-control",
         "science-physics-spin-glass-torus-2d",
         "science-physics-spin-glass-torus-3d",
-        "science-physics-tdlmc-distance-posterior",
         "science-physics-xy-critical-monte-carlo",
         "science-planar-bipartite-list-colouring",
         "science-point-sets-without-empty-hexagon",
@@ -5256,7 +5202,7 @@
         "thomson-n98",
         "thomson-n99"
       ],
-      "addressed_task_count": 1710,
+      "addressed_task_count": 1696,
       "representative_task_ids": [
         "competition-azspcs-stepping-stones-31",
         "competition-azspcs-topswops-97",
@@ -10513,34 +10459,11 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "elm-sodarace-walker-program-evolution": {
-      "search_family_id": "other",
-      "primary_paper_id": "elm",
-      "paper_ids": [
-        "elm",
-        "lmx"
-      ],
-      "related_search_family_ids": [
-        "other"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "enpire-gym-pusht-simulation": {
       "search_family_id": "other",
       "primary_paper_id": "enpire",
       "paper_ids": [
         "enpire"
-      ],
-      "related_search_family_ids": [
-        "other"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "eob-eob-bbob-benchmark-synthesis": {
-      "search_family_id": "other",
-      "primary_paper_id": "eob",
-      "paper_ids": [
-        "eob"
       ],
       "related_search_family_ids": [
         "other"
@@ -11051,17 +10974,6 @@
       ],
       "related_search_family_ids": [
         "dgm-adas",
-        "eureka"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "eureka-ballbalance": {
-      "search_family_id": "eureka",
-      "primary_paper_id": "eureka",
-      "paper_ids": [
-        "eureka"
-      ],
-      "related_search_family_ids": [
         "eureka"
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
@@ -11813,18 +11725,6 @@
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
     "evox-ahc026-box-stacking": {
-      "search_family_id": "alphaevolve-openevolve",
-      "primary_paper_id": "evox",
-      "paper_ids": [
-        "evox",
-        "shinkaevolve"
-      ],
-      "related_search_family_ids": [
-        "alphaevolve-openevolve"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "evox-ahc027-cleaning-route": {
       "search_family_id": "alphaevolve-openevolve",
       "primary_paper_id": "evox",
       "paper_ids": [
@@ -13156,17 +13056,6 @@
       "primary_paper_id": "hsi",
       "paper_ids": [
         "hsi"
-      ],
-      "related_search_family_ids": [
-        "dgm-adas"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "hyperagents-conference-paper-acceptance-prediction": {
-      "search_family_id": "dgm-adas",
-      "primary_paper_id": "hyperagents",
-      "paper_ids": [
-        "hyperagents"
       ],
       "related_search_family_ids": [
         "dgm-adas"
@@ -15341,17 +15230,6 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "magellan-xla-enzyme-jax-e-graph-extraction": {
-      "search_family_id": "alphaevolve-openevolve",
-      "primary_paper_id": "magellan",
-      "paper_ids": [
-        "magellan"
-      ],
-      "related_search_family_ids": [
-        "alphaevolve-openevolve"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "mce-aegis2": {
       "search_family_id": "other",
       "primary_paper_id": "mce",
@@ -15888,17 +15766,6 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "miplib-datt256": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "open-problems-2026-11",
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "miplib-dc1l": {
       "search_family_id": "science-supplement",
       "primary_paper_id": "open-problems-2026-11",
@@ -16054,17 +15921,6 @@
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
     "miplib-fastxgemm-n3r23s5t6": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "open-problems-2026-11",
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "miplib-fhnw-binpack4-58": {
       "search_family_id": "science-supplement",
       "primary_paper_id": "open-problems-2026-11",
       "paper_ids": [
@@ -16724,29 +16580,7 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "miplib-neos-3355323-arnon": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "open-problems-2026-11",
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "miplib-neos-3594536-henty": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "open-problems-2026-11",
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "miplib-neos-3603137-hoteo": {
       "search_family_id": "science-supplement",
       "primary_paper_id": "open-problems-2026-11",
       "paper_ids": [
@@ -17813,17 +17647,6 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "miplib-supportcase30": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "open-problems-2026-11",
-      "paper_ids": [
-        "open-problems-2026-11"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "miplib-supportcase31": {
       "search_family_id": "science-supplement",
       "primary_paper_id": "open-problems-2026-11",
@@ -18073,51 +17896,7 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "pdr-balanced-incomplete-block-design-csplib-28": {
-      "search_family_id": "funsearch-eoh",
-      "primary_paper_id": "pdr",
-      "paper_ids": [
-        "pdr"
-      ],
-      "related_search_family_ids": [
-        "funsearch-eoh"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "pdr-car-sequencing-csplib-1": {
-      "search_family_id": "funsearch-eoh",
-      "primary_paper_id": "pdr",
-      "paper_ids": [
-        "pdr"
-      ],
-      "related_search_family_ids": [
-        "funsearch-eoh"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "pdr-covering-arrays-csplib-45": {
-      "search_family_id": "funsearch-eoh",
-      "primary_paper_id": "pdr",
-      "paper_ids": [
-        "pdr"
-      ],
-      "related_search_family_ids": [
-        "funsearch-eoh"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "pdr-error-correction-codes-csplib-36": {
-      "search_family_id": "funsearch-eoh",
-      "primary_paper_id": "pdr",
-      "paper_ids": [
-        "pdr"
-      ],
-      "related_search_family_ids": [
-        "funsearch-eoh"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "pdr-social-golfer-csplib-10": {
       "search_family_id": "funsearch-eoh",
       "primary_paper_id": "pdr",
       "paper_ids": [
@@ -18778,17 +18557,6 @@
         "gaapo",
         "phaseevo",
         "promptbreeder"
-      ],
-      "related_search_family_ids": [
-        "promptbreeder-evoprompt"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "protegi-jailbreak": {
-      "search_family_id": "promptbreeder-evoprompt",
-      "primary_paper_id": "protegi",
-      "paper_ids": [
-        "protegi"
       ],
       "related_search_family_ids": [
         "promptbreeder-evoprompt"
@@ -19694,17 +19462,6 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "rqgm-code-review": {
-      "search_family_id": "dgm-adas",
-      "primary_paper_id": "rqgm",
-      "paper_ids": [
-        "rqgm"
-      ],
-      "related_search_family_ids": [
-        "dgm-adas"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "satlution-sat-competition-2024": {
       "search_family_id": "alphaevolve-openevolve",
       "primary_paper_id": "satlution",
@@ -19750,17 +19507,6 @@
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
     "sciel-bench-lm-eval-gsm8k": {
-      "search_family_id": "sciel-supplement",
-      "primary_paper_id": "sciel-supplement",
-      "paper_ids": [
-        "sciel-supplement"
-      ],
-      "related_search_family_ids": [
-        "sciel-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "sciel-bench-mlir-attention-optimization": {
       "search_family_id": "sciel-supplement",
       "primary_paper_id": "sciel-supplement",
       "paper_ids": [
@@ -20833,17 +20579,6 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "science-biology-cami-metagenome-assembly": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "science-biology_expansion",
-      "paper_ids": [
-        "science-biology_expansion"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "science-biology-casanovo-peptide-decoding": {
       "search_family_id": "science-supplement",
       "primary_paper_id": "science-biology_expansion",
@@ -20921,17 +20656,6 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "science-biology-isotope-flux": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "science-biology_expansion",
-      "paper_ids": [
-        "science-biology_expansion"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "science-biology-petab-kinetic-inference": {
       "search_family_id": "science-supplement",
       "primary_paper_id": "science-biology_expansion",
@@ -20981,17 +20705,6 @@
       "primary_paper_id": "science-biology_research",
       "paper_ids": [
         "science-biology_research"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "science-biology-spatial-deconvolution": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "science-biology_expansion",
-      "paper_ids": [
-        "science-biology_expansion"
       ],
       "related_search_family_ids": [
         "science-supplement"
@@ -21779,29 +21492,7 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "science-earth-methane-emission-inversion": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "science-earth_expansion",
-      "paper_ids": [
-        "science-earth_expansion"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "science-earth-oceanbench-satellite-ssh": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "science-earth_data",
-      "paper_ids": [
-        "science-earth_data"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "science-earth-openfwi-seismic-inversion": {
       "search_family_id": "science-supplement",
       "primary_paper_id": "science-earth_data",
       "paper_ids": [
@@ -23827,17 +23518,6 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "science-physics-ariel-atmospheric-posterior": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "science-physics_expansion",
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "science-physics-broadband-antireflection-coating": {
       "search_family_id": "science-supplement",
       "primary_paper_id": "science-physics_research",
@@ -23915,29 +23595,7 @@
       ],
       "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
     },
-    "science-physics-jhtdb-subgrid-stress": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "science-physics_expansion",
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
     "science-physics-mlgwsc-event-search": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "science-physics_expansion",
-      "paper_ids": [
-        "science-physics_expansion"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "science-physics-ngeht-closure-imaging": {
       "search_family_id": "science-supplement",
       "primary_paper_id": "science-physics_expansion",
       "paper_ids": [
@@ -24008,17 +23666,6 @@
       "primary_paper_id": "science-physics_research",
       "paper_ids": [
         "science-physics_research"
-      ],
-      "related_search_family_ids": [
-        "science-supplement"
-      ],
-      "rationale": "Placed once using the first catalog paper ID; all source-paper and family associations are retained. This placement is for display, not a scientific-priority claim."
-    },
-    "science-physics-tdlmc-distance-posterior": {
-      "search_family_id": "science-supplement",
-      "primary_paper_id": "science-physics_expansion",
-      "paper_ids": [
-        "science-physics_expansion"
       ],
       "related_search_family_ids": [
         "science-supplement"
@@ -32242,7 +31889,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=a2dept; field family"
       },
       "task_ids": [
@@ -32300,7 +31947,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=accelopt; field family"
       },
       "task_ids": [
@@ -32348,7 +31995,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=adaevolve; field family"
       },
       "task_ids": [
@@ -32394,7 +32041,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=adas; field family"
       },
       "task_ids": [
@@ -32432,7 +32079,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=ael; field family"
       },
       "task_ids": [
@@ -32454,7 +32101,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=ael-harness; field family"
       },
       "task_ids": [
@@ -32476,7 +32123,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=aevo; field family"
       },
       "task_ids": [
@@ -32504,7 +32151,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=aflow; field family"
       },
       "task_ids": [
@@ -32536,7 +32183,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=agentic-optimization; field family"
       },
       "task_ids": [
@@ -32560,7 +32207,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=agentsquare; field family"
       },
       "task_ids": [
@@ -32590,7 +32237,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=ahe; field family"
       },
       "task_ids": [],
@@ -32608,7 +32255,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=algoevolve; field family"
       },
       "task_ids": [],
@@ -32626,7 +32273,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=alphaevolve; field family"
       },
       "task_ids": [
@@ -32792,7 +32439,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=autorise; field family"
       },
       "task_ids": [],
@@ -32810,7 +32457,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=avo; field family"
       },
       "task_ids": [
@@ -32878,7 +32525,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=base; field family"
       },
       "task_ids": [
@@ -32904,7 +32551,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=cae; field family"
       },
       "task_ids": [
@@ -32934,7 +32581,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=cocoevo; field family"
       },
       "task_ids": [
@@ -32956,7 +32603,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=codeevolve; field family"
       },
       "task_ids": [
@@ -33000,7 +32647,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=codeevolve-salesforce; field family"
       },
       "task_ids": [],
@@ -33018,7 +32665,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=coevo; field family"
       },
       "task_ids": [
@@ -33049,7 +32696,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=constitutional-evolution; field family"
       },
       "task_ids": [],
@@ -33067,7 +32714,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=coral; field family"
       },
       "task_ids": [
@@ -33113,7 +32760,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=darwinian-evolver; field family"
       },
       "task_ids": [
@@ -33135,7 +32782,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=deevo; field family"
       },
       "task_ids": [
@@ -33163,7 +32810,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=deliberate-evolution; field family"
       },
       "task_ids": [
@@ -33195,7 +32842,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=dga2d; field family"
       },
       "task_ids": [
@@ -33267,7 +32914,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=dgm; field family"
       },
       "task_ids": [
@@ -33289,7 +32936,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=dreureka; field family"
       },
       "task_ids": [
@@ -33311,7 +32958,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=drsr; field family"
       },
       "task_ids": [
@@ -33348,16 +32995,14 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=elm; field family"
       },
       "task_ids": [
-        "elm-single-step-code-bug-repair",
-        "elm-sodarace-walker-program-evolution"
+        "elm-single-step-code-bug-repair"
       ],
       "declared_task_ids": [
-        "elm-single-step-code-bug-repair",
-        "elm-sodarace-walker-program-evolution"
+        "elm-single-step-code-bug-repair"
       ],
       "additional_catalog_task_ids": []
     },
@@ -33372,7 +33017,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=enpire; field family"
       },
       "task_ids": [
@@ -33394,15 +33039,11 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=eob; field family"
       },
-      "task_ids": [
-        "eob-eob-bbob-benchmark-synthesis"
-      ],
-      "declared_task_ids": [
-        "eob-eob-bbob-benchmark-synthesis"
-      ],
+      "task_ids": [],
+      "declared_task_ids": [],
       "additional_catalog_task_ids": []
     },
     "eoh": {
@@ -33416,7 +33057,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=eoh; field family"
       },
       "task_ids": [
@@ -33444,7 +33085,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=eoh-s; field family"
       },
       "task_ids": [
@@ -33470,18 +33111,16 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=eureka; field family"
       },
       "task_ids": [
         "eureka-ant",
-        "eureka-ballbalance",
         "eureka-cartpole",
         "eureka-humanoid"
       ],
       "declared_task_ids": [
         "eureka-ant",
-        "eureka-ballbalance",
         "eureka-cartpole",
         "eureka-humanoid"
       ],
@@ -33498,7 +33137,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=eurekagent; field family"
       },
       "task_ids": [
@@ -33530,7 +33169,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=evoflow; field family"
       },
       "task_ids": [
@@ -33560,7 +33199,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=evolcaf; field family"
       },
       "task_ids": [
@@ -33604,7 +33243,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=evoor-agent; field family"
       },
       "task_ids": [
@@ -33638,7 +33277,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=evoprompt; field family"
       },
       "task_ids": [
@@ -33728,7 +33367,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=evoprompting; field family"
       },
       "task_ids": [
@@ -33784,7 +33423,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=evoskill; field family"
       },
       "task_ids": [],
@@ -33802,7 +33441,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=evox; field family"
       },
       "task_ids": [
@@ -33826,7 +33465,6 @@
         "evox-ahc024-map-compression",
         "evox-ahc025-weight-balancing",
         "evox-ahc026-box-stacking",
-        "evox-ahc027-cleaning-route",
         "evox-ahc039-fishing-net",
         "evox-ahc046-skating-with-blocks",
         "evox-telemetry-repair",
@@ -33853,7 +33491,6 @@
         "evox-ahc024-map-compression",
         "evox-ahc025-weight-balancing",
         "evox-ahc026-box-stacking",
-        "evox-ahc027-cleaning-route",
         "evox-ahc039-fishing-net",
         "evox-ahc046-skating-with-blocks",
         "evox-telemetry-repair",
@@ -33872,7 +33509,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=flowscout; field family"
       },
       "task_ids": [],
@@ -33890,7 +33527,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=funbo; field family"
       },
       "task_ids": [
@@ -33936,7 +33573,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=funl2o; field family"
       },
       "task_ids": [
@@ -33994,7 +33631,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=funsearch-re-implementation; field family"
       },
       "task_ids": [
@@ -34022,7 +33659,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=g-del-agent; field family"
       },
       "task_ids": [
@@ -34050,7 +33687,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=gaapo; field family"
       },
       "task_ids": [
@@ -34078,7 +33715,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=gea; field family"
       },
       "task_ids": [
@@ -34100,7 +33737,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=gepa; field family"
       },
       "task_ids": [
@@ -34132,7 +33769,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=hsevo; field family"
       },
       "task_ids": [
@@ -34158,7 +33795,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=hsi; field family"
       },
       "task_ids": [
@@ -34192,20 +33829,18 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=hyperagents; field family"
       },
       "task_ids": [
         "dgm-aider-polyglot",
         "eureka-ant",
-        "hyperagents-conference-paper-acceptance-prediction",
         "hyperagents-imo-gradingbench",
         "hyperagents-quadruped-torso-height-reward-design"
       ],
       "declared_task_ids": [
         "dgm-aider-polyglot",
         "eureka-ant",
-        "hyperagents-conference-paper-acceptance-prediction",
         "hyperagents-imo-gradingbench",
         "hyperagents-quadruped-torso-height-reward-design"
       ],
@@ -34222,7 +33857,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=kaggle-competitions; field family"
       },
       "task_ids": [
@@ -34250,7 +33885,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=kaggle-santa-2025; field family"
       },
       "task_ids": [
@@ -34272,7 +33907,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=kernelpro; field family"
       },
       "task_ids": [
@@ -34314,7 +33949,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=l-autoda; field family"
       },
       "task_ids": [
@@ -34336,7 +33971,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=lasr; field family"
       },
       "task_ids": [
@@ -34365,7 +34000,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=limen; field family"
       },
       "task_ids": [
@@ -34391,7 +34026,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=llamea-bo; field family"
       },
       "task_ids": [
@@ -34539,7 +34174,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=llamea-hpo; field family"
       },
       "task_ids": [
@@ -34565,7 +34200,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=llamea-mobo; field family"
       },
       "task_ids": [
@@ -34615,7 +34250,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=llm-evolved-rl-algorithms; field family"
       },
       "task_ids": [
@@ -34655,7 +34290,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=llm-flowrepair; field family"
       },
       "task_ids": [],
@@ -34673,7 +34308,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=llm-lex; field family"
       },
       "task_ids": [
@@ -34707,7 +34342,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=llmastool; field family"
       },
       "task_ids": [],
@@ -34725,11 +34360,10 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=lmx; field family"
       },
       "task_ids": [
-        "elm-sodarace-walker-program-evolution",
         "lmx-gore-vidal-sentence-sentiment",
         "lmx-homer-simpson-sentence-sentiment",
         "lmx-onemax-binary-strings",
@@ -34740,7 +34374,6 @@
         "lmx-woody-allen-sentence-sentiment"
       ],
       "declared_task_ids": [
-        "elm-sodarace-walker-program-evolution",
         "lmx-gore-vidal-sentence-sentiment",
         "lmx-homer-simpson-sentence-sentiment",
         "lmx-onemax-binary-strings",
@@ -34763,7 +34396,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=loongflow; field family"
       },
       "task_ids": [
@@ -34807,18 +34440,16 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=magellan; field family"
       },
       "task_ids": [
         "magellan-llvm-function-inlining-for-binary-size",
-        "magellan-xla-auto-sharding-iopddl",
-        "magellan-xla-enzyme-jax-e-graph-extraction"
+        "magellan-xla-auto-sharding-iopddl"
       ],
       "declared_task_ids": [
         "magellan-llvm-function-inlining-for-binary-size",
-        "magellan-xla-auto-sharding-iopddl",
-        "magellan-xla-enzyme-jax-e-graph-extraction"
+        "magellan-xla-auto-sharding-iopddl"
       ],
       "additional_catalog_task_ids": []
     },
@@ -34833,7 +34464,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=mce; field family"
       },
       "task_ids": [
@@ -34863,7 +34494,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=mcts-ahd; field family"
       },
       "task_ids": [
@@ -34903,7 +34534,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=meoh; field family"
       },
       "task_ids": [
@@ -34927,7 +34558,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=meta-harness; field family"
       },
       "task_ids": [
@@ -34977,7 +34608,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=meta-ttl; field family"
       },
       "task_ids": [
@@ -35009,7 +34640,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=mind-evolution; field family"
       },
       "task_ids": [
@@ -35035,7 +34666,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=mipro; field family"
       },
       "task_ids": [
@@ -35067,7 +34698,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=omni-epic; field family"
       },
       "task_ids": [],
@@ -35085,7 +34716,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=open-problems-2026-11; field family"
       },
       "task_ids": [
@@ -35551,7 +35182,6 @@
         "miplib-cvrpp-n16k8vrpi",
         "miplib-d20200",
         "miplib-dano3mip",
-        "miplib-datt256",
         "miplib-dc1l",
         "miplib-dfn-bwin-dbe",
         "miplib-dlr1",
@@ -35567,7 +35197,6 @@
         "miplib-fastxgemm-n3r21s3t6",
         "miplib-fastxgemm-n3r22s4t6",
         "miplib-fastxgemm-n3r23s5t6",
-        "miplib-fhnw-binpack4-58",
         "miplib-fhnw-binschedule0",
         "miplib-fhnw-binschedule1",
         "miplib-fhnw-binschedule2",
@@ -35627,9 +35256,7 @@
         "miplib-neos-3009394-lami",
         "miplib-neos-3208254-reiu",
         "miplib-neos-3355120-tarago",
-        "miplib-neos-3355323-arnon",
         "miplib-neos-3594536-henty",
-        "miplib-neos-3603137-hoteo",
         "miplib-neos-3615091-sutlej",
         "miplib-neos-3634244-kauru",
         "miplib-neos-3682128-sandon",
@@ -35726,7 +35353,6 @@
         "miplib-stockholm",
         "miplib-supportcase22",
         "miplib-supportcase23",
-        "miplib-supportcase30",
         "miplib-supportcase31",
         "miplib-supportcase35",
         "miplib-supportcase38",
@@ -36854,7 +36480,6 @@
         "miplib-cvrpp-n16k8vrpi",
         "miplib-d20200",
         "miplib-dano3mip",
-        "miplib-datt256",
         "miplib-dc1l",
         "miplib-dfn-bwin-dbe",
         "miplib-dlr1",
@@ -36870,7 +36495,6 @@
         "miplib-fastxgemm-n3r21s3t6",
         "miplib-fastxgemm-n3r22s4t6",
         "miplib-fastxgemm-n3r23s5t6",
-        "miplib-fhnw-binpack4-58",
         "miplib-fhnw-binschedule0",
         "miplib-fhnw-binschedule1",
         "miplib-fhnw-binschedule2",
@@ -36930,9 +36554,7 @@
         "miplib-neos-3009394-lami",
         "miplib-neos-3208254-reiu",
         "miplib-neos-3355120-tarago",
-        "miplib-neos-3355323-arnon",
         "miplib-neos-3594536-henty",
-        "miplib-neos-3603137-hoteo",
         "miplib-neos-3615091-sutlej",
         "miplib-neos-3634244-kauru",
         "miplib-neos-3682128-sandon",
@@ -37029,7 +36651,6 @@
         "miplib-stockholm",
         "miplib-supportcase22",
         "miplib-supportcase23",
-        "miplib-supportcase30",
         "miplib-supportcase31",
         "miplib-supportcase35",
         "miplib-supportcase38",
@@ -37707,7 +37328,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=pairwise-validator; field family"
       },
       "task_ids": [
@@ -37747,26 +37368,18 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=pdr; field family"
       },
       "task_ids": [
         "pdr-balanced-academic-curriculum-csplib-30",
-        "pdr-balanced-incomplete-block-design-csplib-28",
         "pdr-car-sequencing-csplib-1",
-        "pdr-covering-arrays-csplib-45",
-        "pdr-error-correction-codes-csplib-36",
-        "pdr-social-golfer-csplib-10",
         "pdr-tail-assignment-csplib-115",
         "pdr-vessel-loading-csplib-8"
       ],
       "declared_task_ids": [
         "pdr-balanced-academic-curriculum-csplib-30",
-        "pdr-balanced-incomplete-block-design-csplib-28",
         "pdr-car-sequencing-csplib-1",
-        "pdr-covering-arrays-csplib-45",
-        "pdr-error-correction-codes-csplib-36",
-        "pdr-social-golfer-csplib-10",
         "pdr-tail-assignment-csplib-115",
         "pdr-vessel-loading-csplib-8"
       ],
@@ -37783,7 +37396,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=phaseevo; field family"
       },
       "task_ids": [
@@ -37873,7 +37486,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=polymath; field family"
       },
       "task_ids": [
@@ -37905,7 +37518,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=promptagent; field family"
       },
       "task_ids": [
@@ -37949,7 +37562,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=promptbreeder; field family"
       },
       "task_ids": [
@@ -38035,18 +37648,16 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=protegi; field family"
       },
       "task_ids": [
         "protegi-ethos",
-        "protegi-jailbreak",
         "protegi-liar",
         "protegi-sarcasm"
       ],
       "declared_task_ids": [
         "protegi-ethos",
-        "protegi-jailbreak",
         "protegi-liar",
         "protegi-sarcasm"
       ],
@@ -38063,7 +37674,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=qdaif; field family"
       },
       "task_ids": [
@@ -38095,7 +37706,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=rankevolve; field family"
       },
       "task_ids": [
@@ -38171,7 +37782,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=ready; field family"
       },
       "task_ids": [],
@@ -38189,7 +37800,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=redahd; field family"
       },
       "task_ids": [
@@ -38221,7 +37832,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=reevo; field family"
       },
       "task_ids": [
@@ -38269,7 +37880,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=revolve; field family"
       },
       "task_ids": [
@@ -38293,15 +37904,11 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=rqgm; field family"
       },
-      "task_ids": [
-        "rqgm-code-review"
-      ],
-      "declared_task_ids": [
-        "rqgm-code-review"
-      ],
+      "task_ids": [],
+      "declared_task_ids": [],
       "additional_catalog_task_ids": []
     },
     "satlution": {
@@ -38315,7 +37922,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=satlution; field family"
       },
       "task_ids": [
@@ -38340,7 +37947,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=sciel-supplement; field family"
       },
       "task_ids": [
@@ -38348,7 +37955,6 @@
         "sciel-bench-k-module-problem",
         "sciel-bench-kattis-alphabet",
         "sciel-bench-lm-eval-gsm8k",
-        "sciel-bench-mlir-attention-optimization",
         "sciel-bench-mlx-qwen3-gqa-kernel",
         "sciel-bench-prompt-optimization-emotion",
         "sciel-bench-prompt-optimization-gsm8k",
@@ -38443,7 +38049,6 @@
         "sciel-bench-k-module-problem",
         "sciel-bench-kattis-alphabet",
         "sciel-bench-lm-eval-gsm8k",
-        "sciel-bench-mlir-attention-optimization",
         "sciel-bench-mlx-qwen3-gqa-kernel",
         "sciel-bench-prompt-optimization-emotion",
         "sciel-bench-prompt-optimization-gsm8k",
@@ -38546,35 +38151,29 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-biology_expansion; field family"
       },
       "task_ids": [
         "science-biology-beeline-regulatory-network",
-        "science-biology-cami-metagenome-assembly",
         "science-biology-casanovo-peptide-decoding",
         "science-biology-eterna-rna-design",
         "science-biology-fmd-microscopy-denoising",
         "science-biology-gears-perturbation",
-        "science-biology-isotope-flux",
         "science-biology-petab-kinetic-inference",
         "science-biology-phylogenetic-likelihood",
         "science-biology-proteingym-fitness",
-        "science-biology-spatial-deconvolution",
         "the-station-single-cell-batch-integration"
       ],
       "declared_task_ids": [
         "science-biology-beeline-regulatory-network",
-        "science-biology-cami-metagenome-assembly",
         "science-biology-casanovo-peptide-decoding",
         "science-biology-eterna-rna-design",
         "science-biology-fmd-microscopy-denoising",
         "science-biology-gears-perturbation",
-        "science-biology-isotope-flux",
         "science-biology-petab-kinetic-inference",
         "science-biology-phylogenetic-likelihood",
         "science-biology-proteingym-fitness",
-        "science-biology-spatial-deconvolution",
         "the-station-single-cell-batch-integration"
       ],
       "additional_catalog_task_ids": []
@@ -38590,7 +38189,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-biology_research; field family"
       },
       "task_ids": [
@@ -38622,7 +38221,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-chemistry; field family"
       },
       "task_ids": [
@@ -38646,7 +38245,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-chemistry_literature; field family"
       },
       "task_ids": [
@@ -38676,7 +38275,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-chemistry_research; field family"
       },
       "task_ids": [
@@ -38732,7 +38331,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-climate; field family"
       },
       "task_ids": [
@@ -38756,7 +38355,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-competitions; field family"
       },
       "task_ids": [
@@ -38792,7 +38391,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-cosmology; field family"
       },
       "task_ids": [
@@ -38818,7 +38417,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-earth_data; field family"
       },
       "task_ids": [
@@ -38826,7 +38425,6 @@
         "science-earth-climatebench-emissions-response",
         "science-earth-fluxnet-ecosystem-flux",
         "science-earth-oceanbench-satellite-ssh",
-        "science-earth-openfwi-seismic-inversion",
         "science-earth-weatherbench-calibration"
       ],
       "declared_task_ids": [
@@ -38834,7 +38432,6 @@
         "science-earth-climatebench-emissions-response",
         "science-earth-fluxnet-ecosystem-flux",
         "science-earth-oceanbench-satellite-ssh",
-        "science-earth-openfwi-seismic-inversion",
         "science-earth-weatherbench-calibration"
       ],
       "additional_catalog_task_ids": []
@@ -38850,13 +38447,12 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-earth_expansion; field family"
       },
       "task_ids": [
         "science-earth-groundwater-uncertainty",
         "science-earth-irrigation-policies",
-        "science-earth-methane-emission-inversion",
         "science-earth-seasonal-sea-ice",
         "science-earth-snow-accumulation-melt",
         "science-earth-wildfire-spread-law"
@@ -38864,7 +38460,6 @@
       "declared_task_ids": [
         "science-earth-groundwater-uncertainty",
         "science-earth-irrigation-policies",
-        "science-earth-methane-emission-inversion",
         "science-earth-seasonal-sea-ice",
         "science-earth-snow-accumulation-melt",
         "science-earth-wildfire-spread-law"
@@ -38882,7 +38477,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-earth_research; field family"
       },
       "task_ids": [
@@ -38936,7 +38531,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-economics_expansion; field family"
       },
       "task_ids": [
@@ -38966,7 +38561,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-finance_expansion; field family"
       },
       "task_ids": [
@@ -39022,7 +38617,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-frontier_combinatorics; field family"
       },
       "task_ids": [
@@ -39072,7 +38667,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-frontier_physics; field family"
       },
       "task_ids": [
@@ -39112,7 +38707,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-materials_expansion; field family"
       },
       "task_ids": [
@@ -39156,7 +38751,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-particle; field family"
       },
       "task_ids": [
@@ -39180,7 +38775,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-physical_chemistry; field family"
       },
       "task_ids": [
@@ -39208,39 +38803,31 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-physics_expansion; field family"
       },
       "task_ids": [
         "science-particle-collider-anomaly-ranking",
         "science-particle-helical-track-reconstruction",
-        "science-physics-ariel-atmospheric-posterior",
         "science-physics-calochallenge-photon-showers",
         "science-physics-experimental-surface-code",
         "science-physics-freegsnke-coil-design",
         "science-physics-great3-shear-calibration",
-        "science-physics-jhtdb-subgrid-stress",
         "science-physics-mlgwsc-event-search",
-        "science-physics-ngeht-closure-imaging",
         "science-physics-refnx-contrast-inversion",
         "science-physics-robust-transmon-control",
-        "science-physics-tdlmc-distance-posterior",
         "science-physics-xy-critical-monte-carlo"
       ],
       "declared_task_ids": [
         "science-particle-collider-anomaly-ranking",
         "science-particle-helical-track-reconstruction",
-        "science-physics-ariel-atmospheric-posterior",
         "science-physics-calochallenge-photon-showers",
         "science-physics-experimental-surface-code",
         "science-physics-freegsnke-coil-design",
         "science-physics-great3-shear-calibration",
-        "science-physics-jhtdb-subgrid-stress",
         "science-physics-mlgwsc-event-search",
-        "science-physics-ngeht-closure-imaging",
         "science-physics-refnx-contrast-inversion",
         "science-physics-robust-transmon-control",
-        "science-physics-tdlmc-distance-posterior",
         "science-physics-xy-critical-monte-carlo"
       ],
       "additional_catalog_task_ids": []
@@ -39256,7 +38843,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-physics_research; field family"
       },
       "task_ids": [
@@ -39290,7 +38877,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize; field family"
       },
       "task_ids": [
@@ -39316,7 +38903,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize_a; field family"
       },
       "task_ids": [
@@ -39396,7 +38983,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize_b; field family"
       },
       "task_ids": [
@@ -39476,7 +39063,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize_c; field family"
       },
       "task_ids": [
@@ -39554,7 +39141,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize_d; field family"
       },
       "task_ids": [
@@ -39596,7 +39183,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize_e; field family"
       },
       "task_ids": [
@@ -39652,7 +39239,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize_f; field family"
       },
       "task_ids": [
@@ -39716,7 +39303,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize_g; field family"
       },
       "task_ids": [
@@ -39756,7 +39343,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize_h; field family"
       },
       "task_ids": [
@@ -39840,7 +39427,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-prize_i; field family"
       },
       "task_ids": [
@@ -39896,7 +39483,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-quantum; field family"
       },
       "task_ids": [
@@ -39920,7 +39507,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-software_engineering; field family"
       },
       "task_ids": [
@@ -39986,7 +39573,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-tcs; field family"
       },
       "task_ids": [
@@ -40020,7 +39607,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=science-tcs_expansion; field family"
       },
       "task_ids": [
@@ -40048,7 +39635,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=sepo; field family"
       },
       "task_ids": [
@@ -40078,7 +39665,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=shinkaevolve; field family"
       },
       "task_ids": [
@@ -40090,7 +39677,6 @@
         "evox-ahc024-map-compression",
         "evox-ahc025-weight-balancing",
         "evox-ahc026-box-stacking",
-        "evox-ahc027-cleaning-route",
         "evox-ahc039-fishing-net",
         "evox-ahc046-skating-with-blocks",
         "sepo-aime-25",
@@ -40106,7 +39692,6 @@
         "evox-ahc024-map-compression",
         "evox-ahc025-weight-balancing",
         "evox-ahc026-box-stacking",
-        "evox-ahc027-cleaning-route",
         "evox-ahc039-fishing-net",
         "evox-ahc046-skating-with-blocks",
         "sepo-aime-25",
@@ -40126,7 +39711,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=sica; field family"
       },
       "task_ids": [
@@ -40152,7 +39737,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=stride; field family"
       },
       "task_ids": [
@@ -40174,7 +39759,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=text2reward; field family"
       },
       "task_ids": [
@@ -40226,7 +39811,7 @@
       "source": {
         "path": "catalog/papers.json",
         "url": "https://github.com/Doldrums/arena/blob/main/tasks/catalog/papers.json",
-        "sha256": "f93690b1d13f943c804af7ea0d441c2984f2d1263c3b7c7e31b408fbc8d88953",
+        "sha256": "24d0bc520a911b20592b2b6352b517b59ee99d42cc58a9b36ce727998867181d",
         "locator": "record id=the-station; field family"
       },
       "task_ids": [
